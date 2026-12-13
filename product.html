@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منتج — ShowMasr</title><link rel="stylesheet" href="styles.css"></head>
+<body><div id="hd"></div>
+<main class="wrap"><div class="crumb" id="crumb"></div><div class="pd" id="pd"></div><div class="desc" id="desc" style="display:none"></div><div id="ct"></div></main><div id="ft"></div>
+<script src="app.js"></script><script>
+(async function(){
+ const id=new URLSearchParams(location.search).get('p')||'';
+ document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
+ try{
+  const rows=await SM.api('products?select=*,product_materials(name,prices,active)&id=eq.'+encodeURIComponent(id));
+  const p=rows[0]; if(!p) throw 0;
+  document.title=p.name+' — ShowMasr';
+  const u=SM.img((p.images||[])[0]);
+  const sizes=(p.opt1||[]); const mats=(p.product_materials||[]).filter(m=>m.active!==false&&m.name);
+  document.getElementById('crumb').innerHTML=`<a href="index.html">الرئيسية</a> / <a href="category.html?g=${encodeURIComponent(p.group_id||'')}">${p.cat||''}</a> / <b style="color:#fff">${p.name}</b>`;
+  const plain=`ساده: أقل كمية ${SM.money(p.min_qty||1)} ${p.qty_unit||'قطعة'}`;
+  const printed=p.print_min?`مطبوع: أقل كمية ${SM.money(p.print_min)} ${p.qty_unit||'قطعة'}، طباعة لوجو لون واحد على وجه واحد`:'';
+  document.getElementById('pd').innerHTML=`<div class="gal">${u?`<img src="${u}" alt="">`:`<div class="ph">${SM.ICON}</div>`}</div>
+   <div class="info"><h1>${p.name||''}</h1><div class="price"><b>${SM.money(SM.priceOf(p))} ج.م</b><span>/ ${p.qty_unit||'قطعة'}</span></div>
+   ${mats.length?`<div class="chips">${mats.map(m=>{const pr=m.prices||{};const k=(p.opt1||[])[0];const v=(pr[k]!=null?pr[k]:Object.values(pr)[0]);return `<i>${m.name}${v!=null?' · '+SM.money(v)+' ج':''}</i>`;}).join('')}</div>`:''}
+   ${sizes.length?`<div class="chips">${sizes.map(s=>`<i>${s}</i>`).join('')}</div>`:''}
+   <div class="min">${plain}${printed?'<br>'+printed:''}</div>
+   <a class="order" href="https://wa.me/${SM.WA}?text=${encodeURIComponent('عايز أطلب: '+p.name)}" target="_blank" rel="noopener">اطلب على واتساب</a></div>`;
+  if(p.description){const d=document.getElementById('desc');d.style.display='';d.textContent=p.description;}
+ }catch(e){document.getElementById('pd').innerHTML='<div class="empty">المنتج مش موجود.</div>';}
+})();
+</script></body></html>
