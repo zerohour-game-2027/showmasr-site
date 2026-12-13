@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShowMasr — تغليف وطباعة ودعاية</title>
+<meta name="description" content="شومصر: بوكسات وشنط وأكياس تغليف، وطباعة كروت واستيكرات وفلايرات، ودعاية. أسعار واضحة وحدود كمية مكتوبة.">
+<link rel="icon" href="https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/site/v1/logo.png"><link rel="stylesheet" href="styles.css"></head>
+<body><div id="hd"></div>
+<main class="wrap">
+ <section class="hero"><div class="k">SHOWMASR · تغليف · طباعة · دعاية</div>
+  <h1>كل اللي بيغلّف براندك<br>في مكان واحد</h1>
+  <p>بوكسات وشنط وأكياس تغليف، وطباعة كروت واستيكرات وفلايرات، ودعاية. اختار القسم، شوف المقاسات والأسعار، وابعت طلبك على واتساب.</p>
+  <div class="cta"><a class="p" href="#تغليف">اتفرج على الأقسام</a><a class="s" href="https://wa.me/20127020387" target="_blank" rel="noopener">كلّمنا على واتساب</a></div></section>
+ <div id="sections"></div>
+ <section class="sec"><div class="hd"><h2>الأكثر طلباً</h2><span id="topCount"></span></div><div class="grid prods" id="top"></div></section>
+ <div id="dl"></div><div id="ct"></div>
+</main><div id="ft"></div>
+<script src="app.js"></script><script>
+(async function(){
+ document.getElementById('hd').innerHTML=SM.header('');
+ document.getElementById('ft').innerHTML=SM.footer();
+ document.getElementById('ct').innerHTML=SM.contact();
+ document.getElementById('dl').innerHTML=`<div class="dl" id="app"><div><b>تطبيق شومصر للأندرويد</b><p>نفس المتجر على الموبايل: اطلب، ارفع ملف التصميم، وتابع طلباتك. التطبيق مش على Google Play لسه، فبتحمّله من هنا مباشرة — وأندرويد هيسألك تسمح بالتثبيت من مصدر غير المتجر.</p></div>
+  <a href="https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/ShowMasr-Customer-1.11.98-vc123.apk">حمّل التطبيق (APK)</a></div>`;
+ try{
+  const [groups,products]=await Promise.all([
+   SM.api('product_groups?select=*&active=eq.true&order=sort.asc'),
+   SM.api('products?select=*,product_materials(name,prices,active)&active=eq.true&order=sort.asc,created_at.desc')]);
+  const prods=products.filter(p=>!p.parent_id);
+  const byGroup={}; prods.forEach(p=>{const g=p.group_id||'-'; (byGroup[g]=byGroup[g]||[]).push(p);});
+  document.getElementById('sections').innerHTML=SM.CATS.map(([cat,label])=>{
+   const gs=groups.filter(g=>g.cat===cat); if(!gs.length) return '';
+   return `<section class="sec" id="${cat}"><div class="hd"><h2>${label}</h2><span>${gs.length} أقسام</span></div><div class="grid cats">${gs.map(g=>{
+    const n=(byGroup[g.id]||[]).length; const c=SM.cover(g.id);
+    return `<a class="cat" href="category.html?g=${encodeURIComponent(g.id)}">${c?`<img src="${c}" alt="">`:`<div class="ph">${SM.ICON}</div>`}
+     <div class="ov"><b>${g.name}</b><span>${n?`${n} منتج`:'قريباً'}</span></div></a>`;}).join('')}</div></section>`;}).join('');
+  const withImg=prods.filter(p=>(p.images||[]).length); const top=(withImg.length?withImg:prods).slice(0,8);
+  document.getElementById('topCount').textContent=top.length+' منتجات';
+  document.getElementById('top').innerHTML=top.map(SM.card).join('');
+ }catch(e){document.getElementById('sections').innerHTML='<div class="empty">تعذر تحميل البيانات الآن.</div>';}
+})();
+</script></body></html>
