@@ -4,7 +4,7 @@
 <main class="wrap"><div class="crumb" id="crumb"></div><div class="banner" id="banner" style="display:none"></div>
  <section class="sec" style="margin-top:22px"><div class="hd"><h2 id="ttl">القسم</h2><span id="cnt"></span></div><div class="grid prods" id="grid"></div></section>
  <div id="ct"></div></main><div id="ft"></div>
-<script src="app.js"></script><script>
+<script src="app.js"></script><script src="auth.js"></script><script>if(!AUTH.require()) throw new Error("gate");</script><script>
 (async function(){
  const g=new URLSearchParams(location.search).get('g')||'';
  document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
