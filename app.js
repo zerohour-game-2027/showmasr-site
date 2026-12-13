@@ -30,7 +30,7 @@ function header(active){
   return `<header class="top"><div class="wrap bar">
    <a class="logo" href="index.html"><img src="${SB_URL}/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr"><span>ShowMasr</span></a>
    <nav class="main">${CATS.map(([c,l])=>`<a class="${active===c?'on':''}" href="index.html#${encodeURIComponent(c)}">${l}</a>`).join('')}
-     <a href="index.html#app">التطبيق</a><a href="index.html#contact">تواصل</a></nav>
+     <a href="support.html">الدعم</a><a href="track.html">تتبع الطلب</a><a href="index.html#app">التطبيق</a></nav>
    <a class="wa" href="https://wa.me/${WA}" target="_blank" rel="noopener">اطلب على واتساب</a></div></header>`;
 }
 function contact(){
