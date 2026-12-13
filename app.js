@@ -1,0 +1,48 @@
+const SB_URL='https://lxurfcqzxcszkodlatls.supabase.co';
+const SB_KEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
+const WA='20127020387';
+const CATS=[['تغليف','التغليف'],['طباعة','الطباعة'],['دعاية','الدعاية']];
+const COVER_BASE=SB_URL+'/storage/v1/object/public/site/v1/cat/';
+const COVERS={'g-box':1,'g-bags':1,'g-couche':1,'g-cards':1,'g-sticker':1,'g-zipper':1,'g-brochure':1};
+const ICON='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z"/><path d="M4 8.5 12 13l8-4.5M12 13v7"/></svg>';
+async function api(path){
+  const r=await fetch(SB_URL+'/rest/v1/'+path,{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}});
+  if(!r.ok) throw new Error('HTTP '+r.status); return r.json();
+}
+const img=(p)=>p? SB_URL+'/storage/v1/object/public/product-images/'+p : null;
+const cover=(g)=>COVERS[g]? (COVER_BASE+g+'.jpg') : null;
+const money=(n)=>(Math.round(Number(n||0)*100)/100).toLocaleString('en-US');
+function priceOf(p){
+  let v=null;
+  (p.product_materials||[]).filter(m=>m.active!==false).forEach(m=>{
+    const pr=m.prices||{}; Object.keys(pr).forEach(k=>{const n=Number(pr[k]); if(isFinite(n)&&n>0&&(v===null||n<v)) v=n;});
+  });
+  if(v===null) v=Number(p.base)||0; return v;
+}
+function card(p){
+  const u=img((p.images||[])[0]);
+  return `<a class="p" href="product.html?p=${encodeURIComponent(p.id)}"><div class="im">${u?`<img src="${u}" alt="" loading="lazy">`:ICON}</div>
+   <div class="bd"><div class="nm">${p.name||''}</div>
+    <div class="pr"><b>${money(priceOf(p))} ج.م</b><span>/ ${p.qty_unit||'قطعة'}</span></div>
+    <div class="mins">ساده من ${money(p.min_qty||1)} ${p.qty_unit||'قطعة'}${p.print_min?' · مطبوع من '+money(p.print_min):''}</div></div></a>`;
+}
+function header(active){
+  return `<header class="top"><div class="wrap bar">
+   <a class="logo" href="index.html"><img src="${SB_URL}/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr"><span>ShowMasr</span></a>
+   <nav class="main">${CATS.map(([c,l])=>`<a class="${active===c?'on':''}" href="index.html#${encodeURIComponent(c)}">${l}</a>`).join('')}
+     <a href="index.html#app">التطبيق</a><a href="index.html#contact">تواصل</a></nav>
+   <a class="wa" href="https://wa.me/${WA}" target="_blank" rel="noopener">اطلب على واتساب</a></div></header>`;
+}
+function contact(){
+  return `<div class="contact" id="contact">
+    <div><b>تواصل مع شومصر</b><div class="row">خط ساخن: <a href="tel:01287777379">01287777379</a></div>
+      <div class="row">واتساب: <a href="https://wa.me/${WA}" target="_blank" rel="noopener">01270203871</a></div>
+      <div class="row">إيميل: <a href="mailto:showmasrofficial@gmail.com">showmasrofficial@gmail.com</a></div></div>
+    <div><b>تابعنا</b><div class="row"><a href="https://www.facebook.com/printa.showmasr" target="_blank" rel="noopener">فيسبوك — Printa ShowMasr</a></div>
+      <div class="row">إنستجرام ويوتيوب قريباً</div></div></div>`;
+}
+function footer(){
+  return `<footer><div class="wrap fg"><div><b>ShowMasr</b><div style="margin-top:6px">تغليف وطباعة ودعاية — من القاهرة لكل مصر.</div></div>
+   <div><b>الأقسام</b><div style="margin-top:6px">${CATS.map(([c,l])=>`<a href="index.html#${encodeURIComponent(c)}" style="display:block;margin-top:4px">${l}</a>`).join('')}</div></div></div></footer>`;
+}
+window.SM={api,img,cover,money,priceOf,card,header,contact,footer,CATS,WA,ICON,SB_URL};
