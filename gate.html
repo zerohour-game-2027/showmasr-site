@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShowMasr — دخول</title><link rel="stylesheet" href="styles.css">
+<style>
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:26px;
+ background:linear-gradient(120deg,var(--or) 0%,#F0525E 48%,var(--pink) 100%)}
+.gcard{width:100%;max-width:430px;background:#fff;border-radius:26px;padding:30px 26px 26px;box-shadow:0 30px 70px rgba(90,20,40,.28)}
+.glogo{display:flex;justify-content:center;margin-bottom:6px}
+.glogo img{height:78px}
+.gsub{text-align:center;color:var(--mut);font-size:12.5px;margin-bottom:22px}
+.gbtn{width:100%;border:0;border-radius:14px;padding:15px;font-family:inherit;font-size:15px;font-weight:900;cursor:pointer}
+.gbtn.p{background:linear-gradient(180deg,var(--or2),var(--or));color:#fff;box-shadow:0 12px 26px rgba(242,101,34,.3)}
+.gbtn.s{background:#fff;color:var(--or);border:1.5px solid var(--or);margin-top:10px}
+.gform{display:none;margin-top:18px}
+.gform label{display:block;font-size:12px;color:var(--mut);margin-top:10px}
+.gform input{width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit;font-size:14px}
+.gmsg{font-size:12.5px;color:#C0390F;margin-top:10px;min-height:16px}
+</style></head>
+<body>
+<div class="gate"><div class="gcard">
+ <div class="glogo"><img src="https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr"></div>
+ <div class="gsub">تغليف · طباعة · دعاية</div>
+ <button class="gbtn p" id="bIn">تسجيل الدخول</button>
+ <button class="gbtn s" id="bUp">سجل الآن</button>
+ <div class="gform" id="fIn">
+  <label>الإيميل</label><input id="inMail" type="email">
+  <label>كلمة السر</label><input id="inPass" type="password">
+  <button class="gbtn p" id="doIn" style="margin-top:16px">دخول</button>
+ </div>
+ <div class="gform" id="fUp">
+  <label>الاسم</label><input id="upName">
+  <label>الموبايل</label><input id="upPhone" inputmode="tel">
+  <label>الإيميل</label><input id="upMail" type="email">
+  <label>كلمة السر (6 حروف أو أكتر)</label><input id="upPass" type="password">
+  <button class="gbtn p" id="doUp" style="margin-top:16px">إنشاء الحساب</button>
+ </div>
+ <div class="gmsg" id="msg"></div>
+</div></div>
+<script src="auth.js"></script><script>
+const msg=t=>document.getElementById('msg').textContent=t||'';
+document.getElementById('bIn').onclick=()=>{document.getElementById('fIn').style.display='block';document.getElementById('fUp').style.display='none';};
+document.getElementById('bUp').onclick=()=>{document.getElementById('fUp').style.display='block';document.getElementById('fIn').style.display='none';};
+document.getElementById('doIn').onclick=async()=>{msg('');
+ const m=document.getElementById('inMail').value.trim(), p=document.getElementById('inPass').value;
+ if(!m||!p){msg('اكتب الإيميل وكلمة السر');return;}
+ try{ await AUTH.signIn(m,p); location.replace('index.html'); }catch(e){ msg('الدخول مش ناجح: '+e.message); } };
+document.getElementById('doUp').onclick=async()=>{msg('');
+ const name=document.getElementById('upName').value.trim(), phone=document.getElementById('upPhone').value.trim(),
+       mail=document.getElementById('upMail').value.trim(), pw=document.getElementById('upPass').value;
+ if(!name||phone.replace(/\D/g,'').length<8||!mail||pw.length<6){msg('كمّل البيانات، وكلمة السر 6 حروف أو أكتر');return;}
+ try{ await AUTH.signUp(mail,pw,name,phone); if(AUTH.sess()){ location.replace('index.html'); } else { msg('الحساب اتعمل — أكّد الإيميل بعدين سجّل دخول.'); } }
+ catch(e){ msg('مش قادر أعمل الحساب: '+e.message); } };
+</script></body></html>
