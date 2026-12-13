@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تتبع الطلب — ShowMasr</title><link rel="stylesheet" href="styles.css"></head>
+<body><div id="hd"></div>
+<main class="wrap">
+ <div class="crumb"><a href="index.html">الرئيسية</a> / <a href="support.html">الدعم</a> / <b style="color:#fff">تتبع الطلب</b></div>
+ <section class="sec" style="margin-top:10px"><div class="hd"><h2>تتبع طلبك</h2><span>بنفس رقم الطلب ورقم الموبايل</span></div>
+  <div class="info" style="max-width:620px">
+   <label class="min" style="display:block;font-size:12.5px">رقم الطلب</label>
+   <input id="oid" placeholder="SM-1042" style="width:100%;margin-top:6px;padding:13px 14px;border-radius:12px;border:1px solid #332B22;background:#201A14;color:#F6EFE4;font-family:inherit;font-size:14px">
+   <label class="min" style="display:block;font-size:12.5px;margin-top:12px">رقم الموبايل</label>
+   <input id="phn" placeholder="01xxxxxxxxx" inputmode="tel" style="width:100%;margin-top:6px;padding:13px 14px;border-radius:12px;border:1px solid #332B22;background:#201A14;color:#F6EFE4;font-family:inherit;font-size:14px">
+   <button id="go" class="order" style="border:0;width:100%;cursor:pointer;font-family:inherit;margin-top:16px">اعرض حالة الطلب</button>
+   <div id="out" style="margin-top:18px"></div>
+  </div>
+ </section>
+ <div id="ct"></div>
+</main><div id="ft"></div>
+<script src="app.js"></script><script>
+const LAB={sent:'اتسجل ووصل لفريق شومصر',confirmed:'اتأكد',in_production:'تحت التنفيذ',ready:'جاهز',shipped:'اتشحن',delivered:'اتسلّم',cancelled:'ملغي',new:'جديد'};
+function esc(s){return String(s==null?'':s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));}
+async function track(){
+ const oid=document.getElementById('oid').value.trim(), phn=document.getElementById('phn').value.trim();
+ const out=document.getElementById('out');
+ if(!oid||phn.replace(/\D/g,'').length<8){ out.innerHTML='<div class="empty">اكتب رقم الطلب ورقم الموبايل كامل.</div>'; return; }
+ out.innerHTML='<div class="empty">بندور على الطلب…</div>';
+ try{
+  const r=await fetch(SM.SB_URL+'/rest/v1/rpc/sm_track_order',{method:'POST',headers:{apikey:'sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6',Authorization:'Bearer sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6','Content-Type':'application/json'},body:JSON.stringify({p_order:oid,p_phone:phn})});
+  const d=await r.json();
+  if(!d){ out.innerHTML='<div class="empty">مفيش طلب بالرقم والموبايل دول. راجع الرقم، أو كلّمنا على واتساب.</div>'; return; }
+  const items=(d.items||[]).map(i=>`<div class="min" style="font-size:13px">• ${esc(i.name)} — ${SM.money(i.qty)} ${esc(i.unit||'')}${i.total!=null?' · '+SM.money(i.total)+' ج.م':''}</div>`).join('');
+  out.innerHTML=`<div style="border:1px solid #332B22;border-radius:16px;padding:18px;background:#201A14">
+    <div class="min" style="font-size:12.5px">رقم الطلب</div><div style="font-size:19px;font-weight:900;color:#fff">${esc(d.id)}</div>
+    <div class="min" style="font-size:12.5px;margin-top:10px">الحالة</div><div style="font-size:16px;font-weight:800;color:#FFB27A">${esc(LAB[d.status]||d.status||'—')}</div>
+    <div class="min" style="font-size:12.5px;margin-top:10px">تاريخ الطلب</div><div style="font-size:13.5px;color:#DFD2C1">${esc(new Date(d.created_at).toLocaleString('ar-EG'))}</div>
+    <div class="min" style="font-size:12.5px;margin-top:10px">البنود</div>${items||'<div class="min" style="font-size:13px">—</div>'}
+    ${d.subtotal!=null?`<div class="min" style="font-size:13px;margin-top:10px">إجمالي البنود: <b style="color:#fff">${SM.money(d.subtotal)} ج.م</b></div>`:''}
+    <div class="min" style="font-size:11.5px;margin-top:12px">الإجمالي النهائي بيتأكد مع فريق المبيعات على واتساب.</div></div>`;
+ }catch(e){ out.innerHTML='<div class="empty">تعذر الاتصال. جرّب تاني.</div>'; }
+}
+document.getElementById('go').addEventListener('click',track);
+document.getElementById('phn').addEventListener('keydown',e=>{ if(e.key==='Enter') track(); });
+document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
+</script></body></html>
