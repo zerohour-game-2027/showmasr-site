@@ -27,7 +27,7 @@
   const byGroup={}; prods.forEach(p=>{const g=p.group_id||'-'; (byGroup[g]=byGroup[g]||[]).push(p);});
   document.getElementById('sections').innerHTML=SM.CATS.map(([cat,label])=>{
    const gs=groups.filter(g=>g.cat===cat); if(!gs.length) return '';
-   return `<section class="sec" id="${cat}"><div class="hd"><h2>${label}</h2><span>${gs.length} أقسام</span></div><div class="grid cats">${gs.map(g=>{
+   return `<section class="sec" id="${cat}" data-accent="${cat}"><div class="hd"><h2>${label}</h2><span>${gs.length} أقسام</span></div><div class="grid cats">${gs.map(g=>{
     const n=(byGroup[g.id]||[]).length; const c=SM.cover(g.id);
     return `<a class="cat" href="category.html?g=${encodeURIComponent(g.id)}">${c?`<img src="${c}" alt="">`:`<div class="ph">${SM.ICON}</div>`}
      <div class="ov"><b>${g.name}</b><span>${n?`${n} منتج`:'قريباً'}</span></div></a>`;}).join('')}</div></section>`;}).join('');
