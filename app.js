@@ -29,8 +29,8 @@ function card(p){
 function header(active){
   return `<header class="top"><div class="wrap bar">
    <a class="logo" href="index.html"><img src="${SB_URL}/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr"><span>ShowMasr</span></a>
-   <nav class="main">${CATS.map(([c,l])=>`<a class="${active===c?'on':''}" target="_blank" rel="noopener" href="category.html?g=${encodeURIComponent(c==='تغليف'?'g-box':(c==='طباعة'?'g-cards':'g-rollup'))}">${l}</a>`).join('')}
-     <a target="_blank" rel="noopener" href="support.html">الدعم</a><a target="_blank" rel="noopener" href="track.html">تتبع الطلب</a><a target="_blank" rel="noopener" href="cart.html">السلة</a><a target="_blank" rel="noopener" href="account.html">حسابي</a><a target="_blank" rel="noopener" href="index.html#app">التطبيق</a></nav>
+   <nav class="main">${CATS.map(([c,l])=>`<a class="${active===c?'on':''}" target="_blank" rel="noopener" href="groups.html?c=${encodeURIComponent(c)}">${l}</a>`).join('')}
+     <a target="_blank" rel="noopener" href="support.html">الدعم</a><a target="_blank" rel="noopener" href="track.html">تتبع الطلب</a><a target="_blank" rel="noopener" href="cart.html">السلة</a><a target="_blank" rel="noopener" href="account.html">حسابي</a><a target="_blank" rel="noopener" href="app.html">التطبيق</a></nav>
    <a class="wa" href="https://wa.me/${WA}" target="_blank" rel="noopener">اطلب على واتساب</a></div></header>`;
 }
 function contact(){
@@ -43,6 +43,6 @@ function contact(){
 }
 function footer(){
   return `<footer><div class="wrap fg"><div><b>ShowMasr</b><div style="margin-top:6px">تغليف وطباعة ودعاية — من القاهرة لكل مصر.</div></div>
-   <div><b>الأقسام</b><div style="margin-top:6px">${CATS.map(([c,l])=>`<a target="_blank" rel="noopener" href="index.html#${encodeURIComponent(c)}" style="display:block;margin-top:4px">${l}</a>`).join('')}</div></div></div></footer>`;
+   <div><b>الأقسام</b><div style="margin-top:6px">${CATS.map(([c,l])=>`<a target="_blank" rel="noopener" href="groups.html?c=${encodeURIComponent(c)}" style="display:block;margin-top:4px">${l}</a>`).join('')}</div></div></div></footer>`;
 }
 window.SM={api,img,cover,money,priceOf,card,header,contact,footer,CATS,WA,ICON,SB_URL};
