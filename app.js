@@ -31,7 +31,7 @@ function topbar(){
    <a class="tb-logo" href="index.html"><img src="${SB_URL}/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr"><span>ShowMasr</span></a>
    <div class="tb-acc" id="smAcc">
     <button type="button" class="tb-btn" aria-haspopup="true" aria-expanded="false" aria-controls="smAccMenu"><span>تسجيل الدخول</span><svg class="tb-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-    <div class="tb-menu" id="smAccMenu" role="menu"><a role="menuitem" href="gate.html">دخول</a><a role="menuitem" href="gate.html#signup">إنشاء حساب</a></div>
+    <div class="tb-menu" id="smAccMenu" role="menu"><a role="menuitem" href="gate.html#login">دخول</a><a role="menuitem" href="gate.html#signup">إنشاء حساب</a></div>
    </div></div></div>`;
 }
 function header(active){
