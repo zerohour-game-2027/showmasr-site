@@ -21,7 +21,7 @@ function priceOf(p){
 }
 function card(p){
   const u=img((p.images||[])[0]);
-  return `<a class="p" href="product.html?p=${encodeURIComponent(p.id)}"><div class="im">${u?`<img src="${u}" alt="" loading="lazy">`:ICON}</div>
+  return `<a class="p" target="_blank" rel="noopener" href="product.html?p=${encodeURIComponent(p.id)}"><div class="im">${u?`<img src="${u}" alt="" loading="lazy">`:ICON}</div>
    <div class="bd"><div class="nm">${p.name||''}</div>
     <div class="pr"><b>${money(priceOf(p))} ج.م</b><span>/ ${p.qty_unit||'قطعة'}</span></div>
     <div class="mins">ساده من ${money(p.min_qty||1)} ${p.qty_unit||'قطعة'}${p.print_min?' · مطبوع من '+money(p.print_min):''}</div></div></a>`;
@@ -29,8 +29,8 @@ function card(p){
 function header(active){
   return `<header class="top"><div class="wrap bar">
    <a class="logo" href="index.html"><img src="${SB_URL}/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr"><span>ShowMasr</span></a>
-   <nav class="main">${CATS.map(([c,l])=>`<a class="${active===c?'on':''}" href="index.html#${encodeURIComponent(c)}">${l}</a>`).join('')}
-     <a href="support.html">الدعم</a><a href="track.html">تتبع الطلب</a><a href="cart.html">السلة</a><a href="account.html">حسابي</a><a href="index.html#app">التطبيق</a></nav>
+   <nav class="main">${CATS.map(([c,l])=>`<a class="${active===c?'on':''}" target="_blank" rel="noopener" href="category.html?g=${encodeURIComponent(c==='تغليف'?'g-box':(c==='طباعة'?'g-cards':'g-rollup'))}">${l}</a>`).join('')}
+     <a target="_blank" rel="noopener" href="support.html">الدعم</a><a target="_blank" rel="noopener" href="track.html">تتبع الطلب</a><a target="_blank" rel="noopener" href="cart.html">السلة</a><a target="_blank" rel="noopener" href="account.html">حسابي</a><a target="_blank" rel="noopener" href="index.html#app">التطبيق</a></nav>
    <a class="wa" href="https://wa.me/${WA}" target="_blank" rel="noopener">اطلب على واتساب</a></div></header>`;
 }
 function contact(){
@@ -43,6 +43,6 @@ function contact(){
 }
 function footer(){
   return `<footer><div class="wrap fg"><div><b>ShowMasr</b><div style="margin-top:6px">تغليف وطباعة ودعاية — من القاهرة لكل مصر.</div></div>
-   <div><b>الأقسام</b><div style="margin-top:6px">${CATS.map(([c,l])=>`<a href="index.html#${encodeURIComponent(c)}" style="display:block;margin-top:4px">${l}</a>`).join('')}</div></div></div></footer>`;
+   <div><b>الأقسام</b><div style="margin-top:6px">${CATS.map(([c,l])=>`<a target="_blank" rel="noopener" href="index.html#${encodeURIComponent(c)}" style="display:block;margin-top:4px">${l}</a>`).join('')}</div></div></div></footer>`;
 }
 window.SM={api,img,cover,money,priceOf,card,header,contact,footer,CATS,WA,ICON,SB_URL};
