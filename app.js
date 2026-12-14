@@ -20,7 +20,7 @@ function priceOf(p){
   if(v===null) v=Number(p.base)||0; return v;
 }
 function card(p){
-  const u=img((p.images||[])[0]);
+  const u=img((p.images||[])[0])||cover(p.group_id);
   return `<a class="p" target="_blank" rel="noopener" href="product.html?p=${encodeURIComponent(p.id)}"><div class="im">${u?`<img src="${u}" alt="" loading="lazy">`:ICON}</div>
    <div class="bd"><div class="nm">${p.name||''}</div>
     <div class="pr"><b>${money(priceOf(p))} ج.م</b><span>/ ${p.qty_unit||'قطعة'}</span></div>
