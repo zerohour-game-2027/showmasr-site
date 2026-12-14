@@ -27,12 +27,14 @@ function card(p){
     <div class="mins">ساده من ${money(p.min_qty||1)} ${p.qty_unit||'قطعة'}${p.print_min?' · مطبوع من '+money(p.print_min):''}</div></div></a>`;
 }
 function topbar(){
-  return `<div class="topbar"><div class="wrap tb">
-   <a class="tb-logo" href="index.html"><img src="${SB_URL}/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr"><span>ShowMasr</span></a>
-   <div class="tb-acc" id="smAcc">
-    <button type="button" class="tb-btn" aria-haspopup="true" aria-expanded="false" aria-controls="smAccMenu"><span>تسجيل الدخول</span><svg class="tb-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-    <div class="tb-menu" id="smAccMenu" role="menu"><a role="menuitem" href="gate.html#login">دخول</a><a role="menuitem" href="gate.html#signup">إنشاء حساب</a></div>
-   </div></div></div>`;
+  return `<div class="topbar" id="smTopBar">
+   <div class="tb-media" id="smAdMedia"></div>
+   <div class="tb-ph" id="smAdPh"><b>مساحة إعلان</b><span>ارفع صورة أو فيديو ٣–١٠ ثواني من تطبيق الإدارة › الإعلانات</span></div>
+   <div class="wrap tb">
+    <div class="tb-acc" id="smAcc">
+     <button type="button" class="tb-btn" aria-haspopup="true" aria-expanded="false" aria-controls="smAccMenu"><span>تسجيل الدخول</span><svg class="tb-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+     <div class="tb-menu" id="smAccMenu" role="menu"><a role="menuitem" href="gate.html#login">دخول</a><a role="menuitem" href="gate.html#signup">إنشاء حساب</a></div>
+    </div></div></div>`;
 }
 function header(active){
   return topbar()+`<header class="top"><div class="wrap bar">
@@ -55,10 +57,10 @@ function footer(){
 }
 window.SM={api,img,cover,money,priceOf,card,topbar,header,contact,footer,CATS,WA,ICON,SB_URL};
 (function(){
-  function box(){ return document.getElementById('smAcc'); }
-  function close(){ var d=box(); if(!d) return; d.classList.remove('open');
+  function acc(){ return document.getElementById('smAcc'); }
+  function close(){ var d=acc(); if(!d) return; d.classList.remove('open');
     var b=d.querySelector('.tb-btn'); if(b) b.setAttribute('aria-expanded','false'); }
-  function toggle(b){ var d=box(); if(!d) return;
+  function toggle(b){ var d=acc(); if(!d) return;
     var on=d.classList.toggle('open'); b.setAttribute('aria-expanded', on?'true':'false'); }
   document.addEventListener('click',function(e){
     var t=e.target; if(!t||!t.closest) return;
@@ -67,4 +69,56 @@ window.SM={api,img,cover,money,priceOf,card,topbar,header,contact,footer,CATS,WA
     if(!t.closest('#smAcc')) close();
   });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'||e.key==='Esc') close(); });
+
+  /* ad strip: same ads table + bucket the admin app writes */
+  var BUCKET=SB_URL+'/storage/v1/object/public/ads/';
+  var MAX_SEC=10;
+  function phShow(on){ var p=document.getElementById('smAdPh'); if(p) p.style.display=on?'':'none'; }
+  function clear(){ var m=document.getElementById('smAdMedia'); if(m) m.innerHTML=''; }
+  function fail(){ clear(); phShow(true); }
+  function paint(a){
+    var m=document.getElementById('smAdMedia'); if(!m) return;
+    var url=BUCKET+a.media_path;
+    if(a.media_kind==='video'){
+      var v=document.createElement('video');
+      v.muted=true; v.defaultMuted=true; v.loop=true; v.autoplay=true; v.playsInline=true;
+      v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline','');
+      v.setAttribute('preload','auto'); v.setAttribute('disablepictureinpicture','');
+      v.setAttribute('aria-label','إعلان شومصر');
+      v.addEventListener('loadedmetadata',function(){
+        if(v.duration&&v.duration>MAX_SEC+0.5){ fail(); }
+      });
+      v.addEventListener('error',fail);
+      v.src=url; m.innerHTML=''; m.appendChild(v);
+      var pr=v.play&&v.play(); if(pr&&pr.catch) pr.catch(function(){});
+      phShow(false);
+    }else{
+      var img=new Image();
+      img.alt='إعلان شومصر'; img.decoding='async';
+      img.onload=function(){ phShow(false); };
+      img.onerror=fail;
+      img.src=url; m.innerHTML=''; m.appendChild(img);
+    }
+  }
+  var started=false;
+  function init(){
+    if(started) return;
+    var m=document.getElementById('smAdMedia'); if(!m) return;
+    started=true;
+    var now=Date.now();
+    SM.api('ads?select=*&status=eq.live&order=sort.asc').then(function(rows){
+      var live=(rows||[]).filter(function(a){
+        if(!a||!a.media_path) return false;
+        if(a.status&&a.status!=='live') return false;
+        if(a.starts_at&&Date.parse(a.starts_at)>now) return false;
+        if(a.ends_at&&Date.parse(a.ends_at)<now) return false;
+        return true;
+      }).sort(function(x,y){ return (x.sort||0)-(y.sort||0); });
+      var placed=false; live.forEach(function(a){ if(a.placement) placed=true; });
+      var pool=placed ? live.filter(function(a){ return a.placement==='site'; }) : live;
+      if(pool.length) paint(pool[0]);
+    }).catch(function(){});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+  setTimeout(init,500);
 })();
