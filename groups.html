@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الأقسام — ShowMasr</title><link rel="stylesheet" href="styles.css"></head>
+<body><div id="hd"></div>
+<main class="wrap"><div class="crumb"><a href="index.html">الرئيسية</a> / <b style="color:#fff" id="catname"></b></div>
+ <section class="sec" style="margin-top:10px"><div class="hd"><h2 id="ttl"></h2><span id="cnt"></span></div><div class="grid cats" id="grid"></div></section>
+ <div id="ct"></div></main><div id="ft"></div>
+<script src="app.js"></script><script src="auth.js"></script><script>if(!AUTH.require()) throw new Error("gate");</script><script>
+(async function(){
+ const cat=new URLSearchParams(location.search).get('c')||'تغليف';
+ document.getElementById('hd').innerHTML=SM.header(cat);document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
+ document.title=cat+' — ShowMasr';
+ document.getElementById('catname').textContent=cat;document.getElementById('ttl').textContent=cat;
+ try{
+  const [groups,products]=await Promise.all([SM.api('product_groups?select=*&active=eq.true&order=sort.asc'),SM.api('products?select=*,product_materials(name,prices,active)&active=eq.true')]);
+  const gs=groups.filter(g=>g.cat===cat);
+  document.getElementById('cnt').textContent=gs.length+' أقسام';
+  document.getElementById('grid').innerHTML=gs.map(g=>{const n=products.filter(p=>p.group_id===g.id&&!p.parent_id).length;const c=SM.cover(g.id);
+   return `<a class="cat" target="_blank" rel="noopener" href="category.html?g=${encodeURIComponent(g.id)}">${c?`<img src="${c}" alt="">`:`<div class="ph">${SM.ICON}</div>`}<div class="ov"><b>${g.name}</b><span>${n?n+' منتج':'قريباً'}</span></div></a>`;}).join('');
+ }catch(e){document.getElementById('grid').innerHTML='<div class="empty">تعذر تحميل الأقسام.</div>';}
+})();
+</script></body></html>
