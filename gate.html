@@ -39,6 +39,7 @@
 const msg=t=>document.getElementById('msg').textContent=t||'';
 document.getElementById('bIn').onclick=()=>{document.getElementById('fIn').style.display='block';document.getElementById('fUp').style.display='none';};
 document.getElementById('bUp').onclick=()=>{document.getElementById('fUp').style.display='block';document.getElementById('fIn').style.display='none';};
+if(location.hash==='#signup'){document.getElementById('fUp').style.display='block';document.getElementById('fIn').style.display='none';}
 document.getElementById('doIn').onclick=async()=>{msg('');
  const m=document.getElementById('inMail').value.trim(), p=document.getElementById('inPass').value;
  if(!m||!p){msg('اكتب الإيميل وكلمة السر');return;}

@@ -26,8 +26,16 @@ function card(p){
     <div class="pr"><b>${money(priceOf(p))} ج.م</b><span>/ ${p.qty_unit||'قطعة'}</span></div>
     <div class="mins">ساده من ${money(p.min_qty||1)} ${p.qty_unit||'قطعة'}${p.print_min?' · مطبوع من '+money(p.print_min):''}</div></div></a>`;
 }
+function topbar(){
+  return `<div class="topbar"><div class="wrap tb">
+   <a class="tb-logo" href="index.html"><img src="${SB_URL}/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr"><span>ShowMasr</span></a>
+   <div class="tb-acc" id="smAcc">
+    <button type="button" class="tb-btn" aria-haspopup="true" aria-expanded="false" aria-controls="smAccMenu"><span>تسجيل الدخول</span><svg class="tb-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="tb-menu" id="smAccMenu" role="menu"><a role="menuitem" href="gate.html">دخول</a><a role="menuitem" href="gate.html#signup">إنشاء حساب</a></div>
+   </div></div></div>`;
+}
 function header(active){
-  return `<header class="top"><div class="wrap bar">
+  return topbar()+`<header class="top"><div class="wrap bar">
    <a class="logo" href="index.html"><img src="${SB_URL}/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr"><span>ShowMasr</span></a>
    <nav class="main">${CATS.map(([c,l])=>`<a class="${active===c?'on':''}" target="_blank" rel="noopener" href="groups.html?c=${encodeURIComponent(c)}">${l}</a>`).join('')}
      <a target="_blank" rel="noopener" href="support.html">الدعم</a><a target="_blank" rel="noopener" href="track.html">تتبع الطلب</a><a target="_blank" rel="noopener" href="cart.html">السلة</a><a target="_blank" rel="noopener" href="account.html">حسابي</a><a target="_blank" rel="noopener" href="app.html">التطبيق</a></nav>
@@ -45,4 +53,18 @@ function footer(){
   return `<footer><div class="wrap fg"><div><b>ShowMasr</b><div style="margin-top:6px">تغليف وطباعة ودعاية — شبرا الخيمة، القليوبية.</div></div>
    <div><b>الأقسام</b><div style="margin-top:6px">${CATS.map(([c,l])=>`<a target="_blank" rel="noopener" href="groups.html?c=${encodeURIComponent(c)}" style="display:block;margin-top:4px">${l}</a>`).join('')}</div></div></div></footer>`;
 }
-window.SM={api,img,cover,money,priceOf,card,header,contact,footer,CATS,WA,ICON,SB_URL};
+window.SM={api,img,cover,money,priceOf,card,topbar,header,contact,footer,CATS,WA,ICON,SB_URL};
+(function(){
+  function box(){ return document.getElementById('smAcc'); }
+  function close(){ var d=box(); if(!d) return; d.classList.remove('open');
+    var b=d.querySelector('.tb-btn'); if(b) b.setAttribute('aria-expanded','false'); }
+  function toggle(b){ var d=box(); if(!d) return;
+    var on=d.classList.toggle('open'); b.setAttribute('aria-expanded', on?'true':'false'); }
+  document.addEventListener('click',function(e){
+    var t=e.target; if(!t||!t.closest) return;
+    var btn=t.closest('.tb-btn');
+    if(btn){ e.preventDefault(); toggle(btn); return; }
+    if(!t.closest('#smAcc')) close();
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'||e.key==='Esc') close(); });
+})();
