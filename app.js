@@ -70,12 +70,19 @@ window.SM={api,img,cover,money,priceOf,card,topbar,header,contact,footer,CATS,WA
   });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'||e.key==='Esc') close(); });
 
-  /* ad strip: same ads table + bucket the admin app writes */
+  /* ad strip: same ads table + bucket the admin app writes.
+     A customer never sees a message here: the strip is collapsed until real
+     media is ready, and it stays collapsed when nothing usable is live. The
+     dashed placeholder is only shown with ?adpreview=1 (the owner's view). */
   var BUCKET=SB_URL+'/storage/v1/object/public/ads/';
   var MAX_SEC=10;
-  function phShow(on){ var p=document.getElementById('smAdPh'); if(p) p.style.display=on?'':'none'; }
+  function bar(){ return document.getElementById('smTopBar'); }
+  function isPreview(){ return /(^|[?&])adpreview=1(&|$)/.test(location.search); }
   function clear(){ var m=document.getElementById('smAdMedia'); if(m) m.innerHTML=''; }
-  function fail(){ clear(); phShow(true); }
+  function openBar(){ var b=bar(); if(b) b.classList.add('sm-on'); }
+  function closeBar(){ var b=bar(); if(b){ b.classList.remove('sm-on'); b.classList.remove('sm-preview'); } }
+  function fail(){ clear(); closeBar(); }
+  function previewOn(){ var b=bar(); if(!b) return; b.classList.add('sm-on'); b.classList.add('sm-preview'); }
   function paint(a){
     var m=document.getElementById('smAdMedia'); if(!m) return;
     var url=BUCKET+a.media_path;
@@ -89,15 +96,17 @@ window.SM={api,img,cover,money,priceOf,card,topbar,header,contact,footer,CATS,WA
         if(v.duration&&v.duration>MAX_SEC+0.5){ fail(); }
       });
       v.addEventListener('error',fail);
-      v.src=url; m.innerHTML=''; m.appendChild(v);
-      var pr=v.play&&v.play(); if(pr&&pr.catch) pr.catch(function(){});
-      phShow(false);
+      v.addEventListener('canplay',function(){
+        var pr=v.play&&v.play(); if(pr&&pr.catch) pr.catch(function(){});
+        openBar();
+      });
+      m.innerHTML=''; m.appendChild(v); v.src=url;
     }else{
-      var img=new Image();
-      img.alt='إعلان شومصر'; img.decoding='async';
-      img.onload=function(){ phShow(false); };
-      img.onerror=fail;
-      img.src=url; m.innerHTML=''; m.appendChild(img);
+      var im=new Image();
+      im.alt='إعلان شومصر'; im.decoding='async';
+      im.onload=function(){ m.innerHTML=''; m.appendChild(im); openBar(); };
+      im.onerror=fail;
+      im.src=url;
     }
   }
   var started=false;
@@ -105,6 +114,7 @@ window.SM={api,img,cover,money,priceOf,card,topbar,header,contact,footer,CATS,WA
     if(started) return;
     var m=document.getElementById('smAdMedia'); if(!m) return;
     started=true;
+    if(isPreview()){ previewOn(); return; }
     var now=Date.now();
     SM.api('ads?select=*&status=eq.live&order=sort.asc').then(function(rows){
       var live=(rows||[]).filter(function(a){
@@ -116,9 +126,10 @@ window.SM={api,img,cover,money,priceOf,card,topbar,header,contact,footer,CATS,WA
       }).sort(function(x,y){ return (x.sort||0)-(y.sort||0); });
       var placed=false; live.forEach(function(a){ if(a.placement) placed=true; });
       var pool=placed ? live.filter(function(a){ return a.placement==='site'; }) : live;
-      if(pool.length) paint(pool[0]);
-    }).catch(function(){});
+      if(pool.length) paint(pool[0]); else closeBar();
+    }).catch(function(){ closeBar(); });
   }
+  SM.adStrip={open:openBar,close:closeBar,fail:fail,preview:previewOn};
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
   setTimeout(init,500);
 })();

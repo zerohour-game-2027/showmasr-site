@@ -47,8 +47,9 @@ const msg=t=>document.getElementById('msg').textContent=t||'';
 document.getElementById('bIn').onclick=()=>{document.getElementById('fIn').style.display='block';document.getElementById('fUp').style.display='none';};
 document.getElementById('bUp').onclick=()=>{document.getElementById('fUp').style.display='block';document.getElementById('fIn').style.display='none';};
 document.getElementById('hd').innerHTML=SM.header('');
-function smBarsH(){var h=document.getElementById('hd').offsetHeight||152;document.documentElement.style.setProperty('--smbars',h+'px');}
+function smBarsH(){var e=document.getElementById('hd');var h=e?e.offsetHeight:0;document.documentElement.style.setProperty('--smbars',h+'px');}
 smBarsH();window.addEventListener('resize',smBarsH);window.addEventListener('load',smBarsH);
+if(window.ResizeObserver){new ResizeObserver(smBarsH).observe(document.getElementById('hd'));}
 function smHash(){var h=location.hash;
  if(h==='#signup'){document.getElementById('fUp').style.display='block';document.getElementById('fIn').style.display='none';}
  else if(h==='#login'){document.getElementById('fIn').style.display='block';document.getElementById('fUp').style.display='none';}}
