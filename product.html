@@ -2,7 +2,7 @@
 <title>منتج — ShowMasr</title><link rel="stylesheet" href="styles.css"></head>
 <body><div id="hd"></div>
 <main class="wrap"><div class="crumb" id="crumb"></div><div class="pd" id="pd"></div><div class="desc" id="desc" style="display:none"></div><div id="ct"></div></main><div id="ft"></div>
-<script src="app.js"></script><script src="auth.js"></script><script>if(!AUTH.require()) throw new Error("gate");</script><script>
+<script src="app.js"></script><script src="auth.js"></script><script>
 (async function(){
  const id=new URLSearchParams(location.search).get('p')||'';
  document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
