@@ -71,9 +71,9 @@ window.SM={api,img,cover,money,priceOf,card,topbar,header,contact,footer,CATS,WA
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'||e.key==='Esc') close(); });
 
   /* ad strip: same ads table + bucket the admin app writes.
-     A customer never sees a message here: the strip is collapsed until real
-     media is ready, and it stays collapsed when nothing usable is live. The
-     dashed placeholder is only shown with ?adpreview=1 (the owner's view). */
+     The bar is always 76px with the login button in it. Media fades in behind
+     it when an ad is live; with nothing live the bar stays empty and says
+     nothing. The dashed placeholder is only shown with ?adpreview=1. */
   var BUCKET=SB_URL+'/storage/v1/object/public/ads/';
   var MAX_SEC=10;
   function bar(){ return document.getElementById('smTopBar'); }
@@ -81,7 +81,7 @@ window.SM={api,img,cover,money,priceOf,card,topbar,header,contact,footer,CATS,WA
   function clear(){ var m=document.getElementById('smAdMedia'); if(m) m.innerHTML=''; }
   function openBar(){ var b=bar(); if(b) b.classList.add('sm-on'); }
   function closeBar(){ var b=bar(); if(b){ b.classList.remove('sm-on'); b.classList.remove('sm-preview'); } }
-  function fail(){ clear(); closeBar(); }
+  function fail(){ closeBar(); setTimeout(clear,320); }
   function previewOn(){ var b=bar(); if(!b) return; b.classList.add('sm-on'); b.classList.add('sm-preview'); }
   function paint(a){
     var m=document.getElementById('smAdMedia'); if(!m) return;
