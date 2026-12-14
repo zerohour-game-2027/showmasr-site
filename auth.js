@@ -1,0 +1,53 @@
+const SK='sm_web_sess';
+const SB_URL='https://lxurfcqzxcszkodlatls.supabase.co';
+const SB_KEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
+function sess(){ try{ return JSON.parse(localStorage.getItem(SK)||'null'); }catch(e){ return null; } }
+function save(j){ localStorage.setItem(SK, JSON.stringify({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Math.floor(Date.now()/1000)+(j.expires_in||3600),user:j.user})); }
+function clear(){ localStorage.removeItem(SK); }
+function uid(){ const s=sess(); return s&&s.user?s.user.id:null; }
+function email(){ const s=sess(); return s&&s.user?s.user.email:null; }
+async function call(path,opts){
+  opts=opts||{};
+  const s=sess();
+  const h={'apikey':SB_KEY,'Content-Type':'application/json'};
+  h['Authorization']='Bearer '+((opts.auth!==false&&s&&s.access_token)?s.access_token:SB_KEY);
+  const r=await fetch(SB_URL+path,{method:opts.method||'GET',headers:Object.assign(h,opts.headers||{}),body:opts.body});
+  const txt=await r.text(); let j=null; try{ j=txt?JSON.parse(txt):null; }catch(e){ j=txt; }
+  if(!r.ok){ const m=(j&&(j.msg||j.message||j.error_description||j.error))||('HTTP '+r.status); throw new Error(m); }
+  return j;
+}
+async function signUp(mail,pw,name,phone){
+  const j=await call('/auth/v1/signup',{auth:false,method:'POST',body:JSON.stringify({email:mail,password:pw,data:{name:name,phone:phone}})});
+  if(j&&j.access_token) save(j); return j;
+}
+async function signIn(mail,pw){
+  const j=await call('/auth/v1/token?grant_type=password',{auth:false,method:'POST',body:JSON.stringify({email:mail,password:pw})});
+  save(j); return j;
+}
+async function signOut(){ try{ await call('/auth/v1/logout',{method:'POST'}); }catch(e){} clear(); }
+const CART='sm_web_cart';
+function cart(){ try{ return JSON.parse(localStorage.getItem(CART)||'[]'); }catch(e){ return []; } }
+function saveCart(c){ localStorage.setItem(CART,JSON.stringify(c)); }
+function addToCart(p,qty){ const c=cart(); const i=c.findIndex(x=>x.id===p.id);
+  const line={id:p.id,name:p.name,unit:p.qty_unit||'قطعة',price:window.SM.priceOf(p),qty:Number(qty)||Number(p.min_qty)||1};
+  if(i>=0) c[i].qty=line.qty; else c.push(line); saveCart(c); return c.length; }
+function setQty(id,q){ const c=cart(); const i=c.findIndex(x=>x.id===id); if(i<0) return; c[i].qty=Number(q)||1; saveCart(c); }
+function removeLine(id){ saveCart(cart().filter(x=>x.id!==id)); }
+function cartTotal(){ return cart().reduce((s,l)=>s+l.price*l.qty,0); }
+async function placeOrder(customer){
+  const s=sess(); if(!s) throw new Error('سجّل دخول الأول');
+  const c=cart(); if(!c.length) throw new Error('السلة فاضية');
+  const subtotal=cartTotal();
+  const rows=await call('/rest/v1/orders',{method:'POST',headers:{'Prefer':'return=representation'},
+    body:JSON.stringify({user_id:s.user.id,customer_name:customer.name,customer_phone:customer.phone,notes:customer.address,item_count:c.length,subtotal:subtotal,status:'sent'})});
+  const o=Array.isArray(rows)?rows[0]:rows; if(!o||!o.id) throw new Error('الطلب ما اتسجلش');
+  const items=c.map((l,i)=>({order_id:o.id,position:i+1,product_id:l.id,product_name:l.name,qty:l.qty,qty_unit:l.unit,unit_price:l.price,line_total:Math.round(l.price*l.qty*100)/100}));
+  await call('/rest/v1/order_items',{method:'POST',body:JSON.stringify(items)});
+  saveCart([]); return o;
+}
+async function myOrders(){
+  const s=sess(); if(!s) return [];
+  return await call('/rest/v1/orders?select=*,order_items(*)&user_id=eq.'+s.user.id+'&order=created_at.desc&limit=50');
+}
+function require_(){ if(!sess()){ location.replace('gate.html'); return false; } return true; }
+window.AUTH={require:require_,sess,signUp,signIn,signOut,uid,email,cart,saveCart,addToCart,setQty,removeLine,cartTotal,placeOrder,myOrders};
