@@ -17,7 +17,7 @@
  </section>
  <div id="ct"></div>
 </main><div id="ft"></div>
-<script src="app.js"></script><script src="auth.js"></script><script>if(!AUTH.require()) throw new Error("gate");</script><script>
+<script src="app.js"></script><script src="auth.js"></script><script>
 const esc=s=>String(s==null?'':s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 const msg=t=>document.getElementById('msg').textContent=t||'';
@@ -37,7 +37,7 @@ function paint(){
 }
 document.getElementById('btnGo').onclick=async()=>{
  msg('');
- if(!AUTH.sess()){ location.href='account.html'; return; }
+ if(!AUTH.sess()){ location.href='gate.html'; return; }
  const g=id=>document.getElementById(id).value.trim();
  const name=g('cName'), phone=g('cPhone'), gov=g('cGov'), area=g('cArea'), street=g('cStreet'), bld=g('cBld');
  if(!name||phone.replace(/\D/g,'').length<8||!gov||!area||!street){ msg('كمّل الاسم والموبايل والمحافظة والمنطقة والشارع'); return; }
