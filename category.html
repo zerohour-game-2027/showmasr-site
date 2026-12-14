@@ -13,7 +13,7 @@
   const grp=groups.filter(x=>x.id===g)[0]||{name:'القسم',cat:''};
   const products=await SM.api('products?select=*,product_materials(name,prices,active)&active=eq.true&group_id=eq.'+encodeURIComponent(g)+'&order=sort.asc,created_at.desc');
   document.title=grp.name+' — ShowMasr';
-  document.getElementById('crumb').innerHTML=`<a href="index.html">الرئيسية</a> / <a href="index.html#${encodeURIComponent(grp.cat||'')}">${grp.cat||''}</a> / <b style="color:#fff">${grp.name}</b>`;
+  document.getElementById('crumb').innerHTML=`<a href="index.html">الرئيسية</a> / <a href="index.html#${encodeURIComponent(grp.cat||'')}">${grp.cat||''}</a> / <b style="color:var(--ink)">${grp.name}</b>`;
   document.getElementById('ttl').textContent=grp.name;document.getElementById('cnt').textContent=products.length+' منتج';
   const c=SM.cover(g);
   if(c){document.getElementById('banner').style.display='';document.getElementById('banner').innerHTML=`<img src="${c}" alt=""><div class="ov"><h1>${grp.name}</h1><p>${products.length} منتج · الأسعار بالوحدة وحدود الكمية مكتوبة على كل منتج</p></div>`;}
