@@ -2,7 +2,14 @@
 <title>ShowMasr — تغليف وطباعة ودعاية</title>
 <meta name="description" content="شومصر: بوكسات وشنط وأكياس تغليف، وطباعة كروت واستيكرات وفلايرات، ودعاية. أسعار واضحة وحدود كمية مكتوبة.">
 <link rel="icon" href="https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/site/v1/logo.png"><link rel="stylesheet" href="styles.css"></head>
-<body><div id="hd"></div>
+<body><div id="smIntro" style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:linear-gradient(120deg,var(--or) 0%,#F0525E 48%,var(--pink) 100%);transition:opacity .55s ease">
+ <img src="https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr" style="height:104px;filter:brightness(0) invert(1);animation:smpop .9s cubic-bezier(.2,.9,.3,1.2) both">
+</div>
+<style>@keyframes smpop{0%{transform:scale(.72);opacity:0}60%{opacity:1}100%{transform:scale(1);opacity:1}}</style>
+<script>(function(){var el=document.getElementById('smIntro');var seen=sessionStorage.getItem('sm_intro');
+ if(seen){el.remove();return;} sessionStorage.setItem('sm_intro','1');
+ setTimeout(function(){el.style.opacity='0';setTimeout(function(){el.remove();},600);},1500);})();</script>
+<div id="hd"></div>
 <main class="wrap">
  <section class="hero"><div class="k">SHOWMASR · تغليف · طباعة · دعاية</div>
   <h1>كل اللي بيغلّف براندك<br>في مكان واحد</h1>
@@ -12,7 +19,7 @@
  <section class="sec"><div class="hd"><h2>الأكثر طلباً</h2><span id="topCount"></span></div><div class="grid prods" id="top"></div></section>
  <div id="dl"></div><div id="ct"></div>
 </main><div id="ft"></div>
-<script src="app.js"></script><script src="auth.js"></script><script>if(!AUTH.require()) throw new Error("gate");</script><script>
+<script src="app.js"></script><script src="auth.js"></script><script>
 (async function(){
  document.getElementById('hd').innerHTML=SM.header('');
  document.getElementById('ft').innerHTML=SM.footer();
