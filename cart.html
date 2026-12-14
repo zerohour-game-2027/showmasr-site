@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>السلة — ShowMasr</title><link rel="stylesheet" href="styles.css"></head>
+<body><div id="hd"></div>
+<main class="wrap">
+ <div class="crumb"><a href="index.html">الرئيسية</a> / <b style="color:#fff">السلة</b></div>
+ <section class="sec" style="margin-top:10px"><div class="hd"><h2>السلة</h2><span id="cnt"></span></div>
+  <div id="lines"></div>
+  <div id="checkout" class="info" style="max-width:620px;margin-top:18px">
+   <h1 style="font-size:18px">بيانات الطلب</h1>
+   <label class="min" style="font-size:12.5px">الاسم</label><input id="cName" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit">
+   <label class="min" style="font-size:12.5px;margin-top:10px;display:block">الموبايل</label><input id="cPhone" inputmode="tel" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit">
+   <label class="min" style="font-size:12.5px;margin-top:10px;display:block">العنوان (محافظة، منطقة، شارع، رقم عمارة)</label><textarea id="cAddr" rows="2" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit"></textarea>
+   <button id="btnGo" class="order" style="border:0;width:100%;cursor:pointer;font-family:inherit;margin-top:16px">ابعت الطلب</button>
+   <div id="msg" class="min" style="font-size:12.5px;margin-top:10px;color:#C0390F"></div>
+   <p class="min" style="font-size:11.5px;margin-top:10px">السعر المعروض للوحدة الساده. الطباعة والتصميم والتوصيل بيتأكدوا مع فريق المبيعات على واتساب قبل التنفيذ.</p>
+  </div>
+ </section>
+ <div id="ct"></div>
+</main><div id="ft"></div>
+<script src="app.js"></script><script src="auth.js"></script><script>if(!AUTH.require()) throw new Error("gate");</script><script>
+const esc=s=>String(s==null?'':s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
+document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
+const msg=t=>document.getElementById('msg').textContent=t||'';
+function paint(){
+ const c=AUTH.cart(); document.getElementById('cnt').textContent=c.length+' بند';
+ const el=document.getElementById('lines');
+ el.innerHTML=c.length?c.map(l=>`<div class="info" style="margin-bottom:10px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center">
+   <div><div style="font-weight:800">${esc(l.name)}</div><div class="min" style="font-size:12.5px">${SM.money(l.price)} ج.م / ${esc(l.unit)}</div></div>
+   <div style="display:flex;align-items:center;gap:10px">
+    <input type="number" value="${l.qty}" min="1" step="1" onchange="AUTH.setQty('${l.id}',this.value);paint()" style="width:92px;padding:9px;border-radius:10px;border:1px solid var(--line);font-family:inherit">
+    <span style="color:var(--or);font-weight:900">${SM.money(l.price*l.qty)} ج.م</span>
+    <button onclick="AUTH.removeLine('${l.id}');paint()" style="border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-family:inherit;cursor:pointer">شيل</button></div></div>`).join('')
+  :'<div class="empty">السلة فاضية. <a href="index.html" style="color:var(--or);font-weight:800">اتفرج على المنتجات</a></div>';
+ document.getElementById('checkout').style.display=c.length?'':'none';
+ const t=document.getElementById('total'); if(t) t.textContent='';
+ if(c.length) el.insertAdjacentHTML('beforeend',`<div class="info" style="display:flex;justify-content:space-between"><b>إجمالي البنود</b><b style="color:var(--or);font-size:18px">${SM.money(AUTH.cartTotal())} ج.م</b></div>`);
+}
+document.getElementById('btnGo').onclick=async()=>{
+ msg('');
+ if(!AUTH.sess()){ location.href='account.html'; return; }
+ const name=document.getElementById('cName').value.trim(), phone=document.getElementById('cPhone').value.trim(), addr=document.getElementById('cAddr').value.trim();
+ if(!name||phone.replace(/\D/g,'').length<8||addr.length<6){ msg('كمّل الاسم والموبايل والعنوان'); return; }
+ try{ const o=await AUTH.placeOrder({name,phone,address:addr}); msg(''); location.href='account.html'; }
+ catch(e){ msg('الطلب ما اتسجلش: '+e.message); } };
+paint();
+</script></body></html>
