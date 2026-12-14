@@ -48,5 +48,7 @@ document.getElementById('doUp').onclick=async()=>{msg('');
        mail=document.getElementById('upMail').value.trim(), pw=document.getElementById('upPass').value;
  if(!name||phone.replace(/\D/g,'').length<8||!mail||pw.length<6){msg('كمّل البيانات، وكلمة السر 6 حروف أو أكتر');return;}
  try{ await AUTH.signUp(mail,pw,name,phone); if(AUTH.sess()){ location.replace('index.html'); } else { msg('الحساب اتعمل — أكّد الإيميل بعدين سجّل دخول.'); } }
- catch(e){ msg('مش قادر أعمل الحساب: '+e.message); } };
+ catch(e){ const m=String(e.message||'');
+   if(/duplicate|profiles_phone_key|already registered|already exists/i.test(m)){ msg('الرقم أو الإيميل ده مسجل قبل كده — سجّل دخول من ناحية «تسجيل الدخول».'); }
+   else { msg('مش قادر أعمل الحساب: '+m); } } };
 </script></body></html>
