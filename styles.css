@@ -85,9 +85,9 @@ footer b{color:var(--ink);font-size:15px}
 @media(max-width:860px){
  .bar{flex-wrap:wrap;height:auto;padding:10px 0;row-gap:8px}
  .bar .logo{order:1;flex:0 0 auto}
- .bar .logo img{height:34px}
+ .bar .logo img{display:none}
  .bar .logo span{font-size:16px}
- .bar .wa{order:2;margin-inline-start:auto;padding:9px 14px;font-size:12.5px;white-space:nowrap}
+ .bar .wa{order:2;margin-inline-start:auto;padding:8px 12px;font-size:12px;white-space:nowrap}
  .bar nav.main{order:3;flex:0 0 100%;display:flex;gap:14px;overflow-x:auto;white-space:nowrap;font-size:13px;padding:2px 0 4px;-webkit-overflow-scrolling:touch}
  .bar nav.main a{flex:0 0 auto}
 }
