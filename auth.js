@@ -46,11 +46,22 @@ async function placeOrder(customer){
   await call('/rest/v1/order_items',{method:'POST',body:JSON.stringify(items)});
   saveCart([]); return o;
 }
+async function myAddress(){
+  const s=sess(); if(!s) return null;
+  const r=await call('/rest/v1/sm_customer_private?select=*&user_id=eq.'+s.user.id);
+  return (Array.isArray(r)&&r.length)?r[0]:null;
+}
+async function saveAddress(ad){
+  const s=sess(); if(!s) throw new Error('سجّل دخول الأول');
+  const row={user_id:s.user.id,governorate:ad.governorate||null,area:ad.area||null,street:ad.street||null,building:ad.building||null,updated_at:new Date().toISOString()};
+  const r=await call('/rest/v1/sm_customer_private',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=representation'},body:JSON.stringify([row])});
+  return r;
+}
 async function myOrders(){
   const s=sess(); if(!s) return [];
   return await call('/rest/v1/orders?select=*,order_items(*)&user_id=eq.'+s.user.id+'&order=created_at.desc&limit=50');
 }
 function require_(){ if(!sess()){ location.replace('gate.html'); return false; } return true; }
-window.AUTH={require:require_,sess,signUp,signIn,signOut,uid,email,cart,saveCart,addToCart,setQty,removeLine,cartTotal,placeOrder,myOrders};
+window.AUTH={require:require_,sess,signUp,signIn,signOut,uid,email,cart,saveCart,addToCart,setQty,removeLine,cartTotal,placeOrder,myOrders,myAddress,saveAddress};
 
 })();
