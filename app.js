@@ -42,7 +42,7 @@ function contact(){
       <div class="row">إنستجرام ويوتيوب قريباً</div></div></div>`;
 }
 function footer(){
-  return `<footer><div class="wrap fg"><div><b>ShowMasr</b><div style="margin-top:6px">تغليف وطباعة ودعاية — من القاهرة لكل مصر.</div></div>
+  return `<footer><div class="wrap fg"><div><b>ShowMasr</b><div style="margin-top:6px">تغليف وطباعة ودعاية — شبرا الخيمة، القليوبية.</div></div>
    <div><b>الأقسام</b><div style="margin-top:6px">${CATS.map(([c,l])=>`<a target="_blank" rel="noopener" href="groups.html?c=${encodeURIComponent(c)}" style="display:block;margin-top:4px">${l}</a>`).join('')}</div></div></div></footer>`;
 }
 window.SM={api,img,cover,money,priceOf,card,header,contact,footer,CATS,WA,ICON,SB_URL};
