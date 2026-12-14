@@ -93,7 +93,7 @@
   var KEY='smIntroSeen',root=document.documentElement,prevOv=null,done=false,started=false,raf=0,cap=0,t0=null;
 
   function restore(){if(prevOv!==null){root.style.overflow=prevOv;prevOv=null}}
-  function kill(){if(S.parentNode)S.parentNode.removeChild(S);restore();done=true}
+  function kill(){if(S.parentNode)S.parentNode.removeChild(S);restore();try{window.removeEventListener('resize',measure,false)}catch(e){}done=true}
   function end(){
     if(done)return;done=true;
     if(cap)clearTimeout(cap);
@@ -144,7 +144,8 @@
   var cx=0,cy=0,maxR=0;
 
   function measure(){
-    var r=$('smIntroMed').getBoundingClientRect();
+    var med=$('smIntroMed'); if(!med) return;
+    var r=med.getBoundingClientRect();
     cx=r.left+r.width/2;cy=r.top+r.height/2;
     var w=window.innerWidth,h=window.innerHeight;
     maxR=Math.sqrt(Math.max(cx,w-cx)*Math.max(cx,w-cx)+Math.max(cy,h-cy)*Math.max(cy,h-cy))+20;
