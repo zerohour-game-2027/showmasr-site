@@ -81,13 +81,11 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:32px 0 46px;colo
 .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer b{color:var(--ink);font-size:15px}
 .empty{padding:34px;text-align:center;color:var(--mut)}
-@media(max-width:860px){.hero{padding:34px 22px;border-radius:20px}.hero h1{font-size:28px}.bar{height:auto;padding:12px 0;flex-wrap:wrap}.pd{grid-template-columns:1fr}.banner{aspect-ratio:16/9}.desc,.info{padding:20px}}
 @media(max-width:860px){
  .bar{flex-wrap:wrap;height:auto;padding:10px 0;row-gap:8px}
- .bar .logo{order:1;flex:0 0 auto}
+ .bar .logo{order:1;flex:0 0 100%}
  .bar .logo img{display:none}
- .bar .logo span{font-size:16px}
- .bar .wa{order:2;margin-inline-start:auto;padding:8px 12px;font-size:12px;white-space:nowrap}
- .bar nav.main{order:3;flex:0 0 100%;display:flex;gap:14px;overflow-x:auto;white-space:nowrap;font-size:13px;padding:2px 0 4px;-webkit-overflow-scrolling:touch}
+ .bar nav.main{order:2;flex:0 0 100%;display:flex;gap:14px;overflow-x:auto;white-space:nowrap;font-size:13px;padding:2px 0 4px}
  .bar nav.main a{flex:0 0 auto}
+ .bar .wa{order:3;flex:0 0 100%;text-align:center;padding:10px 12px;font-size:13px;margin:2px 0 0}
 }
