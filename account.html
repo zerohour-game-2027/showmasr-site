@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حسابي — ShowMasr</title><link rel="stylesheet" href="styles.css"></head>
+<body><div id="hd"></div>
+<main class="wrap">
+ <div class="crumb"><a href="index.html">الرئيسية</a> / <b style="color:#fff">حسابي</b></div>
+ <section class="sec" style="margin-top:10px"><div class="hd"><h2 id="ttl">حسابي</h2><span id="sub"></span></div>
+  <div id="authbox" class="info" style="max-width:560px">
+   <div id="inForm">
+    <h1 style="font-size:19px">تسجيل الدخول</h1>
+    <label class="min" style="font-size:12.5px">الإيميل</label>
+    <input id="inMail" type="email" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit;font-size:14px">
+    <label class="min" style="font-size:12.5px;margin-top:12px;display:block">كلمة السر</label>
+    <input id="inPass" type="password" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit;font-size:14px">
+    <button id="btnIn" class="order" style="border:0;width:100%;cursor:pointer;font-family:inherit;margin-top:16px">دخول</button>
+    <p class="min" style="font-size:12.5px;margin-top:12px">معندكش حساب؟ <a href="#" id="toUp" style="color:var(--or);font-weight:800">اعمل حساب جديد</a></p>
+   </div>
+   <div id="upForm" style="display:none">
+    <h1 style="font-size:19px">حساب جديد</h1>
+    <label class="min" style="font-size:12.5px">الاسم</label>
+    <input id="upName" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit;font-size:14px">
+    <label class="min" style="font-size:12.5px;margin-top:10px;display:block">الموبايل</label>
+    <input id="upPhone" inputmode="tel" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit;font-size:14px">
+    <label class="min" style="font-size:12.5px;margin-top:10px;display:block">الإيميل</label>
+    <input id="upMail" type="email" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit;font-size:14px">
+    <label class="min" style="font-size:12.5px;margin-top:10px;display:block">كلمة السر (6 حروف أو أكتر)</label>
+    <input id="upPass" type="password" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit;font-size:14px">
+    <button id="btnUp" class="order" style="border:0;width:100%;cursor:pointer;font-family:inherit;margin-top:16px">إنشاء الحساب</button>
+    <p class="min" style="font-size:12.5px;margin-top:12px">عندك حساب؟ <a href="#" id="toIn" style="color:var(--or);font-weight:800">دخول</a></p>
+   </div>
+   <div id="msg" class="min" style="font-size:12.5px;margin-top:10px;color:#C0390F"></div>
+  </div>
+  <div id="logged" style="display:none">
+   <div class="info" style="max-width:560px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div><div class="min" style="font-size:12.5px">مسجل دخول</div><div id="who" style="font-weight:900;font-size:16px"></div></div>
+    <button id="btnOut" style="border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 18px;font-family:inherit;font-weight:800;cursor:pointer">تسجيل الخروج</button>
+   </div>
+   <div class="hd" style="margin-top:26px"><h2>طلباتي</h2><span id="ocount"></span></div>
+   <div id="orders"></div>
+  </div>
+ </section>
+ <div id="ct"></div>
+</main><div id="ft"></div>
+<script src="app.js"></script><script src="auth.js"></script><script>if(!AUTH.require()) throw new Error("gate");</script><script>
+const LAB={sent:'اتسجل ووصل لفريق شومصر',confirmed:'اتأكد',in_production:'تحت التنفيذ',ready:'جاهز',shipped:'اتشحن',delivered:'اتسلّم',cancelled:'ملغي'};
+const esc=s=>String(s==null?'':s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
+document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
+document.getElementById('toUp').onclick=e=>{e.preventDefault();document.getElementById('inForm').style.display='none';document.getElementById('upForm').style.display='';};
+document.getElementById('toIn').onclick=e=>{e.preventDefault();document.getElementById('upForm').style.display='none';document.getElementById('inForm').style.display='';};
+const msg=t=>{document.getElementById('msg').textContent=t||'';};
+async function paint(){
+ const s=AUTH.sess();
+ document.getElementById('authbox').style.display=s?'none':'';
+ document.getElementById('logged').style.display=s?'':'none';
+ if(!s) return;
+ document.getElementById('who').textContent=AUTH.email()||'';
+ try{
+  const rows=await AUTH.myOrders(); const el=document.getElementById('orders');
+  document.getElementById('ocount').textContent=rows.length+' طلب';
+  el.innerHTML=rows.length?rows.map(o=>`<div class="info" style="margin-bottom:12px">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b style="font-size:16px">${esc(o.id)}</b><span style="color:var(--or);font-weight:900">${esc(LAB[o.status]||o.status)}</span></div>
+    <div class="min" style="font-size:12.5px">${esc(new Date(o.created_at).toLocaleString('ar-EG'))}${o.subtotal!=null?' · '+SM.money(o.subtotal)+' ج.م':''}</div>
+    <div style="margin-top:8px">${(o.order_items||[]).map(i=>`<div class="min" style="font-size:13px">• ${esc(i.product_name)} — ${SM.money(i.qty)} ${esc(i.qty_unit||'')}</div>`).join('')}</div></div>`).join(''):'<div class="empty">مفيش طلبات لسه. <a href="index.html" style="color:var(--or);font-weight:800">اتفرج على المنتجات</a></div>';
+ }catch(e){ document.getElementById('orders').innerHTML='<div class="empty">تعذر تحميل الطلبات: '+esc(e.message)+'</div>'; }
+}
+document.getElementById('btnIn').onclick=async()=>{ msg('');
+ const m=document.getElementById('inMail').value.trim(), p=document.getElementById('inPass').value;
+ if(!m||!p){ msg('اكتب الإيميل وكلمة السر'); return; }
+ try{ await AUTH.signIn(m,p); paint(); }catch(e){ msg('الدخول مش ناجح: '+e.message); } };
+document.getElementById('btnUp').onclick=async()=>{ msg('');
+ const name=document.getElementById('upName').value.trim(), phone=document.getElementById('upPhone').value.trim(),
+       mail=document.getElementById('upMail').value.trim(), pw=document.getElementById('upPass').value;
+ if(!name||!phone||!mail||pw.length<6){ msg('كمّل البيانات، وكلمة السر 6 حروف أو أكتر'); return; }
+ try{ const j=await AUTH.signUp(mail,pw,name,phone); if(!AUTH.sess()){ msg('الحساب اتعمل — راجع إيميلك لتأكيد الحساب بعدين سجّل دخول.'); return; } paint(); }
+ catch(e){ msg('مش قادر أعمل الحساب: '+e.message); } };
+document.getElementById('btnOut').onclick=async()=>{ await AUTH.signOut(); paint(); };
+paint();
+</script></body></html>
