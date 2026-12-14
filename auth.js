@@ -1,3 +1,4 @@
+(function(){
 const SK='sm_web_sess';
 const SB_URL='https://lxurfcqzxcszkodlatls.supabase.co';
 const SB_KEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
@@ -51,3 +52,5 @@ async function myOrders(){
 }
 function require_(){ if(!sess()){ location.replace('gate.html'); return false; } return true; }
 window.AUTH={require:require_,sess,signUp,signIn,signOut,uid,email,cart,saveCart,addToCart,setQty,removeLine,cartTotal,placeOrder,myOrders};
+
+})();
