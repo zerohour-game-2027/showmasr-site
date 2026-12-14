@@ -12,7 +12,7 @@
   document.title=p.name+' — ShowMasr';
   const u=SM.img((p.images||[])[0]);
   const sizes=(p.opt1||[]); const mats=(p.product_materials||[]).filter(m=>m.active!==false&&m.name);
-  document.getElementById('crumb').innerHTML=`<a href="index.html">الرئيسية</a> / <a href="category.html?g=${encodeURIComponent(p.group_id||'')}">${p.cat||''}</a> / <b style="color:#fff">${p.name}</b>`;
+  document.getElementById('crumb').innerHTML=`<a href="index.html">الرئيسية</a> / <a href="category.html?g=${encodeURIComponent(p.group_id||'')}">${p.cat||''}</a> / <b style="color:var(--ink)">${p.name}</b>`;
   const plain=`ساده: أقل كمية ${SM.money(p.min_qty||1)} ${p.qty_unit||'قطعة'}`;
   const printed=p.print_min?`مطبوع: أقل كمية ${SM.money(p.print_min)} ${p.qty_unit||'قطعة'}، طباعة لوجو لون واحد على وجه واحد`:'';
   document.getElementById('pd').innerHTML=`<div class="gal">${u?`<img src="${u}" alt="">`:`<div class="ph">${SM.ICON}</div>`}</div>
