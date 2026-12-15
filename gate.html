@@ -14,9 +14,8 @@
 .gform label{display:block;font-size:12px;color:var(--mut);margin-top:10px}
 .gform input{width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit;font-size:14px}
 .gmsg{font-size:12.5px;color:#C0390F;margin-top:10px;min-height:16px}
-/* --- both bars pinned on this page (ad strip + site header) --- */
+/* --- site header pinned on this page too --- */
 body.sm-bars-fixed #hd{position:sticky;top:0;left:0;right:0;z-index:40;background:#fff}
-body.sm-bars-fixed #hd .topbar{position:relative;top:auto;z-index:1}
 body.sm-bars-fixed #hd header.top{position:static;top:auto;z-index:2}
 body.sm-bars-fixed .gate{min-height:calc(100vh - var(--smbars,152px))}
 @media(max-width:860px){html,body{overflow-x:visible}}
