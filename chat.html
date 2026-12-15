@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+<title>شات الدعم — ShowMasr</title><link rel="stylesheet" href="styles.css?v=20261216g"></head>
+<body><div id="hd"></div>
+<main class="wrap">
+ <div class="crumb"><a href="index.html">الرئيسية</a> / <a href="support.html">الدعم</a> / <b style="color:var(--ink)">شات الدعم</b></div>
+ <section class="sec" style="margin-top:10px"><div class="hd"><h2>شات الدعم</h2><span id="st">بيتصل…</span></div>
+
+  <div id="needLogin" class="info" style="display:none;max-width:560px">
+   <b style="font-size:16px">سجّل دخول الأول</b>
+   <p class="min" style="font-size:13px;margin-top:6px;line-height:1.9">الشات مربوط بحسابك عشان فريق شومصر يشوف طلباتك ويجاوبك في نفس المكان. حسابك واحد على الموقع والتطبيق.</p>
+   <a class="order" href="gate.html" style="display:inline-block;margin-top:12px;text-decoration:none">تسجيل الدخول</a>
+  </div>
+
+  <div id="chatBox" style="display:none">
+   <div class="info" style="max-width:760px;padding:0;overflow:hidden">
+    <div id="msgs" style="padding:18px;max-height:56vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px;min-height:220px"></div>
+    <div style="border-top:1px solid var(--line);padding:12px;display:flex;gap:8px;align-items:flex-end">
+     <textarea id="txt" rows="1" placeholder="اكتب رسالتك…" style="flex:1;resize:none;padding:12px 14px;border-radius:14px;border:1px solid var(--line);font-family:inherit;font-size:14px;line-height:1.6;max-height:120px"></textarea>
+     <button id="send" class="order" style="border:0;cursor:pointer;font-family:inherit;white-space:nowrap">إرسال</button>
+    </div>
+   </div>
+   <p class="min" style="font-size:12px;margin-top:10px">فريق الدعم بيرد من صندوق الإدارة في التطبيق — نفس المحادثة بتظهر لك في التطبيق وعلى الموقع.</p>
+  </div>
+ </section>
+ <div id="ct"></div>
+</main><div id="ft"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="app.js?v=20261216g"></script><script src="auth.js?v=20261216g"></script><script>
+document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
+const SB='https://lxurfcqzxcszkodlatls.supabase.co', KEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
+const stEl=document.getElementById('st'), msgsEl=document.getElementById('msgs');
+let SID=null, UID=null, lastCount=-1, timer=null, rt=null;
+const escH=s=>String(s==null?'':s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+function tok(){ const s=AUTH.sess(); return s&&s.access_token?s.access_token:KEY; }
+async function rest(path,opts){
+  opts=opts||{};
+  const r=await fetch(SB+path,{method:opts.method||'GET',headers:{'apikey':KEY,'Authorization':'Bearer '+tok(),'Content-Type':'application/json',...(opts.headers||{})},body:opts.body});
+  const t=await r.text(); let j=null; try{ j=t?JSON.parse(t):null; }catch(e){ j=t; }
+  if(!r.ok) throw new Error((j&&(j.message||j.msg||j.hint))||('HTTP '+r.status));
+  return j;
+}
+async function rpc(name,body){
+  const r=await fetch(SB+'/rest/v1/rpc/'+name,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+tok(),'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+  const t=await r.text(); let j=null; try{ j=t?JSON.parse(t):null; }catch(e){ j=t; }
+  if(!r.ok) throw new Error((j&&(j.message||j.msg||j.hint))||('HTTP '+r.status));
+  return j;
+}
+function pickId(v){
+  if(!v) return null;
+  if(typeof v==='string') return v;
+  if(Array.isArray(v)) return pickId(v[0]);
+  return v.id||v.session_id||v.session||null;
+}
+function bubble(m){
+  const mine=String(m.sender||'')==='customer';
+  const when=m.created_at||m.ts||m.inserted_at||'';
+  const t=when?new Date(when).toLocaleString('ar-EG',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}):'';
+  return `<div style="align-self:${mine?'flex-start':'flex-end'};max-width:78%">
+    <div style="background:${mine?'linear-gradient(180deg,var(--or2),var(--or))':'var(--card)'};color:${mine?'#fff':'var(--ink)'};border:${mine?'0':'1px solid var(--line)'};border-radius:16px;padding:11px 14px;font-size:14px;line-height:1.8;white-space:pre-wrap;word-break:break-word">${escH(m.body||'')}</div>
+    <div class="min" style="font-size:11px;margin-top:3px;text-align:${mine?'right':'left'}">${mine?'أنا':'الدعم'} · ${escH(t)}</div>
+  </div>`;
+}
+async function load(){
+  if(!SID) return;
+  try{
+    const rows=await rest('/rest/v1/support_messages?select=*&session_id=eq.'+encodeURIComponent(SID)+'&order=created_at.asc&limit=200');
+    if(!Array.isArray(rows)) return;
+    if(rows.length===lastCount) return;
+    lastCount=rows.length;
+    msgsEl.innerHTML=rows.length?rows.map(bubble).join(''):'<div class="empty" style="padding:20px">ابدأ المحادثة — اكتب رسالتك تحت.</div>';
+    msgsEl.scrollTop=msgsEl.scrollHeight;
+  }catch(e){ /* keep quiet; polling retries */ }
+}
+async function openSession(){
+  try{
+    const r=await rpc('sm_support_open_src',{p_kind:'chat',p_source:'site'});
+    SID=pickId(r);
+  }catch(e){
+    try{ const m=await rpc('sm_support_mine',{}); SID=pickId(m); }catch(e2){ SID=null; }
+  }
+  if(!SID){ stEl.textContent='مش قادر أفتح المحادثة'; return false; }
+  stEl.textContent='متصل';
+  return true;
+}
+function realtime(){
+  if(!window.supabase||!SID) return;
+  try{
+    const c=supabase.createClient(SB,KEY,{auth:{persistSession:false}});
+    rt=c.channel('sm-chat-'+SID).on('postgres_changes',{event:'INSERT',schema:'public',table:'support_messages',filter:'session_id=eq.'+SID},()=>load()).subscribe();
+  }catch(e){}
+}
+async function send(){
+  const el=document.getElementById('txt'); const body=el.value.trim();
+  if(!body||!SID) return;
+  const btn=document.getElementById('send'); btn.disabled=true;
+  try{
+    await rest('/rest/v1/support_messages',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify([{user_id:UID,session_id:SID,sender:'customer',body:body,source:'site'}])});
+    el.value=''; el.style.height='auto';
+    lastCount=-1; await load();
+  }catch(e){ stEl.textContent='الرسالة مبعتتش: '+e.message; }
+  btn.disabled=false;
+}
+document.getElementById('send').onclick=send;
+document.getElementById('txt').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); send(); } });
+document.getElementById('txt').addEventListener('input',function(){ this.style.height='auto'; this.style.height=Math.min(120,this.scrollHeight)+'px'; });
+(async function(){
+  const s=AUTH.sess();
+  if(!s){ document.getElementById('needLogin').style.display=''; stEl.textContent='محتاج تسجيل دخول'; return; }
+  UID=s.user&&s.user.id;
+  document.getElementById('chatBox').style.display='';
+  const ok=await openSession();
+  if(!ok) return;
+  await load(); realtime();
+  timer=setInterval(load,6000);
+  try{ await rpc('support_mark_read',{p_session:SID}); }catch(e){}
+})();
+</script></body></html>

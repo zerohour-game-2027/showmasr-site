@@ -44,10 +44,10 @@ async function signInIdent(ident,pw){
   return await signIn(mail,pw);
 }
 async function requestPasswordHelp(ident){
-  return await call('/rest/v1/rpc/request_password_help',{auth:false,method:'POST',body:JSON.stringify({ident:String(ident||'').trim()})});
+  return await call('/rest/v1/rpc/request_password_help',{auth:false,method:'POST',body:JSON.stringify({p_ident:String(ident||'').trim()})});
 }
 async function redeemResetCode(ident,code,newPassword){
-  return await call('/rest/v1/rpc/redeem_reset_code',{auth:false,method:'POST',body:JSON.stringify({ident:String(ident||'').trim(),code:String(code||'').trim(),new_password:newPassword})});
+  return await call('/rest/v1/rpc/redeem_reset_code',{auth:false,method:'POST',body:JSON.stringify({p_ident:String(ident||'').trim(),p_code:String(code||'').trim(),p_new:newPassword})});
 }
 const CART='sm_web_cart';
 function cart(){ try{ return JSON.parse(localStorage.getItem(CART)||'[]'); }catch(e){ return []; } }
@@ -61,13 +61,22 @@ function cartTotal(){ return cart().reduce((s,l)=>s+l.price*l.qty,0); }
 async function placeOrder(customer){
   const s=sess(); if(!s) throw new Error('سجّل دخول الأول');
   const c=cart(); if(!c.length) throw new Error('السلة فاضية');
-  const subtotal=cartTotal();
-  const rows=await call('/rest/v1/orders',{method:'POST',headers:{'Prefer':'return=representation'},
-    body:JSON.stringify({user_id:s.user.id,customer_name:customer.name,customer_phone:customer.phone,notes:customer.address,item_count:c.length,subtotal:subtotal,status:'sent'})});
-  const o=Array.isArray(rows)?rows[0]:rows; if(!o||!o.id) throw new Error('الطلب ما اتسجلش');
-  const items=c.map((l,i)=>({order_id:o.id,position:i+1,product_id:l.id,product_name:l.name,qty:l.qty,qty_unit:l.unit,unit_price:l.price,line_total:Math.round(l.price*l.qty*100)/100}));
-  await call('/rest/v1/order_items',{method:'POST',body:JSON.stringify(items)});
-  saveCart([]); return o;
+  const payload={
+    source:'site',
+    customer_name:customer.name||null,
+    customer_phone:customer.phone||null,
+    notes:customer.notes||customer.address||null,
+    governorate:customer.governorate||null,
+    area:customer.area||null,
+    street:customer.street||null,
+    building:customer.building||null,
+    address:customer.address||null,
+    items:c.map(l=>({product_id:l.id,product_name:l.name,qty:l.qty,qty_unit:l.unit,unit_price:l.price}))
+  };
+  const r=await call('/rest/v1/rpc/sm_site_order_create',{method:'POST',body:JSON.stringify({payload:payload})});
+  const o=Array.isArray(r)?r[0]:r;
+  saveCart([]);
+  return o;
 }
 async function myAddress(){
   const s=sess(); if(!s) return null;
