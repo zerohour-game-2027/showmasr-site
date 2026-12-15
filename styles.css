@@ -194,7 +194,7 @@ footer b{color:var(--ink);font-size:15px}
 /* phone: the nav scrolls between the two fixed icon ends, and the panel drops as a full-width sheet under the bar */
 @media(max-width:860px){
  .catbar .cati{height:auto;gap:6px;padding:6px 12px}
- .cnav{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:0;-webkit-mask-image:linear-gradient(to left,#000 88%,transparent);mask-image:linear-gradient(to left,#000 88%,transparent)}
+ .cnav{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:0}
  .cnav::-webkit-scrollbar{display:none}
  .cn-a{font-size:12.5px;padding:6px 9px}
  .cn-ic{padding:0 8px}
