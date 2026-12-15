@@ -42,7 +42,7 @@ function card(p){
 }
 /* ---- browsing bar under the main header ---- */
 /* ---- category bar: dropdown menus, app icon, help + cart (Dec 15 2026) ---- */
-const APPI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="6" y="2.6" width="12" height="18.8" rx="3"/><path d="M10.6 5.4h2.8"/><path d="M12 17.6v0" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const APPI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4v10.6"/><path d="M7.6 10 12 14.4 16.4 10"/><path d="M4.8 19.6h14.4"/></svg>';
 const HELPI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.7 9.3a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1.2.9-1.2 1.9"/><path d="M12 17.1v0" stroke-width="2.6" stroke-linecap="round"/></svg>';
 const CARTI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.6 3.8h2.2l3.1 10.9h9.6l2.3-7.6H6.4"/><circle cx="9.4" cy="19.2" r="1.5"/><circle cx="17.2" cy="19.2" r="1.5"/></svg>';
 const CHV='<svg class="cn-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
@@ -55,7 +55,7 @@ function catbar(active){
       <div class="cn-pan" role="group" aria-label="${esc(label)}"><div class="cn-hold">بيتحمّل…</div></div></div>`;
   }).join('');
   return `<nav class="catbar" aria-label="شريط الأقسام"><div class="wrap cati">
-    <a class="cn-app" href="app.html" aria-label="التطبيق" title="حمّل تطبيق شومصر"><span class="cn-appico"><img src="${SB_URL}/storage/v1/object/public/site/v1/logo.png" alt=""></span></a>
+    <a class="cn-app" href="app.html" aria-label="حمّل التطبيق" title="حمّل تطبيق شومصر">${APPI}<span>حمّل التطبيق</span></a>
     <div class="cnav" id="smNav">
       <a class="cn-a${active==='home'?' on':''}" href="index.html">الرئيسية</a>${dd}
       <a class="cn-a" href="track.html">تتبع الطلب</a>

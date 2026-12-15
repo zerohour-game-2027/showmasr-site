@@ -181,11 +181,11 @@ footer b{color:var(--ink);font-size:15px}
 .cn-help a:hover{background:#FFF3EA}
 .cn-help b{display:block;font-size:13.5px;font-weight:800;color:var(--ink)}
 .cn-help i{display:block;margin-top:3px;font-style:normal;font-size:11.5px;color:var(--mut);line-height:1.7}
-.cn-app{display:inline-flex;align-items:center;flex:0 0 auto;padding:2px;border-radius:12px}
-.cn-app .cn-appico{width:32px;height:32px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;
-  border:1px solid var(--line);box-shadow:0 4px 12px rgba(31,25,18,.14);transition:transform .18s,box-shadow .18s}
-.cn-app .cn-appico img{width:21px;height:21px;object-fit:contain;display:block}
-.cn-app:hover .cn-appico{transform:translateY(-1px);box-shadow:0 8px 18px rgba(31,25,18,.2)}
+.cn-app{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;height:34px;padding:0 14px;border-radius:999px;
+  background:#fff;color:var(--or);border:1.5px solid rgba(242,101,34,.55);font-size:13px;font-weight:800;white-space:nowrap;
+  box-shadow:0 6px 16px rgba(242,101,34,.14);transition:background .18s,border-color .18s}
+.cn-app svg{width:17px;height:17px;flex:0 0 auto}
+.cn-app:hover{background:#FFF3EA;border-color:var(--or)}
 .cn-app:focus-visible{outline:2px solid var(--or);outline-offset:3px}
 /* the 8px gap under an open item stays hoverable, so the panel never closes while the mouse travels down */
 .cn-it.open>.cn-pan:before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
@@ -206,6 +206,7 @@ footer b{color:var(--ink);font-size:15px}
  .cnav::-webkit-scrollbar{display:none}
  .cn-a{font-size:12.5px;padding:6px 9px}
  .cn-ic{padding:0 8px}
+ .cn-app{padding:0 11px;font-size:12px;gap:5px}
  .cn-ic .cn-t{display:none}
  .cn-cart{padding:8px;border-radius:50%}
  .cn-cart span{display:none}
