@@ -26,6 +26,29 @@ async function signIn(mail,pw){
   save(j); return j;
 }
 async function signOut(){ try{ await call('/auth/v1/logout',{method:'POST'}); }catch(e){} clear(); }
+async function resolveEmail(ident){
+  var r=await call('/rest/v1/rpc/resolve_login',{auth:false,method:'POST',body:JSON.stringify({ident:String(ident||'').trim()})});
+  var m=null;
+  if(typeof r==='string'){ try{ m=JSON.parse(r); }catch(e){ m=r; } } else { m=r; }
+  if(m && typeof m==='object' && m.email) return m.email;
+  if(typeof m==='string' && m.indexOf('@')>0) return m;
+  return '';
+}
+async function signInIdent(ident,pw){
+  var mail=String(ident||'').trim();
+  if(mail.indexOf('@')<0){
+    var r=await resolveEmail(mail);
+    if(!r) throw new Error('مفيش حساب بالرقم أو الاسم ده');
+    mail=r;
+  }
+  return await signIn(mail,pw);
+}
+async function requestPasswordHelp(ident){
+  return await call('/rest/v1/rpc/request_password_help',{auth:false,method:'POST',body:JSON.stringify({ident:String(ident||'').trim()})});
+}
+async function redeemResetCode(ident,code,newPassword){
+  return await call('/rest/v1/rpc/redeem_reset_code',{auth:false,method:'POST',body:JSON.stringify({ident:String(ident||'').trim(),code:String(code||'').trim(),new_password:newPassword})});
+}
 const CART='sm_web_cart';
 function cart(){ try{ return JSON.parse(localStorage.getItem(CART)||'[]'); }catch(e){ return []; } }
 function saveCart(c){ localStorage.setItem(CART,JSON.stringify(c)); }
@@ -62,6 +85,6 @@ async function myOrders(){
   return await call('/rest/v1/orders?select=*,order_items(*)&user_id=eq.'+s.user.id+'&order=created_at.desc&limit=50');
 }
 function require_(){ if(!sess()){ location.replace('gate.html'); return false; } return true; }
-window.AUTH={require:require_,sess,signUp,signIn,signOut,uid,email,cart,saveCart,addToCart,setQty,removeLine,cartTotal,placeOrder,myOrders,myAddress,saveAddress};
+window.AUTH={require:require_,sess,signUp,signIn,signInIdent,resolveEmail,requestPasswordHelp,redeemResetCode,signOut,uid,email,cart,saveCart,addToCart,setQty,removeLine,cartTotal,placeOrder,myOrders,myAddress,saveAddress};
 
 })();
