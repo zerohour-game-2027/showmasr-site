@@ -393,3 +393,11 @@ html[data-theme="dark"] footer .fb-name img,html[data-theme="dark"] .contact .cl
 .qty button:hover{border-color:var(--or);color:var(--or)}
 .qty input{width:92px;height:40px;text-align:center;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:15px}
 .qty .qtyhint{width:100%;font-size:12.5px;color:var(--mut)}
+
+/* language switcher (category bar) */
+.langpan{min-width:190px;padding:8px;gap:2px}
+.cn-it.open>.langpan{display:flex;flex-direction:column}
+.langit{text-align:start;border:0;background:none;font-family:inherit;font-size:13.5px;font-weight:800;color:var(--ink);padding:10px 12px;border-radius:10px;cursor:pointer}
+.langit:hover,.langit.on{background:#FFF3EA;color:var(--or)}
+html[data-theme="dark"] .langit:hover,html[data-theme="dark"] .langit.on{background:#241D18}
+html[dir="ltr"] .langit{text-align:left}

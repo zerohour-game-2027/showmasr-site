@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
-<title>شات الدعم — ShowMasr</title><link rel="stylesheet" href="styles.css?v=20261216h"></head>
+<title>شات الدعم — ShowMasr</title><link rel="stylesheet" href="styles.css?v=20261216i"></head>
 <body><div id="hd"></div>
 <main class="wrap">
  <div class="crumb"><a href="index.html">الرئيسية</a> / <a href="support.html">الدعم</a> / <b style="color:var(--ink)">شات الدعم</b></div>
@@ -25,7 +25,7 @@
  <div id="ct"></div>
 </main><div id="ft"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="app.js?v=20261216h"></script><script src="auth.js?v=20261216h"></script><script>
+<script src="app.js?v=20261216i"></script><script src="auth.js?v=20261216i"></script><script src="i18n.js?v=20261216i"></script><script>
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 const SB='https://lxurfcqzxcszkodlatls.supabase.co', KEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
 const stEl=document.getElementById('st'), msgsEl=document.getElementById('msgs');
@@ -51,12 +51,15 @@ function pickId(v){
   if(Array.isArray(v)) return pickId(v[0]);
   return v.id||v.session_id||v.session||null;
 }
+const TRC={};
+function T(){ return (window.SM_I18N&&SM_I18N.lang)?SM_I18N.lang():'ar'; }
 function bubble(m){
   const mine=String(m.sender||'')==='customer';
+  const shown=(!mine&&TRC[m.id])?TRC[m.id]:(m.body||'');
   const when=m.created_at||m.ts||m.inserted_at||'';
   const t=when?new Date(when).toLocaleString('ar-EG',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}):'';
   return `<div style="align-self:${mine?'flex-start':'flex-end'};max-width:78%">
-    <div style="background:${mine?'linear-gradient(180deg,var(--or2),var(--or))':'var(--card)'};color:${mine?'#fff':'var(--ink)'};border:${mine?'0':'1px solid var(--line)'};border-radius:16px;padding:11px 14px;font-size:14px;line-height:1.8;white-space:pre-wrap;word-break:break-word">${escH(m.body||'')}</div>
+    <div style="background:${mine?'linear-gradient(180deg,var(--or2),var(--or))':'var(--card)'};color:${mine?'#fff':'var(--ink)'};border:${mine?'0':'1px solid var(--line)'};border-radius:16px;padding:11px 14px;font-size:14px;line-height:1.8;white-space:pre-wrap;word-break:break-word">${escH(shown)}</div>
     <div class="min" style="font-size:11px;margin-top:3px;text-align:${mine?'right':'left'}">${mine?'أنا':'الدعم'} · ${escH(t)}</div>
   </div>`;
 }
@@ -69,6 +72,7 @@ async function load(){
     lastCount=rows.length;
     msgsEl.innerHTML=rows.length?rows.map(bubble).join(''):'<div class="empty" style="padding:20px">ابدأ المحادثة — اكتب رسالتك تحت.</div>';
     msgsEl.scrollTop=msgsEl.scrollHeight;
+    trSupport(rows);
   }catch(e){ /* keep quiet; polling retries */ }
 }
 async function openSession(){
@@ -87,6 +91,16 @@ function realtime(){
   try{
     const c=supabase.createClient(SB,KEY,{auth:{persistSession:false}});
     rt=c.channel('sm-chat-'+SID).on('postgres_changes',{event:'INSERT',schema:'public',table:'support_messages',filter:'session_id=eq.'+SID},()=>load()).subscribe();
+  }catch(e){}
+}
+async function trSupport(rows){
+  const L=T(); if(L==='ar'||!window.SM_I18N) return;
+  const need=rows.filter(r=>String(r.sender)!=='customer'&&r.body&&!TRC[r.id]);
+  if(!need.length) return;
+  try{
+    const m=await SM_I18N.translate(need.map(r=>r.body),L);
+    let got=false; need.forEach(r=>{ if(m[r.body]){ TRC[r.id]=m[r.body]; got=true; } });
+    if(got){ lastCount=-1; load(); }
   }catch(e){}
 }
 async function send(){

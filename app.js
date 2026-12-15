@@ -88,7 +88,10 @@ function catbar(active){
   }).join('');
   return `<nav class="catbar" aria-label="شريط الأقسام"><div class="wrap cati">
     <a class="cn-app" href="app.html" aria-label="حمّل التطبيق" title="حمّل تطبيق شومصر">${APPI}<span>حمّل التطبيق</span></a>
-    <button type="button" class="cn-ic sm-ic" id="smLang" aria-label="English — قريباً" title="English — قريباً">${GLBI}<span class="cn-t">EN</span></button>
+    <div class="cn-it" id="smLangWrap"><button type="button" class="cn-ic sm-ic" id="smLang" aria-haspopup="true" aria-expanded="false" aria-label="اللغة" title="اللغة">${GLBI}<span class="cn-t">${(function(){try{return (localStorage.getItem('sm_lang')||'ar')==='ar'?'EN':'AR';}catch(e){return 'EN';}})()}</span></button>
+      <div class="cn-pan langpan" role="menu" aria-label="اللغة">
+        ${[['ar','العربية'],['en','English'],['fr','Français'],['de','Deutsch']].map(function(l){var cur='ar';try{cur=localStorage.getItem('sm_lang')||'ar';}catch(e){} return `<button type="button" role="menuitem" class="langit${cur===l[0]?' on':''}" onclick="SM.setLang('${l[0]}')">${l[1]}</button>`;}).join('')}
+      </div></div>
     <button type="button" class="cn-ic sm-ic" id="smTheme" aria-label="الوضع الليلي" title="الوضع الليلي" aria-pressed="false">${MOONI}${SUNI}<span class="cn-t">الليلي</span></button>
 
     <div class="cnav" id="smNav">
@@ -284,7 +287,7 @@ function waHref(extra){ return 'https://wa.me/'+WA+'?text='+encodeURIComponent(w
   },true);
 })();
 
-window.SM={api,img,cover,money,priceOf,card,header,contact,footer,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText};
+window.SM={api,img,cover,money,priceOf,card,header,contact,footer,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
 
 (function(){
   /* --- login dropdown --- */
@@ -624,7 +627,13 @@ function mountAds(el,list){
       apply(dark?'light':'dark');
       return;
     }
-    if(t.closest('#smLang')){ toast('النسخة الإنجليزية قريباً'); }
+    if(t.closest('#smLang')){
+      var w=document.getElementById('smLangWrap');
+      var on=w?w.classList.toggle('open'):false;
+      var b=document.getElementById('smLang'); if(b) b.setAttribute('aria-expanded',on?'true':'false');
+      return;
+    }
+    if(!t.closest('#smLangWrap')){ var w2=document.getElementById('smLangWrap'); if(w2&&w2.classList.contains('open')) w2.classList.remove('open'); }
   });
   try{ new MutationObserver(sync).observe(document.body,{childList:true,subtree:true}); }catch(e){}
 })();
