@@ -5,7 +5,7 @@ const SB_URL='https://lxurfcqzxcszkodlatls.supabase.co';
 const SB_KEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
 const FN=SB_URL+'/functions/v1/translate';
 const LANGS=[['ar','العربية'],['en','English'],['fr','Français'],['de','Deutsch']];
-const SK='sm_lang', CACHE='sm_tr_v1_';
+const SK='sm_lang', CACHE='sm_tr_v2_';
 const AR=/[\u0600-\u06FF]/;
 const SKIP='script,style,noscript,textarea,select,option,svg,canvas,video,iframe,audio,[data-notr],.ad,.ads,.banner,.pvid';
 const ATTRS=['placeholder','title','aria-label'];
