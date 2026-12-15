@@ -11,8 +11,34 @@ const SKIP='script,style,noscript,textarea,select,option,svg,canvas,video,iframe
 const ATTRS=['placeholder','title','aria-label'];
 
 function code(v){ v=String(v||'').toLowerCase().slice(0,2); return LANGS.some(function(l){ return l[0]===v; })?v:'ar'; }
-function getLang(){ try{ return code(localStorage.getItem(SK)||'ar'); }catch(e){ return 'ar'; } }
-function setLang(l){ try{ localStorage.setItem(SK,code(l)); }catch(e){} location.reload(); }
+function acctLang(){
+  try{
+    var s=window.AUTH&&AUTH.sess?AUTH.sess():null;
+    var v=s&&s.user&&s.user.user_metadata&&s.user.user_metadata.lang;
+    return v?code(v):'';
+  }catch(e){ return ''; }
+}
+function getLang(){
+  try{
+    var v=localStorage.getItem(SK);
+    if(v) return code(v);
+    var a=acctLang();
+    if(a) return a;
+    return 'ar';
+  }catch(e){ return 'ar'; }
+}
+function rememberLang(l){
+  try{ localStorage.setItem(SK,code(l)); }catch(e){}
+  /* keep the choice on the customer's account too, so another device picks it up */
+  try{
+    var s=window.AUTH&&AUTH.sess?AUTH.sess():null;
+    if(s&&s.access_token){
+      fetch(SB_URL+'/auth/v1/user',{method:'PUT',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+s.access_token,'Content-Type':'application/json'},
+        body:JSON.stringify({data:{lang:code(l)}})}).catch(function(){});
+    }
+  }catch(e){}
+}
+function setLang(l){ rememberLang(l); location.reload(); }
 function cacheGet(){ try{ return JSON.parse(localStorage.getItem(CACHE+getLang())||'{}'); }catch(e){ return {}; } }
 function cachePut(m){
   try{
@@ -164,5 +190,5 @@ try{
   }).observe(document.documentElement,{childList:true,subtree:true});
 }catch(e){}
 
-window.SM_I18N={lang:getLang,setLang:setLang,LANGS:LANGS,translate:tr,translateOne:trOne,detect:detect,refresh:kick};
+window.SM_I18N={lang:getLang,setLang:setLang,remember:rememberLang,LANGS:LANGS,translate:tr,translateOne:trOne,detect:detect,refresh:kick};
 })();
