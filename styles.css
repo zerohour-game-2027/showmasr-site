@@ -99,7 +99,7 @@ footer b{color:var(--ink);font-size:15px}
  .acc-btn .acc-chev{width:12px;height:12px}
  .bar .srch{order:4;flex:0 0 100%;max-width:none;margin:0}
  .srch input{height:40px;font-size:13.5px}
- .catbar .cati{height:38px}
+ .catbar .cati{height:38px;justify-content:flex-start}
  .cati a{font-size:12.5px;padding:6px 10px}
  .sres{min-width:0}
  .acc-menu{min-width:172px}
@@ -151,10 +151,11 @@ footer b{color:var(--ink);font-size:15px}
 .acc.open .acc-menu{display:block}
 .acc-menu a{display:block;padding:12px 14px;border-radius:11px;font-size:14px;font-weight:800;color:var(--ink2)}
 .acc-menu a:hover{background:#FFF3EA;color:var(--or)}
-.catbar{background:#17120F;border-top:1px solid rgba(255,255,255,.09)}
-.catbar .cati{display:flex;align-items:center;gap:2px;height:44px;overflow-x:auto;scrollbar-width:none}
+/* white browsing bar, black text, centred — Dec 15 2026 */
+.catbar{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.catbar .cati{display:flex;align-items:center;justify-content:center;gap:2px;height:44px;overflow-x:auto;scrollbar-width:none}
 .catbar .cati::-webkit-scrollbar{display:none}
-.catbar .cati a{flex:0 0 auto;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700;color:#E7DCD2;white-space:nowrap}
-.catbar .cati a:hover{background:rgba(255,255,255,.12);color:#fff}
+.catbar .cati a{flex:0 0 auto;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}
+.catbar .cati a:hover{background:#FFF3EA;color:var(--or)}
 .catbar .cati a.on{background:var(--or);color:#fff}
 .sec[id]{scroll-margin-top:132px}
