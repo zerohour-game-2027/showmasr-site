@@ -55,9 +55,9 @@ function catbar(active){
       <div class="cn-pan" role="group" aria-label="${esc(label)}"><div class="cn-hold">بيتحمّل…</div></div></div>`;
   }).join('');
   return `<nav class="catbar" aria-label="شريط الأقسام"><div class="wrap cati">
-    <a class="cn-ic app" href="app.html" aria-label="حمّل تطبيق شومصر" title="حمّل التطبيق">${APPI}<span class="cn-t">التطبيق</span></a>
+    <a class="cn-app" href="app.html" aria-label="التطبيق" title="حمّل تطبيق شومصر"><span class="cn-appico"><img src="${SB_URL}/storage/v1/object/public/site/v1/logo.png" alt=""></span></a>
     <div class="cnav" id="smNav">
-      <a class="cn-a${active==='home'?' on':''}" href="index.html">التفاصيل</a>${dd}
+      <a class="cn-a${active==='home'?' on':''}" href="index.html">الرئيسية</a>${dd}
       <a class="cn-a" href="track.html">تتبع الطلب</a>
     </div>
     <div class="cend">
@@ -326,18 +326,21 @@ window.SM={api,img,cover,money,priceOf,card,header,contact,footer,CATS,WA,ICON,W
       bar.querySelectorAll('.cn-pan').forEach(function(p){ p.innerHTML='<div class="cn-hold">تعذر تحميل الأقسام — حدّث الصفحة.</div>'; });
     });
   }
+  var closeTimer=0;
+  function later(){ clearTimeout(closeTimer); closeTimer=setTimeout(function(){ closeAll(null); },420); }
+  function now(){ clearTimeout(closeTimer); }
   document.addEventListener('mouseover',function(e){
     if(coarse()) return;
     var t=e.target; if(!t||!t.closest) return;
     var it=t.closest('.cn-it');
-    if(it&&!it.classList.contains('open')) openIt(it);
+    if(it){ now(); if(!it.classList.contains('open')) openIt(it); }
   });
   document.addEventListener('mouseout',function(e){
     if(coarse()) return;
     var t=e.target; if(!t||!t.closest) return;
     var it=t.closest('.cn-it'); if(!it) return;
     if(e.relatedTarget&&it.contains(e.relatedTarget)) return;
-    closeAll(null);
+    later();
   });
   document.addEventListener('click',function(e){
     var t=e.target; if(!t||!t.closest) return;
@@ -348,7 +351,7 @@ window.SM={api,img,cover,money,priceOf,card,header,contact,footer,CATS,WA,ICON,W
     if(!t.closest('.catbar')) closeAll(null);
     setTimeout(badge,40);
   });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape'||e.key==='Esc') closeAll(null); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'||e.key==='Esc'){ now(); closeAll(null); } });
   document.addEventListener('focusin',function(e){
     var t=e.target; if(!t||!t.closest) return;
     var it=t.closest('.cn-it[data-cat]');
