@@ -99,8 +99,6 @@ footer b{color:var(--ink);font-size:15px}
  .acc-btn .acc-chev{width:12px;height:12px}
  .bar .srch{order:4;flex:0 0 100%;max-width:none;margin:0}
  .srch input{height:40px;font-size:13.5px}
- .catbar .cati{height:38px;justify-content:flex-start}
- .cati a{font-size:12.5px;padding:6px 10px}
  .sres{min-width:0}
  .acc-menu{min-width:172px}
 }
@@ -151,13 +149,86 @@ footer b{color:var(--ink);font-size:15px}
 .acc.open .acc-menu{display:block}
 .acc-menu a{display:block;padding:12px 14px;border-radius:11px;font-size:14px;font-weight:800;color:var(--ink2)}
 .acc-menu a:hover{background:#FFF3EA;color:var(--or)}
-/* white browsing bar, black text, centred — Dec 15 2026 */
-.catbar{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.catbar .cati{display:flex;align-items:center;justify-content:center;gap:2px;height:44px;overflow-x:auto;scrollbar-width:none}
-.catbar .cati::-webkit-scrollbar{display:none}
-.catbar .cati a{flex:0 0 auto;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}
-.catbar .cati a:hover{background:#FFF3EA;color:var(--or)}
-.catbar .cati a.on{background:var(--or);color:#fff}
+/* ---- category bar: dropdown menus + app / help / cart (Dec 15 2026) ---- */
+.catbar{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;z-index:2}
+.catbar .cati{display:flex;align-items:center;gap:10px;height:48px}
+.cnav{display:flex;align-items:center;justify-content:center;gap:2px;flex:1 1 auto;min-width:0}
+.cn-a{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;border:0;background:none;font-family:inherit;cursor:pointer}
+.cn-a:hover{background:#FFF3EA;color:var(--or)}
+.cn-a.on{background:var(--or);color:#fff}
+.cn-ch{width:11px;height:11px;opacity:.6;transition:transform .2s}
+.cn-it{position:relative;flex:0 0 auto}
+.cn-it.open>.cn-a{background:#FFF3EA;color:var(--or)}
+.cn-it.open .cn-ch{transform:rotate(180deg)}
+.cn-pan{position:absolute;top:calc(100% + 8px);inset-inline-start:0;display:none;z-index:70;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 26px 60px rgba(31,25,18,.22);padding:10px;min-width:540px}
+.cn-it.open>.cn-pan{display:block}
+.cn-cols{display:flex;gap:10px;align-items:stretch}
+.cn-secs{width:206px;display:flex;flex-direction:column;gap:2px;flex:0 0 auto}
+.cn-sec{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:11px;font-size:13px;font-weight:700;color:var(--ink2)}
+.cn-sec i{font-style:normal;font-size:11px;color:var(--mut);font-weight:600;white-space:nowrap}
+.cn-sec:hover,.cn-sec.sel{background:#FFF3EA;color:var(--or)}
+.cn-sec.sel i{color:var(--or)}
+.cn-sizes{flex:1 1 auto;min-width:300px;border-inline-start:1px solid var(--line);padding-inline-start:12px}
+.cn-ttl{font-size:11px;font-weight:800;color:var(--mut);margin:2px 0 9px}
+.cn-chips{display:flex;flex-wrap:wrap;gap:6px}
+.cn-chip{display:inline-flex;padding:8px 13px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;font-weight:700;color:var(--ink);background:#FFFCF9}
+.cn-chip:hover{border-color:var(--or);background:#FFF3EA;color:var(--or)}
+.cn-all{display:block;margin-top:11px;font-size:12px;font-weight:800;color:var(--or)}
+.cn-none{font-size:12px;color:var(--mut);line-height:1.9}
+.cn-hold{padding:12px 14px;font-size:12.5px;color:var(--mut)}
+.cn-help{min-width:292px;padding:8px;inset-inline-start:auto;inset-inline-end:0}
+.cn-help a{display:block;padding:11px 13px;border-radius:12px}
+.cn-help a:hover{background:#FFF3EA}
+.cn-help b{display:block;font-size:13.5px;font-weight:800;color:var(--ink)}
+.cn-help i{display:block;margin-top:3px;font-style:normal;font-size:11.5px;color:var(--mut);line-height:1.7}
+.cn-ic{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--ink);font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;flex:0 0 auto}
+.cn-ic svg{width:18px;height:18px;flex:0 0 auto}
+.cn-ic:hover{background:#FFF3EA;color:var(--or)}
+.cend{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.cn-cart{position:relative;display:inline-flex;align-items:center;gap:7px;background:#fff;color:var(--or);border:1.5px solid rgba(242,101,34,.55);border-radius:999px;padding:8px 15px;font-size:13px;font-weight:800;white-space:nowrap;box-shadow:0 6px 16px rgba(242,101,34,.14)}
+.cn-cart svg{width:17px;height:17px}
+.cn-cart:hover{background:#FFF3EA;border-color:var(--or)}
+.cn-badge{position:absolute;top:-6px;inset-inline-start:-6px;min-width:19px;height:19px;border-radius:999px;background:var(--pink);color:#fff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0 4px;border:2px solid #fff}
+.cn-badge[hidden]{display:none}
 .sec[id]{scroll-margin-top:132px}
-/* on a phone the bar is wider than the screen, so it starts from the first item instead of centring (centring would hide the first links) */
-@media(max-width:860px){.catbar .cati{justify-content:flex-start}}
+/* phone: the nav scrolls between the two fixed icon ends, and the panel drops as a full-width sheet under the bar */
+@media(max-width:860px){
+ .catbar .cati{height:auto;gap:6px;padding:6px 12px}
+ .cnav{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:0}
+ .cnav::-webkit-scrollbar{display:none}
+ .cn-a{font-size:12.5px;padding:6px 9px}
+ .cn-ic{padding:0 8px}
+ .cn-ic .cn-t{display:none}
+ .cn-cart{padding:8px;border-radius:50%}
+ .cn-cart span{display:none}
+ .cn-pan{position:fixed;top:var(--pan-top,120px);left:8px;right:8px;inset-inline-start:auto;inset-inline-end:auto;min-width:0;width:auto;max-height:calc(100dvh - var(--pan-top,120px) - 16px);overflow:auto;border-radius:16px}
+ .cn-help{min-width:0}
+ .cn-cols{flex-direction:column;gap:8px}
+ .cn-secs{width:auto;flex-direction:row;flex-wrap:wrap;gap:6px}
+ .cn-sec{padding:8px 11px;background:#FFF9F4;border:1px solid var(--line)}
+ .cn-sizes{min-width:0;border-inline-start:0;border-top:1px solid var(--line);padding-inline-start:0;padding-top:10px}
+}
+
+/* size chips on a section page (chosen from the bar's dropdown) — Dec 15 2026 */
+.szrow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:12px 0 14px}
+.szl{font-size:12px;font-weight:800;color:var(--mut)}
+.sz{display:inline-flex;padding:8px 13px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;font-weight:700;color:var(--ink);background:#fff}
+.sz:hover{border-color:var(--or);background:#FFF3EA;color:var(--or)}
+.sz.on{background:var(--or);border-color:var(--or);color:#fff}
+
+/* help centre: accordion + support kinds — Dec 15 2026 */
+.faq{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 8px 22px rgba(31,25,18,.05)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border-bottom:0}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;cursor:pointer;font-size:14px;font-weight:800;color:var(--ink);list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"";width:8px;height:8px;border-inline-end:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .2s;flex:0 0 auto}
+.faq details[open] summary{color:var(--or)}
+.faq details[open] summary:after{transform:rotate(-135deg);border-color:var(--or)}
+.faq .ans{padding:0 18px 16px;font-size:13.5px;line-height:2;color:var(--ink2)}
+.tkind{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+.tk{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;font-family:inherit;font-size:13px;font-weight:800;color:var(--ink2);cursor:pointer}
+.tk:hover{border-color:var(--or);color:var(--or)}
+.tk.on{background:var(--or);border-color:var(--or);color:#fff}
+#tmsg{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px;font-family:inherit;font-size:13.5px;line-height:1.9;resize:vertical;background:#FFFCF9;color:var(--ink)}
+#tmsg:focus{outline:2px solid rgba(242,101,34,.35);outline-offset:1px}

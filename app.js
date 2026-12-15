@@ -29,11 +29,66 @@ function card(p){
     <div class="mins">ساده من ${money(p.min_qty||1)} ${p.qty_unit||'قطعة'}${p.print_min?' · مطبوع من '+money(p.print_min):''}</div></div></a>`;
 }
 /* ---- browsing bar under the main header ---- */
-function navItems(active){
-  const cats=CATS.map(([c,l])=>[l,'groups.html?c='+encodeURIComponent(c),c]);
-  const rest=[['تتبع الطلب','track.html'],['الدعم','support.html'],['السلة','cart.html'],['حسابي','account.html'],['التطبيق','app.html']];
-  return [['التفاصيل','index.html']].concat(cats,rest)
-    .map(([l,h,c])=>`<a href="${h}"${c&&active===c?' class="on"':''}>${l}</a>`).join('');
+/* ---- category bar: dropdown menus, app icon, help + cart (Dec 15 2026) ---- */
+const APPI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="6" y="2.6" width="12" height="18.8" rx="3"/><path d="M10.6 5.4h2.8"/><path d="M12 17.6v0" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const HELPI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.7 9.3a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1.2.9-1.2 1.9"/><path d="M12 17.1v0" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const CARTI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.6 3.8h2.2l3.1 10.9h9.6l2.3-7.6H6.4"/><circle cx="9.4" cy="19.2" r="1.5"/><circle cx="17.2" cy="19.2" r="1.5"/></svg>';
+const CHV='<svg class="cn-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+
+function catbar(active){
+  const dd=CATS.map(function(c){
+    const [key,label]=c;
+    return `<div class="cn-it" data-cat="${esc(key)}">
+      <a class="cn-a${active===key?' on':''}" href="groups.html?c=${encodeURIComponent(key)}" aria-haspopup="true" aria-expanded="false">${label}${CHV}</a>
+      <div class="cn-pan" role="group" aria-label="${esc(label)}"><div class="cn-hold">بيتحمّل…</div></div></div>`;
+  }).join('');
+  return `<nav class="catbar" aria-label="شريط الأقسام"><div class="wrap cati">
+    <a class="cn-ic app" href="app.html" aria-label="حمّل تطبيق شومصر" title="حمّل التطبيق">${APPI}<span class="cn-t">التطبيق</span></a>
+    <div class="cnav" id="smNav">
+      <a class="cn-a${active==='home'?' on':''}" href="index.html">التفاصيل</a>${dd}
+      <a class="cn-a" href="track.html">تتبع الطلب</a>
+    </div>
+    <div class="cend">
+      <div class="cn-it" id="smHelp">
+        <button type="button" class="cn-ic" aria-haspopup="true" aria-expanded="false" aria-label="المساعدة والدعم">${HELPI}<span class="cn-t">المساعدة</span></button>
+        <div class="cn-pan cn-help" role="menu">
+          <a role="menuitem" href="help.html"><b>مركز المساعدة</b><i>أسئلة عن الطلبات والطباعة والتطبيق والخصوصية</i></a>
+          <a role="menuitem" href="help.html#talk"><b>تحدث مع الدعم</b><i>مشكلة، اقتراح، أو طلب</i></a>
+        </div>
+      </div>
+      <a class="cn-cart" href="cart.html" aria-label="سلة التسوق">${CARTI}<span>سلة التسوق</span><b class="cn-badge" hidden></b></a>
+    </div>
+  </div></nav>`;
+}
+function panelHTML(cat,groups,prods){
+  const gs=groups.filter(function(g){ return g.cat===cat; });
+  if(!gs.length) return '<div class="cn-hold">مفيش أقسام في القسم ده لسه.</div>';
+  const secs=gs.map(function(g,i){
+    const n=prods.filter(function(p){ return p.group_id===g.id; }).length;
+    return `<a class="cn-sec${i===0?' sel':''}" href="category.html?g=${encodeURIComponent(g.id)}" data-g="${esc(g.id)}"><b>${esc(g.name)}</b><i>${n?n+' منتج':'قريباً'}</i></a>`;
+  }).join('');
+  return `<div class="cn-cols"><div class="cn-secs">${secs}</div><div class="cn-sizes"></div></div>`;
+}
+function sizesHTML(gid,groups,prods){
+  const g=groups.filter(function(x){ return x.id===gid; })[0]||null;
+  const ps=prods.filter(function(p){ return p.group_id===gid; });
+  const seen={},sizes=[];
+  ps.forEach(function(p){ (p.opt1||[]).forEach(function(s){ s=String(s||'').trim(); if(s&&!seen[s]){ seen[s]=1; sizes.push(s); } }); });
+  const label=sizes.some(function(s){ return s.indexOf('×')>=0||/\d/.test(s); })?'اختار المقاس':'اختار الخيار';
+  const chips=sizes.map(function(s){ return `<a class="cn-chip" href="category.html?g=${encodeURIComponent(gid)}&size=${encodeURIComponent(s)}">${esc(s)}</a>`; }).join('');
+  return `<div class="cn-ttl">${sizes.length?label:'المقاسات'}</div>
+    ${sizes.length?`<div class="cn-chips">${chips}</div>`:'<div class="cn-none">مفيش مقاسات متسجلة في القسم ده لسه.</div>'}
+    <a class="cn-all" href="category.html?g=${encodeURIComponent(gid)}">شوف كل اللي في ${esc((g&&g.name)||'القسم')} — بالأسعار</a>`;
+}
+function cartCount(){
+  try{
+    if(window.AUTH&&AUTH.cart) return AUTH.cart().length;
+    return (JSON.parse(localStorage.getItem('sm_web_cart')||'[]')||[]).length;
+  }catch(e){ return 0; }
+}
+function updateCartBadge(){
+  const n=cartCount();
+  document.querySelectorAll('.cn-badge').forEach(function(b){ b.textContent=n>99?'99+':String(n); b.hidden=!n; });
 }
 function header(active){
   return `<header class="top"><div class="wrap bar">
@@ -49,7 +104,7 @@ function header(active){
     <button type="button" class="acc-btn" aria-haspopup="true" aria-expanded="false" aria-controls="smAccMenu"><span>تسجيل الدخول</span><svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="acc-menu" id="smAccMenu" role="menu"><a role="menuitem" href="gate.html#login">دخول</a><a role="menuitem" href="gate.html#signup">إنشاء حساب</a></div>
    </div></div>
-   <nav class="catbar" aria-label="أقسام الموقع"><div class="wrap cati">${navItems(active)}</div></nav></header>`;
+   ${catbar(active)}</header>`;
 }
 function contact(){
   return `<div class="contact" id="contact">
@@ -148,7 +203,7 @@ function resultHTML(res){
   }).join('');
   return rows+`<a class="sall" href="search.html?q=${encodeURIComponent(res.q)}">شوف كل النتايج (${res.total})</a>`;
 }
-window.SM={api,img,cover,money,priceOf,card,header,contact,footer,CATS,WA,ICON,WAI,SB_URL,search,norm,loadIndex,esc};
+window.SM={api,img,cover,money,priceOf,card,header,contact,footer,CATS,WA,ICON,WAI,SB_URL,search,norm,loadIndex,esc,catbar,updateCartBadge};
 
 (function(){
   /* --- login dropdown --- */
@@ -198,4 +253,96 @@ window.SM={api,img,cover,money,priceOf,card,header,contact,footer,CATS,WA,ICON,W
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',wire); else wire();
   try{ new MutationObserver(wire).observe(document.body,{childList:true,subtree:true}); }catch(e){}
   setTimeout(wire,400);
+})();
+
+/* ---- category bar wiring: dropdowns, help menu, cart badge ---- */
+(function(){
+  function coarse(){ try{ return window.matchMedia('(hover:none)').matches; }catch(e){ return false; } }
+  function all(){ return Array.prototype.slice.call(document.querySelectorAll('.cn-it')); }
+  function closeAll(except){
+    all().forEach(function(it){
+      if(it===except||!it.classList.contains('open')) return;
+      it.classList.remove('open');
+      var h=it.querySelector('[aria-haspopup]'); if(h) h.setAttribute('aria-expanded','false');
+    });
+  }
+  function openIt(it){
+    if(!it) return;
+    closeAll(it);
+    it.classList.add('open');
+    var h=it.querySelector('[aria-haspopup]'); if(h) h.setAttribute('aria-expanded','true');
+    var pan=it.querySelector('.cn-pan');
+    if(pan&&window.matchMedia('(max-width:860px)').matches){
+      var bar=document.querySelector('.catbar');
+      if(bar) pan.style.setProperty('--pan-top',Math.round(bar.getBoundingClientRect().bottom)+'px');
+    }
+  }
+  function toggle(it){ if(it.classList.contains('open')) closeAll(null); else openIt(it); }
+  function badge(){
+    var n=cartCount();
+    document.querySelectorAll('.cn-badge').forEach(function(b){
+      var v=n>99?'99+':String(n);
+      if(b.textContent!==v) b.textContent=v;
+      if(b.hidden===!!n) b.hidden=!n;
+    });
+  }
+  function hydrate(){
+    var bar=document.querySelector('.catbar');
+    if(!bar||bar.dataset.ready) return;
+    bar.dataset.ready='1';
+    badge();
+    loadIndex().then(function(d){
+      var prods=(d.products||[]).filter(function(p){ return !p.parent_id; });
+      var groups=d.groups||[];
+      bar.querySelectorAll('.cn-it[data-cat]').forEach(function(it){
+        var pan=it.querySelector('.cn-pan');
+        pan.innerHTML=panelHTML(it.dataset.cat,groups,prods);
+        var secs=Array.prototype.slice.call(pan.querySelectorAll('.cn-sec'));
+        function pick(sec){
+          secs.forEach(function(s){ s.classList.toggle('sel',s===sec); });
+          var box=pan.querySelector('.cn-sizes');
+          if(box) box.innerHTML=sizesHTML(sec.dataset.g,groups,prods);
+        }
+        secs.forEach(function(s){
+          s.addEventListener('mouseenter',function(){ pick(s); });
+          s.addEventListener('focus',function(){ pick(s); });
+        });
+        if(secs[0]) pick(secs[0]);
+      });
+    }).catch(function(){
+      bar.querySelectorAll('.cn-pan').forEach(function(p){ p.innerHTML='<div class="cn-hold">تعذر تحميل الأقسام — حدّث الصفحة.</div>'; });
+    });
+  }
+  document.addEventListener('mouseover',function(e){
+    if(coarse()) return;
+    var t=e.target; if(!t||!t.closest) return;
+    var it=t.closest('.cn-it');
+    if(it&&!it.classList.contains('open')) openIt(it);
+  });
+  document.addEventListener('mouseout',function(e){
+    if(coarse()) return;
+    var t=e.target; if(!t||!t.closest) return;
+    var it=t.closest('.cn-it'); if(!it) return;
+    if(e.relatedTarget&&it.contains(e.relatedTarget)) return;
+    closeAll(null);
+  });
+  document.addEventListener('click',function(e){
+    var t=e.target; if(!t||!t.closest) return;
+    var hb=t.closest('#smHelp [aria-haspopup]');
+    if(hb){ e.preventDefault(); toggle(t.closest('.cn-it')); return; }
+    var a=t.closest('.cn-it[data-cat] .cn-a');
+    if(a&&coarse()){ e.preventDefault(); toggle(a.closest('.cn-it')); return; }
+    if(!t.closest('.catbar')) closeAll(null);
+    setTimeout(badge,40);
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'||e.key==='Esc') closeAll(null); });
+  document.addEventListener('focusin',function(e){
+    var t=e.target; if(!t||!t.closest) return;
+    var it=t.closest('.cn-it[data-cat]');
+    if(it&&!it.classList.contains('open')) openIt(it);
+  });
+  function boot(){ hydrate(); badge(); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+  setTimeout(boot,300); setTimeout(boot,900);
+  try{ new MutationObserver(boot).observe(document.body,{childList:true,subtree:true}); }catch(e){}
 })();
