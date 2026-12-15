@@ -20,11 +20,12 @@ function priceOf(p){
   });
   if(v===null) v=Number(p.base)||0; return v;
 }
+function bdi(s){ return String(s==null?'':s).replace(/(\d+(?:\.\d+)?(?:\s*×\s*\d+(?:\.\d+)?)+)/g,'<bdi dir="ltr">$1</bdi>'); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function card(p){
   const u=img((p.images||[])[0])||cover(p.group_id);
   return `<a class="p" target="_blank" rel="noopener" href="product.html?p=${encodeURIComponent(p.id)}"><div class="im">${u?`<img src="${u}" alt="" loading="lazy">`:ICON}</div>
-   <div class="bd"><div class="nm">${p.name||''}</div>
+   <div class="bd"><div class="nm">${bdi(p.name||'')}</div>
     <div class="pr"><b>${money(priceOf(p))} ج.م</b><span>/ ${p.qty_unit||'قطعة'}</span></div>
     <div class="mins">ساده من ${money(p.min_qty||1)} ${p.qty_unit||'قطعة'}${p.print_min?' · مطبوع من '+money(p.print_min):''}</div></div></a>`;
 }
@@ -65,7 +66,7 @@ function panelHTML(cat,groups,prods){
   if(!gs.length) return '<div class="cn-hold">مفيش أقسام في القسم ده لسه.</div>';
   const secs=gs.map(function(g,i){
     const n=prods.filter(function(p){ return p.group_id===g.id; }).length;
-    return `<a class="cn-sec${i===0?' sel':''}" href="category.html?g=${encodeURIComponent(g.id)}" data-g="${esc(g.id)}"><b>${esc(g.name)}</b><i>${n?n+' منتج':'قريباً'}</i></a>`;
+    return `<a class="cn-sec${i===0?' sel':''}" href="category.html?g=${encodeURIComponent(g.id)}" data-g="${esc(g.id)}"><b>${bdi(esc(g.name))}</b><i>${n?n+' منتج':'قريباً'}</i></a>`;
   }).join('');
   return `<div class="cn-cols"><div class="cn-secs">${secs}</div><div class="cn-sizes"></div></div>`;
 }
@@ -75,7 +76,7 @@ function sizesHTML(gid,groups,prods){
   const seen={},sizes=[];
   ps.forEach(function(p){ (p.opt1||[]).forEach(function(s){ s=String(s||'').trim(); if(s&&!seen[s]){ seen[s]=1; sizes.push(s); } }); });
   const label=sizes.some(function(s){ return s.indexOf('×')>=0||/\d/.test(s); })?'اختار المقاس':'اختار الخيار';
-  const chips=sizes.map(function(s){ return `<a class="cn-chip" href="category.html?g=${encodeURIComponent(gid)}&size=${encodeURIComponent(s)}">${esc(s)}</a>`; }).join('');
+  const chips=sizes.map(function(s){ return `<a class="cn-chip" href="category.html?g=${encodeURIComponent(gid)}&size=${encodeURIComponent(s)}">${bdi(esc(s))}</a>`; }).join('');
   return `<div class="cn-ttl">${sizes.length?label:'المقاسات'}</div>
     ${sizes.length?`<div class="cn-chips">${chips}</div>`:'<div class="cn-none">مفيش مقاسات متسجلة في القسم ده لسه.</div>'}
     <a class="cn-all" href="category.html?g=${encodeURIComponent(gid)}">شوف كل اللي في ${esc((g&&g.name)||'القسم')} — بالأسعار</a>`;
@@ -203,7 +204,7 @@ function resultHTML(res){
   }).join('');
   return rows+`<a class="sall" href="search.html?q=${encodeURIComponent(res.q)}">شوف كل النتايج (${res.total})</a>`;
 }
-window.SM={api,img,cover,money,priceOf,card,header,contact,footer,CATS,WA,ICON,WAI,SB_URL,search,norm,loadIndex,esc,catbar,updateCartBadge};
+window.SM={api,img,cover,money,priceOf,card,header,contact,footer,CATS,WA,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,catbar,updateCartBadge};
 
 (function(){
   /* --- login dropdown --- */

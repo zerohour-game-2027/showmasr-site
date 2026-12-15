@@ -1,10 +1,10 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>قسم — ShowMasr</title><link rel="stylesheet" href="styles.css?v=20261215d"></head>
+<title>قسم — ShowMasr</title><link rel="stylesheet" href="styles.css?v=20261215e"></head>
 <body><div id="hd"></div>
 <main class="wrap"><div class="crumb" id="crumb"></div><div class="banner" id="banner" style="display:none"></div>
  <section class="sec" style="margin-top:22px"><div class="hd"><h2 id="ttl">القسم</h2><span id="cnt"></span></div><div class="szrow" id="sizes"></div><div class="grid prods" id="grid"></div></section>
  <div id="ct"></div></main><div id="ft"></div>
-<script src="app.js?v=20261215d"></script><script src="auth.js?v=20261215d"></script><script>
+<script src="app.js?v=20261215e"></script><script src="auth.js?v=20261215e"></script><script>
 (async function(){
  const q=new URLSearchParams(location.search);
  const g=q.get('g')||''; const size=(q.get('size')||'').trim();
@@ -24,7 +24,7 @@
    const lbl=sizes.some(function(s){ return s.indexOf('×')>=0||/\d/.test(s); })?'المقاسات':'الخيارات';
    document.getElementById('sizes').innerHTML=`<span class="szl">${lbl}:</span>`
      +(size?`<a class="sz" href="category.html?g=${encodeURIComponent(g)}">كل ${lbl}</a>`:'')
-     +sizes.map(function(s){ return `<a class="sz${s===size?' on':''}" href="category.html?g=${encodeURIComponent(g)}&size=${encodeURIComponent(s)}">${s}</a>`; }).join('');
+     +sizes.map(function(s){ return `<a class="sz${s===size?' on':''}" href="category.html?g=${encodeURIComponent(g)}&size=${encodeURIComponent(s)}">${SM.bdi(s)}</a>`; }).join('');
   }
   const c=SM.cover(g);
   if(c&&!size){document.getElementById('banner').style.display='';document.getElementById('banner').innerHTML=`<img src="${c}" alt=""><div class="ov"><h1>${grp.name}</h1><p>${all.length} منتج · الأسعار بالوحدة وحدود الكمية مكتوبة على كل منتج</p></div>`;}
