@@ -289,8 +289,12 @@ function adArt(a){
   return s||String(a.media_path||'').trim();
 }
 function adKind(a){
-  var s=String(a.site_media_path||'').trim(), m=String(a.media_path||'').trim();
-  if(s&&s!==m) return /\.(mp4|webm|mov|m4v|ogv)(\?|$)/i.test(s)? 'video' : 'image';
+  var s=String(a.site_media_path||'').trim();
+  if(s){
+    var k=String(a.site_media_kind||'').trim().toLowerCase();
+    if(k) return k==='video'? 'video' : 'image';   /* image / animated (gif, webp) render in <img> */
+    if(s!==String(a.media_path||'').trim()) return /\.(mp4|webm|mov|m4v|ogv)(\?|$)/i.test(s)? 'video' : 'image';
+  }
   return String(a.media_kind||'image').toLowerCase()==='video'? 'video' : 'image';
 }
 function adAlive(a){
