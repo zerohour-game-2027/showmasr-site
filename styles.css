@@ -184,7 +184,7 @@ footer b{color:var(--ink);font-size:15px}
 .cn-app{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;height:34px;padding:0 14px;border-radius:999px;
   background:#fff;color:var(--or);border:1.5px solid rgba(242,101,34,.55);font-size:13px;font-weight:800;white-space:nowrap;
   box-shadow:0 6px 16px rgba(242,101,34,.14);transition:background .18s,border-color .18s}
-.cn-app svg{width:18px;height:18px;flex:0 0 auto}
+.cn-app svg{width:19px;height:19px;flex:0 0 auto}
 .cn-app:hover{background:#FFF3EA;border-color:var(--or)}
 .cn-app:focus-visible{outline:2px solid var(--or);outline-offset:3px}
 /* the 8px gap under an open item stays hoverable, so the panel never closes while the mouse travels down */

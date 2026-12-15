@@ -42,7 +42,7 @@ function card(p){
 }
 /* ---- browsing bar under the main header ---- */
 /* ---- category bar: dropdown menus, app icon, help + cart (Dec 15 2026) ---- */
-const APPI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.7" y="2.4" width="10.6" height="19.2" rx="3"/><path d="M12 7.4v5.8"/><path d="M9.4 10.6 12 13.2l2.6-2.6"/></svg>';
+const APPI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.9" y="2.5" width="10.2" height="19" rx="2.9"/><path d="M12 7.2v6.4"/><path d="M9.2 10.8 12 13.6l2.8-2.8"/></svg>';
 const HELPI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.7 9.3a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1.2.9-1.2 1.9"/><path d="M12 17.1v0" stroke-width="2.6" stroke-linecap="round"/></svg>';
 const CARTI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.6 3.8h2.2l3.1 10.9h9.6l2.3-7.6H6.4"/><circle cx="9.4" cy="19.2" r="1.5"/><circle cx="17.2" cy="19.2" r="1.5"/></svg>';
 const CHV='<svg class="cn-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
