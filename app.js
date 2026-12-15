@@ -21,6 +21,17 @@ function priceOf(p){
   if(v===null) v=Number(p.base)||0; return v;
 }
 function bdi(s){ return String(s==null?'':s).replace(/(\d+(?:\.\d+)?(?:\s*×\s*\d+(?:\.\d+)?)+)/g,'<bdi dir="ltr">$1</bdi>'); }
+function sizeSort(list){
+  const arr=(list||[]).slice();
+  if(arr.length&&arr.every(function(s){ return /\d/.test(s); })){
+    arr.sort(function(a,b){
+      const na=(String(a).match(/\d+(?:\.\d+)?/g)||[]).map(Number), nb=(String(b).match(/\d+(?:\.\d+)?/g)||[]).map(Number);
+      for(let i=0;i<Math.max(na.length,nb.length);i++){ const x=na[i]||0, y=nb[i]||0; if(x!==y) return x-y; }
+      return 0;
+    });
+  }
+  return arr;
+}
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function card(p){
   const u=img((p.images||[])[0])||cover(p.group_id);
@@ -73,8 +84,9 @@ function panelHTML(cat,groups,prods){
 function sizesHTML(gid,groups,prods){
   const g=groups.filter(function(x){ return x.id===gid; })[0]||null;
   const ps=prods.filter(function(p){ return p.group_id===gid; });
-  const seen={},sizes=[];
-  ps.forEach(function(p){ (p.opt1||[]).forEach(function(s){ s=String(s||'').trim(); if(s&&!seen[s]){ seen[s]=1; sizes.push(s); } }); });
+  const seen={},raw=[];
+  ps.forEach(function(p){ (p.opt1||[]).forEach(function(s){ s=String(s||'').trim(); if(s&&!seen[s]){ seen[s]=1; raw.push(s); } }); });
+  const sizes=sizeSort(raw);
   const label=sizes.some(function(s){ return s.indexOf('×')>=0||/\d/.test(s); })?'اختار المقاس':'اختار الخيار';
   const chips=sizes.map(function(s){ return `<a class="cn-chip" href="category.html?g=${encodeURIComponent(gid)}&size=${encodeURIComponent(s)}">${bdi(esc(s))}</a>`; }).join('');
   return `<div class="cn-ttl">${sizes.length?label:'المقاسات'}</div>
@@ -204,7 +216,7 @@ function resultHTML(res){
   }).join('');
   return rows+`<a class="sall" href="search.html?q=${encodeURIComponent(res.q)}">شوف كل النتايج (${res.total})</a>`;
 }
-window.SM={api,img,cover,money,priceOf,card,header,contact,footer,CATS,WA,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,catbar,updateCartBadge};
+window.SM={api,img,cover,money,priceOf,card,header,contact,footer,CATS,WA,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge};
 
 (function(){
   /* --- login dropdown --- */
