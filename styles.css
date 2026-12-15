@@ -87,10 +87,10 @@ footer b{color:var(--ink);font-size:15px}
 .empty{padding:34px;text-align:center;color:var(--mut)}
 @media(max-width:860px){
  html,body{overflow-x:clip;max-width:100%}
- .bar{flex-wrap:wrap;height:auto;padding-block:9px;row-gap:9px;gap:9px}
- .bar .logo{order:1;font-size:16px}
- .bar .logo .mk{width:34px;height:34px}
- .bar .logo .mk img{width:18px;height:18px}
+ .bar{flex-wrap:wrap;height:auto;padding-block:8px;row-gap:8px;gap:8px}
+ .bar .logo{order:1;font-size:15.5px}
+ .bar .logo .mk{width:32px;height:32px}
+ .bar .logo .mk img{width:17px;height:17px}
  .bar .wa{order:2;margin-inline-start:auto;padding:9px;border-radius:50%}
  .bar .wa span{display:none}
  .bar .wa .wa-i{width:19px;height:19px}
@@ -98,8 +98,8 @@ footer b{color:var(--ink);font-size:15px}
  .acc-btn{padding:9px 12px;font-size:12.5px;gap:5px}
  .acc-btn .acc-chev{width:12px;height:12px}
  .bar .srch{order:4;flex:0 0 100%;max-width:none;margin:0}
- .srch input{height:42px;font-size:13.5px}
- .catbar .cati{height:40px}
+ .srch input{height:40px;font-size:13.5px}
+ .catbar .cati{height:38px}
  .cati a{font-size:12.5px;padding:6px 10px}
  .sres{min-width:0}
  .acc-menu{min-width:172px}
@@ -115,6 +115,7 @@ footer b{color:var(--ink);font-size:15px}
 .srch-i{position:absolute;right:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--or);pointer-events:none}
 .srch-x{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:27px;height:27px;border:0;border-radius:50%;
   background:#F2E7DD;color:var(--ink2);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.srch-x[hidden]{display:none}
 .srch-x svg{width:13px;height:13px}
 .srch-x:hover{background:#EBD9CB}
 .sres{position:absolute;top:calc(100% + 10px);right:0;left:0;min-width:330px;background:#fff;border:1px solid var(--line);

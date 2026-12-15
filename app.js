@@ -172,19 +172,20 @@ window.SM={api,img,cover,money,priceOf,card,header,contact,footer,CATS,WA,ICON,W
     var box=document.getElementById('smRes'), x=document.getElementById('smQx'), timer=0, last='';
     function hide(){ if(box){ box.hidden=true; box.innerHTML=''; } if(q) q.setAttribute('aria-expanded','false'); }
     function show(html){ if(!box) return; box.innerHTML=html; box.hidden=!html; q.setAttribute('aria-expanded',html?'true':'false'); }
-    function run(){
+    function run(force){
       var v=q.value.trim();
       if(x) x.hidden=!v;
       if(!v){ last=''; hide(); return; }
-      if(v===last) return;
+      if(!force && v===last) return;
       last=v;
       SM.search(v).then(function(res){
         if(q.value.trim()!==v) return;
+        if(document.activeElement!==q) return;
         show(resultHTML(res));
-      }).catch(function(){ show('<div class="sres-empty"><b>مش قادر أحمّل المنتجات دلوقتي</b><span>جرّب تاني بعد لحظة</span></div>'); });
+      }).catch(function(){ if(document.activeElement===q) show('<div class="sres-empty"><b>مش قادر أحمّل المنتجات دلوقتي</b><span>جرّب تاني بعد لحظة</span></div>'); });
     }
-    q.addEventListener('input',function(){ clearTimeout(timer); timer=setTimeout(run,120); });
-    q.addEventListener('focus',function(){ if(q.value.trim()) run(); });
+    q.addEventListener('input',function(){ clearTimeout(timer); timer=setTimeout(function(){run();},120); });
+    q.addEventListener('focus',function(){ last=''; if(q.value.trim()) run(true); });
     q.addEventListener('keydown',function(e){
       if(e.key==='Enter'){ e.preventDefault();
         var v=q.value.trim(); if(!v) return;
