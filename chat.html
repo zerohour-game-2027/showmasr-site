@@ -73,7 +73,7 @@ async function load(){
 }
 async function openSession(){
   try{
-    const r=await rpc('sm_support_open_src',{p_kind:'chat',p_source:'site'});
+    const r=await rpc('sm_support_open_src',{p_kind:'request',p_source:'site'});
     SID=pickId(r);
   }catch(e){
     try{ const m=await rpc('sm_support_mine',{}); SID=pickId(m); }catch(e2){ SID=null; }

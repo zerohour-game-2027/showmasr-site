@@ -61,17 +61,12 @@ function cartTotal(){ return cart().reduce((s,l)=>s+l.price*l.qty,0); }
 async function placeOrder(customer){
   const s=sess(); if(!s) throw new Error('سجّل دخول الأول');
   const c=cart(); if(!c.length) throw new Error('السلة فاضية');
+  /* server prices the order from the catalogue: no prices, no customer data in the payload */
   const payload={
-    source:'site',
-    customer_name:customer.name||null,
-    customer_phone:customer.phone||null,
-    notes:customer.notes||customer.address||null,
-    governorate:customer.governorate||null,
-    area:customer.area||null,
-    street:customer.street||null,
-    building:customer.building||null,
-    address:customer.address||null,
-    items:c.map(l=>({product_id:l.id,product_name:l.name,qty:l.qty,qty_unit:l.unit,unit_price:l.price}))
+    notes:(customer&&customer.notes)||null,
+    items:c.map(l=>({product_id:l.id,product_name:l.name,qty:Number(l.qty)||1,qty_unit:l.unit||null,
+      size:l.size||null,material_id:l.material_id||null,material_name:l.material_name||null,
+      print_on:!!l.print_on,notes:null}))
   };
   const r=await call('/rest/v1/rpc/sm_site_order_create',{method:'POST',body:JSON.stringify({payload:payload})});
   const o=Array.isArray(r)?r[0]:r;
