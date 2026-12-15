@@ -159,3 +159,5 @@ footer b{color:var(--ink);font-size:15px}
 .catbar .cati a:hover{background:#FFF3EA;color:var(--or)}
 .catbar .cati a.on{background:var(--or);color:#fff}
 .sec[id]{scroll-margin-top:132px}
+/* on a phone the bar is wider than the screen, so it starts from the first item instead of centring (centring would hide the first links) */
+@media(max-width:860px){.catbar .cati{justify-content:flex-start}}
