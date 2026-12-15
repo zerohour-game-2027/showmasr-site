@@ -12,13 +12,14 @@ const WA_DISP='01270203871';
 const HOT_TEL='01287777379';
 const HOT_TEL_HREF='tel:+201287777379';
 const MAIL='showmasrofficial@gmail.com';
+const WA_LINK='https://wa.me/'+WA;
+/* the platform row is exactly these four, in this order */
+const SOCIAL_ORDER=['facebook','instagram','tiktok','youtube'];
 const SOCIAL={
-  whatsapp:'https://wa.me/'+WA,
-  facebook:'https://facebook.com/printa.showmasr',
-  instagram:'',
-  tiktok:'',
-  youtube:'',
-  maps:''
+  facebook:'https://www.facebook.com/Printa.ShowMasr',
+  instagram:'https://www.instagram.com/printa.showmasr/',
+  tiktok:'https://www.tiktok.com/@printa.showmasr',
+  youtube:'https://www.youtube.com/@showmasr'
 };
 const SOCIAL_NAMES={whatsapp:'واتساب',facebook:'فيسبوك',instagram:'إنستجرام',tiktok:'تيك توك',youtube:'يوتيوب',maps:'خريطة المكان'};
 const SI={
@@ -30,7 +31,7 @@ const SI={
   maps:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2a6.5 6.5 0 0 0-6.5 6.5c0 4.6 5.4 11 6.1 11.8.2.25.6.25.8 0 .7-.8 6.1-7.2 6.1-11.8A6.5 6.5 0 0 0 12 2.2zm0 9a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></svg>'
 };
 function socialRow(){
-  return '<div class="soc">'+Object.keys(SOCIAL).filter(function(k){return !!SOCIAL[k];}).map(function(k){
+  return '<div class="soc">'+SOCIAL_ORDER.filter(function(k){return !!SOCIAL[k];}).map(function(k){
     return '<a href="'+SOCIAL[k]+'" target="_blank" rel="noopener" aria-label="'+SOCIAL_NAMES[k]+'" title="'+SOCIAL_NAMES[k]+'">'+SI[k]+'</a>';
   }).join('')+'</div>';
 }
@@ -157,7 +158,7 @@ function contact(){
   return `<div class="contact" id="contact">
     <div class="cbrand"><img class="clogo" src="${SB_URL}/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr">
       <div><b>تواصل مع شومصر</b><div class="row">خط ساخن: <a href="${HOT_TEL_HREF}">${HOT_TEL}</a></div>
-      <div class="row">واتساب: <a href="${SOCIAL.whatsapp}" target="_blank" rel="noopener">${WA_DISP}</a></div>
+      <div class="row">واتساب: <a href="${WA_LINK}" target="_blank" rel="noopener">${WA_DISP}</a></div>
       <div class="row">إيميل: <a href="mailto:${MAIL}">${MAIL}</a></div></div></div>
     <div class="cfollow"><b>تابعنا</b>${socialRow()}</div></div>`;
 }
@@ -168,7 +169,7 @@ function footer(){
    <div><b>الأقسام</b><div style="margin-top:6px">${CATS.map(([c,l])=>`<a target="_blank" rel="noopener" href="groups.html?c=${encodeURIComponent(c)}" style="display:block;margin-top:4px">${l}</a>`).join('')}</div></div>
    <div><b>تواصل</b><div style="margin-top:6px">
      <a href="contact.html" style="display:block;margin-top:4px">تواصل معنا</a>
-     <a href="${SOCIAL.whatsapp}" target="_blank" rel="noopener" style="display:block;margin-top:4px">واتساب ${WA_DISP}</a>
+     <a href="${WA_LINK}" target="_blank" rel="noopener" style="display:block;margin-top:4px">واتساب ${WA_DISP}</a>
      <a href="${HOT_TEL_HREF}" style="display:block;margin-top:4px">خط ساخن ${HOT_TEL}</a>
      <a href="mailto:${MAIL}" style="display:block;margin-top:4px">${MAIL}</a></div></div></div></footer>`;
 }
