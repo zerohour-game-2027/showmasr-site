@@ -309,7 +309,14 @@ html[data-theme="dark"] #smTheme:hover{background:#241D18;color:#FFC078}
 
 /* ===== dark mode: flips the page surfaces and text, brand bars/cards keep their colours ===== */
 html[data-theme="dark"]{color-scheme:dark;
-  --ink:#F5F0E9;--ink2:#DED4C9;--mut:#A99C90;--cream:#0E0C0A;--card:#181412;--line:#2D251F}
+  --ink:#F5F0E9;--ink2:#DED4C9;--mut:#A99C90;--cream:#070606;--card:#171310;--line:#2F2721;
+  --acc-pkg:#E26B32;--acc-print:#D6277B;--acc-adv:#2A8AB3}
+/* dark depth: cards sit one step above the page with a hairline edge */
+html[data-theme="dark"] header.top{background:linear-gradient(100deg,#DA5B1F 0%,#D84659 52%,#CE166E 100%);box-shadow:0 6px 20px rgba(0,0,0,.45)}
+html[data-theme="dark"] .hero{filter:saturate(.85)}
+html[data-theme="dark"] .p{border-color:var(--line);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+html[data-theme="dark"] .p:hover{box-shadow:0 16px 34px rgba(0,0,0,.5)}
+html[data-theme="dark"] .info,html[data-theme="dark"] .desc{background:var(--card);border-color:var(--line)}
 html[data-theme="dark"] body{background:var(--cream);color:var(--ink)}
 html[data-theme="dark"] .catbar{background:var(--card);border-color:var(--line)}
 html[data-theme="dark"] .cn-a:hover,html[data-theme="dark"] .cn-it.open>.cn-a{background:#241D18}
