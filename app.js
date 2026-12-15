@@ -45,6 +45,9 @@ function card(p){
 const APPI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.9" y="2.5" width="10.2" height="19" rx="2.9"/><path d="M12 7.2v6.4"/><path d="M9.2 10.8 12 13.6l2.8-2.8"/></svg>';
 const HELPI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.7 9.3a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1.2.9-1.2 1.9"/><path d="M12 17.1v0" stroke-width="2.6" stroke-linecap="round"/></svg>';
 const CARTI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.6 3.8h2.2l3.1 10.9h9.6l2.3-7.6H6.4"/><circle cx="9.4" cy="19.2" r="1.5"/><circle cx="17.2" cy="19.2" r="1.5"/></svg>';
+const GLBI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.2 9.2h17.6M3.2 14.8h17.6"/><path d="M12 3c2.4 2.4 3.6 5.4 3.6 9s-1.2 6.6-3.6 9c-2.4-2.4-3.6-5.4-3.6-9S9.6 5.4 12 3z"/></svg>';
+const MOONI='<svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 14.6A8.4 8.4 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11z"/></svg>';
+const SUNI='<svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.6 12H2.4M21.6 12h-2.2M6.4 6.4 4.8 4.8M19.2 19.2l-1.6-1.6M17.6 6.4l1.6-1.6M4.8 19.2l1.6-1.6"/></svg>';
 const CHV='<svg class="cn-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 
 function catbar(active){
@@ -56,6 +59,9 @@ function catbar(active){
   }).join('');
   return `<nav class="catbar" aria-label="شريط الأقسام"><div class="wrap cati">
     <a class="cn-app" href="app.html" aria-label="حمّل التطبيق" title="حمّل تطبيق شومصر">${APPI}<span>حمّل التطبيق</span></a>
+    <button type="button" class="cn-ic sm-ic" id="smLang" aria-label="English — قريباً" title="English — قريباً">${GLBI}<span class="cn-t">EN</span></button>
+    <button type="button" class="cn-ic sm-ic" id="smTheme" aria-label="الوضع الليلي" title="الوضع الليلي" aria-pressed="false">${MOONI}${SUNI}<span class="cn-t">الليلي</span></button>
+
     <div class="cnav" id="smNav">
       <a class="cn-a${active==='home'?' on':''}" href="index.html">الرئيسية</a>${dd}
       <a class="cn-a" href="track.html">تتبع الطلب</a>
@@ -525,4 +531,38 @@ function mountAds(el,list){
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
   setTimeout(boot,300); setTimeout(boot,900);
   try{ new MutationObserver(boot).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+})();
+
+
+/* ================= theme (dark mode) + language placeholder — Dec 15 2026 ================= */
+(function(){
+  var KEY='smTheme';
+  function rootEl(){ return document.documentElement; }
+  function sync(){
+    var dark=rootEl().getAttribute('data-theme')==='dark';
+    var b=document.getElementById('smTheme');
+    if(b){ b.setAttribute('aria-pressed',dark?'true':'false'); b.setAttribute('title',dark?'الوضع النهاري':'الوضع الليلي'); b.setAttribute('aria-label',dark?'الوضع النهاري':'الوضع الليلي'); }
+  }
+  function apply(t){
+    if(t==='dark') rootEl().setAttribute('data-theme','dark'); else rootEl().removeAttribute('data-theme');
+    sync();
+  }
+  try{ apply(localStorage.getItem(KEY)==='dark'?'dark':'light'); }catch(e){ sync(); }
+  function toast(msg){
+    var d=document.querySelector('.sm-toast');
+    if(!d){ d=document.createElement('div'); d.className='sm-toast'; d.setAttribute('role','status'); document.body.appendChild(d); }
+    d.textContent=msg; d.classList.add('on');
+    clearTimeout(d._t); d._t=setTimeout(function(){ d.classList.remove('on'); },2600);
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target; if(!t||!t.closest) return;
+    if(t.closest('#smTheme')){
+      var dark=rootEl().getAttribute('data-theme')==='dark';
+      try{ localStorage.setItem(KEY,dark?'light':'dark'); }catch(err){}
+      apply(dark?'light':'dark');
+      return;
+    }
+    if(t.closest('#smLang')){ toast('النسخة الإنجليزية قريباً'); }
+  });
+  try{ new MutationObserver(sync).observe(document.body,{childList:true,subtree:true}); }catch(e){}
 })();

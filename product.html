@@ -1,8 +1,8 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>منتج — ShowMasr</title><link rel="stylesheet" href="styles.css?v=20261215x"></head>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+<title>منتج — ShowMasr</title><link rel="stylesheet" href="styles.css?v=20261215y"></head>
 <body><div id="hd"></div>
 <main class="wrap"><div class="crumb" id="crumb"></div><div class="pd" id="pd"></div><div class="desc" id="desc" style="display:none"></div><div id="ct"></div></main><div id="ft"></div>
-<script src="app.js?v=20261215x"></script><script src="auth.js?v=20261215x"></script><script>
+<script src="app.js?v=20261215y"></script><script src="auth.js?v=20261215y"></script><script>
 (async function(){
  const id=new URLSearchParams(location.search).get('p')||'';
  document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
@@ -21,7 +21,7 @@
    ${sizes.length?`<div class="chips">${sizes.map(s=>`<i>${SM.bdi(s)}</i>`).join('')}</div>`:''}
    <div class="min">${plain}${printed?'<br>'+printed:''}</div>
    <button id="addc" class="order" style="border:0;width:100%;cursor:pointer;font-family:inherit">أضف للسلة</button>
-   <a class="order" style="background:#fff;color:var(--or);border:1px solid var(--or);box-shadow:none" href="https://wa.me/${SM.WA}?text=${encodeURIComponent('عايز أطلب: '+p.name)}" target="_blank" rel="noopener">اطلب على واتساب</a></div>`;
+   <a class="order" style="background:var(--card);color:var(--or);border:1px solid var(--or);box-shadow:none" href="https://wa.me/${SM.WA}?text=${encodeURIComponent('عايز أطلب: '+p.name)}" target="_blank" rel="noopener">اطلب على واتساب</a></div>`;
   document.getElementById('addc').onclick=function(){ const n=AUTH.addToCart(p,p.min_qty||1); this.textContent='اتضاف للسلة ('+n+') — كمّل من السلة'; SM.updateCartBadge(); };
   if(p.description){const d=document.getElementById('desc');d.style.display='';d.textContent=p.description;}
  }catch(e){document.getElementById('pd').innerHTML='<div class="empty">المنتج مش موجود.</div>';}
