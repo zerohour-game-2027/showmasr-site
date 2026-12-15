@@ -80,8 +80,9 @@ async function myAddress(){
 }
 async function saveAddress(ad){
   const s=sess(); if(!s) throw new Error('سجّل دخول الأول');
-  const row={user_id:s.user.id,governorate:ad.governorate||null,area:ad.area||null,street:ad.street||null,building:ad.building||null,updated_at:new Date().toISOString()};
-  const r=await call('/rest/v1/sm_customer_private',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=representation'},body:JSON.stringify([row])});
+  const r=await call('/rest/v1/rpc/sm_save_address',{method:'POST',body:JSON.stringify({
+    p_governorate:ad.governorate||null,p_area:ad.area||null,p_street:ad.street||null,
+    p_building:ad.building||null,p_floor:ad.floor||null,p_apartment:ad.apartment||null,p_landmark:ad.landmark||null})});
   return r;
 }
 async function myOrders(){
