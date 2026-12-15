@@ -401,3 +401,8 @@ html[data-theme="dark"] footer .fb-name img,html[data-theme="dark"] .contact .cl
 .langit:hover,.langit.on{background:#FFF3EA;color:var(--or)}
 html[data-theme="dark"] .langit:hover,html[data-theme="dark"] .langit.on{background:#241D18}
 html[dir="ltr"] .langit{text-align:left}
+
+/* banner arrows: the chevron needs a dark ink on the white badge in both themes */
+.adarw{color:#2B241E}
+html[data-theme="dark"] .adarw{color:#241D18}
+html[data-theme="dark"] .adarw:hover{color:var(--or)}
