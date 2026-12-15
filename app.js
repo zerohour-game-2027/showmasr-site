@@ -38,7 +38,7 @@ function topbar(){
 }
 function header(active){
   return topbar()+`<header class="top"><div class="wrap bar">
-   <a class="logo" href="index.html"><img src="${SB_URL}/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr"><span>ShowMasr</span></a>
+   <a class="logo" href="index.html"><span class="mk"><img src="${SB_URL}/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr"></span><span>ShowMasr</span></a>
    <nav class="main">${CATS.map(([c,l])=>`<a class="${active===c?'on':''}" target="_blank" rel="noopener" href="groups.html?c=${encodeURIComponent(c)}">${l}</a>`).join('')}
      <a target="_blank" rel="noopener" href="support.html">الدعم</a><a target="_blank" rel="noopener" href="track.html">تتبع الطلب</a><a target="_blank" rel="noopener" href="cart.html">السلة</a><a target="_blank" rel="noopener" href="account.html">حسابي</a><a target="_blank" rel="noopener" href="app.html">التطبيق</a></nav>
    <a class="wa" href="https://wa.me/${WA}" target="_blank" rel="noopener">اطلب على واتساب</a></div></header>`;
