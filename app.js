@@ -258,7 +258,33 @@ function resultHTML(res){
   }).join('');
   return rows+`<a class="sall" href="search.html?q=${encodeURIComponent(res.q)}">شوف كل النتايج (${res.total})</a>`;
 }
-window.SM={api,img,cover,money,priceOf,card,header,contact,footer,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds};
+/* ---- WhatsApp: every wa.me link says who it is and which page they came from ---- */
+function waText(extra){
+  var u=null;
+  try{ var s=(window.AUTH&&AUTH.sess)?AUTH.sess():null; u=s&&s.user; }catch(e){}
+  var md=(u&&u.user_metadata)||{};
+  var name=md.name||md.full_name||'';
+  var phone=md.phone||'';
+  var L=['مرحبًا شومصر'];
+  if(name||phone) L.push('أنا '+(name||'')+(phone?(' — '+phone):''));
+  L.push('جاي من الموقع');
+  L.push('الصفحة: '+location.href);
+  if(extra) L.push(extra);
+  return L.join('\n');
+}
+function waHref(extra){ return 'https://wa.me/'+WA+'?text='+encodeURIComponent(waText(extra)); }
+(function patchWa(){
+  document.addEventListener('click',function(ev){
+    var t=ev.target, a=(t&&t.closest)?t.closest('a[href*="wa.me/"]'):null;
+    if(!a) return;
+    var own='';
+    try{ var q=new URL(a.href).searchParams.get('text'); own=q?decodeURIComponent(q):''; }catch(e){}
+    ev.preventDefault();
+    window.open(waHref(own),'_blank','noopener');
+  },true);
+})();
+
+window.SM={api,img,cover,money,priceOf,card,header,contact,footer,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText};
 
 (function(){
   /* --- login dropdown --- */

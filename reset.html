@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+<title>كلمة سر جديدة — ShowMasr</title><link rel="stylesheet" href="styles.css?v=20261216e"></head>
+<body><div id="hd"></div>
+<main class="wrap">
+ <div class="crumb"><a href="index.html">الرئيسية</a> / <b style="color:var(--ink)">كلمة سر جديدة</b></div>
+ <section class="sec" style="margin-top:10px"><div class="hd"><h2>كلمة سر جديدة</h2><span>لحسابك في شومصر — نفس الحساب على الموقع والتطبيق</span></div>
+  <div class="info" style="max-width:560px">
+   <div id="form">
+    <p class="min" style="font-size:13px;line-height:1.9">اطلب كود من الدعم الأول، وبعدها اكتبه هنا مع كلمة السر الجديدة. الكود بيوصلك من فريق شومصر على رقمك أو إيميلك.</p>
+    <label class="min" style="font-size:12.5px;margin-top:14px;display:block">الموبايل أو الإيميل أو اسم المستخدم</label>
+    <input id="ident" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit;font-size:14px">
+    <button id="askCode" style="border:1px solid var(--or);background:var(--card);color:var(--or);border-radius:12px;padding:12px 16px;font-family:inherit;font-weight:800;cursor:pointer;font-size:13px;margin-top:10px">ابعتلي كود</button>
+    <label class="min" style="font-size:12.5px;margin-top:16px;display:block">الكود</label>
+    <input id="code" inputmode="numeric" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit;font-size:14px;letter-spacing:2px">
+    <label class="min" style="font-size:12.5px;margin-top:12px;display:block">كلمة السر الجديدة (6 حروف أو أكتر)</label>
+    <input id="p1" type="password" autocomplete="new-password" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit;font-size:14px">
+    <label class="min" style="font-size:12.5px;margin-top:12px;display:block">تأكيد كلمة السر</label>
+    <input id="p2" type="password" autocomplete="new-password" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit;font-size:14px">
+    <button id="go" class="order" style="border:0;width:100%;cursor:pointer;font-family:inherit;margin-top:16px">حفظ كلمة السر</button>
+   </div>
+   <div id="done" style="display:none">
+    <b style="font-size:16px">تم ✓</b>
+    <p class="min" style="font-size:13px;margin-top:6px">كلمة السر اتغيرت. تقدر تدخل بيها على الموقع والتطبيق.</p>
+    <a class="order" href="account.html" style="display:block;text-align:center;margin-top:14px;text-decoration:none">روح لحسابي</a>
+   </div>
+   <div id="msg" class="min" style="font-size:12.5px;margin-top:10px;color:#C0390F"></div>
+  </div>
+ </section>
+ <div id="ct"></div>
+</main><div id="ft"></div>
+<script src="app.js?v=20261216e"></script><script src="auth.js?v=20261216e"></script><script>
+document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
+const msg=(t,ok)=>{const e=document.getElementById('msg');e.textContent=t||'';e.style.color=ok?'#1E7A46':'#C0390F';};
+const errTxt=e=>{
+ const m=String((e&&e.message)||'');
+ if(/PGRST202|does not exist|schema cache/i.test(m)) return 'خدمة استعادة كلمة السر لسه بتتفعّل — كلّم الدعم على واتساب وهيظبطها لك.';
+ if(/invalid|expired|wrong|مش صحيح/i.test(m)) return 'الكود مش صحيح أو انتهت صلاحيته — اطلب كود جديد.';
+ return m||'حصل خطأ';
+};
+document.getElementById('askCode').onclick=async()=>{
+ const id=document.getElementById('ident').value.trim();
+ if(!id){ msg('اكتب الموبايل أو الإيميل'); return; }
+ try{ await AUTH.requestPasswordHelp(id); msg('طلب الكود وصل للدعم — هيتواصل معاك بالكود على رقمك أو إيميلك.',true); }
+ catch(e){ msg(errTxt(e)); }
+};
+document.getElementById('go').onclick=async()=>{
+ msg('');
+ const id=document.getElementById('ident').value.trim(), code=document.getElementById('code').value.trim(),
+       a=document.getElementById('p1').value, b=document.getElementById('p2').value;
+ if(!id||!code){ msg('كمّل الموبايل والكود'); return; }
+ if(a.length<6){ msg('كلمة السر 6 حروف أو أكتر'); return; }
+ if(a!==b){ msg('كلمتين السر مش زي بعض'); return; }
+ const btn=document.getElementById('go'); btn.disabled=true; btn.textContent='بيتحفظ...';
+ try{
+  await AUTH.redeemResetCode(id,code,a);
+  document.getElementById('form').style.display='none';
+  document.getElementById('done').style.display='';
+ }catch(e){ msg(errTxt(e)); btn.disabled=false; btn.textContent='حفظ كلمة السر'; }
+};
+</script></body></html>

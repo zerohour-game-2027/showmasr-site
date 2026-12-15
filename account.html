@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
-<title>حسابي — ShowMasr</title><link rel="stylesheet" href="styles.css?v=20261216d"></head>
+<title>حسابي — ShowMasr</title><link rel="stylesheet" href="styles.css?v=20261216e"></head>
 <body><div id="hd"></div>
 <main class="wrap">
  <div class="crumb"><a href="index.html">الرئيسية</a> / <b style="color:var(--ink)">حسابي</b></div>
@@ -7,12 +7,17 @@
   <div id="authbox" class="info" style="max-width:560px">
    <div id="inForm">
     <h1 style="font-size:19px">تسجيل الدخول</h1>
-    <label class="min" style="font-size:12.5px">الإيميل</label>
-    <input id="inMail" type="email" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit;font-size:14px">
+    <label class="min" style="font-size:12.5px">الموبايل أو الإيميل أو اسم المستخدم</label>
+    <input id="inMail" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit;font-size:14px">
     <label class="min" style="font-size:12.5px;margin-top:12px;display:block">كلمة السر</label>
     <input id="inPass" type="password" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit;font-size:14px">
     <button id="btnIn" class="order" style="border:0;width:100%;cursor:pointer;font-family:inherit;margin-top:16px">دخول</button>
     <p class="min" style="font-size:12.5px;margin-top:12px">معندكش حساب؟ <a href="#" id="toUp" style="color:var(--or);font-weight:800">اعمل حساب جديد</a></p>
+    <p class="min" style="font-size:12.5px;margin-top:6px"><a href="#" id="forgot" style="color:var(--or);font-weight:800">نسيت كلمة السر؟</a></p>
+    <div id="fgBox" style="display:none;margin-top:8px">
+     <button id="doFg" style="border:1px solid var(--or);background:var(--card);color:var(--or);border-radius:12px;padding:11px 16px;font-family:inherit;font-weight:800;cursor:pointer;font-size:13px">اطلب كود استعادة كلمة السر</button>
+     <a href="reset.html" style="display:block;margin-top:8px;font-size:12.5px;color:var(--or);font-weight:800">عندي كود — أحدد كلمة سر جديدة</a>
+    </div>
    </div>
    <div id="upForm" style="display:none">
     <h1 style="font-size:19px">حساب جديد</h1>
@@ -40,7 +45,7 @@
  </section>
  <div id="ct"></div>
 </main><div id="ft"></div>
-<script src="app.js?v=20261216d"></script><script src="auth.js?v=20261216d"></script><script>if(!AUTH.require()) throw new Error("gate");</script><script>
+<script src="app.js?v=20261216e"></script><script src="auth.js?v=20261216e"></script><script>if(!AUTH.require()) throw new Error("gate");</script><script>
 const LAB={sent:'اتسجل ووصل لفريق شومصر',confirmed:'اتأكد',in_production:'تحت التنفيذ',ready:'جاهز',shipped:'اتشحن',delivered:'اتسلّم',cancelled:'ملغي'};
 const escH=s=>String(s==null?'':s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
@@ -65,7 +70,7 @@ async function paint(){
 document.getElementById('btnIn').onclick=async()=>{ msg('');
  const m=document.getElementById('inMail').value.trim(), p=document.getElementById('inPass').value;
  if(!m||!p){ msg('اكتب الإيميل وكلمة السر'); return; }
- try{ await AUTH.signIn(m,p); paint(); }catch(e){ msg('الدخول مش ناجح: '+e.message); } };
+ try{ await AUTH.signInIdent(m,p); paint(); }catch(e){ msg('الدخول مش ناجح: '+e.message); } };
 document.getElementById('btnUp').onclick=async()=>{ msg('');
  const name=document.getElementById('upName').value.trim(), phone=document.getElementById('upPhone').value.trim(),
        mail=document.getElementById('upMail').value.trim(), pw=document.getElementById('upPass').value;
@@ -73,5 +78,12 @@ document.getElementById('btnUp').onclick=async()=>{ msg('');
  try{ const j=await AUTH.signUp(mail,pw,name,phone); if(!AUTH.sess()){ msg('الحساب اتعمل — راجع إيميلك لتأكيد الحساب بعدين سجّل دخول.'); return; } paint(); }
  catch(e){ msg('مش قادر أعمل الحساب: '+e.message); } };
 document.getElementById('btnOut').onclick=async()=>{ await AUTH.signOut(); paint(); };
+document.getElementById('forgot').onclick=function(e){ e.preventDefault();
+ var b=document.getElementById('fgBox'); b.style.display=b.style.display==='none'?'block':'none'; };
+document.getElementById('doFg').onclick=async function(){
+ var m=document.getElementById('inMail').value.trim();
+ if(!m){ msg('اكتب إيميلك فوق الأول'); return; }
+ try{ await AUTH.requestPasswordHelp(m); msg('طلبك وصل للدعم — هيبعتلك كود، وبعدها تحدد كلمة السر من صفحة «كلمة سر جديدة».'); }
+ catch(e){ const t=String(e.message||''); msg(/PGRST202|does not exist|schema cache/i.test(t)?'خدمة استعادة كلمة السر لسه بتتفعّل — كلّم الدعم على واتساب.':('مش قادر أبعت الطلب: '+t)); } };
 paint();
 </script></body></html>
