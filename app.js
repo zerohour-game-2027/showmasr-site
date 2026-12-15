@@ -364,7 +364,10 @@ function mountAds(el,list){
     paused=false; tick();
   },{passive:true});
   videos.forEach(function(v){
-    v.addEventListener('pause',function(){ if(!document.hidden&&v.classList.contains('on')) setTimeout(function(){ playVid(v); },60); });
+    v.addEventListener('pause',function(){
+      var slide=v.closest? v.closest('.ads') : null;
+      if(!document.hidden && slide && slide.classList.contains('on')) setTimeout(function(){ playVid(v); },60);
+    });
     v.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); });
     v.setAttribute('controls','false'); v.controls=false;
   });
