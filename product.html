@@ -1,21 +1,23 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
-<title>منتج — ShowMasr</title><link rel="stylesheet" href="styles.css?v=20261216a"></head>
+<title>منتج — ShowMasr</title><link rel="stylesheet" href="styles.css?v=20261216c"></head>
 <body><div id="hd"></div>
-<main class="wrap"><div class="crumb" id="crumb"></div><div class="pd" id="pd"></div><div class="desc" id="desc" style="display:none"></div><div id="ct"></div></main><div id="ft"></div>
-<script src="app.js?v=20261216a"></script><script src="auth.js?v=20261216a"></script><script>
+<main class="wrap"><div class="crumb" id="crumb"></div><div class="pd" id="pd"></div><div class="pmedia" id="pmedia" style="display:none"><div class="vid" id="vid"></div><div class="vdesc" id="vdesc"></div></div><div class="desc" id="desc" style="display:none"></div><div id="ct"></div></main><div id="ft"></div>
+<script src="app.js?v=20261216c"></script><script src="auth.js?v=20261216c"></script><script>
 (async function(){
  const id=new URLSearchParams(location.search).get('p')||'';
+ function ytId(u){ u=String(u||'').trim(); if(!u) return ''; var m=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/); return m?m[1]:(/^[A-Za-z0-9_-]{11}$/.test(u)?u:''); }
  document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
  try{
   const rows=await SM.api('products?select=*,product_materials(name,prices,active)&id=eq.'+encodeURIComponent(id));
   const p=rows[0]; if(!p) throw 0;
   document.title=p.name+' — ShowMasr';
-  const u=SM.img((p.images||[])[0])||SM.cover(p.group_id);
+  const imgs=(p.images||[]).map(function(x){return SM.img(x);}).filter(Boolean);
+  const u=imgs[0]||SM.cover(p.group_id);
   const sizes=(p.opt1||[]); const mats=(p.product_materials||[]).filter(m=>m.active!==false&&m.name);
   document.getElementById('crumb').innerHTML=`<a href="index.html">الرئيسية</a> / <a href="category.html?g=${encodeURIComponent(p.group_id||'')}">${p.cat||''}</a> / <b style="color:var(--ink)">${p.name}</b>`;
   const plain=`ساده: أقل كمية ${SM.money(p.min_qty||1)} ${p.qty_unit||'قطعة'}`;
   const printed=p.print_min?`مطبوع: أقل كمية ${SM.money(p.print_min)} ${p.qty_unit||'قطعة'}، طباعة لوجو لون واحد على وجه واحد`:'';
-  document.getElementById('pd').innerHTML=`<div class="gal">${u?`<img src="${u}" alt="">`:`<div class="ph">${SM.ICON}</div>`}</div>
+  document.getElementById('pd').innerHTML=`<div class="gal"><div class="gal-main" id="galMain">${u?`<img src="${u}" alt="${p.name||''}">`:`<div class="ph">${SM.ICON}</div>`}</div>${imgs.length>1?`<div class="gal-th">${imgs.map((src,i)=>`<button type="button" data-src="${src}" class="${i===0?'on':''}" aria-label="صورة ${i+1}"><img src="${src}" alt=""></button>`).join('')}</div>`:''}</div>
    <div class="info"><h1>${SM.bdi(p.name||'')}</h1><div class="price"><b>${SM.money(SM.priceOf(p))} ج.م</b><span>/ ${p.qty_unit||'قطعة'}</span></div>
    ${mats.length?`<div class="chips">${mats.map(m=>{const pr=m.prices||{};const k=(p.opt1||[])[0];const v=(pr[k]!=null?pr[k]:Object.values(pr)[0]);return `<i>${m.name}${v!=null?' · '+SM.money(v)+' ج':''}</i>`;}).join('')}</div>`:''}
    ${sizes.length?`<div class="chips">${sizes.map(s=>`<i>${SM.bdi(s)}</i>`).join('')}</div>`:''}
@@ -24,6 +26,22 @@
    <a class="order" style="background:var(--card);color:var(--or);border:1px solid var(--or);box-shadow:none" href="https://wa.me/${SM.WA}?text=${encodeURIComponent('عايز أطلب: '+p.name)}" target="_blank" rel="noopener">اطلب على واتساب</a></div>`;
   document.getElementById('addc').onclick=function(){ const n=AUTH.addToCart(p,p.min_qty||1); this.textContent='اتضاف للسلة ('+n+') — كمّل من السلة'; SM.updateCartBadge(); };
   if(p.description){const d=document.getElementById('desc');d.style.display='';d.textContent=p.description;}
+ document.querySelectorAll('#galMain, .gal-th button').forEach(function(el){});
+ const ths=document.querySelectorAll('.gal-th button');
+ ths.forEach(function(b){ b.onclick=function(){
+   const main=document.querySelector('#galMain img'); if(main) main.src=b.dataset.src;
+   ths.forEach(function(x){x.classList.remove('on');}); b.classList.add('on');
+ };});
+ const yt=ytId(p.youtube_url);
+ if(yt){
+   const box=document.getElementById('pmedia');
+   document.getElementById('vid').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+yt+'?rel=0&modestbranding=1&playsinline=1" title="فيديو المنتج" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen playsinline></iframe>';
+   const cap=String(p.video_caption||'').trim()||String(p.description||'').trim();
+   const vd=document.getElementById('vdesc');
+   if(cap){ vd.textContent=cap; document.getElementById('desc').style.display='none'; }
+   else { vd.remove(); box.classList.add('solo'); }
+   box.style.display='';
+ }
  }catch(e){document.getElementById('pd').innerHTML='<div class="empty">المنتج مش موجود.</div>';}
 })();
 </script></body></html>

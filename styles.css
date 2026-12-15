@@ -72,6 +72,7 @@ background:linear-gradient(96deg,#BC3B11 0%,#B32C3A 42%,#A60E4B 78%,#A00052 100%
 .pd{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;margin-top:22px;align-items:start}
 .gal{border-radius:22px;overflow:hidden;background:#1F1F1D;aspect-ratio:16/9}
 .gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal .gal-main{width:100%;height:100%}
 .gal .ph{height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:46px;background:linear-gradient(135deg,#FF8A3D,#E5187A)}
 .info{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 10px 26px rgba(31,25,18,.06)}
 .info h1{font-size:25px;font-weight:900;line-height:1.5}
@@ -352,3 +353,33 @@ html[data-theme="dark"] .p,html[data-theme="dark"] .info,html[data-theme="dark"]
 html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select{background:#221C18;color:var(--ink);border-color:var(--line)}
 html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#8F8378}
 html[data-theme="dark"] .sm-toast{background:#F5F0E9;color:#141110}
+
+/* ================= social icons + brand + product media (Dec 15 2026) ================= */
+.soc{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.soc a{width:42px;height:42px;min-width:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+  background:var(--card);border:1px solid var(--line);color:var(--ink2);box-shadow:0 4px 12px rgba(31,25,18,.05);
+  transition:transform .18s,color .18s,border-color .18s}
+.soc a:hover{transform:translateY(-2px);color:var(--or);border-color:var(--or)}
+.soc svg{width:21px;height:21px;display:block}
+.contact .cbrand{display:flex;gap:14px;align-items:flex-start}
+.contact .clogo{width:48px;height:48px;border-radius:50%;background:#fff;padding:7px;object-fit:contain;flex:0 0 auto;box-shadow:0 6px 14px rgba(90,20,0,.14)}
+footer .fbrand{max-width:360px}
+footer .fb-name{display:flex;align-items:center;gap:10px}
+footer .fb-name img{width:38px;height:38px;border-radius:50%;background:#fff;padding:5px;object-fit:contain;flex:0 0 auto}
+footer a{color:var(--ink2)}
+footer a:hover{color:var(--or)}
+html[data-theme="dark"] .soc a{background:#221C18;border-color:var(--line);color:var(--ink2);box-shadow:none}
+html[data-theme="dark"] footer .fb-name img,html[data-theme="dark"] .contact .clogo{background:#F5F0E9}
+.info .order{overflow-wrap:anywhere;word-break:break-word}
+/* product page: gallery thumbs + video with its description beside it */
+.gal{position:relative}
+.gal-th{position:absolute;inset-inline:10px;bottom:10px;display:flex;gap:8px;overflow-x:auto;padding:4px}
+.gal-th button{width:56px;height:56px;flex:0 0 auto;border-radius:10px;overflow:hidden;border:2px solid rgba(255,255,255,.45);padding:0;cursor:pointer;background:#000}
+.gal-th button.on{border-color:#fff}
+.gal-th img{width:100%;height:100%;object-fit:cover;display:block}
+.pmedia{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;margin-top:26px;align-items:stretch}
+.pmedia.solo{grid-template-columns:1fr}
+.pmedia .vid{border-radius:22px;overflow:hidden;background:#111;border:1px solid var(--line);position:relative;aspect-ratio:16/9}
+.pmedia .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.pmedia .vdesc{align-self:start;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;white-space:pre-line;line-height:2;font-size:14.5px;color:var(--ink2)}
+@media(max-width:860px){.pmedia{grid-template-columns:1fr}.contact .cbrand{width:100%}.pd{grid-template-columns:1fr}.pd .gal{order:-1}}

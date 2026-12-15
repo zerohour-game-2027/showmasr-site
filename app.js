@@ -1,11 +1,39 @@
 const SB_URL='https://lxurfcqzxcszkodlatls.supabase.co';
 const SB_KEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
-const WA='20127020387';
+const WA='201270203871';
 const CATS=[['تغليف','التغليف'],['طباعة','الطباعة'],['دعاية','الدعاية']];
 const COVER_BASE=SB_URL+'/storage/v1/object/public/site/v1/cat/';
 const COVERS={'g-box':1,'g-bags':1,'g-couche':1,'g-cards':1,'g-sticker':1,'g-zipper':1,'g-brochure':1};
 const ICON='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z"/><path d="M4 8.5 12 13l8-4.5M12 13v7"/></svg>';
 const WAI='<svg class="wa-i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.02c-.24.68-1.4 1.3-1.93 1.35-.53.06-1.02.24-3.44-.72-2.9-1.14-4.72-4.14-4.86-4.33-.14-.19-1.15-1.53-1.15-2.92 0-1.39.73-2.07 1-2.36.26-.29.57-.36.76-.36l.55.01c.18.01.41-.07.64.49.24.58.81 2 .88 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.48l-.42.49c-.14.14-.29.29-.13.57.16.29.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.6-.07.17-.19.7-.81.88-1.09.19-.28.38-.23.64-.14.26.09 1.65.78 1.93.92.28.14.47.21.54.33.07.11.07.66-.17 1.34z"/></svg>';
+
+/* ---- contact + social config: put a URL here and its icon appears everywhere, no other code change ---- */
+const WA_DISP='01270203871';
+const HOT_TEL='01287777379';
+const HOT_TEL_HREF='tel:+201287777379';
+const MAIL='showmasrofficial@gmail.com';
+const SOCIAL={
+  whatsapp:'https://wa.me/'+WA,
+  facebook:'https://facebook.com/printa.showmasr',
+  instagram:'',
+  tiktok:'',
+  youtube:'',
+  maps:''
+};
+const SOCIAL_NAMES={whatsapp:'واتساب',facebook:'فيسبوك',instagram:'إنستجرام',tiktok:'تيك توك',youtube:'يوتيوب',maps:'خريطة المكان'};
+const SI={
+  whatsapp:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.02c-.24.68-1.4 1.3-1.93 1.35-.53.06-1.02.24-3.44-.72-2.9-1.14-4.72-4.14-4.86-4.33-.14-.19-1.15-1.53-1.15-2.92 0-1.39.73-2.07 1-2.36.26-.29.57-.36.76-.36l.55.01c.18.01.41-.07.64.49.24.58.81 2 .88 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.48l-.42.49c-.14.14-.29.29-.13.57.16.29.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.6-.07.17-.19.7-.81.88-1.09.19-.28.38-.23.64-.14.26.09 1.65.78 1.93.92.28.14.47.21.54.33.07.11.07.66-.17 1.34z"/></svg>',
+  facebook:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21v-8.1h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5h1.65V3.6c-.3 0-1.3-.1-2.45-.1-2.45 0-4.1 1.5-4.1 4.2v2.1H7.5v3.1h2.75V21h3.35z"/></svg>',
+  instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><circle cx="12" cy="12" r="3.9"/><circle cx="17.1" cy="6.9" r="1.2" fill="currentColor" stroke="none"/></svg>',
+  tiktok:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3h-2.9v11.3a2.5 2.5 0 1 1-2-2.45V8.9a5.5 5.5 0 1 0 5 5.47V8.6a5.3 5.3 0 0 0 3.2 1.05V6.7a3.4 3.4 0 0 1-3.3-3.7z"/></svg>',
+  youtube:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8l5.2 3.2-5.2 3.2z"/></svg>',
+  maps:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2a6.5 6.5 0 0 0-6.5 6.5c0 4.6 5.4 11 6.1 11.8.2.25.6.25.8 0 .7-.8 6.1-7.2 6.1-11.8A6.5 6.5 0 0 0 12 2.2zm0 9a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></svg>'
+};
+function socialRow(){
+  return '<div class="soc">'+Object.keys(SOCIAL).filter(function(k){return !!SOCIAL[k];}).map(function(k){
+    return '<a href="'+SOCIAL[k]+'" target="_blank" rel="noopener" aria-label="'+SOCIAL_NAMES[k]+'" title="'+SOCIAL_NAMES[k]+'">'+SI[k]+'</a>';
+  }).join('')+'</div>';
+}
 async function api(path){
   const r=await fetch(SB_URL+'/rest/v1/'+path,{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}});
   if(!r.ok) throw new Error('HTTP '+r.status); return r.json();
@@ -127,15 +155,22 @@ function header(active){
 }
 function contact(){
   return `<div class="contact" id="contact">
-    <div><b>تواصل مع شومصر</b><div class="row">خط ساخن: <a href="tel:01287777379">01287777379</a></div>
-      <div class="row">واتساب: <a href="https://wa.me/${WA}" target="_blank" rel="noopener">01270203871</a></div>
-      <div class="row">إيميل: <a href="mailto:showmasrofficial@gmail.com">showmasrofficial@gmail.com</a></div></div>
-    <div><b>تابعنا</b><div class="row"><a href="https://www.facebook.com/printa.showmasr" target="_blank" rel="noopener">فيسبوك — Printa ShowMasr</a></div>
-      <div class="row">إنستجرام ويوتيوب قريباً</div></div></div>`;
+    <div class="cbrand"><img class="clogo" src="${SB_URL}/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr">
+      <div><b>تواصل مع شومصر</b><div class="row">خط ساخن: <a href="${HOT_TEL_HREF}">${HOT_TEL}</a></div>
+      <div class="row">واتساب: <a href="${SOCIAL.whatsapp}" target="_blank" rel="noopener">${WA_DISP}</a></div>
+      <div class="row">إيميل: <a href="mailto:${MAIL}">${MAIL}</a></div></div></div>
+    <div class="cfollow"><b>تابعنا</b>${socialRow()}</div></div>`;
 }
 function footer(){
-  return `<footer><div class="wrap fg"><div><b>ShowMasr</b><div style="margin-top:6px">تغليف وطباعة ودعاية — شبرا الخيمة، القليوبية.</div></div>
-   <div><b>الأقسام</b><div style="margin-top:6px">${CATS.map(([c,l])=>`<a target="_blank" rel="noopener" href="groups.html?c=${encodeURIComponent(c)}" style="display:block;margin-top:4px">${l}</a>`).join('')}</div></div></div></footer>`;
+  return `<footer><div class="wrap fg">
+   <div class="fbrand"><div class="fb-name"><img src="${SB_URL}/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr"><b>ShowMasr</b></div>
+     <div style="margin-top:8px">تغليف وطباعة ودعاية — شبرا الخيمة، القليوبية.</div>${socialRow()}</div>
+   <div><b>الأقسام</b><div style="margin-top:6px">${CATS.map(([c,l])=>`<a target="_blank" rel="noopener" href="groups.html?c=${encodeURIComponent(c)}" style="display:block;margin-top:4px">${l}</a>`).join('')}</div></div>
+   <div><b>تواصل</b><div style="margin-top:6px">
+     <a href="contact.html" style="display:block;margin-top:4px">تواصل معنا</a>
+     <a href="${SOCIAL.whatsapp}" target="_blank" rel="noopener" style="display:block;margin-top:4px">واتساب ${WA_DISP}</a>
+     <a href="${HOT_TEL_HREF}" style="display:block;margin-top:4px">خط ساخن ${HOT_TEL}</a>
+     <a href="mailto:${MAIL}" style="display:block;margin-top:4px">${MAIL}</a></div></div></div></footer>`;
 }
 
 /* ================= product search (site's own products only) ================= */
@@ -222,7 +257,7 @@ function resultHTML(res){
   }).join('');
   return rows+`<a class="sall" href="search.html?q=${encodeURIComponent(res.q)}">شوف كل النتايج (${res.total})</a>`;
 }
-window.SM={api,img,cover,money,priceOf,card,header,contact,footer,CATS,WA,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds};
+window.SM={api,img,cover,money,priceOf,card,header,contact,footer,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds};
 
 (function(){
   /* --- login dropdown --- */
