@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
-<title>شات الدعم — ShowMasr</title><link rel="stylesheet" href="styles.css?v=20261216s"></head>
+<title>شات الدعم — ShowMasr</title><link rel="stylesheet" href="styles.css?v=20261216t"></head>
 <body><div id="hd"></div>
 <main class="wrap">
  <div class="crumb"><a href="index.html">الرئيسية</a> / <a href="support.html">الدعم</a> / <b style="color:var(--ink)">شات الدعم</b></div>
@@ -25,7 +25,7 @@
  <div id="ct"></div>
 </main><div id="ft"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="app.js?v=20261216s"></script><script src="auth.js?v=20261216s"></script><script src="i18n.js?v=20261216s"></script><script>
+<script src="app.js?v=20261216t"></script><script src="auth.js?v=20261216t"></script><script src="i18n.js?v=20261216t"></script><script>
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 const SB='https://lxurfcqzxcszkodlatls.supabase.co', KEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
 const stEl=document.getElementById('st'), msgsEl=document.getElementById('msgs');
@@ -72,6 +72,8 @@ async function load(){
     lastCount=rows.length;
     msgsEl.innerHTML=rows.length?rows.map(bubble).join(''):'<div class="empty" style="padding:20px">ابدأ المحادثة — اكتب رسالتك تحت.</div>';
     msgsEl.scrollTop=msgsEl.scrollHeight;
+    try{ localStorage.setItem('sm_sup_seen',new Date().toISOString()); }catch(e){}
+    if(window.SM&&SM.setHelpBadge) SM.setHelpBadge(0);
     trSupport(rows);
   }catch(e){ /* keep quiet; polling retries */ }
 }
@@ -89,8 +91,17 @@ async function openSession(){
 function realtime(){
   if(!window.supabase||!SID) return;
   try{
+    const s=AUTH.sess();
     const c=supabase.createClient(SB,KEY,{auth:{persistSession:false}});
-    rt=c.channel('sm-chat-'+SID).on('postgres_changes',{event:'INSERT',schema:'public',table:'support_messages',filter:'session_id=eq.'+SID},()=>load()).subscribe();
+    /* the socket carries the user's token so RLS decides what reaches the page */
+    try{ if(s&&s.access_token&&c.realtime&&c.realtime.setAuth) c.realtime.setAuth(s.access_token); }catch(e){}
+    /* no server-side filter: filtering on session_id needs REPLICA IDENTITY FULL on the table,
+       so subscribe to the table and drop other sessions here */
+    rt=c.channel('sm-chat-'+SID).on('postgres_changes',{event:'INSERT',schema:'public',table:'support_messages'},function(p){
+      const n=p&&p.new?p.new:null; if(!n) return;
+      if(String(n.session_id)!==String(SID)) return;
+      lastCount=-1; load();
+    }).subscribe();
   }catch(e){}
 }
 async function trSupport(rows){
@@ -133,7 +144,12 @@ document.getElementById('txt').addEventListener('input',function(){ this.style.h
   const ok=await openSession();
   if(!ok) return;
   await load(); realtime();
-  timer=setInterval(load,6000);
+  /* fallback: a slow sweep in case the live socket drops */
+  timer=setInterval(load,60000);
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'){ lastCount=-1; load(); } });
+  window.addEventListener('focus',function(){ lastCount=-1; load(); });
+  try{ localStorage.setItem('sm_sup_seen',new Date().toISOString()); }catch(e){}
+  if(window.SM&&SM.setHelpBadge) SM.setHelpBadge(0);
   try{ await rpc('support_mark_read',{p_session:SID}); }catch(e){}
 })();
 </script></body></html>

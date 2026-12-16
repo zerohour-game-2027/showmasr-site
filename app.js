@@ -100,7 +100,7 @@ function catbar(active){
     </div>
     <div class="cend">
       <div class="cn-it" id="smHelp">
-        <button type="button" class="cn-ic" aria-haspopup="true" aria-expanded="false" aria-label="المساعدة والدعم">${HELPI}<span class="cn-t">المساعدة</span></button>
+        <button type="button" class="cn-ic" aria-haspopup="true" aria-expanded="false" aria-label="المساعدة والدعم">${HELPI}<span class="cn-t">المساعدة</span><b class="cn-badge" id="smHelpBadge" hidden></b></button>
         <div class="cn-pan cn-help" role="menu">
           <a role="menuitem" href="help.html"><b>مركز المساعدة</b><i>أسئلة عن الطلبات والطباعة والتطبيق والخصوصية</i></a>
           <a role="menuitem" href="help.html#talk"><b>تحدث مع الدعم</b><i>مشكلة، اقتراح، أو طلب</i></a>
@@ -636,4 +636,53 @@ function mountAds(el,list){
     if(!t.closest('#smLangWrap')){ var w2=document.getElementById('smLangWrap'); if(w2&&w2.classList.contains('open')) w2.classList.remove('open'); }
   });
   try{ new MutationObserver(sync).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+})();
+
+/* ---- badge on the support icon: a support reply that arrived while you are not in the chat ---- */
+(function(){
+  var SEEN='sm_sup_seen';
+  function chatPage(){ return /chat\.html/.test(location.pathname); }
+  function badge(n){
+    var b=document.getElementById('smHelpBadge'); if(!b) return;
+    if(n>0){ b.textContent=n>9?'9+':String(n); b.hidden=false; } else { b.hidden=true; }
+  }
+  window.SM.setHelpBadge=badge;
+  var sbLoading=false;
+  function withSb(cb){
+    if(window.supabase) return cb();
+    if(sbLoading) return; sbLoading=true;
+    var s=document.createElement('script');
+    s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
+    s.onload=cb; document.head.appendChild(s);
+  }
+  function sess(){ return (window.AUTH&&AUTH.sess)?AUTH.sess():null; }
+  function seen(){ try{ return localStorage.getItem(SEEN)||''; }catch(e){ return ''; } }
+  function count(cb){
+    var s=sess(); if(!s||!s.access_token){ cb(0); return; }
+    var since=seen()||'1970-01-01T00:00:00Z';
+    fetch(SB_URL+'/rest/v1/support_messages?select=id&sender=neq.customer&created_at=gt.'+encodeURIComponent(since)+'&limit=50',
+      {headers:{apikey:SB_KEY,Authorization:'Bearer '+s.access_token}})
+      .then(function(r){ return r.ok?r.json():[]; })
+      .then(function(rows){ cb(Array.isArray(rows)?rows.length:0); })
+      .catch(function(){ cb(0); });
+  }
+  function boot(){
+    if(chatPage()){ try{ localStorage.setItem(SEEN,new Date().toISOString()); }catch(e){} badge(0); return; }
+    var s=sess(); if(!s) return;
+    count(badge);
+    /* slow fallback sweep, the live socket is the fast path */
+    setInterval(function(){ if(document.visibilityState!=='hidden') count(badge); },60000);
+    withSb(function(){
+      try{
+        var c=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}});
+        try{ if(c.realtime&&c.realtime.setAuth) c.realtime.setAuth(s.access_token); }catch(e){}
+        c.channel('sm-help-'+s.user.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'support_messages'},function(p){
+          var n=p&&p.new?p.new:null; if(!n) return;
+          if(String(n.sender)==='customer') return;
+          count(badge);
+        }).subscribe();
+      }catch(e){}
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
