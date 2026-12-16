@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
-<title>السلة — ShowMasr</title><link rel="stylesheet" href="styles.css?v=20261216q"></head>
+<title>السلة — ShowMasr</title><link rel="stylesheet" href="styles.css?v=20261216r"></head>
 <body><div id="hd"></div>
 <main class="wrap">
  <div class="crumb"><a href="index.html">الرئيسية</a> / <b style="color:var(--ink)">السلة</b></div>
@@ -17,7 +17,7 @@
  </section>
  <div id="ct"></div>
 </main><div id="ft"></div>
-<script src="app.js?v=20261216q"></script><script src="auth.js?v=20261216q"></script><script src="i18n.js?v=20261216q"></script><script>
+<script src="app.js?v=20261216r"></script><script src="auth.js?v=20261216r"></script><script src="i18n.js?v=20261216r"></script><script>
 const escH=s=>String(s==null?'':s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 const msg=t=>document.getElementById('msg').textContent=t||'';
@@ -25,7 +25,7 @@ function paint(){
  const c=AUTH.cart(); document.getElementById('cnt').textContent=c.length+' بند';
  const el=document.getElementById('lines');
  el.innerHTML=c.length?c.map(l=>`<div class="info" style="margin-bottom:10px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center">
-   <div><div style="font-weight:800">${esc(l.name)}</div><div class="min" style="font-size:12.5px">${SM.money(l.price)} ج.م / ${esc(l.unit)}</div></div>
+   <div><div style="font-weight:800">${esc(l.name)}</div><div class="min" style="font-size:12.5px">${SM.money(l.price)} ج.م / ${esc(l.unit)}</div>${l.print_on?'<div class="min" style="font-size:12px;margin-top:4px">مطبوع · لوجو لون واحد وجه واحد'+(l.file?' — '+esc(l.file):'')+'</div>'+(!l.file?'<button type="button" onclick="pickFor(\''+l.id+'\')" style="margin-top:8px;border:1px dashed var(--or);background:var(--card);color:var(--or);border-radius:12px;padding:8px 12px;font-family:inherit;cursor:pointer">ارفع ملف اللوجو</button>':''):''}</div>
    <div style="display:flex;align-items:center;gap:10px">
     <input type="number" value="${l.qty}" min="1" step="1" onchange="AUTH.setQty('${l.id}',this.value);paint()" style="width:92px;padding:9px;border-radius:10px;border:1px solid var(--line);font-family:inherit">
     <span style="color:var(--or);font-weight:900">${SM.money(l.price*l.qty)} ج.م</span>
@@ -35,6 +35,17 @@ function paint(){
  const t=document.getElementById('total'); if(t) t.textContent='';
  if(c.length) el.insertAdjacentHTML('beforeend',`<div class="info" style="display:flex;justify-content:space-between"><b>إجمالي البنود</b><b style="color:var(--or);font-size:18px">${SM.money(AUTH.cartTotal())} ج.م</b></div>`);
 }
+/* رفع ملف اللوجو لبند مطبوع بعد الدخول */
+const upOne=document.createElement('input'); upOne.type='file'; upOne.hidden=true;
+upOne.accept='.pdf,.jpg,.jpeg,.png,.ai,.psd,.cdr,.svg,.tif,.tiff,.zip'; document.body.appendChild(upOne);
+let upTarget=null;
+window.pickFor=function(id){ if(!AUTH.sess()){ location.href='gate.html'; return; } upTarget=id; upOne.click(); };
+upOne.onchange=async function(){
+ const f=upOne.files[0]; const id=upTarget; upTarget=null; upOne.value='';
+ if(!f||!id) return;
+ try{ msg('بيرفع الملف…'); const path=await AUTH.uploadOrderFile(f); AUTH.setLineFile(id,f.name,path); msg(''); paint(); }
+ catch(e){ msg('الملف ما اترفعش: '+e.message); }
+};
 document.getElementById('btnGo').onclick=async()=>{
  msg('');
  if(!AUTH.sess()){ location.href='gate.html'; return; }

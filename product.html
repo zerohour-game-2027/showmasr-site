@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
-<title>منتج — ShowMasr</title><link rel="stylesheet" href="styles.css?v=20261216q"></head>
+<title>منتج — ShowMasr</title><link rel="stylesheet" href="styles.css?v=20261216r"></head>
 <body><div id="hd"></div>
 <main class="wrap"><div class="crumb" id="crumb"></div><div class="pd" id="pd"></div><div class="pmedia" id="pmedia" style="display:none"><div class="vid" id="vid"></div><div class="vdesc" id="vdesc"></div></div><div class="desc" id="desc" style="display:none"></div><div id="ct"></div></main><div id="ft"></div>
-<script src="app.js?v=20261216q"></script><script src="auth.js?v=20261216q"></script><script src="i18n.js?v=20261216q"></script><script>
+<script src="app.js?v=20261216r"></script><script src="auth.js?v=20261216r"></script><script src="i18n.js?v=20261216r"></script><script>
 (async function(){
  const id=new URLSearchParams(location.search).get('p')||'';
  function ytId(u){ u=String(u||'').trim(); if(!u) return ''; var m=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/); return m?m[1]:(/^[A-Za-z0-9_-]{11}$/.test(u)?u:''); }
@@ -33,13 +33,22 @@
 
   document.getElementById('crumb').innerHTML=`<a href="index.html">الرئيسية</a> / <a href="category.html?g=${encodeURIComponent(p.group_id||'')}">${p.cat||''}</a> / <b style="color:var(--ink)">${p.name}</b>`;
   const plain=`ساده: أقل كمية ${SM.money(MIN)} ${unit}${STEP>1?' — بتزيد بـ '+SM.money(STEP):''}`;
-  const printed=p.print_min?`مطبوع: أقل كمية ${SM.money(p.print_min)} ${unit}، طباعة لوجو لون واحد على وجه واحد`:'';
+  const printed=(p.print_enabled&&p.print_min)?`مطبوع: أقل كمية ${SM.money(p.print_min)} ${unit}، طباعة لوجو لون واحد على وجه واحد`:'';
   document.getElementById('pd').innerHTML=`<div class="gal"><div class="gal-main" id="galMain">${u?`<img src="${u}" alt="${p.name||''}">`:`<div class="ph">${SM.ICON}</div>`}</div>${imgs.length>1?`<div class="gal-th">${imgs.map((src,i)=>`<button type="button" data-src="${src}" class="${i===0?'on':''}" aria-label="صورة ${i+1}"><img src="${src}" alt=""></button>`).join('')}</div>`:''}</div>
    <div class="info"><h1>${SM.bdi(p.name||'')}</h1><div class="price"><b id="priceVal">${money(tierPrice(MIN))} ج.م</b><span id="priceUnit">/ ${unit}</span></div>
    ${mats.length?`<div class="chips">${mats.map(m=>{const pr=m.prices||{};const k=(p.opt1||[])[0];const v=(pr[k]!=null?pr[k]:Object.values(pr)[0]);return `<i>${m.name}${v!=null?' · '+SM.money(v)+' ج':''}</i>`;}).join('')}</div>`:''}
    ${sizes.length?`<div class="chips">${sizes.map(s=>`<i>${SM.bdi(s)}</i>`).join('')}</div>`:''}
    <div class="min">${plain}${printed?'<br>'+printed:''}</div>
    <div class="qty"><button type="button" id="qm" aria-label="أقل">−</button><input id="qty" inputmode="numeric" value="${MIN}" aria-label="الكمية"><button type="button" id="qp" aria-label="أكتر">+</button><span class="qtyhint" id="qtyHint"></span></div>
+   <div id="smPrintWrap"></div>
+   <button type="button" id="upBtn" class="upbox" style="display:none">
+    <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16.4V5.2"/><path d="M7.6 9.4 12 5l4.4 4.4"/><path d="M4.6 19.6h14.8"/></svg></span>
+    <span style="flex:1"><span class="t" id="upTitle">ارفع ملف التصميم</span><span class="s" id="upSub">PDF / JPG / PNG / AI / PSD / CDR / SVG / TIFF / ZIP · لحد 3 ملفات</span><span class="uplist" id="upFiles"></span></span>
+   </button>
+   <input type="file" id="upFile" accept=".pdf,.jpg,.jpeg,.png,.ai,.psd,.cdr,.svg,.tif,.tiff,.zip" multiple hidden>
+   <div class="min" id="upNote" style="display:none;font-size:11.5px">الملف المطبوع لازم يكون AI أو PSD أو PDF، بدقة 300 DPI، وبمقاس المنتج بالظبط.<br>ملف واحد لكل بند: الوش والضهر بس، من غير تصميمات زيادة جوّه الملف. لو عندك أكتر من تصميم، اعمل كل تصميم في بند لوحده.</div>
+   <label class="upchk" id="upCheck" style="display:none"><input type="checkbox" id="upAccept"><span>أؤكد إن الملف مطابق للمواصفات: AI أو PSD أو PDF، بدقة 300 DPI، وبمقاس المنتج، وإن الملف فيه الوش والضهر بس من غير تصميمات زيادة، وإن التصميم هو اللي أنا عايزه.</span></label>
+   <div id="pMsg" class="min" style="color:#C0390F;font-size:12.5px"></div>
    <div id="printFile"></div>
    <button id="addc" class="order" style="border:0;width:100%;cursor:pointer;font-family:inherit">أضف للسلة</button>
    <a id="waBtn" class="order" style="background:var(--card);color:var(--or);border:1px solid var(--or);box-shadow:none" href="https://wa.me/${SM.WA}" target="_blank" rel="noopener">اطلب على واتساب</a></div>`;
@@ -65,14 +74,78 @@
       pf.innerHTML='<div class="min" style="font-size:12.5px;margin-top:8px">فايل الطباعة بيظهر لما الكمية توصل '+SM.money(minPrint)+' '+unit+'.</div>';
     } else { pf.innerHTML=''; }
     waBtn.href=SM.waHref('عايز أطلب: '+p.name+' — كمية '+q+' '+unit);
+    renderPrint();
   }
   document.getElementById('qm').onclick=function(){ qEl.value=normQ(Number(qEl.value||MIN)-STEP); paintQty(); };
   document.getElementById('qp').onclick=function(){ qEl.value=normQ(Number(qEl.value||MIN)+STEP); paintQty(); };
   qEl.addEventListener('input',paintQty);
   qEl.addEventListener('blur',paintQty);
-  paintQty();
 
-  document.getElementById('addc').onclick=function(){ const n=AUTH.addToCart(p,normQ(qEl.value)); this.textContent='اتضاف للسلة ('+n+') — كمّل من السلة'; SM.updateCartBadge(); };
+  /* ---- الطباعة وملف اللوجو: نفس التطبيق بالحرف ---- */
+  const PRINT={on:false}, picked=[];
+  const wrapEl=document.getElementById('smPrintWrap'), upBtn=document.getElementById('upBtn'), upNote=document.getElementById('upNote'),
+        upCheck=document.getElementById('upCheck'), upFilesEl=document.getElementById('upFiles'), upInput=document.getElementById('upFile'),
+        upTitle=document.getElementById('upTitle'), pMsg=document.getElementById('pMsg');
+  function say(t){ pMsg.textContent=t||''; }
+  function renderPrint(){
+    var q=normQ(qEl.value), enabled=!!p.print_enabled && p.print_min!=null && p.print_min!=='';
+    if(!enabled){ wrapEl.innerHTML=''; PRINT.on=false; paintUpload(); return; }
+    var minP=Number(p.print_min), can=q>=minP;
+    if(!can) PRINT.on=false;
+    var h='<div class="printbox"><div class="printlab">الطباعة</div>';
+    if(!can){
+      h+='<div class="min" style="margin-top:6px">الطباعة على المنتج ده لوجو لون واحد وجه واحد بتبدأ من '+SM.money(minP)+' '+unit+'.</div>';
+    } else {
+      h+='<div class="chips" style="margin-top:8px"><button type="button" class="pchip'+(PRINT.on?'':' on')+'" data-on="0">سادة</button>'
+       + '<button type="button" class="pchip'+(PRINT.on?' on':'')+'" data-on="1">لوجو لون واحد وجه واحد</button></div>';
+      h+= PRINT.on
+        ? '<div class="min" style="margin-top:8px">ارفع ملف اللوجو تحت، وطلب الطباعة بيروح للمبيعات تتأكد منه. تكلفة الطباعة منفصلة عن سعر المنتج، بتحددها المبيعات بعد التأكيد وتتضاف على الفاتورة.</div>'
+        : '<div class="min" style="margin-top:8px">الطباعة متاحة من كمية '+SM.money(minP)+' '+unit+'.</div>';
+    }
+    h+='</div>';
+    wrapEl.innerHTML=h;
+    wrapEl.querySelectorAll('.pchip').forEach(function(b){ b.onclick=function(){ PRINT.on=(b.dataset.on==='1'); say(''); renderPrint(); }; });
+    paintUpload();
+  }
+  function paintUpload(){
+    var show=!!PRINT.on;
+    upBtn.style.display=show?'':'none';
+    upNote.style.display=show?'':'none';
+    upCheck.style.display=(show&&picked.length)?'':'none';
+    upFilesEl.innerHTML=picked.map(function(f){ return '✓ '+SM.esc(f.name); }).join('<br>');
+    upTitle.textContent=picked.length?(picked.length===1?picked[0].name:picked.length+' ملفات جاهزة'):'ارفع ملف التصميم';
+  }
+  upBtn.onclick=function(){ upInput.click(); };
+  upInput.onchange=function(e){
+    var list=[].slice.call(e.target.files||[]); if(!list.length) return;
+    var room=3-picked.length;
+    if(room<=0){ say('أقصى 3 ملفات في البند الواحد'); e.target.value=''; return; }
+    list.slice(0,room).forEach(function(f){ picked.push({name:f.name,size:f.size,type:f.type,obj:f}); });
+    if(list.length>room) say('أقصى 3 ملفات في البند الواحد'); else say('');
+    e.target.value=''; paintUpload();
+  };
+  document.getElementById('addc').onclick=async function(){
+    say('');
+    if(p.print_enabled && p.print_required && !PRINT.on){
+      say('المنتج ده بيتباع مطبوع — اختار الطباعة الأول');
+      try{ wrapEl.scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){}
+      return;
+    }
+    var extra={print_on:!!PRINT.on,file:null,file_url:null};
+    if(PRINT.on && picked.length){
+      if(!AUTH.sess()){ say('سجّل دخول الأول عشان نرفع ملف اللوجو مع الطلب.'); return; }
+      if(!document.getElementById('upAccept').checked){ say('أكد إن الملف مطابق للمواصفات الأول'); return; }
+      var old=this.textContent; this.disabled=true; this.textContent='بيرفع الملف…';
+      try{ extra.file_url=await AUTH.uploadOrderFile(picked[0].obj); extra.file=picked[0].name; }
+      catch(err){ this.disabled=false; this.textContent=old; say('الملف ما اترفعش: '+err.message); return; }
+      this.disabled=false; this.textContent=old;
+    }
+    const n=AUTH.addToCart(p,normQ(qEl.value),extra);
+    this.textContent='اتضاف للسلة ('+n+') — كمّل من السلة'; SM.updateCartBadge();
+  };
+  paintQty();
+  renderPrint();
+
   if(p.description){const d=document.getElementById('desc');d.style.display='';d.textContent=p.description;}
   const ths=document.querySelectorAll('.gal-th button');
   ths.forEach(function(b){ b.onclick=function(){
