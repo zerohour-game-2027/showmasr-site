@@ -92,4 +92,26 @@ async function myOrders(){
 function require_(){ if(!sess()){ location.replace('gate.html'); return false; } return true; }
 window.AUTH={require:require_,sess,signUp,signIn,signInIdent,resolveEmail,requestPasswordHelp,redeemResetCode,signOut,uid,email,cart,saveCart,addToCart,setQty,removeLine,cartTotal,placeOrder,myOrders,myAddress,saveAddress};
 
+/* ---- header account button follows the session ---- */
+(function(){
+  var LOGGED='<a role="menuitem" href="account.html">حسابي وطلباتي</a><a role="menuitem" href="#" id="smSignOut">تسجيل الخروج</a>';
+  var GUEST='<a role="menuitem" href="gate.html#login">دخول</a><a role="menuitem" href="gate.html#signup">إنشاء حساب</a>';
+  function paint(){
+    var box=document.getElementById('smAcc'); if(!box) return;
+    var menu=document.getElementById('smAccMenu');
+    var lbl=box.querySelector('.acc-btn span');
+    var s=sess(); var on=!!(s&&s.user);
+    if(lbl) lbl.textContent = on?'حسابي':'تسجيل الدخول';
+    if(menu) menu.innerHTML = on?LOGGED:GUEST;
+  }
+  function boot(){
+    paint();
+    document.addEventListener('click',function(e){
+      var t=e.target; if(!t||!t.closest) return;
+      if(t.closest('#smSignOut')){ e.preventDefault(); signOut().then(function(){ location.href='index.html'; }); }
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
+
 })();
