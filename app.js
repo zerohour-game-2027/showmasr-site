@@ -168,8 +168,7 @@ function contact(){
 function footer(){
   return `<footer><div class="wrap fg">
    <div class="fbrand"><div class="fb-name"><img src="${SB_URL}/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr"><b>ShowMasr</b></div>
-     <div style="margin-top:8px">تغليف وطباعة ودعاية — شبرا الخيمة، القليوبية.</div>${socialRow()}
-     <div style="margin-top:12px"><a href="https://zerohour-game-2027.github.io/showmasr-admin-panel/" target="_blank" rel="noopener" style="font-size:12.5px">لوحة الإدارة</a></div></div>
+     <div style="margin-top:8px">تغليف وطباعة ودعاية — شبرا الخيمة، القليوبية.</div>${socialRow()}</div>
    <div><b>الأقسام</b><div style="margin-top:6px">${CATS.map(([c,l])=>`<a target="_blank" rel="noopener" href="groups.html?c=${encodeURIComponent(c)}" style="display:block;margin-top:4px">${l}</a>`).join('')}</div></div>
    <div><b>تواصل</b><div style="margin-top:6px">
      <a href="contact.html" style="display:block;margin-top:4px">تواصل معنا</a>
