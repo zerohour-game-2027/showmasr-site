@@ -54,7 +54,8 @@
             var v=(rows&&rows[0]&&rows[0].value)||{};
             paint(v);
             try{ sessionStorage.setItem('sm_mt',JSON.stringify({on:v.open===false,t:Date.now()})); }catch(e){}
-            if(v.open!==false) location.replace('index.html');
+            var prev=/[?&]preview=1/.test(location.search);
+            if(v.open!==false && !prev) location.replace('index.html');
           }).catch(function(){});
       }
       check();

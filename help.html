@@ -6,6 +6,9 @@
   var SB='https://lxurfcqzxcszkodlatls.supabase.co', K='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
   if(/maintenance\.html/.test(location.pathname)) return;
   function show(){ document.documentElement.style.visibility=''; }
+  var q=(location.search.match(/[?&]mt=([01])/)||[])[1];
+  if(q==='1'){ location.replace('maintenance.html?preview=1'); return; }
+  if(q==='0'){ return; }
   function allowed(v){
     var list=(v&&v.allow)||[]; if(!list.length) return false;
     var s=null; try{ s=JSON.parse(localStorage.getItem('sm_web_sess')||'null'); }catch(e){}
@@ -34,7 +37,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
-<title>مركز المساعدة — ShowMasr</title><link rel="stylesheet" href="styles.css?v=20261217a"></head>
+<title>مركز المساعدة — ShowMasr</title><link rel="stylesheet" href="styles.css?v=20261217b"></head>
 <body><div id="hd"></div>
 <main class="wrap">
  <div class="crumb"><a href="index.html">الرئيسية</a> / <b style="color:var(--ink)">مركز المساعدة</b></div>
@@ -106,7 +109,7 @@
 
  <div id="ct"></div>
 </main><div id="ft"></div>
-<script src="app.js?v=20261217a"></script><script src="auth.js?v=20261217a"></script><script src="i18n.js?v=20261217a"></script><script>
+<script src="app.js?v=20261217b"></script><script src="auth.js?v=20261217b"></script><script src="i18n.js?v=20261217b"></script><script>
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 (function(){
  var kind='مشكلة';
