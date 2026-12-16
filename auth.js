@@ -6,9 +6,32 @@ function sess(){ try{ return JSON.parse(localStorage.getItem(SK)||'null'); }catc
 function save(j){ localStorage.setItem(SK, JSON.stringify({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Math.floor(Date.now()/1000)+(j.expires_in||3600),user:j.user})); }
 function clear(){ localStorage.removeItem(SK); }
 function uid(){ const s=sess(); return s&&s.user?s.user.id:null; }
+function expired(s){ return !s || !s.expires_at || (Number(s.expires_at)*1000 - Date.now() < 60000); }
+let _refreshing=null;
+async function refresh(){
+  const s=sess(); if(!s||!s.refresh_token) return null;
+  if(_refreshing) return _refreshing;
+  _refreshing=(async function(){
+    try{
+      const r=await fetch(SB_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',
+        headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token})});
+      const j=await r.json().catch(function(){ return null; });
+      if(!r.ok||!j||!j.access_token){ clear(); return null; }
+      save(j); return sess();
+    }catch(e){ return null; }
+  })();
+  try{ return await _refreshing; } finally { _refreshing=null; }
+}
+/* keeps the visitor signed in between visits: an expired access token is renewed with the refresh token */
+async function ensure(){
+  let s=sess(); if(!s) return null;
+  if(expired(s)) s=await refresh();
+  return s;
+}
 function email(){ const s=sess(); return s&&s.user?s.user.email:null; }
 async function call(path,opts){
   opts=opts||{};
+  if(opts.auth!==false){ const cur=sess(); if(cur&&expired(cur)) await refresh(); }
   const s=sess();
   const h={'apikey':SB_KEY,'Content-Type':'application/json'};
   h['Authorization']='Bearer '+((opts.auth!==false&&s&&s.access_token)?s.access_token:SB_KEY);
@@ -112,7 +135,10 @@ async function myOrders(){
   return await call('/rest/v1/orders?select=*,order_items(*)&user_id=eq.'+s.user.id+'&order=created_at.desc&limit=50');
 }
 function require_(){ if(!sess()){ location.replace('gate.html'); return false; } return true; }
-window.AUTH={require:require_,sess,signUp,signIn,signInIdent,resolveEmail,requestPasswordHelp,redeemResetCode,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,removeLine,setLineFile,uploadOrderFile,cartTotal,placeOrder,myOrders,myAddress,saveAddress};
+window.AUTH={require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,resolveEmail,requestPasswordHelp,redeemResetCode,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,removeLine,setLineFile,uploadOrderFile,cartTotal,placeOrder,myOrders,myAddress,saveAddress};
+
+/* ---- stay signed in between visits ---- */
+(function(){ try{ var s=sess(); if(s&&expired(s)) refresh(); }catch(e){} })();
 
 /* ---- header account button follows the session ---- */
 (function(){
