@@ -49,8 +49,16 @@ async function signIn(mail,pw){
   save(j); return j;
 }
 async function signOut(){ try{ await call('/auth/v1/logout',{method:'POST'}); }catch(e){} clear(); }
+function identClean(x){ return String(x||'').replace(/\s/g,''); }
+function authMsg(e){
+  var m=String((e&&e.message)||e||'');
+  if(/invalid login|invalid credentials|invalid_grant/i.test(m)) return 'بيانات الدخول غلط، راجع الإيميل/الموبايل/اسم المستخدم وكلمة السر';
+  if(/email not confirmed/i.test(m)) return 'لازم تأكد الإيميل الأول من الرسالة اللي وصلتك';
+  if(/rate limit|too many|over_/i.test(m)) return 'محاولات كتير — استنى دقيقة وجرب تاني';
+  return m;
+}
 async function resolveEmail(ident){
-  var r=await call('/rest/v1/rpc/resolve_login',{auth:false,method:'POST',body:JSON.stringify({ident:String(ident||'').trim()})});
+  var r=await call('/rest/v1/rpc/resolve_login',{auth:false,method:'POST',body:JSON.stringify({ident:identClean(ident)})});
   var m=null;
   if(typeof r==='string'){ try{ m=JSON.parse(r); }catch(e){ m=r; } } else { m=r; }
   if(m && typeof m==='object' && m.email) return m.email;
@@ -58,16 +66,17 @@ async function resolveEmail(ident){
   return '';
 }
 async function signInIdent(ident,pw){
-  var mail=String(ident||'').trim();
+  var mail=identClean(ident);
+  if(!mail) throw new Error('اكتب الإيميل أو الموبايل أو اسم المستخدم');
   if(mail.indexOf('@')<0){
     var r=await resolveEmail(mail);
-    if(!r) throw new Error('مفيش حساب بالرقم أو الاسم ده');
+    if(!r) throw new Error('بيانات الدخول غلط، راجع الإيميل/الموبايل/اسم المستخدم وكلمة السر');
     mail=r;
   }
-  return await signIn(mail,pw);
+  try{ return await signIn(mail,pw); }catch(e){ throw new Error(authMsg(e)); }
 }
 async function requestPasswordHelp(ident){
-  return await call('/rest/v1/rpc/request_password_help',{auth:false,method:'POST',body:JSON.stringify({p_ident:String(ident||'').trim()})});
+  return await call('/rest/v1/rpc/request_password_help',{auth:false,method:'POST',body:JSON.stringify({p_ident:identClean(ident).toLowerCase()})});
 }
 async function redeemResetCode(ident,code,newPassword){
   return await call('/rest/v1/rpc/redeem_reset_code',{auth:false,method:'POST',body:JSON.stringify({p_ident:String(ident||'').trim(),p_code:String(code||'').trim(),p_new:newPassword})});
@@ -135,7 +144,7 @@ async function myOrders(){
   return await call('/rest/v1/orders?select=*,order_items(*)&user_id=eq.'+s.user.id+'&order=created_at.desc&limit=50');
 }
 function require_(){ if(!sess()){ location.replace('gate.html'); return false; } return true; }
-window.AUTH={require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,resolveEmail,requestPasswordHelp,redeemResetCode,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,removeLine,setLineFile,uploadOrderFile,cartTotal,placeOrder,myOrders,myAddress,saveAddress};
+window.AUTH={require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,authMsg,resolveEmail,requestPasswordHelp,redeemResetCode,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,removeLine,setLineFile,uploadOrderFile,cartTotal,placeOrder,myOrders,myAddress,saveAddress};
 
 /* ---- stay signed in between visits ---- */
 (function(){ try{ var s=sess(); if(s&&expired(s)) refresh(); }catch(e){} })();
