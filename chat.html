@@ -9,17 +9,32 @@
   var q=(location.search.match(/[?&]mt=([01])/)||[])[1];
   if(q==='1'){ location.replace('maintenance.html?preview=1'); return; }
   if(q==='0'){ return; }
+  function norm(x){ return String(x==null?'':x).trim().toLowerCase().replace(/\s/g,''); }
+  function alist(v){
+    var a=v&&v.allow; if(!a) return [];
+    if(Object.prototype.toString.call(a)==='[object Array]') return a;
+    if(typeof a==='string'){ var t=a.trim(); if(!t) return [];
+      if(t.charAt(0)==='['){ try{ var j=JSON.parse(t); if(Object.prototype.toString.call(j)==='[object Array]') return j; }catch(e){} }
+      return t.split(/[\s,;\n]+/); }
+    return [];
+  }
   function allowed(v){
-    var list=(v&&v.allow)||[]; if(!list.length) return false;
+    var list=alist(v); if(!list.length) return Promise.resolve(false);
     var s=null; try{ s=JSON.parse(localStorage.getItem('sm_web_sess')||'null'); }catch(e){}
-    if(!s||!s.user) return false;
+    if(!s||!s.user) return Promise.resolve(false);
     var u=s.user, m=u.user_metadata||{};
-    var ids=[u.email,m.phone,m.username,m.user_name,u.phone].filter(Boolean).map(function(x){ return String(x).trim().toLowerCase(); });
-    return list.some(function(x){ return ids.indexOf(String(x).trim().toLowerCase())>=0; });
+    var ids=[u.email,m.phone,m.username,m.user_name,u.phone].filter(Boolean).map(norm);
+    var want=list.map(norm).filter(Boolean);
+    if(want.some(function(x){ return ids.indexOf(x)>=0; })) return Promise.resolve(true);
+    return fetch(SB+'/rest/v1/profiles?select=phone,email,name&limit=1',{headers:{apikey:K,Authorization:'Bearer '+s.access_token}})
+      .then(function(r){ return r.json(); })
+      .then(function(rows){ var p=(rows&&rows[0])||{}; var more=[p.phone,p.email,p.name].filter(Boolean).map(norm);
+        return want.some(function(x){ return more.indexOf(x)>=0 || ids.indexOf(x)>=0; }); })
+      .catch(function(){ return false; });
   }
   var c=null; try{ c=JSON.parse(sessionStorage.getItem('sm_mt')||'null'); }catch(e){}
-  if(c && (Date.now()-c.t)<60000){
-    if(c.on){ location.replace('maintenance.html'); return; }
+  if(c && c.v===2 && (Date.now()-c.t)<60000){
+    if(c.on && !c.ok){ location.replace('maintenance.html'); return; }
     return;
   }
   document.documentElement.style.visibility='hidden';
@@ -28,16 +43,19 @@
     .then(function(rows){
       var v=(rows&&rows[0]&&rows[0].value)||{};
       var on=(v.open===false);
-      try{ sessionStorage.setItem('sm_mt',JSON.stringify({on:on,t:Date.now()})); }catch(e){}
-      if(on && !allowed(v)){ location.replace('maintenance.html'); return; }
-      show();
+      if(!on){ try{ sessionStorage.setItem('sm_mt',JSON.stringify({v:2,on:false,ok:true,t:Date.now()})); }catch(e){} show(); return; }
+      return allowed(v).then(function(ok){
+        try{ sessionStorage.setItem('sm_mt',JSON.stringify({v:2,on:true,ok:!!ok,t:Date.now()})); }catch(e){}
+        if(!ok){ location.replace('maintenance.html'); return; }
+        show();
+      });
     })
     .catch(function(){ show(); });
   setTimeout(show,4000);
 })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
-<title>شات الدعم — ShowMasr</title><link rel="stylesheet" href="styles.css?v=20261217d"></head>
+<title>شات الدعم — ShowMasr</title><link rel="stylesheet" href="styles.css?v=20261217e"></head>
 <body><div id="hd"></div>
 <main class="wrap">
  <div class="crumb"><a href="index.html">الرئيسية</a> / <a href="support.html">الدعم</a> / <b style="color:var(--ink)">شات الدعم</b></div>
@@ -63,7 +81,7 @@
  <div id="ct"></div>
 </main><div id="ft"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="app.js?v=20261217d"></script><script src="auth.js?v=20261217d"></script><script src="i18n.js?v=20261217d"></script><script>
+<script src="app.js?v=20261217e"></script><script src="auth.js?v=20261217e"></script><script src="i18n.js?v=20261217e"></script><script>
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 const SB='https://lxurfcqzxcszkodlatls.supabase.co', KEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
 const stEl=document.getElementById('st'), msgsEl=document.getElementById('msgs');
