@@ -53,9 +53,10 @@ const CART='sm_web_cart';
 function cart(){ try{ return JSON.parse(localStorage.getItem(CART)||'[]'); }catch(e){ return []; } }
 function saveCart(c){ localStorage.setItem(CART,JSON.stringify(c)); }
 function addToCart(p,qty,extra){ const c=cart(); const i=c.findIndex(x=>x.id===p.id);
-  const line={id:p.id,name:p.name,unit:p.qty_unit||'قطعة',price:window.SM.priceOf(p),qty:Number(qty)||Number(p.min_qty)||1};
+  const line={id:p.id,name:p.name,unit:p.qty_unit||'قطعة',price:window.SM.priceOf(p),qty:Number(qty)||Number(p.min_qty)||1,
+    step:Number(p.step||1)||1,min:Number(p.min_qty||1)||1};
   if(extra){ line.print_on=!!extra.print_on; line.file=extra.file||null; line.file_url=extra.file_url||null; }
-  if(i>=0){ c[i].qty=line.qty; if(extra){ c[i].print_on=line.print_on; c[i].file=line.file; c[i].file_url=line.file_url; } } else c.push(line);
+  if(i>=0){ c[i].qty=line.qty; c[i].step=line.step; c[i].min=line.min; if(extra){ c[i].print_on=line.print_on; c[i].file=line.file; c[i].file_url=line.file_url; } } else c.push(line);
   saveCart(c); return c.length; }
 function setLineFile(id,name,path){ const c=cart(); const i=c.findIndex(x=>x.id===id); if(i<0) return; c[i].file=name||null; c[i].file_url=path||null; saveCart(c); }
 /* upload a print/logo file to the same bucket the app uses, under the signed-in user's folder */
@@ -69,7 +70,14 @@ async function uploadOrderFile(f){
   if(!r.ok){ let t=''; try{ t=await r.text(); }catch(e){} throw new Error('HTTP '+r.status+' '+String(t).slice(0,120)); }
   return path;
 }
-function setQty(id,q){ const c=cart(); const i=c.findIndex(x=>x.id===id); if(i<0) return; c[i].qty=Number(q)||1; saveCart(c); }
+function setQty(id,q){ const c=cart(); const i=c.findIndex(x=>x.id===id); if(i<0) return;
+  const st=Number(c[i].step||1)||1, mn=Number(c[i].min||1)||1;
+  let n=Math.round(Number(q)||mn); if(n<mn) n=mn;
+  if(st>1) n=mn+Math.round((n-mn)/st)*st;
+  c[i].qty=n; saveCart(c); }
+function bumpQty(id,dir){ const c=cart(); const i=c.findIndex(x=>x.id===id); if(i<0) return;
+  const st=Number(c[i].step||1)||1, mn=Number(c[i].min||1)||1;
+  setQty(id, Number(c[i].qty||mn)+dir*st); }
 function removeLine(id){ saveCart(cart().filter(x=>x.id!==id)); }
 function cartTotal(){ return cart().reduce((s,l)=>s+l.price*l.qty,0); }
 async function placeOrder(customer){
@@ -104,7 +112,7 @@ async function myOrders(){
   return await call('/rest/v1/orders?select=*,order_items(*)&user_id=eq.'+s.user.id+'&order=created_at.desc&limit=50');
 }
 function require_(){ if(!sess()){ location.replace('gate.html'); return false; } return true; }
-window.AUTH={require:require_,sess,signUp,signIn,signInIdent,resolveEmail,requestPasswordHelp,redeemResetCode,signOut,uid,email,cart,saveCart,addToCart,setQty,removeLine,setLineFile,uploadOrderFile,cartTotal,placeOrder,myOrders,myAddress,saveAddress};
+window.AUTH={require:require_,sess,signUp,signIn,signInIdent,resolveEmail,requestPasswordHelp,redeemResetCode,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,removeLine,setLineFile,uploadOrderFile,cartTotal,placeOrder,myOrders,myAddress,saveAddress};
 
 /* ---- header account button follows the session ---- */
 (function(){
