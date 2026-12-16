@@ -1,5 +1,40 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
-<title>ShowMasr — دخول</title><link rel="stylesheet" href="styles.css?v=20261216z">
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<script>
+/* صيانة: بوابة صغيرة قبل أي حاجة تبان. بتقرأ إعدادات المتجر، ولو المتجر مقفول بتحوّل على صفحة الصيانة
+   إلا لو الحساب داخل في قائمة الاستثناء. الكاش 60 ثانية عشان الصفحة ماتستناش كل مرة. */
+(function(){
+  var SB='https://lxurfcqzxcszkodlatls.supabase.co', K='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
+  if(/maintenance\.html/.test(location.pathname)) return;
+  function show(){ document.documentElement.style.visibility=''; }
+  function allowed(v){
+    var list=(v&&v.allow)||[]; if(!list.length) return false;
+    var s=null; try{ s=JSON.parse(localStorage.getItem('sm_web_sess')||'null'); }catch(e){}
+    if(!s||!s.user) return false;
+    var u=s.user, m=u.user_metadata||{};
+    var ids=[u.email,m.phone,m.username,m.user_name,u.phone].filter(Boolean).map(function(x){ return String(x).trim().toLowerCase(); });
+    return list.some(function(x){ return ids.indexOf(String(x).trim().toLowerCase())>=0; });
+  }
+  var c=null; try{ c=JSON.parse(sessionStorage.getItem('sm_mt')||'null'); }catch(e){}
+  if(c && (Date.now()-c.t)<60000){
+    if(c.on){ location.replace('maintenance.html'); return; }
+    return;
+  }
+  document.documentElement.style.visibility='hidden';
+  fetch(SB+'/rest/v1/settings?select=value&key=eq.store',{headers:{apikey:K}})
+    .then(function(r){ return r.json(); })
+    .then(function(rows){
+      var v=(rows&&rows[0]&&rows[0].value)||{};
+      var on=(v.open===false);
+      try{ sessionStorage.setItem('sm_mt',JSON.stringify({on:on,t:Date.now()})); }catch(e){}
+      if(on && !allowed(v)){ location.replace('maintenance.html'); return; }
+      show();
+    })
+    .catch(function(){ show(); });
+  setTimeout(show,4000);
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+<title>ShowMasr — دخول</title><link rel="stylesheet" href="styles.css?v=20261217a">
 <style>
 .gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:26px;
  background:linear-gradient(120deg,var(--or) 0%,#F0525E 48%,var(--pink) 100%)}
@@ -47,7 +82,7 @@ body.sm-bars-fixed .gate{min-height:calc(100vh - var(--smbars,152px))}
  </div>
  <div class="gmsg" id="msg"></div>
 </div></div>
-<script src="app.js?v=20261216z"></script><script src="auth.js?v=20261216z"></script><script src="i18n.js?v=20261216z"></script><script>
+<script src="app.js?v=20261217a"></script><script src="auth.js?v=20261217a"></script><script src="i18n.js?v=20261217a"></script><script>
 const msg=t=>document.getElementById('msg').textContent=t||'';
 document.getElementById('bIn').onclick=()=>{document.getElementById('fIn').style.display='block';document.getElementById('fUp').style.display='none';};
 document.getElementById('bUp').onclick=()=>{document.getElementById('fUp').style.display='block';document.getElementById('fIn').style.display='none';};
