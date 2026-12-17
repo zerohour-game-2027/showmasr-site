@@ -169,8 +169,8 @@ function contact(){
 var SITE_SET={v:{},t:0};
 function smYear(){ return new Date().getFullYear(); }
 function smCopyDefault(){ return '© '+smYear()+' شومصر — جميع الحقوق محفوظة'; }
-function smTagsDefault(){ return 'مطابع في الجيزة|بوكسات كرتون|تغليف|دعاية وإعلان|شومصر'; }
-function smSeoDefault(){ return 'تغليف وطباعة ودعاية في الجيزة'; }
+function smTagsDefault(){ return 'مطابع في شبرا الخيمة|بوكسات كرتون|تغليف|دعاية وإعلان|شومصر'; }
+function smSeoDefault(){ return 'تغليف وطباعة ودعاية في شبرا الخيمة'; }
 function smCopyText(v){
   var t=String((v&&v.copy_text)||'').trim();
   if(!t) return smCopyDefault();
