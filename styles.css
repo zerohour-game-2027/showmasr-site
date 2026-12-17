@@ -322,6 +322,7 @@ html[data-theme="dark"] body{background:var(--cream);color:var(--ink)}
 html[data-theme="dark"] .catbar{background:var(--card);border-color:var(--line)}
 html[data-theme="dark"] .cn-a:hover,html[data-theme="dark"] .cn-it.open>.cn-a{background:#241D18}
 html[data-theme="dark"] .cn-pan{background:var(--card);border-color:var(--line);box-shadow:0 26px 60px rgba(0,0,0,.6)}
+@media(max-width:860px){html[data-theme="dark"] .cn-sec{background:#221C18}}
 html[data-theme="dark"] .cn-sec:hover,html[data-theme="dark"] .cn-sec.sel{background:#241D18}
 html[data-theme="dark"] .cn-chip{background:#221C18;border-color:var(--line);color:var(--ink)}
 html[data-theme="dark"] .cn-chip:hover{background:#241D18;color:var(--or)}
@@ -346,6 +347,7 @@ html[data-theme="dark"] .chips i{background:#221C18;border-color:var(--line);col
 html[data-theme="dark"] .faq{background:var(--card);border-color:var(--line);box-shadow:none}
 html[data-theme="dark"] .tk{background:#221C18;border-color:var(--line);color:var(--ink2)}
 html[data-theme="dark"] .tk:hover{color:var(--or)}
+html[data-theme="dark"] .sz.on,html[data-theme="dark"] .tk.on{background:#241D18;border-color:var(--or);color:var(--or)}
 html[data-theme="dark"] #tmsg{background:#221C18;color:var(--ink);border-color:var(--line)}
 html[data-theme="dark"] .contact{background:linear-gradient(100deg,#221A16,#241820);border-color:#33261F}
 html[data-theme="dark"] footer{background:var(--card);border-color:var(--line)}
