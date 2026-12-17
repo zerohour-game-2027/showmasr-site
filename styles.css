@@ -419,3 +419,14 @@ html[data-theme="dark"] .pchip{background:#221C18}
 .uplist{display:block;font-size:12px;color:#1F8A4C;line-height:1.9;margin-top:6px}
 .upchk{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;line-height:1.85;color:var(--ink2);margin-top:10px}
 .upchk input{margin-top:3px;width:16px;height:16px;accent-color:var(--or);flex:none}
+
+/* ---- الفوتر: الحقوق + شريط الهاشتاجات ---- */
+.fbar{grid-column:1/-1;margin-top:24px;padding-top:16px;border-top:1px solid var(--line);text-align:center}
+.fcopy{font-size:12.5px;font-weight:700;color:var(--mut)}
+.fmarq{margin-top:10px;overflow:hidden;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);
+  background:linear-gradient(90deg,rgba(242,101,34,.07),rgba(236,0,140,.07))}
+.fmarq-track{display:flex;gap:44px;width:max-content;padding:9px 0;animation:smmarq 28s linear infinite;will-change:transform}
+.fmarq-track span{font-size:12px;font-weight:700;color:var(--or);white-space:nowrap;letter-spacing:.2px}
+@keyframes smmarq{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.fseo{margin-top:9px;font-size:11.5px;color:var(--mut)}
+@media (prefers-reduced-motion: reduce){.fmarq-track{animation:none;justify-content:center;width:auto}.fmarq-track span:nth-child(2){display:none}}

@@ -165,6 +165,44 @@ function contact(){
       <div class="row">إيميل: <a href="mailto:${MAIL}">${MAIL}</a></div></div></div>
     <div class="cfollow"><b>تابعنا</b>${socialRow()}</div></div>`;
 }
+/* ---- الفوتر: سطر الحقوق + شريط الهاشتاجات + جملة البحث (كلها من إعدادات المتجر) ---- */
+var SITE_SET={v:{},t:0};
+function smYear(){ return new Date().getFullYear(); }
+function smCopyDefault(){ return '© '+smYear()+' شومصر — جميع الحقوق محفوظة'; }
+function smTagsDefault(){ return '#شومصر #تغليف #طباعة #دعاية #هدايا_مطبوعة #الجيزة'; }
+function smSeoDefault(){ return 'تغليف وطباعة ودعاية في الجيزة'; }
+function smCopyText(v){
+  var t=String((v&&v.copy_text)||'').trim();
+  if(!t) return smCopyDefault();
+  return t.replace(/\{year\}/gi,String(smYear())).replace(/\{السنة\}/g,String(smYear()));
+}
+function smTagsText(v){
+  var h=v&&v.hashtags;
+  if(Object.prototype.toString.call(h)==='[object Array]') h=h.filter(Boolean).join(' ');
+  h=String(h||'').trim();
+  return h||smTagsDefault();
+}
+function smSeoText(v){ var t=String((v&&v.seo_line)||'').trim(); return t||smSeoDefault(); }
+function smApplySettings(v){
+  v=v||{};
+  var c=document.getElementById('smCopy'); if(c) c.textContent=smCopyText(v);
+  var tags=smTagsText(v);
+  ['smTag1','smTag2'].forEach(function(id){ var e=document.getElementById(id); if(e) e.textContent=tags; });
+  var s=document.getElementById('smSeo'); if(s) s.textContent=smSeoText(v);
+}
+function smLoadSettings(){
+  var c=null; try{ c=JSON.parse(sessionStorage.getItem('sm_set')||'null'); }catch(e){}
+  if(c && (Date.now()-c.t)<300000){ SITE_SET={v:c.v||{},t:c.t}; smApplySettings(c.v); return; }
+  api('settings?select=value&key=eq.store').then(function(rows){
+    var v=(rows&&rows[0]&&rows[0].value)||{};
+    SITE_SET={v:v,t:Date.now()};
+    try{ sessionStorage.setItem('sm_set',JSON.stringify({v:v,t:SITE_SET.t})); }catch(e){}
+    smApplySettings(v);
+  }).catch(function(){});
+}
+if(document.readyState!=='loading') setTimeout(smLoadSettings,0);
+else document.addEventListener('DOMContentLoaded',smLoadSettings);
+
 function footer(){
   return `<footer><div class="wrap fg">
    <div class="fbrand"><div class="fb-name"><img src="${SB_URL}/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr"><b>ShowMasr</b></div>
@@ -174,7 +212,11 @@ function footer(){
      <a href="contact.html" style="display:block;margin-top:4px">تواصل معنا</a>
      <a href="${WA_LINK}" target="_blank" rel="noopener" style="display:block;margin-top:4px">واتساب ${WA_DISP}</a>
      <a href="${HOT_TEL_HREF}" style="display:block;margin-top:4px">خط ساخن ${HOT_TEL}</a>
-     <a href="mailto:${MAIL}" style="display:block;margin-top:4px">${MAIL}</a></div></div></div></footer>`;
+     <a href="mailto:${MAIL}" style="display:block;margin-top:4px">${MAIL}</a></div></div>
+   <div class="fbar"><div class="fcopy" id="smCopy">${esc(smCopyDefault())}</div>
+     <div class="fmarq" aria-label="هاشتاجات شومصر"><div class="fmarq-track"><span id="smTag1">${esc(smTagsDefault())}</span><span id="smTag2" aria-hidden="true">${esc(smTagsDefault())}</span></div></div>
+     <div class="fseo" id="smSeo">${esc(smSeoDefault())}</div>
+   </div></div></footer>`;
 }
 
 /* ================= product search (site's own products only) ================= */
