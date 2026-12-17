@@ -326,23 +326,26 @@
 </script><script>
 (function(){
  var host=document.getElementById('stripTrack'); if(!host) return;
+ var GMAP={};
  function card(p){
   var img=(p.images&&p.images[0])?SM.img(p.images[0]):SM.cover(p.group_id);
-  var skip={'اللون':'','لون':'','المقاس':'','مقاس':''};
-  var mats=(p.product_materials||[]).map(function(m){return (m.name||'').trim();}).filter(function(x){return x&&!skip[x];});
-  var mat=mats.length?mats.slice(0,2).join(' · '):((p.material_label&&!skip[p.material_label])?p.material_label:'');
+  var g=GMAP[p.group_id]||{};
+  var mat=(p.material_label&&p.material_label!=='اللون'&&p.material_label!=='لون')?p.material_label:(g.name||'');
   var d=(p.description||'').trim();
-  if(d===p.name.trim()) d='';
+  if(!d||d===p.name.trim()) d=(g.description||'').trim();
   return '<a class="sc" href="../product.html?p='+encodeURIComponent(p.id)+'">'
    +'<div class="im">'+(img?'<img src="'+img+'" alt="">':SM.ICON)+'</div>'
    +'<div class="bd"><b>'+p.name+'</b>'+(mat?'<i>'+mat+'</i>':'')+(d?'<p>'+d+'</p>':'')+'</div></a>';
  }
- SM.api('products?select=*,product_materials(name,prices,active)&active=eq.true&order=sort.asc,created_at.desc').then(function(rows){
-  var list=(rows||[]).filter(function(p){return !p.parent_id;});
+ Promise.all([
+   SM.api('products?select=*,product_materials(name,prices,active)&active=eq.true&order=sort.asc,created_at.desc'),
+   SM.api('product_groups?select=id,name,description&active=eq.true')
+ ]).then(function(res){
+  var rows=res[0]||[]; (res[1]||[]).forEach(function(g){GMAP[g.id]=g;});
+  var list=rows.filter(function(p){return !p.parent_id;});
   if(!list.length){host.parentNode.parentNode.style.display='none';return;}
-  var pick=list.slice(0,14);
-  var html=pick.map(card).join('');
-  host.innerHTML=html+html; /* duplicate for a seamless loop */
+  var html=list.slice(0,14).map(card).join('');
+  host.innerHTML=html+html;
   var off=0, half=0, paused=false, n=0;
   function measure(){ half=host.scrollWidth/2; }
   host.addEventListener('mouseenter',function(){paused=true;});
