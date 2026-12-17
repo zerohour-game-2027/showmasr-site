@@ -170,8 +170,11 @@ msgsEl.addEventListener('click',function(e){
 async function load(force){
   if(!SID) return;
   try{
-    const rows=await rest('/rest/v1/support_messages?select=*&session_id=eq.'+encodeURIComponent(SID)+'&order=created_at.asc&limit=200');
-    if(!Array.isArray(rows)) return;
+    /* newest 200 only: descending read with a stable tiebreak, then reversed for painting, so a long
+       thread opens on the last message instead of stopping 200 messages short of it */
+    const raw=await rest('/rest/v1/support_messages?select=*&session_id=eq.'+encodeURIComponent(SID)+'&order=created_at.desc,id.desc&limit=200');
+    if(!Array.isArray(raw)) return;
+    const rows=raw.slice().reverse();
     if(rows.length===lastCount&&!force) return;
     lastCount=rows.length;
     rows.forEach(noteTs);
