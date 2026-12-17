@@ -55,17 +55,18 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
-<title>الأقسام — ShowMasr</title><link rel="stylesheet" href="styles.css?v=20261217p"></head>
+<title>الأقسام — شومصر</title><meta name="description" content="أقسام شومصر للتغليف والطباعة والدعاية — أسعار الوحدة وحدود الكمية مكتوبة على كل منتج."><link rel="stylesheet" href="styles.css?v=20261217q"></head>
 <body><div id="hd"></div>
 <main class="wrap"><div class="crumb"><a href="index.html">الرئيسية</a> / <b style="color:#fff" id="catname"></b></div>
  <section class="sec" style="margin-top:10px"><div class="hd"><h2 id="ttl"></h2><span id="cnt"></span></div><div class="grid cats" id="grid"></div></section>
  <div id="ct"></div></main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span><span id="smTag2" aria-hidden="true">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="app.js?v=20261217p"></script><script src="auth.js?v=20261217p"></script><script src="i18n.js?v=20261217p"></script><script>
+<script src="app.js?v=20261217q"></script><script src="auth.js?v=20261217q"></script><script src="i18n.js?v=20261217q"></script><script>
 (async function(){
  const cat=new URLSearchParams(location.search).get('c')||'تغليف';
  document.getElementById('hd').innerHTML=SM.header(cat);document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
- document.title=cat+' — ShowMasr';
+ const CATDESC={'تغليف':'بوكسات وشنط كرافت وكوشيه وأكياس جرار وعلب هدايا، بمقاسات وأسعار الوحدة وحد أدنى واضح للكمية. من شومصر.','الطباعة':'كروت شخصية واستيكرات وفلايرات وبروشورات وأكواب ورول أب، بأسعار وحدود كمية مكتوبة. طباعة من شومصر.','الدعاية':'رول أب وستاندات ومواد دعائية لمحلك أو شركتك، بمقاسات وأسعار واضحة. شومصر — دعاية وإعلان.'};
+ SM.setMeta(cat+' — بوكسات وشنط وأكياس | شومصر', CATDESC[cat]||'أقسام شومصر للتغليف والطباعة والدعاية — أسعار وحدود كمية مكتوبة.');
  document.getElementById('catname').textContent=cat;document.getElementById('ttl').textContent=cat;
  try{
   const [groups,products]=await Promise.all([SM.api('product_groups?select=*&active=eq.true&order=sort.asc'),SM.api('products?select=*,product_materials(name,prices,active)&active=eq.true')]);

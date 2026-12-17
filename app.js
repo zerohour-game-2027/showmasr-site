@@ -167,6 +167,17 @@ function contact(){
 }
 /* ---- الفوتر: سطر الحقوق + شريط الهاشتاجات + جملة البحث (كلها من إعدادات المتجر) ---- */
 var SITE_SET={v:{},t:0};
+/* عنوان الصفحة ووصفها — كل صفحة بتحط بتاعها */
+function setMeta(title,desc){
+  try{
+    if(title){ document.title=title; var og=document.querySelector('meta[property="og:title"]'); if(og) og.setAttribute('content',title); }
+    if(desc!=null){
+      var m=document.querySelector('meta[name="description"]');
+      if(!m){ m=document.createElement('meta'); m.setAttribute('name','description'); document.head.appendChild(m); }
+      m.setAttribute('content',String(desc));
+    }
+  }catch(e){}
+}
 function smYear(){ return new Date().getFullYear(); }
 function smCopyDefault(){ return '© '+smYear()+' شومصر — جميع الحقوق محفوظة'; }
 function smTagsDefault(){ return 'مطابع|بوكسات كرتون|علب تغليف|شنط كرافت|شنط كوشيه|شنط زيبر|أكياس تغليف|استيكرات لوجو|كروت شخصية|فلايرات|بروشورات|رول أب|أكواب مطبوعة|علب هدايا|طباعة أوفست|دعاية وإعلان|شومصر'; }
@@ -334,7 +345,7 @@ function waHref(extra){ return 'https://wa.me/'+WA+'?text='+encodeURIComponent(w
   },true);
 })();
 
-window.SM={api,img,cover,money,priceOf,card,header,contact,footer,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
+window.SM={api,img,cover,money,priceOf,card,header,contact,footer,setMeta,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
 
 (function(){
   /* --- login dropdown --- */
