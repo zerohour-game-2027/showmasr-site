@@ -38,7 +38,7 @@
   .cdcell{min-width:76px;padding:12px 10px;border-radius:16px;text-align:center;
     background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
     border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);box-shadow:0 14px 34px rgba(0,0,0,.28)}
-  .cdcell b{display:block;font-family:'Cairo';font-weight:900;font-size:26px;line-height:1.1;
+  .cdcell b{display:block;font-family:'Cairo';font-weight:900;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;min-width:2ch;
     background:linear-gradient(180deg,#FFE0C6,#FF8A3D);-webkit-background-clip:text;background-clip:text;color:transparent}
   .cdcell span{display:block;margin-top:4px;font-size:11px;font-weight:700;color:rgba(255,255,255,.58)}
   .foot{position:absolute;inset-inline:0;bottom:0;z-index:4;display:flex;align-items:center;justify-content:space-between;padding:20px 40px;font-size:12px;color:rgba(255,255,255,.5)}
@@ -95,7 +95,7 @@
       if(w.length===1){ el.innerHTML='<em>'+esc(w[0])+'</em>'; return; }
       el.innerHTML=esc(w[0])+' <em>'+esc(w.slice(1).join(' '))+'</em>';
     }
-    var RET=0, TICK=0;
+    var RET=0, TICK=0, LOOP=0;
     function hideCd(){ RET=0; document.getElementById('cd').hidden=true; document.getElementById('cdLead').hidden=true; }
     function pad(n){ return (n<10?'0':'')+n; }
     function runTick(){
@@ -114,6 +114,18 @@
       document.getElementById('cdM').textContent=pad(m);
       document.getElementById('cdS').textContent=pad(sec);
     }
+    function startLoop(){
+      if(TICK) return;
+      TICK=1;
+      LOOP=setTimeout(function tick(){
+        runTick();
+        LOOP=setTimeout(tick, 1000 - (Date.now() % 1000));
+      }, 1000 - (Date.now() % 1000));
+    }
+    function resync(){ if(RET) runTick(); }
+    document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='visible') resync(); });
+    window.addEventListener('focus', resync);
+    window.addEventListener('pageshow', resync);
     function setReturn(v){
       var raw=(v&&v.return_at)||LAUNCH;
       var t=Date.parse(String(raw));
@@ -121,8 +133,7 @@
       RET=t;
       document.getElementById('cd').hidden=false;
       document.getElementById('cdLead').hidden=false;
-      if(!TICK) TICK=setInterval(runTick,1000);
-      runTick();
+      startLoop();
     }
     function paint(v){
       v=v||{};
