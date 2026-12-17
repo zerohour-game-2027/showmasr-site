@@ -332,9 +332,11 @@
  var host=document.getElementById('stripTrack'); if(!host) return;
  function card(p){
   var img=(p.images&&p.images[0])?SM.img(p.images[0]):SM.cover(p.group_id);
-  var mats=(p.product_materials||[]).map(function(m){return m.name;}).filter(Boolean);
-  var mat=p.material_label||mats.slice(0,2).join(' · ');
+  var skip={'اللون':'','لون':'','المقاس':'','مقاس':''};
+  var mats=(p.product_materials||[]).map(function(m){return (m.name||'').trim();}).filter(function(x){return x&&!skip[x];});
+  var mat=mats.length?mats.slice(0,2).join(' · '):((p.material_label&&!skip[p.material_label])?p.material_label:'');
   var d=(p.description||'').trim();
+  if(d===p.name.trim()) d='';
   return '<a class="sc" href="../product.html?p='+encodeURIComponent(p.id)+'">'
    +'<div class="im">'+(img?'<img src="'+img+'" alt="">':SM.ICON)+'</div>'
    +'<div class="bd"><b>'+p.name+'</b>'+(mat?'<i>'+mat+'</i>':'')+(d?'<p>'+d+'</p>':'')+'</div></a>';
