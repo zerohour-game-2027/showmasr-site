@@ -169,7 +169,7 @@ function contact(){
 var SITE_SET={v:{},t:0};
 function smYear(){ return new Date().getFullYear(); }
 function smCopyDefault(){ return '© '+smYear()+' شومصر — جميع الحقوق محفوظة'; }
-function smTagsDefault(){ return 'مطابع|بوكسات كرتون|تغليف|دعاية وإعلان|شومصر'; }
+function smTagsDefault(){ return 'مطابع|بوكسات كرتون|علب تغليف|شنط كرافت|شنط كوشيه|شنط زيبر|أكياس تغليف|استيكرات لوجو|كروت شخصية|فلايرات|بروشورات|رول أب|أكواب مطبوعة|علب هدايا|طباعة أوفست|دعاية وإعلان|شومصر'; }
 function smSeoDefault(){ return 'تغليف وطباعة ودعاية'; }
 function smCopyText(v){
   var t=String((v&&v.copy_text)||'').trim();
