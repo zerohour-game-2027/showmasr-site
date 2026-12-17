@@ -186,7 +186,7 @@ function smTagList(v){
 }
 /* كل هاشتاج في سطر في الإعدادات، والفاصل (•) بيتحط هنا لوحده */
 function smTagsText(v){
-  return smTagList(v).map(function(t){ return String(t).replace(/^#+/,''); }).join('   •   ');
+  return smTagList(v).map(function(t){ return String(t).replace(/^#+/,''); }).join(' - ');
 }
 function smSeoText(v){ var t=String((v&&v.seo_line)||'').trim(); return t||smSeoDefault(); }
 function smApplySettings(v){
