@@ -165,7 +165,7 @@ window.AUTH={require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,auth
     paint();
     document.addEventListener('click',function(e){
       var t=e.target; if(!t||!t.closest) return;
-      if(t.closest('#smSignOut')){ e.preventDefault(); signOut().then(function(){ location.href='index.html'; }); }
+      if(t.closest('#smSignOut')){ e.preventDefault(); signOut().then(function(){ location.href='/'; }); }
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();

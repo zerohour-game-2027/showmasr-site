@@ -7,7 +7,8 @@ body (HTML string), related (list of {href,label}).
 """
 import io,json,re,html,os,sys,urllib.request
 SITE=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); BLOG=SITE+'/blog'
-VER='20261218e'
+VER='20261218f'
+APP_VER='20261218f'
 BASE='https://showmasr.com'
 
 def esc(s): return html.escape(s or '', quote=True)
@@ -80,7 +81,7 @@ def build_index(posts):
     empty=('<div class="empty" style="padding:34px 0;text-align:center;color:var(--mut);line-height:2">'
            'لسه مفيش مقالات منشورة.<br>أول مقال هيظهر هنا أول ما ينشر.</div>')
     body=(shell_open()
-      +'<div class="crumb"><a href="../index.html">الرئيسية</a> / <b style="color:var(--ink)">المدونة</b></div>'
+      +'<div class="crumb"><a href="/">الرئيسية</a> / <b style="color:var(--ink)">المدونة</b></div>'
       +'<section class="sec" style="margin-top:14px"><div class="hd"><h2>المدونة</h2>'
       +f'<span>{len(posts)} مقال</span></div>'
       +'<p style="color:var(--mut);font-size:14px;line-height:1.9;margin:-6px 0 18px">مقالات عن التغليف والطباعة: مقاسات، خامات، وأفكار تخلي شغلك يبان أحسن.</p>'
@@ -103,7 +104,7 @@ def build_post(p):
     extra='<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>'
     head=page_head(p['title']+' — شومصر',p.get('desc',''),canon,og,extra)
     body=(shell_open()
-      +'<div class="crumb"><a href="../index.html">الرئيسية</a> / <a href="index.html">المدونة</a> / '
+      +'<div class="crumb"><a href="/">الرئيسية</a> / <a href="index.html">المدونة</a> / '
       +f'<b style="color:var(--ink)">{esc(p["title"])}</b></div>'
       +'<article class="art">'
       +f'<h1>{esc(p["title"])}</h1>'

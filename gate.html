@@ -55,7 +55,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
-<title>ShowMasr — دخول</title><link rel="stylesheet" href="styles.css?v=20261218e">
+<title>ShowMasr — دخول</title><link rel="stylesheet" href="styles.css?v=20261218f">
 <style>
 .gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:26px;
  background:linear-gradient(120deg,var(--or) 0%,#F0525E 48%,var(--pink) 100%)}
@@ -107,7 +107,7 @@ body.sm-bars-fixed .gate{min-height:calc(100vh - var(--smbars,152px))}
  </div>
  <div class="gmsg" id="msg"></div>
 </div></div>
-<script src="app.js?v=20261218d"></script><script src="auth.js?v=20261218b"></script><script src="i18n.js?v=20261218c"></script><script>
+<script src="app.js?v=20261218f"></script><script src="auth.js?v=20261218f"></script><script src="i18n.js?v=20261218f"></script><script>
 const msg=t=>document.getElementById('msg').textContent=t||'';
 document.getElementById('bIn').onclick=()=>{document.getElementById('fIn').style.display='block';document.getElementById('fUp').style.display='none';};
 document.getElementById('bUp').onclick=()=>{document.getElementById('fUp').style.display='block';document.getElementById('fIn').style.display='none';};
@@ -120,16 +120,16 @@ function smHash(){var h=location.hash;
  else if(h==='#login'){document.getElementById('fIn').style.display='block';document.getElementById('fUp').style.display='none';}}
 smHash();window.addEventListener('hashchange',smHash);
 /* داخل بالفعل؟ مفيش داعي نسأله تاني */
-(async function(){ try{ const s=await AUTH.ensure(); if(s){ location.replace('index.html'); } }catch(e){} })();
+(async function(){ try{ const s=await AUTH.ensure(); if(s){ location.replace('/'); } }catch(e){} })();
 document.getElementById('doIn').onclick=async()=>{msg('');
  const m=document.getElementById('inMail').value.trim(), p=document.getElementById('inPass').value;
  if(!m||!p){msg('اكتب الإيميل أو الموبايل أو اسم المستخدم وكلمة السر');return;}
- try{ await AUTH.signInIdent(m,p); location.replace('index.html'); }catch(e){ msg(e.message); } };
+ try{ await AUTH.signInIdent(m,p); location.replace('/'); }catch(e){ msg(e.message); } };
 document.getElementById('doUp').onclick=async()=>{msg('');
  const name=document.getElementById('upName').value.trim(), phone=document.getElementById('upPhone').value.trim(),
        mail=document.getElementById('upMail').value.trim(), pw=document.getElementById('upPass').value;
  if(!name||phone.replace(/\D/g,'').length<8||!mail||pw.length<6){msg('كمّل البيانات، وكلمة السر 6 حروف أو أكتر');return;}
- try{ await AUTH.signUp(mail,pw,name,phone); if(AUTH.sess()){ location.replace('index.html'); } else { msg('الحساب اتعمل — أكّد الإيميل بعدين سجّل دخول.'); } }
+ try{ await AUTH.signUp(mail,pw,name,phone); if(AUTH.sess()){ location.replace('/'); } else { msg('الحساب اتعمل — أكّد الإيميل بعدين سجّل دخول.'); } }
  catch(e){ const m=String(e.message||'');
    if(/duplicate|profiles_phone_key|already registered|already exists/i.test(m)){ msg('الرقم أو الإيميل ده مسجل قبل كده — سجّل دخول من ناحية «تسجيل الدخول».'); }
    else { msg('مش قادر أعمل الحساب: '+m); } } };

@@ -95,7 +95,7 @@ function catbar(active){
     <button type="button" class="cn-ic sm-ic" id="smTheme" aria-label="الوضع الليلي" title="الوضع الليلي" aria-pressed="false">${MOONI}${SUNI}<span class="cn-t">الليلي</span></button>
 
     <div class="cnav" id="smNav">
-      <a class="cn-a${active==='home'?' on':''}" href="/index.html">الرئيسية</a>${dd}
+      <a class="cn-a${active==='home'?' on':''}" href="/">الرئيسية</a>${dd}
       <a class="cn-a" href="/track.html">تتبع الطلب</a>
       <a class="cn-a" href="/blog/">المدونة</a>
     </div>
@@ -144,7 +144,7 @@ function updateCartBadge(){
 }
 function header(active){
   return `<header class="top"><div class="wrap bar">
-   <a class="logo" href="/index.html"><span class="mk"><img src="${SB_URL}/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr"></span><span>ShowMasr</span></a>
+   <a class="logo" href="/"><span class="mk"><img src="${SB_URL}/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr"></span><span>ShowMasr</span></a>
    <div class="srch" id="smSearch">
     <svg class="srch-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.7-3.7"/></svg>
     <input id="smQ" type="search" placeholder="ابحث عن منتج… علبة، شنطة، كارت" autocomplete="off" enterkeyhint="search" aria-label="ابحث في منتجات شومصر" aria-controls="smRes" aria-expanded="false">

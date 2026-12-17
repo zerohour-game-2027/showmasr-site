@@ -102,7 +102,7 @@
       if(left<=0){
         hideCd();
         var prev=/[?&]preview=1/.test(location.search);
-        if(!prev) location.replace('index.html');
+        if(!prev) location.replace('/');
         return;
       }
       var t=Math.floor(left/1000), d=Math.floor(t/86400); t-=d*86400;
@@ -140,7 +140,7 @@
           paint(v);
           try{ sessionStorage.setItem('sm_mt',JSON.stringify({v:2,on:v.open===false,ok:false,t:Date.now()})); }catch(e){}
           var prev=/[?&]preview=1/.test(location.search);
-          if(v.open!==false && !prev) location.replace('index.html');
+          if(v.open!==false && !prev) location.replace('/');
         }).catch(function(){});
     }
     check();
