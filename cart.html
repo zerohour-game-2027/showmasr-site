@@ -63,13 +63,13 @@
   <div id="lines"></div>
   <div id="checkout" class="info" style="max-width:620px;margin-top:18px">
    <h1 style="font-size:18px">بيانات الطلب</h1>
-   <label class="min" style="font-size:12.5px">الاسم</label><input id="cName" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit">
-   <label class="min" style="font-size:12.5px;margin-top:10px;display:block">الموبايل</label><input id="cPhone" inputmode="tel" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit">
-   <label class="min" style="font-size:12.5px;margin-top:10px;display:block">المحافظة</label><input id="cGov" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit"><label class="min" style="font-size:12.5px;margin-top:10px;display:block">المنطقة</label><input id="cArea" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit"><label class="min" style="font-size:12.5px;margin-top:10px;display:block">الشارع</label><input id="cStreet" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit"><label class="min" style="font-size:12.5px;margin-top:10px;display:block">رقم العمارة / الدور (اختياري)</label><input id="cBld" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit">
+   <label for="cName" class="min" style="font-size:12.5px">الاسم</label><input id="cName" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit">
+   <label for="cPhone" class="min" style="font-size:12.5px;margin-top:10px;display:block">الموبايل</label><input id="cPhone" inputmode="tel" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit">
+   <label for="cGov" class="min" style="font-size:12.5px;margin-top:10px;display:block">المحافظة</label><input id="cGov" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit"><label for="cArea" class="min" style="font-size:12.5px;margin-top:10px;display:block">المنطقة</label><input id="cArea" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit"><label for="cStreet" class="min" style="font-size:12.5px;margin-top:10px;display:block">الشارع</label><input id="cStreet" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit"><label for="cBld" class="min" style="font-size:12.5px;margin-top:10px;display:block">رقم العمارة / الدور (اختياري)</label><input id="cBld" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit">
    <button id="btnGo" class="order" style="border:0;width:100%;cursor:pointer;font-family:inherit;margin-top:16px">ابعت الطلب</button>
    <button id="btnWa" type="button" class="order" style="background:var(--card);color:var(--or);border:1px solid var(--or);box-shadow:none;width:100%;cursor:pointer;font-family:inherit;margin-top:10px">كمّل الطلب على واتساب</button>
    <div id="waNote" class="min" style="font-size:11.5px;margin-top:8px;display:none">من غير حساب: بنبعت تفاصيل السلة على واتساب ونكمّل معاك هناك. لو المنتج مطبوع، ابعت ملف اللوجو في نفس المحادثة.</div>
-   <div id="msg" class="min" style="font-size:12.5px;margin-top:10px;color:#C0390F"></div>
+   <div id="msg" class="min" role="status" style="font-size:12.5px;margin-top:10px;color:#C0390F"></div>
    <p class="min" style="font-size:11.5px;margin-top:10px">السعر المعروض للوحدة الساده. الطباعة والتصميم والتوصيل بيتأكدوا مع فريق المبيعات على واتساب قبل التنفيذ.</p>
   </div>
  </section>
@@ -131,17 +131,30 @@ upOne.onchange=async function(){
  catch(e){ msg('الملف ما اترفعش: '+e.message); }
 };
 document.getElementById('btnGo').onclick=async()=>{
+ const sendBtn=document.getElementById('btnGo'), waBtn=document.getElementById('btnWa');
+ if(sendBtn.disabled) return;
  msg('');
  if(!AUTH.sess()){ location.href='gate.html'; return; }
  const g=id=>document.getElementById(id).value.trim();
  const name=g('cName'), phone=g('cPhone'), gov=g('cGov'), area=g('cArea'), street=g('cStreet'), bld=g('cBld');
  if(!name||phone.replace(/\D/g,'').length<8||!gov||!area||!street){ msg('كمّل الاسم والموبايل والمحافظة والمنطقة والشارع'); return; }
  const addr=[gov,area,street,bld].filter(Boolean).join(' — ');
+ const label=sendBtn.textContent;
+ let orderAttempted=false;
+ sendBtn.disabled=true;
+ waBtn.disabled=true;
+ sendBtn.textContent='جاري تسجيل الطلب…';
  try{
    await AUTH.saveAddress({governorate:gov,area:area,street:street,building:bld||null});
+   orderAttempted=true;
    await AUTH.placeOrder({name,phone,address:addr,governorate:gov,area:area,street:street,building:bld||null});
    msg(''); location.href='account.html';
- }catch(e){ msg('الطلب ما اتسجلش: '+e.message); } };
+ }catch(e){
+   msg(orderAttempted?'مش قادرين نأكد تسجيل الطلب. راجع طلباتك قبل ما تبعته تاني.':'ما قدرناش نحفظ العنوان. راجعه وحاول تاني.');
+   sendBtn.textContent=label;
+   sendBtn.disabled=false;
+   waBtn.disabled=false;
+ } };
 document.getElementById('btnWa').onclick=waOrder;
 paint();
 (async()=>{ try{ const a=await AUTH.myAddress(); if(a){ const set=(i,v)=>{ if(v) document.getElementById(i).value=v; };
