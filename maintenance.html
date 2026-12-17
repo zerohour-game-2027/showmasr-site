@@ -32,6 +32,14 @@
     background:linear-gradient(180deg,#FF8A3D,#F26522);box-shadow:0 16px 38px rgba(242,101,34,.40)}
   .b2{display:inline-flex;align-items:center;gap:10px;padding:16px 24px;border-radius:16px;font-weight:800;font-size:15.5px;color:#fff;
     border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.08);backdrop-filter:blur(12px)}
+  .cdlead{margin-top:26px;font-size:12.5px;font-weight:700;color:rgba(255,255,255,.55);letter-spacing:.2px}
+  .cd{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+  .cdcell{min-width:76px;padding:12px 10px;border-radius:16px;text-align:center;
+    background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+    border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);box-shadow:0 14px 34px rgba(0,0,0,.28)}
+  .cdcell b{display:block;font-family:'Cairo';font-weight:900;font-size:26px;line-height:1.1;
+    background:linear-gradient(180deg,#FFE0C6,#FF8A3D);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .cdcell span{display:block;margin-top:4px;font-size:11px;font-weight:700;color:rgba(255,255,255,.58)}
   .foot{position:absolute;inset-inline:0;bottom:0;z-index:4;display:flex;align-items:center;justify-content:space-between;padding:20px 40px;font-size:12px;color:rgba(255,255,255,.5)}
   .bars{display:flex;gap:6px}.bars i{width:26px;height:4px;border-radius:4px;background:rgba(255,255,255,.2)}
   .bars i:first-child{width:40px;background:linear-gradient(90deg,#FF8A3D,#EC008C)}
@@ -58,6 +66,13 @@
   <div class="card">
     <h1 id="ttl">الموقع <em>تحت الصيانة</em></h1>
     <p id="msg">بنجهّز حاجة أحسن ليك. الموقع هيرجع خلال وقت قصير، ولو محتاج حاجة دلوقتي كلّمنا على واتساب أو الخط الساخن.</p>
+    <div class="cdlead" id="cdLead" hidden>الموقع هيرجع بعد</div>
+    <div class="cd" id="cd" hidden>
+      <div class="cdcell"><b id="cdD">0</b><span>يوم</span></div>
+      <div class="cdcell"><b id="cdH">00</b><span>ساعة</span></div>
+      <div class="cdcell"><b id="cdM">00</b><span>دقيقة</span></div>
+      <div class="cdcell"><b id="cdS">00</b><span>ثانية</span></div>
+    </div>
     <div class="btns">
       <a class="b1" id="wa" href="https://wa.me/201270203871" target="_blank" rel="noopener">كلّمنا على واتساب</a>
       <a class="b2" id="tel" href="tel:+201287777379">الخط الساخن 01287777379</a>
@@ -77,10 +92,41 @@
       if(w.length===1){ el.innerHTML='<em>'+esc(w[0])+'</em>'; return; }
       el.innerHTML=esc(w[0])+' <em>'+esc(w.slice(1).join(' '))+'</em>';
     }
+    var RET=0, TICK=0;
+    function hideCd(){ RET=0; document.getElementById('cd').hidden=true; document.getElementById('cdLead').hidden=true; }
+    function pad(n){ return (n<10?'0':'')+n; }
+    function runTick(){
+      if(!RET){ return; }
+      var left=RET-Date.now();
+      if(left<=0){
+        hideCd();
+        var prev=/[?&]preview=1/.test(location.search);
+        if(!prev) location.replace('index.html');
+        return;
+      }
+      var t=Math.floor(left/1000), d=Math.floor(t/86400); t-=d*86400;
+      var h=Math.floor(t/3600); t-=h*3600; var m=Math.floor(t/60), sec=t-m*60;
+      document.getElementById('cdD').textContent=d;
+      document.getElementById('cdH').textContent=pad(h);
+      document.getElementById('cdM').textContent=pad(m);
+      document.getElementById('cdS').textContent=pad(sec);
+    }
+    function setReturn(v){
+      var raw=v&&v.return_at;
+      if(!raw){ hideCd(); return; }
+      var t=Date.parse(String(raw));
+      if(!isFinite(t)){ hideCd(); return; }
+      RET=t;
+      document.getElementById('cd').hidden=false;
+      document.getElementById('cdLead').hidden=false;
+      if(!TICK) TICK=setInterval(runTick,1000);
+      runTick();
+    }
     function paint(v){
       v=v||{};
       setTitle(v.mt_title);
       if(v.mt_msg) document.getElementById('msg').textContent=v.mt_msg;
+      setReturn(v);
       var wa=(v.wa||'01270203871').replace(/\D/g,''); if(wa.indexOf('0')===0) wa='2'+wa;
       document.getElementById('wa').href='https://wa.me/'+wa;
       if(v.phone){ document.getElementById('tel').href='tel:'+String(v.phone).replace(/\s/g,''); document.getElementById('tel').textContent='الخط الساخن '+v.phone; }
