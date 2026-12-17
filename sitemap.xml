@@ -240,4 +240,9 @@
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
+
+  <url>
+    <loc>https://showmasr.com/blog/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
 </urlset>
