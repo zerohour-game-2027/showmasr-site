@@ -42,6 +42,11 @@ background:linear-gradient(96deg,#BC3B11 0%,#B32C3A 42%,#A60E4B 78%,#A00052 100%
 .sec[data-accent="تغليف"] .hd h2{color:var(--acc-pkg)}
 .sec[data-accent="طباعة"] .hd h2{color:var(--acc-print)}
 .sec[data-accent="دعاية"] .hd h2{color:var(--acc-adv)}
+
+.catdesc{margin:-6px 0 18px;color:var(--mut);font-size:14px;line-height:1.9;max-width:72ch}
+.gcell{display:block;min-width:0}
+.gdesc{margin:9px 2px 0;color:var(--mut);font-size:12.5px;line-height:1.85}
+@media(max-width:640px){.catdesc{font-size:13px}.gdesc{font-size:12px}}
 .grid{display:grid;gap:16px}
 .cats{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
 .cat{position:relative;border-radius:20px;overflow:hidden;background:#1F1F1D;aspect-ratio:16/9;display:block;box-shadow:0 10px 26px rgba(31,31,29,.12)}
