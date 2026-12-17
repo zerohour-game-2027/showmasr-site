@@ -5,7 +5,7 @@
 <div class="crumb"><a href="index.html">الرئيسية</a> / <b style="color:var(--ink)">معاينة الأوصاف</b></div>
 <div id="body"><div class="empty">بيتحمّل…</div></div>
 </main><div id="ft"></div><div id="ct"></div>
-<script src="../app.js?v=20261217s"></script><script src="../auth.js?v=20261217s"></script><script src="../i18n.js?v=20261217s"></script><script>
+<script src="../app.js?v=20261217t"></script><script src="../auth.js?v=20261217t"></script><script src="../i18n.js?v=20261217t"></script><script>
 (async function(){
  document.getElementById('hd').innerHTML=SM.header('');
  document.getElementById('ft').innerHTML=SM.footer();
@@ -19,18 +19,22 @@
    const gs=groups.filter(function(g){return g.cat===c.id;});
    if(!gs.length) return '';
    const cd=(c.description||'').trim();
+   const cols=gs.length===1?1:(gs.length===2?2:(gs.length===4?4:3));
+   const single=gs.length===1;
+   const cards=gs.map(function(g){
+     const n=products.filter(function(p){return p.group_id===g.id&&!p.parent_id;}).length;
+     const img=SM.cover(g.id);
+     const gd=(g.description||'').trim();
+     const im=img?'<img src="'+img+'" alt="">':'<div class="ph">'+SM.ICON+'</div>';
+     const cnt=n?n+' منتج':'قريباً';
+     const href='category.html?g='+encodeURIComponent(g.id);
+     if(single) return '<div class="gcell"><a class="cat catwide" href="'+href+'">'+im+'<div class="cbody"><b>'+g.name+'</b><span>'+cnt+'</span>'+(gd?'<p>'+gd+'</p>':'')+'</div></a></div>';
+     return '<div class="gcell"><a class="cat" href="'+href+'">'+im+'<div class="ov"><b>'+g.name+'</b><span>'+cnt+'</span></div></a>'+(gd?'<p class="gdesc">'+gd+'</p>':'')+'</div>';
+   }).join('');
    return '<section class="sec" id="'+c.id+'" data-accent="'+c.id+'" style="margin-top:34px">'
     +'<div class="hd"><h2>'+c.name+'</h2><span>'+gs.length+' أقسام</span></div>'
-    +(cd?'<p class="catdesc">'+cd+'</p>':'<p class="catdesc" style="opacity:.55">— مفيش وصف للفئة دي —</p>')
-    +'<div class="grid cats">'+gs.map(function(g){
-      const n=products.filter(function(p){return p.group_id===g.id&&!p.parent_id;}).length;
-      const img=SM.cover(g.id);
-      const gd=(g.description||'').trim();
-      return '<div class="gcell"><a class="cat" href="category.html?g='+encodeURIComponent(g.id)+'">'
-        +(img?'<img src="'+img+'" alt="">':'<div class="ph">'+SM.ICON+'</div>')
-        +'<div class="ov"><b>'+g.name+'</b><span>'+(n?n+' منتج':'قريباً')+'</span></div></a>'
-        +(gd?'<p class="gdesc">'+gd+'</p>':'<p class="gdesc" style="opacity:.55">— مفيش وصف —</p>')
-        +'</div>';}).join('')+'</div></section>';}).join('');
+    +(cd?'<p class="catdesc">'+cd+'</p>':'')
+    +'<div class="grid5" style="--cols:'+cols+'">'+cards+'</div></section>';}).join('');
   document.getElementById('body').innerHTML=out||'<div class="empty">مفيش أقسام.</div>';
  }catch(e){document.getElementById('body').innerHTML='<div class="empty">تعذر تحميل الأوصاف.</div>';}
 })();
