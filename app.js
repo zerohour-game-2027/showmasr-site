@@ -169,18 +169,24 @@ function contact(){
 var SITE_SET={v:{},t:0};
 function smYear(){ return new Date().getFullYear(); }
 function smCopyDefault(){ return '© '+smYear()+' شومصر — جميع الحقوق محفوظة'; }
-function smTagsDefault(){ return '#شومصر #تغليف #طباعة #دعاية #هدايا_مطبوعة #الجيزة'; }
+function smTagsDefault(){ return 'مطابع في الجيزة|بوكسات كرتون|تغليف|دعاية وإعلان|شومصر'; }
 function smSeoDefault(){ return 'تغليف وطباعة ودعاية في الجيزة'; }
 function smCopyText(v){
   var t=String((v&&v.copy_text)||'').trim();
   if(!t) return smCopyDefault();
   return t.replace(/\{year\}/gi,String(smYear())).replace(/\{السنة\}/g,String(smYear()));
 }
+function smTagList(v){
+  var h=v&&v.hashtags, arr;
+  if(Object.prototype.toString.call(h)==='[object Array]') arr=h.slice();
+  else arr=String(h||'').split(/[\n,]+/);
+  arr=arr.map(function(x){ return String(x==null?'':x).trim(); }).filter(Boolean);
+  if(!arr.length) arr=smTagsDefault().split('|');
+  return arr;
+}
+/* كل هاشتاج في سطر في الإعدادات، والفاصل (•) بيتحط هنا لوحده */
 function smTagsText(v){
-  var h=v&&v.hashtags;
-  if(Object.prototype.toString.call(h)==='[object Array]') h=h.filter(Boolean).join(' ');
-  h=String(h||'').trim();
-  return h||smTagsDefault();
+  return smTagList(v).map(function(t){ return t.charAt(0)==='#'?t:('#'+t); }).join('   •   ');
 }
 function smSeoText(v){ var t=String((v&&v.seo_line)||'').trim(); return t||smSeoDefault(); }
 function smApplySettings(v){
@@ -214,7 +220,7 @@ function footer(){
      <a href="${HOT_TEL_HREF}" style="display:block;margin-top:4px">خط ساخن ${HOT_TEL}</a>
      <a href="mailto:${MAIL}" style="display:block;margin-top:4px">${MAIL}</a></div></div>
    <div class="fbar"><div class="fcopy" id="smCopy">${esc(smCopyDefault())}</div>
-     <div class="fmarq" aria-label="هاشتاجات شومصر"><div class="fmarq-track"><span id="smTag1">${esc(smTagsDefault())}</span><span id="smTag2" aria-hidden="true">${esc(smTagsDefault())}</span></div></div>
+     <div class="fmarq" aria-label="هاشتاجات شومصر"><div class="fmarq-track"><span id="smTag1">${esc(smTagsText({}))}</span><span id="smTag2" aria-hidden="true">${esc(smTagsText({}))}</span></div></div>
      <div class="fseo" id="smSeo">${esc(smSeoDefault())}</div>
    </div></div></footer>`;
 }
