@@ -77,8 +77,9 @@
 <script src="app.js?v=20261218b"></script><script src="auth.js?v=20261218b"></script><script src="i18n.js?v=20261218b"></script><script>
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();
 document.getElementById('socTop').innerHTML=SM.socialRow();
-document.getElementById('cWa').href=SM.SOCIAL.whatsapp;
+const wa='https://wa.me/'+SM.WA;
+document.getElementById('cWa').href=wa;
 document.getElementById('cTel').href=SM.HOT_TEL_HREF;
 document.getElementById('cMail').href='mailto:'+SM.MAIL;
-document.getElementById('cAsk').href=SM.SOCIAL.whatsapp+'?text='+encodeURIComponent('عايز أعرف عنوان فرع شومصر');
+document.getElementById('cAsk').href=wa+'?text='+encodeURIComponent('عايز أعرف عنوان فرع شومصر');
 </script></body></html>
