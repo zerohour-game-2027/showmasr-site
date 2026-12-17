@@ -1,0 +1,38 @@
+# ShowMasr
+
+> شومصر بتعمل تغليف وطباعة ودعاية في مصر، القاهرة والجيزة. واتساب: 01270203871 — الخط الساخن: 01287777379.
+
+## الرئيسية
+- [الرئيسية](https://showmasr.com/): نظرة سريعة على خدمات شومصر والأقسام والمنتجات.
+
+## الأقسام
+- [تغليف](https://showmasr.com/groups.html?c=%D8%AA%D8%BA%D9%84%D9%8A%D9%81): شنط ورقية وعلب وأكياس تغليف بمقاسات مختلفة.
+- [طباعة](https://showmasr.com/groups.html?c=%D8%B7%D8%A8%D8%A7%D8%B9%D8%A9): كروت شخصية وفلايرات وبروشورات وطباعة أوفست.
+- [دعاية](https://showmasr.com/groups.html?c=%D8%AF%D8%B9%D8%A7%D9%8A%D8%A9): رول أب وأكواب مطبوعة وعلب هدايا للدعاية والإعلان.
+
+## المنتجات المهمة
+- [بوكسات كرافت](https://showmasr.com/category.html?g=g-box): بوكسات كرافت بمقاسات مختلفة للتغليف.
+- [استيكرات](https://showmasr.com/category.html?g=g-sticker): استيكرات لوجو وملصقات للبراند.
+- [شنط كرافت](https://showmasr.com/category.html?g=g-bags): شنط ورق كرافت بمقاسات مختلفة.
+- [شنط كوشيه](https://showmasr.com/category.html?g=g-couche): شنط كوشيه للتغليف.
+- [أكياس جرار](https://showmasr.com/category.html?g=g-zipper): أكياس جرار شفافة بمقاسات مختلفة.
+- [كروت شخصية](https://showmasr.com/product.html?id=p3): كروت شخصية مطبوعة.
+- [استيكر لوجو](https://showmasr.com/product.html?id=p6): استيكر لوجو بلاصق.
+- [أكواب مطبوعة](https://showmasr.com/product.html?id=p7): أكواب مطبوعة بالشعار.
+- [رول أب 80×200](https://showmasr.com/product.html?id=p5): رول أب للعرض في المعارض والفرعين.
+- [علب هدايا](https://showmasr.com/product.html?id=p8): علب هدايا مطبوعة.
+
+## المدونة
+- [المدونة](https://showmasr.com/blog/): مقالات عن الورق والمقاسات والطباعة.
+- [إزاي تختار مقاس البوكس المناسب لمنتجك](https://showmasr.com/blog/kraft-box-sizes.html): طريقة عملية تحدد بيها مقاس علبة الكرتون من المنتج نفسه.
+- [الكرت ٣٠٠ جرام ولا ٣٥٠ — امتى تحتاج أنهي](https://showmasr.com/blog/card-weight-300-vs-350.html): الفرق بين ٣٠٠ و٣٥٠ جرام في الإحساس والاستخدام.
+- [استيكر اللوجو: ٥ أخطاء بتخلي الاستيكر يطلع وحش](https://showmasr.com/blog/logo-sticker-mistakes.html): خمس أخطاء بتتكرر في ملف أو مقاس الاستيكر، وحل كل واحدة.
+
+## تتبع الطلب
+- [تتبع الطلب](https://showmasr.com/track.html): تتبع حالة الطلب برقم الطلب.
+
+## التواصل
+- [تواصل معنا](https://showmasr.com/contact.html): أرقام التواصل والواتساب.
+- [الدعم](https://showmasr.com/support.html): طلبات الدعم والأسئلة.
+- [شات الدعم](https://showmasr.com/chat.html): محادثة مباشرة مع فريق الدعم.
+- [المساعدة](https://showmasr.com/help.html): أسئلة شائعة عن الطلب والدفع والشحن.
