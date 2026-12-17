@@ -55,8 +55,12 @@ def page_head(title,desc,canon,og_img,extra=''):
       f'<meta name="twitter:title" content="{et}"><meta name="twitter:description" content="{ed}">'
       f'<meta name="twitter:image" content="{og_img}">'
       '<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#FF8A3D">'
-      '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" href="/favicon.ico" sizes="any">'
-      f'<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">{extra}'
+      '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">'
+      '<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">'
+      '<link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png">'
+      '<link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">'
+      '<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">'
+      f'<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">{extra}'
       f'{HEAD_CSS}</head>')
 
 def shell_open(): return '<body><div id="hd"></div><main class="wrap">'
