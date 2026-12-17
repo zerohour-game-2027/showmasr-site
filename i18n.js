@@ -5,7 +5,7 @@ const SB_URL='https://lxurfcqzxcszkodlatls.supabase.co';
 const SB_KEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
 const FN=SB_URL+'/functions/v1/translate';
 const LANGS=[['ar','العربية'],['en','English'],['fr','Français'],['de','Deutsch']];
-const SK='sm_lang', CACHE='sm_tr_v3_';
+const SK='sm_lang', CACHE='sm_tr_v4_';
 const AR=/[\u0600-\u06FF]/;
 const SKIP='script,style,noscript,textarea,select,option,svg,canvas,video,iframe,audio,[data-notr],.ad,.ads,.banner,.pvid';
 const ATTRS=['placeholder','title','aria-label'];
@@ -123,6 +123,19 @@ function applyAttr(els,txt){
   });
 }
 let busy=false, again=false;
+function pageTranslation(src, translated){
+  if(typeof translated!=='string'||!translated.trim()) return '';
+  if(/\b(?:please select two distinct languages|invalid language (?:pair|code)|query length limit|mymemory warning)\b/i.test(translated)) return '';
+  // Translated UI text must never change prices, quantities or order codes.
+  const numbers=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/٬/g,',').replace(/٫/g,'.').match(/\d+(?:[.,]\d+)*/g)||[];
+  const before=numbers(src).sort(), after=numbers(translated).sort();
+  return before.join('|')===after.join('|')?translated:'';
+}
+function currencyLabel(src,L){
+  const m=String(src).match(/^([\d,.]+)\s*ج\.م\.?$/);
+  if(!m) return '';
+  return L==='en'?'EGP '+m[1]:m[1]+' EGP';
+}
 async function pass(){
   const L=getLang();
   if(L==='ar'){ return; }
@@ -136,13 +149,17 @@ async function pass(){
       const akeys=Object.keys(out).filter(function(k){ return k.charAt(0)==='@'; });
       const c=cacheGet();
       const need=[];
-      keys.forEach(function(k){ if(c[k]) applyText(out[k],c[k]); else need.push(k); });
-      akeys.forEach(function(k){ const t=k.slice(k.indexOf(':')+1); if(c[t]) applyAttr(out[k],c[t]); else need.push(t); });
+      keys.forEach(function(k){
+        const local=currencyLabel(k,L), saved=pageTranslation(k,c[k]);
+        if(local||saved) applyText(out[k],local||saved); else need.push(k);
+      });
+      akeys.forEach(function(k){ const t=k.slice(k.indexOf(':')+1), saved=pageTranslation(t,c[t]); if(saved) applyAttr(out[k],saved); else need.push(t); });
       const uniq=need.filter(function(v,i,a){ return a.indexOf(v)===i; });
       for(let i=0;i<uniq.length;i+=80){
         const chunk=uniq.slice(i,i+80);
         let m={};
         try{ m=await tr(chunk,L); }catch(e){ m={}; }
+        chunk.forEach(function(t){ m[t]=pageTranslation(t,m[t]); if(!m[t]) delete m[t]; });
         cachePut(m);
         chunk.forEach(function(t){
           if(!m[t]) return;
@@ -158,7 +175,8 @@ async function pass(){
     const tt=fnText();
     if(tt&&AR.test(tt)&&!document.documentElement.dataset.trTitle){
       const m=await tr([tt],L);
-      if(m[tt]){ document.title=m[tt]; document.documentElement.dataset.trTitle='1'; }
+      const translated=pageTranslation(tt,m[tt]);
+      if(translated){ document.title=translated; document.documentElement.dataset.trTitle='1'; }
     }
   }finally{ busy=false; }
 }
