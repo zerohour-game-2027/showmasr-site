@@ -24,17 +24,27 @@
     var s=null; try{ s=JSON.parse(localStorage.getItem('sm_web_sess')||'null'); }catch(e){}
     if(!s||!s.user) return Promise.resolve(false);
     var u=s.user, m=u.user_metadata||{};
-    var ids=[u.email,m.phone,m.username,m.user_name,u.phone].filter(Boolean).map(norm);
+    var ids=[u.id,u.email,m.phone,m.username,m.user_name,u.phone,m.email].filter(Boolean).map(norm);
     var want=list.map(norm).filter(Boolean);
     if(want.some(function(x){ return ids.indexOf(x)>=0; })) return Promise.resolve(true);
-    return fetch(SB+'/rest/v1/profiles?select=phone,email,name&limit=1',{headers:{apikey:K,Authorization:'Bearer '+s.access_token}})
-      .then(function(r){ return r.json(); })
-      .then(function(rows){ var p=(rows&&rows[0])||{}; var more=[p.phone,p.email,p.name].filter(Boolean).map(norm);
-        return want.some(function(x){ return more.indexOf(x)>=0 || ids.indexOf(x)>=0; }); })
+    /* the allow list is managed from the admin panel (settings.store.allow); an entry can be the
+       account id, email, phone, username or name, so the stored profile is checked too */
+    var H={apikey:K,Authorization:'Bearer '+s.access_token};
+    function grab(tbl,cols){
+      return fetch(SB+'/rest/v1/'+tbl+'?select='+cols+'&limit=1',{headers:H})
+        .then(function(r){ return r.ok?r.json():[]; }).catch(function(){ return []; });
+    }
+    return Promise.all([grab('profiles','phone,email,name'),grab('sm_profiles','username,phone,email,name')])
+      .then(function(res){
+        var p=(res[0]&&res[0][0])||{}, q=(res[1]&&res[1][0])||{};
+        var more=[p.phone,p.email,p.name,q.username,q.phone,q.email,q.name].filter(Boolean).map(norm);
+        return want.some(function(x){ return more.indexOf(x)>=0 || ids.indexOf(x)>=0; });
+      })
       .catch(function(){ return false; });
   }
   var c=null; try{ c=JSON.parse(sessionStorage.getItem('sm_mt')||'null'); }catch(e){}
-  if(c && c.v===3 && (Date.now()-c.t)<60000){
+  /* only a positive answer is cached: a customer added to the panel list gets in on the next page load */
+  if(c && c.v===3 && (Date.now()-c.t)<60000 && (!c.on || c.ok)){
     if(c.on && !c.ok){ location.replace('maintenance.html'); return; }
     return;
   }
