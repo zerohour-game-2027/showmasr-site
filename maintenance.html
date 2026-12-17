@@ -65,9 +65,9 @@
   </div>
   <div class="disc"><div class="disc-in"><img src="https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr"></div></div>
   <div class="card">
-    <h1 id="ttl">الموقع <em>تحت الصيانة</em></h1>
-    <p id="msg">بنجهّز حاجة أحسن ليك. الموقع هيرجع خلال وقت قصير، ولو محتاج حاجة دلوقتي كلّمنا على واتساب أو الخط الساخن.</p>
-    <div class="cdlead" id="cdLead" hidden>الموقع هيرجع بعد</div>
+    <h1 id="ttl">المتجر <em>بيتجهّز</em></h1>
+    <p id="msg">بنجهّز شومصر عشان تفتح لك يوم 21 ديسمبر الساعة 2 الضهر. اعمل حسابك دلوقتي، وأول ما نفتح هتلاقي كل حاجة مستنياك.</p>
+    <div class="cdlead" id="cdLead" hidden>الافتتاح بعد</div>
     <div class="cd" id="cd" hidden>
       <div class="cdcell"><b id="cdD">0</b><span>يوم</span></div>
       <div class="cdcell"><b id="cdH">00</b><span>ساعة</span></div>
@@ -75,21 +75,24 @@
       <div class="cdcell"><b id="cdS">00</b><span>ثانية</span></div>
     </div>
     <div class="btns">
-      <a class="b1" id="wa" href="https://wa.me/201270203871" target="_blank" rel="noopener">كلّمنا على واتساب</a>
-      <a class="b2" id="tel" href="tel:+201287777379">الخط الساخن 01287777379</a>
+      <a class="b1" href="/gate.html">سجّل حسابك</a>
+      <a class="b2" id="wa" href="https://wa.me/201270203871" target="_blank" rel="noopener">كلّمنا على واتساب</a>
     </div>
+    <p style="margin-top:14px;font-size:13px"><a id="tel" href="tel:+201287777379" style="color:rgba(255,255,255,.66);text-decoration:underline">الخط الساخن 01287777379</a></p>
   </div>
-  <div class="foot"><div class="bars"><i></i><i></i><i></i></div><div>الصفحة بتتأكد لوحدها كل دقيقة — لو الموقع رجع هتفتح تلقائي</div></div>
+  <div class="foot"><div class="bars"><i></i><i></i><i></i></div><div>الصفحة هتفتح لوحدها أول ما المتجر يشتغل</div></div>
 </div>
 <script>
   (function(){
     var SB='https://lxurfcqzxcszkodlatls.supabase.co', K='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
+    var LAUNCH='2026-12-21T14:00:00+02:00';
+  var LAUNCH=Date.parse('2026-12-21T14:00:00+02:00');
     function esc(s){ return String(s==null?'':s).replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c];}); }
     /* العنوان من الإعدادات: أول كلمة بيضا والباقي بتدرّج (زي «الموقع تحت الصيانة») */
     function setTitle(t){
       var el=document.getElementById('ttl'); if(!el) return;
       var w=String(t==null?'':t).trim().split(/\s+/).filter(Boolean);
-      if(!w.length){ el.innerHTML='الموقع <em>تحت الصيانة</em>'; return; }
+      if(!w.length){ el.innerHTML='المتجر <em>بيتجهّز</em>'; return; }
       if(w.length===1){ el.innerHTML='<em>'+esc(w[0])+'</em>'; return; }
       el.innerHTML=esc(w[0])+' <em>'+esc(w.slice(1).join(' '))+'</em>';
     }
@@ -113,8 +116,7 @@
       document.getElementById('cdS').textContent=pad(sec);
     }
     function setReturn(v){
-      var raw=v&&v.return_at;
-      if(!raw){ hideCd(); return; }
+      var raw=(v&&v.return_at)||LAUNCH;
       var t=Date.parse(String(raw));
       if(!isFinite(t)){ hideCd(); return; }
       RET=t;
@@ -138,11 +140,12 @@
         .then(function(rows){
           var v=(rows&&rows[0]&&rows[0].value)||{};
           paint(v);
-          try{ sessionStorage.setItem('sm_mt',JSON.stringify({v:2,on:v.open===false,ok:false,t:Date.now()})); }catch(e){}
+          try{ sessionStorage.setItem('sm_mt',JSON.stringify({v:3,on:(v.open===false)&&(Date.now()<Date.parse(LAUNCH)),ok:false,t:Date.now()})); }catch(e){}
           var prev=/[?&]preview=1/.test(location.search);
           if(v.open!==false && !prev) location.replace('/');
         }).catch(function(){});
     }
+    setReturn({return_at:LAUNCH});
     check();
     setInterval(check,60000);
   })();

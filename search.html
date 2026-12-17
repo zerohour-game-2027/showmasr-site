@@ -4,7 +4,8 @@
    إلا لو الحساب داخل في قائمة الاستثناء. الكاش 60 ثانية عشان الصفحة ماتستناش كل مرة. */
 (function(){
   var SB='https://lxurfcqzxcszkodlatls.supabase.co', K='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
-  if(/maintenance\.html/.test(location.pathname)) return;
+  var LAUNCH=Date.parse('2026-12-21T14:00:00+02:00');
+  if(/maintenance\.html|gate\.html|reset\.html/.test(location.pathname)) return;
   function show(){ document.documentElement.style.visibility=''; }
   var q=(location.search.match(/[?&]mt=([01])/)||[])[1];
   if(q==='1'){ location.replace('maintenance.html?preview=1'); return; }
@@ -33,7 +34,7 @@
       .catch(function(){ return false; });
   }
   var c=null; try{ c=JSON.parse(sessionStorage.getItem('sm_mt')||'null'); }catch(e){}
-  if(c && c.v===2 && (Date.now()-c.t)<60000){
+  if(c && c.v===3 && (Date.now()-c.t)<60000){
     if(c.on && !c.ok){ location.replace('maintenance.html'); return; }
     return;
   }
@@ -42,10 +43,10 @@
     .then(function(r){ return r.json(); })
     .then(function(rows){
       var v=(rows&&rows[0]&&rows[0].value)||{};
-      var on=(v.open===false);
-      if(!on){ try{ sessionStorage.setItem('sm_mt',JSON.stringify({v:2,on:false,ok:true,t:Date.now()})); }catch(e){} show(); return; }
+      var on=(v.open===false)&&(Date.now()<LAUNCH);
+      if(!on){ try{ sessionStorage.setItem('sm_mt',JSON.stringify({v:3,on:false,ok:true,t:Date.now()})); }catch(e){} show(); return; }
       return allowed(v).then(function(ok){
-        try{ sessionStorage.setItem('sm_mt',JSON.stringify({v:2,on:true,ok:!!ok,t:Date.now()})); }catch(e){}
+        try{ sessionStorage.setItem('sm_mt',JSON.stringify({v:3,on:true,ok:!!ok,t:Date.now()})); }catch(e){}
         if(!ok){ location.replace('maintenance.html'); return; }
         show();
       });
