@@ -134,13 +134,14 @@ def fetch_posts():
     try:
         _loc=json.load(io.open(BLOG+'/posts.json',encoding='utf-8'))
         _rel={q['slug']:(q.get('related') or []) for q in _loc}
+        _exc={q['slug']:(q.get('excerpt') or '') for q in _loc}
     except Exception:
         _rel={}
     out=[]
     for r in rows:
         if not r.get('slug') or not r.get('title'): continue
         out.append({'slug':r['slug'],'title':r['title'],'desc':r.get('description') or '',
-                    'excerpt':r.get('description') or '','date':(r.get('published_at') or '')[:10],
+                    'excerpt':r.get('excerpt') or _exc.get(r['slug']) or (r.get('description') or ''),'date':(r.get('published_at') or '')[:10],
                     'image':r.get('cover_image_url') or '/og-image.jpg',
                     'body':r.get('body_html') or '','related':r.get('related') or _rel.get(r['slug'],[])})
     return out
