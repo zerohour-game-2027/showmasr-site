@@ -55,10 +55,10 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
-<title>منتج — ShowMasr</title><link rel="stylesheet" href="styles.css?v=20261217e"></head>
+<title>منتج — ShowMasr</title><link rel="stylesheet" href="styles.css?v=20261217f"></head>
 <body><div id="hd"></div>
 <main class="wrap"><div class="crumb" id="crumb"></div><div class="pd" id="pd"></div><div class="pmedia" id="pmedia" style="display:none"><div class="vid" id="vid"></div><div class="vdesc" id="vdesc"></div></div><div class="desc" id="desc" style="display:none"></div><div id="ct"></div></main><div id="ft"></div>
-<script src="app.js?v=20261217e"></script><script src="auth.js?v=20261217e"></script><script src="i18n.js?v=20261217e"></script><script>
+<script src="app.js?v=20261217f"></script><script src="auth.js?v=20261217f"></script><script src="i18n.js?v=20261217f"></script><script>
 (async function(){
  const id=new URLSearchParams(location.search).get('p')||'';
  function ytId(u){ u=String(u||'').trim(); if(!u) return ''; var m=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/); return m?m[1]:(/^[A-Za-z0-9_-]{11}$/.test(u)?u:''); }
@@ -86,6 +86,19 @@
     return best||base;
   }
   function money(n){ return SM.money(n); }
+  /* سعر الطباعة للبند: من المادة اللي بتحسب السعر، ولو مش متحدد يبقى صفر (المبيعات بتحدده) */
+  function printFee(){
+    var list=(p.product_materials||[]).filter(function(m){ return m.active!==false; });
+    var base=SM.priceOf(p);
+    var pick=list.filter(function(m){ var pr=m.prices||{}; return Object.keys(pr).some(function(k){ return Number(pr[k])===base; }); })[0]||list[0];
+    var v=pick?Number(pick.print_price):NaN;
+    if(!isFinite(v)||v<=0) v=Number(p.print_price)||0;
+    return v>0?v:0;
+  }
+  window.waLogo=function(){
+    var q=normQ(document.getElementById('qty').value), fee=printFee();
+    window.open(SM.waHref('عايز أطلب: '+p.name+' — كمية '+q+' '+unit+(fee?(' — الطباعة '+SM.money(fee)+' ج.م'):'')+'\nمطبوع: لوجو لون واحد وجه واحد — هبعت ملف اللوجو هنا في نفس المحادثة'),'_blank','noopener');
+  };
 
   document.getElementById('crumb').innerHTML=`<a href="index.html">الرئيسية</a> / <a href="category.html?g=${encodeURIComponent(p.group_id||'')}">${p.cat||''}</a> / <b style="color:var(--ink)">${p.name}</b>`;
   const plain=`ساده: أقل كمية ${SM.money(MIN)} ${unit}${STEP>1?' — بتزيد بـ '+SM.money(STEP):''}`;
@@ -159,9 +172,13 @@
     } else {
       h+='<div class="chips" style="margin-top:8px"><button type="button" class="pchip'+(PRINT.on?'':' on')+'" data-on="0">سادة</button>'
        + '<button type="button" class="pchip'+(PRINT.on?' on':'')+'" data-on="1">لوجو لون واحد وجه واحد</button></div>';
+      var fee=printFee();
       h+= PRINT.on
-        ? '<div class="min" style="margin-top:8px">ارفع ملف اللوجو تحت، وطلب الطباعة بيروح للمبيعات تتأكد منه. تكلفة الطباعة منفصلة عن سعر المنتج، بتحددها المبيعات بعد التأكيد وتتضاف على الفاتورة.</div>'
+        ? '<div class="min" style="margin-top:8px">ارفع ملف اللوجو تحت، وطلب الطباعة بيروح للمبيعات تتأكد منه. '+(fee?('سعر الطباعة '+SM.money(fee)+' ج.م للبند، وبيتضاف على إجمالي السلة.'):'تكلفة الطباعة بتحددها المبيعات بعد التأكيد وتتضاف على الفاتورة.')+'</div>'
         : '<div class="min" style="margin-top:8px">الطباعة متاحة من كمية '+SM.money(minP)+' '+unit+'.</div>';
+      if(PRINT.on && !AUTH.sess()){
+        h+='<button type="button" onclick="waLogo()" class="order" style="background:var(--card);color:var(--or);border:1px solid var(--or);box-shadow:none;width:100%;margin-top:10px;cursor:pointer;font-family:inherit">هبعت اللوجو للدعم على الواتساب</button>';
+      }
     }
     h+='</div>';
     wrapEl.innerHTML=h;
@@ -192,7 +209,7 @@
   document.getElementById('addc').onclick=async function(){
     say('');
     /* سادة دايمًا متاح: الطباعة اختيار العميل، مش شرط */
-    var extra={print_on:!!PRINT.on,file:null,file_url:null};
+    var extra={print_on:!!PRINT.on,file:null,file_url:null,print_price:PRINT.on?printFee():0};
     if(PRINT.on && picked.length){
       if(!AUTH.sess()){ say('سجّل دخول الأول عشان نرفع ملف اللوجو مع الطلب.'); return; }
       if(!document.getElementById('upAccept').checked){ say('أكد إن الملف مطابق للمواصفات الأول'); return; }

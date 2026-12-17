@@ -87,8 +87,8 @@ function saveCart(c){ localStorage.setItem(CART,JSON.stringify(c)); }
 function addToCart(p,qty,extra){ const c=cart(); const i=c.findIndex(x=>x.id===p.id);
   const line={id:p.id,name:p.name,unit:p.qty_unit||'قطعة',price:window.SM.priceOf(p),qty:Number(qty)||Number(p.min_qty)||1,
     step:Number(p.step||1)||1,min:Number(p.min_qty||1)||1};
-  if(extra){ line.print_on=!!extra.print_on; line.file=extra.file||null; line.file_url=extra.file_url||null; }
-  if(i>=0){ c[i].qty=line.qty; c[i].step=line.step; c[i].min=line.min; if(extra){ c[i].print_on=line.print_on; c[i].file=line.file; c[i].file_url=line.file_url; } } else c.push(line);
+  if(extra){ line.print_on=!!extra.print_on; line.file=extra.file||null; line.file_url=extra.file_url||null; line.print_price=Number(extra.print_price||0)||0; }
+  if(i>=0){ c[i].qty=line.qty; c[i].step=line.step; c[i].min=line.min; if(extra){ c[i].print_on=line.print_on; c[i].file=line.file; c[i].file_url=line.file_url; c[i].print_price=line.print_price; } } else c.push(line);
   saveCart(c); return c.length; }
 function setLineFile(id,name,path){ const c=cart(); const i=c.findIndex(x=>x.id===id); if(i<0) return; c[i].file=name||null; c[i].file_url=path||null; saveCart(c); }
 /* upload a print/logo file to the same bucket the app uses, under the signed-in user's folder */
@@ -111,7 +111,7 @@ function bumpQty(id,dir){ const c=cart(); const i=c.findIndex(x=>x.id===id); if(
   const st=Number(c[i].step||1)||1, mn=Number(c[i].min||1)||1;
   setQty(id, Number(c[i].qty||mn)+dir*st); }
 function removeLine(id){ saveCart(cart().filter(x=>x.id!==id)); }
-function cartTotal(){ return cart().reduce((s,l)=>s+l.price*l.qty,0); }
+function cartTotal(){ return cart().reduce((s,l)=>s+l.price*l.qty+(Number(l.print_price)||0),0); }
 async function placeOrder(customer){
   const s=sess(); if(!s) throw new Error('سجّل دخول الأول');
   const c=cart(); if(!c.length) throw new Error('السلة فاضية');

@@ -55,7 +55,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
-<title>السلة — ShowMasr</title><link rel="stylesheet" href="styles.css?v=20261217e"></head>
+<title>السلة — ShowMasr</title><link rel="stylesheet" href="styles.css?v=20261217f"></head>
 <body><div id="hd"></div>
 <main class="wrap">
  <div class="crumb"><a href="index.html">الرئيسية</a> / <b style="color:var(--ink)">السلة</b></div>
@@ -67,27 +67,54 @@
    <label class="min" style="font-size:12.5px;margin-top:10px;display:block">الموبايل</label><input id="cPhone" inputmode="tel" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit">
    <label class="min" style="font-size:12.5px;margin-top:10px;display:block">المحافظة</label><input id="cGov" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit"><label class="min" style="font-size:12.5px;margin-top:10px;display:block">المنطقة</label><input id="cArea" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit"><label class="min" style="font-size:12.5px;margin-top:10px;display:block">الشارع</label><input id="cStreet" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit"><label class="min" style="font-size:12.5px;margin-top:10px;display:block">رقم العمارة / الدور (اختياري)</label><input id="cBld" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit">
    <button id="btnGo" class="order" style="border:0;width:100%;cursor:pointer;font-family:inherit;margin-top:16px">ابعت الطلب</button>
+   <button id="btnWa" type="button" class="order" style="background:var(--card);color:var(--or);border:1px solid var(--or);box-shadow:none;width:100%;cursor:pointer;font-family:inherit;margin-top:10px">كمّل الطلب على واتساب</button>
+   <div id="waNote" class="min" style="font-size:11.5px;margin-top:8px;display:none">من غير حساب: بنبعت تفاصيل السلة على واتساب ونكمّل معاك هناك. لو المنتج مطبوع، ابعت ملف اللوجو في نفس المحادثة.</div>
    <div id="msg" class="min" style="font-size:12.5px;margin-top:10px;color:#C0390F"></div>
    <p class="min" style="font-size:11.5px;margin-top:10px">السعر المعروض للوحدة الساده. الطباعة والتصميم والتوصيل بيتأكدوا مع فريق المبيعات على واتساب قبل التنفيذ.</p>
   </div>
  </section>
  <div id="ct"></div>
 </main><div id="ft"></div>
-<script src="app.js?v=20261217e"></script><script src="auth.js?v=20261217e"></script><script src="i18n.js?v=20261217e"></script><script>
+<script src="app.js?v=20261217f"></script><script src="auth.js?v=20261217f"></script><script src="i18n.js?v=20261217f"></script><script>
 const escH=s=>String(s==null?'':s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 const msg=t=>document.getElementById('msg').textContent=t||'';
+function logoBtn(l){
+ if(!l.print_on||l.file) return '';
+ const st='margin-top:8px;border:1px dashed var(--or);background:var(--card);color:var(--or);border-radius:12px;padding:8px 12px;font-family:inherit;cursor:pointer';
+ return AUTH.sess()
+  ? '<button type="button" onclick="pickFor(\''+l.id+'\')" style="'+st+'">ارفع ملف اللوجو</button>'
+  : '<button type="button" onclick="waOrder()" style="'+st+'">هبعت اللوجو للدعم على الواتساب</button>';
+}
+function waOrder(){
+ const g=id=>{const e=document.getElementById(id); return e?e.value.trim():'';};
+ const c=AUTH.cart(); if(!c.length){ msg('السلة فاضية'); return; }
+ const L=['عايز أطلب:'];
+ c.forEach((l,i)=>{
+  L.push((i+1)+') '+l.name+' — '+l.qty+' '+l.unit+' × '+SM.money(l.price)+' ج.م = '+SM.money(l.price*l.qty)+' ج.م');
+  if(l.print_on){ L.push('   مطبوع: لوجو لون واحد وجه واحد'+(Number(l.print_price)>0?(' — الطباعة '+SM.money(l.print_price)+' ج.م'):'')+(l.file?(' — الملف: '+l.file):' — هبعت ملف اللوجو هنا')); }
+ });
+ L.push('إجمالي البنود: '+SM.money(AUTH.cartTotal())+' ج.م');
+ const name=g('cName'),phone=g('cPhone'),gov=g('cGov'),area=g('cArea'),street=g('cStreet'),bld=g('cBld');
+ const addr=[gov,area,street,bld].filter(Boolean).join(' — ');
+ if(name) L.push('الاسم: '+name);
+ if(phone) L.push('الموبايل: '+phone);
+ if(addr) L.push('العنوان: '+addr);
+ window.open(SM.waHref(L.join('\n')),'_blank','noopener');
+}
+window.waOrder=waOrder;
 function paint(){
  const c=AUTH.cart(); document.getElementById('cnt').textContent=c.length+' بند';
  const el=document.getElementById('lines');
  el.innerHTML=c.length?c.map(l=>`<div class="info" style="margin-bottom:10px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center">
-   <div><div style="font-weight:800">${esc(l.name)}</div><div class="min" style="font-size:12.5px">${SM.money(l.price)} ج.م / ${esc(l.unit)}</div>${l.print_on?'<div class="min" style="font-size:12px;margin-top:4px">مطبوع · لوجو لون واحد وجه واحد'+(l.file?' — '+esc(l.file):'')+'</div>'+(!l.file?'<button type="button" onclick="pickFor(\''+l.id+'\')" style="margin-top:8px;border:1px dashed var(--or);background:var(--card);color:var(--or);border-radius:12px;padding:8px 12px;font-family:inherit;cursor:pointer">ارفع ملف اللوجو</button>':''):''}</div>
+   <div><div style="font-weight:800">${esc(l.name)}</div><div class="min" style="font-size:12.5px">${SM.money(l.price)} ج.م / ${esc(l.unit)}</div>${l.print_on?'<div class="min" style="font-size:12px;margin-top:4px">مطبوع · لوجو لون واحد وجه واحد'+(l.file?' — '+esc(l.file):'')+(Number(l.print_price)>0?' — الطباعة '+SM.money(l.print_price)+' ج.م':'')+'</div>'+logoBtn(l):''}</div>
    <div style="display:flex;align-items:center;gap:10px">
     <div class="qty" style="margin:0;gap:6px"><button type="button" aria-label="أقل" onclick="AUTH.bumpQty('${l.id}',-1);paint()">−</button><input value="${l.qty}" readonly aria-label="الكمية" style="width:78px"><button type="button" aria-label="أكتر" onclick="AUTH.bumpQty('${l.id}',1);paint()">+</button></div>
-    <span style="color:var(--or);font-weight:900">${SM.money(l.price*l.qty)} ج.م</span>
+    <span style="color:var(--or);font-weight:900">${SM.money(l.price*l.qty+(Number(l.print_price)||0))} ج.م</span>
     <button onclick="AUTH.removeLine('${l.id}');paint()" style="border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-family:inherit;cursor:pointer">إلغاء</button></div></div>`).join('')
   :'<div class="empty">السلة فاضية. <a href="index.html" style="color:var(--or);font-weight:800">اتفرج على المنتجات</a></div>';
  document.getElementById('checkout').style.display=c.length?'':'none';
+ const wn=document.getElementById('waNote'); if(wn) wn.style.display=AUTH.sess()?'none':'';
  const t=document.getElementById('total'); if(t) t.textContent='';
  if(c.length) el.insertAdjacentHTML('beforeend',`<div class="info" style="display:flex;justify-content:space-between"><b>إجمالي البنود</b><b style="color:var(--or);font-size:18px">${SM.money(AUTH.cartTotal())} ج.م</b></div>`);
 }
@@ -95,7 +122,7 @@ function paint(){
 const upOne=document.createElement('input'); upOne.type='file'; upOne.hidden=true;
 upOne.accept='.pdf,.jpg,.jpeg,.png,.ai,.psd,.cdr,.svg,.tif,.tiff,.zip'; document.body.appendChild(upOne);
 let upTarget=null;
-window.pickFor=function(id){ if(!AUTH.sess()){ location.href='gate.html'; return; } upTarget=id; upOne.click(); };
+window.pickFor=function(id){ if(!AUTH.sess()){ msg('الطلب المسجّل محتاج حساب — تقدر تكمّل على واتساب من الزرار اللي تحت.'); return; } upTarget=id; upOne.click(); };
 upOne.onchange=async function(){
  const f=upOne.files[0]; const id=upTarget; upTarget=null; upOne.value='';
  if(!f||!id) return;
@@ -114,6 +141,7 @@ document.getElementById('btnGo').onclick=async()=>{
    await AUTH.placeOrder({name,phone,address:addr,governorate:gov,area:area,street:street,building:bld||null});
    msg(''); location.href='account.html';
  }catch(e){ msg('الطلب ما اتسجلش: '+e.message); } };
+document.getElementById('btnWa').onclick=waOrder;
 paint();
 (async()=>{ try{ const a=await AUTH.myAddress(); if(a){ const set=(i,v)=>{ if(v) document.getElementById(i).value=v; };
   set('cGov',a.governorate); set('cArea',a.area); set('cStreet',a.street); set('cBld',a.building); } }catch(e){} })();
