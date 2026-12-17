@@ -64,7 +64,7 @@ function sizeSort(list){
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function card(p){
   const u=img((p.images||[])[0])||cover(p.group_id);
-  return `<a class="p" target="_blank" rel="noopener" href="product.html?p=${encodeURIComponent(p.id)}"><div class="im">${u?`<img src="${u}" alt="" loading="lazy">`:ICON}</div>
+  return `<a class="p" target="_blank" rel="noopener" href="/product.html?p=${encodeURIComponent(p.id)}"><div class="im">${u?`<img src="${u}" alt="" loading="lazy">`:ICON}</div>
    <div class="bd"><div class="nm">${bdi(p.name||'')}</div>
     <div class="pr"><b>${money(priceOf(p))} ج.م</b><span>/ ${p.qty_unit||'قطعة'}</span></div>
     <div class="mins">ساده من ${money(p.min_qty||1)} ${p.qty_unit||'قطعة'}${p.print_min?' · مطبوع من '+money(p.print_min):''}</div></div></a>`;
@@ -83,11 +83,11 @@ function catbar(active){
   const dd=CATS.map(function(c){
     const [key,label]=c;
     return `<div class="cn-it" data-cat="${esc(key)}">
-      <a class="cn-a${active===key?' on':''}" href="groups.html?c=${encodeURIComponent(key)}" aria-haspopup="true" aria-expanded="false">${label}${CHV}</a>
+      <a class="cn-a${active===key?' on':''}" href="/groups.html?c=${encodeURIComponent(key)}" aria-haspopup="true" aria-expanded="false">${label}${CHV}</a>
       <div class="cn-pan" role="group" aria-label="${esc(label)}"><div class="cn-hold">بيتحمّل…</div></div></div>`;
   }).join('');
   return `<nav class="catbar" aria-label="شريط الأقسام"><div class="wrap cati">
-    <a class="cn-app" href="app.html" aria-label="حمّل التطبيق" title="حمّل تطبيق شومصر">${APPI}<span>حمّل التطبيق</span></a>
+    <a class="cn-app" href="/app.html" aria-label="حمّل التطبيق" title="حمّل تطبيق شومصر">${APPI}<span>حمّل التطبيق</span></a>
     <div class="cn-it" id="smLangWrap"><button type="button" class="cn-ic sm-ic" id="smLang" aria-haspopup="true" aria-expanded="false" aria-label="اللغة" title="اللغة">${GLBI}<span class="cn-t">${(function(){try{return (localStorage.getItem('sm_lang')||'ar')==='ar'?'EN':'AR';}catch(e){return 'EN';}})()}</span></button>
       <div class="cn-pan langpan" role="menu" aria-label="اللغة">
         ${[['ar','العربية'],['en','English'],['fr','Français'],['de','Deutsch']].map(function(l){var cur='ar';try{cur=localStorage.getItem('sm_lang')||'ar';}catch(e){} return `<button type="button" role="menuitem" class="langit${cur===l[0]?' on':''}" onclick="SM.setLang('${l[0]}')">${l[1]}</button>`;}).join('')}
@@ -95,19 +95,19 @@ function catbar(active){
     <button type="button" class="cn-ic sm-ic" id="smTheme" aria-label="الوضع الليلي" title="الوضع الليلي" aria-pressed="false">${MOONI}${SUNI}<span class="cn-t">الليلي</span></button>
 
     <div class="cnav" id="smNav">
-      <a class="cn-a${active==='home'?' on':''}" href="index.html">الرئيسية</a>${dd}
-      <a class="cn-a" href="track.html">تتبع الطلب</a>
+      <a class="cn-a${active==='home'?' on':''}" href="/index.html">الرئيسية</a>${dd}
+      <a class="cn-a" href="/track.html">تتبع الطلب</a>
       <a class="cn-a" href="/blog/">المدونة</a>
     </div>
     <div class="cend">
       <div class="cn-it" id="smHelp">
         <button type="button" class="cn-ic" aria-haspopup="true" aria-expanded="false" aria-label="المساعدة والدعم">${HELPI}<span class="cn-t">المساعدة</span><b class="cn-badge" id="smHelpBadge" hidden></b></button>
         <div class="cn-pan cn-help" role="menu">
-          <a role="menuitem" href="help.html"><b>مركز المساعدة</b><i>أسئلة عن الطلبات والطباعة والتطبيق والخصوصية</i></a>
-          <a role="menuitem" href="help.html#talk"><b>تحدث مع الدعم</b><i>مشكلة، اقتراح، أو طلب</i></a>
+          <a role="menuitem" href="/help.html"><b>مركز المساعدة</b><i>أسئلة عن الطلبات والطباعة والتطبيق والخصوصية</i></a>
+          <a role="menuitem" href="/help.html#talk"><b>تحدث مع الدعم</b><i>مشكلة، اقتراح، أو طلب</i></a>
         </div>
       </div>
-      <a class="cn-cart" href="cart.html" aria-label="سلة التسوق">${CARTI}<span>سلة التسوق</span><b class="cn-badge" hidden></b></a>
+      <a class="cn-cart" href="/cart.html" aria-label="سلة التسوق">${CARTI}<span>سلة التسوق</span><b class="cn-badge" hidden></b></a>
     </div>
   </div></nav>`;
 }
@@ -116,7 +116,7 @@ function panelHTML(cat,groups,prods){
   if(!gs.length) return '<div class="cn-hold">مفيش أقسام في القسم ده لسه.</div>';
   const secs=gs.map(function(g,i){
     const n=prods.filter(function(p){ return p.group_id===g.id; }).length;
-    return `<a class="cn-sec${i===0?' sel':''}" href="category.html?g=${encodeURIComponent(g.id)}" data-g="${esc(g.id)}"><b>${bdi(esc(g.name))}</b><i>${n?n+' منتج':'قريباً'}</i></a>`;
+    return `<a class="cn-sec${i===0?' sel':''}" href="/category.html?g=${encodeURIComponent(g.id)}" data-g="${esc(g.id)}"><b>${bdi(esc(g.name))}</b><i>${n?n+' منتج':'قريباً'}</i></a>`;
   }).join('');
   return `<div class="cn-cols"><div class="cn-secs">${secs}</div><div class="cn-sizes"></div></div>`;
 }
@@ -127,10 +127,10 @@ function sizesHTML(gid,groups,prods){
   ps.forEach(function(p){ (p.opt1||[]).forEach(function(s){ s=String(s||'').trim(); if(s&&!seen[s]){ seen[s]=1; raw.push(s); } }); });
   const sizes=sizeSort(raw);
   const label=sizes.some(function(s){ return s.indexOf('×')>=0||/\d/.test(s); })?'اختار المقاس':'اختار الخيار';
-  const chips=sizes.map(function(s){ return `<a class="cn-chip" href="category.html?g=${encodeURIComponent(gid)}&size=${encodeURIComponent(s)}">${bdi(esc(s))}</a>`; }).join('');
+  const chips=sizes.map(function(s){ return `<a class="cn-chip" href="/category.html?g=${encodeURIComponent(gid)}&size=${encodeURIComponent(s)}">${bdi(esc(s))}</a>`; }).join('');
   return `<div class="cn-ttl">${sizes.length?label:'المقاسات'}</div>
     ${sizes.length?`<div class="cn-chips">${chips}</div>`:'<div class="cn-none">مفيش مقاسات متسجلة في القسم ده لسه.</div>'}
-    <a class="cn-all" href="category.html?g=${encodeURIComponent(gid)}">شوف كل اللي في ${esc((g&&g.name)||'القسم')} — بالأسعار</a>`;
+    <a class="cn-all" href="/category.html?g=${encodeURIComponent(gid)}">شوف كل اللي في ${esc((g&&g.name)||'القسم')} — بالأسعار</a>`;
 }
 function cartCount(){
   try{
@@ -144,7 +144,7 @@ function updateCartBadge(){
 }
 function header(active){
   return `<header class="top"><div class="wrap bar">
-   <a class="logo" href="index.html"><span class="mk"><img src="${SB_URL}/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr"></span><span>ShowMasr</span></a>
+   <a class="logo" href="/index.html"><span class="mk"><img src="${SB_URL}/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr"></span><span>ShowMasr</span></a>
    <div class="srch" id="smSearch">
     <svg class="srch-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.7-3.7"/></svg>
     <input id="smQ" type="search" placeholder="ابحث عن منتج… علبة، شنطة، كارت" autocomplete="off" enterkeyhint="search" aria-label="ابحث في منتجات شومصر" aria-controls="smRes" aria-expanded="false">
@@ -154,7 +154,7 @@ function header(active){
    <a class="wa" href="https://wa.me/${WA}" target="_blank" rel="noopener">${WAI}<span>اطلب على واتساب</span></a>
    <div class="acc" id="smAcc">
     <button type="button" class="acc-btn" aria-haspopup="true" aria-expanded="false" aria-controls="smAccMenu"><span>تسجيل الدخول</span><svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-    <div class="acc-menu" id="smAccMenu" role="menu"><a role="menuitem" href="gate.html#login">دخول</a><a role="menuitem" href="gate.html#signup">إنشاء حساب</a></div>
+    <div class="acc-menu" id="smAccMenu" role="menu"><a role="menuitem" href="/gate.html#login">دخول</a><a role="menuitem" href="/gate.html#signup">إنشاء حساب</a></div>
    </div></div>
    ${catbar(active)}</header>`;
 }
@@ -225,9 +225,9 @@ function footer(){
   return `<footer><div class="wrap fg">
    <div class="fbrand"><div class="fb-name"><img src="${SB_URL}/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr"><b>ShowMasr</b></div>
      <div style="margin-top:8px">تغليف وطباعة ودعاية</div>${socialRow()}</div>
-   <div><b>الأقسام</b><div style="margin-top:6px">${CATS.map(([c,l])=>`<a target="_blank" rel="noopener" href="groups.html?c=${encodeURIComponent(c)}" style="display:block;margin-top:4px">${l}</a>`).join('')}</div></div>
+   <div><b>الأقسام</b><div style="margin-top:6px">${CATS.map(([c,l])=>`<a target="_blank" rel="noopener" href="/groups.html?c=${encodeURIComponent(c)}" style="display:block;margin-top:4px">${l}</a>`).join('')}</div></div>
    <div><b>تواصل</b><div style="margin-top:6px">
-     <a href="contact.html" style="display:block;margin-top:4px">تواصل معنا</a>
+     <a href="/contact.html" style="display:block;margin-top:4px">تواصل معنا</a>
      <a href="${WA_LINK}" target="_blank" rel="noopener" style="display:block;margin-top:4px">واتساب ${WA_DISP}</a>
      <a href="${HOT_TEL_HREF}" style="display:block;margin-top:4px">خط ساخن ${HOT_TEL}</a>
      <a href="mailto:${MAIL}" style="display:block;margin-top:4px">${MAIL}</a>
@@ -314,12 +314,12 @@ function resultHTML(res){
   }
   const rows=res.items.slice(0,6).map(function(it){
     const u=img((it.p.images||[])[0])||cover(it.p.group_id);
-    return `<a class="srow" role="option" target="_blank" rel="noopener" href="product.html?p=${encodeURIComponent(it.p.id)}">
+    return `<a class="srow" role="option" target="_blank" rel="noopener" href="/product.html?p=${encodeURIComponent(it.p.id)}">
       <span class="sim">${u?`<img src="${u}" alt="" loading="lazy">`:ICON}</span>
       <span class="stx"><b>${esc(it.p.name)}</b><i>${esc((it.g&&it.g.name)||it.p.cat||'')}</i></span>
       <span class="spr">${money(priceOf(it.p))} ج.م</span></a>`;
   }).join('');
-  return rows+`<a class="sall" href="search.html?q=${encodeURIComponent(res.q)}">شوف كل النتايج (${res.total})</a>`;
+  return rows+`<a class="sall" href="/search.html?q=${encodeURIComponent(res.q)}">شوف كل النتايج (${res.total})</a>`;
 }
 /* ---- WhatsApp: every wa.me link says who it is and which page they came from ---- */
 function waText(extra){

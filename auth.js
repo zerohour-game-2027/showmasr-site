@@ -151,8 +151,8 @@ window.AUTH={require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,auth
 
 /* ---- header account button follows the session ---- */
 (function(){
-  var LOGGED='<a role="menuitem" href="account.html">حسابي وطلباتي</a><a role="menuitem" href="#" id="smSignOut">تسجيل الخروج</a>';
-  var GUEST='<a role="menuitem" href="gate.html#login">دخول</a><a role="menuitem" href="gate.html#signup">إنشاء حساب</a>';
+  var LOGGED='<a role="menuitem" href="/account.html">حسابي وطلباتي</a><a role="menuitem" href="#" id="smSignOut">تسجيل الخروج</a>';
+  var GUEST='<a role="menuitem" href="/gate.html#login">دخول</a><a role="menuitem" href="/gate.html#signup">إنشاء حساب</a>';
   function paint(){
     var box=document.getElementById('smAcc'); if(!box) return;
     var menu=document.getElementById('smAccMenu');
