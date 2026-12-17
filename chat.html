@@ -55,7 +55,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
-<title>شات الدعم — شومصر</title><meta name="description" content="شات دعم شومصر — اسأل عن منتج أو طلب."><link rel="stylesheet" href="styles.css?v=20261218a"><link rel="canonical" href="https://showmasr.com/chat.html"><meta property="og:type" content="website"><meta property="og:site_name" content="شومصر"><meta property="og:locale" content="ar_EG"><meta property="og:title" content="شات الدعم — شومصر"><meta property="og:description" content="شات دعم شومصر — اسأل عن منتج أو طلب."><meta property="og:url" content="https://showmasr.com/chat.html"><meta property="og:image" content="https://showmasr.com/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="شات الدعم — شومصر"><meta name="twitter:description" content="شات دعم شومصر — اسأل عن منتج أو طلب."><meta name="twitter:image" content="https://showmasr.com/og-image.jpg"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#FF8A3D"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"></head>
+<title>شات الدعم — شومصر</title><meta name="description" content="شات دعم شومصر — اسأل عن منتج أو طلب."><link rel="stylesheet" href="styles.css?v=20261218b"><link rel="canonical" href="https://showmasr.com/chat.html"><meta property="og:type" content="website"><meta property="og:site_name" content="شومصر"><meta property="og:locale" content="ar_EG"><meta property="og:title" content="شات الدعم — شومصر"><meta property="og:description" content="شات دعم شومصر — اسأل عن منتج أو طلب."><meta property="og:url" content="https://showmasr.com/chat.html"><meta property="og:image" content="https://showmasr.com/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="شات الدعم — شومصر"><meta name="twitter:description" content="شات دعم شومصر — اسأل عن منتج أو طلب."><meta name="twitter:image" content="https://showmasr.com/og-image.jpg"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#FF8A3D"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"></head>
 <body><div id="hd"></div>
 <main class="wrap">
  <div class="crumb"><a href="index.html">الرئيسية</a> / <a href="support.html">الدعم</a> / <b style="color:var(--ink)">شات الدعم</b></div>
@@ -69,7 +69,7 @@
 
   <div id="chatBox" style="display:none">
    <div class="info" style="max-width:760px;padding:0;overflow:hidden">
-    <div id="msgs" style="padding:18px;max-height:56vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px;min-height:220px"></div>
+    <div id="msgs" data-notr style="padding:18px;max-height:56vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px;min-height:220px"></div>
     <div style="border-top:1px solid var(--line);padding:12px;display:flex;gap:8px;align-items:flex-end">
      <textarea id="txt" rows="1" placeholder="اكتب رسالتك…" style="flex:1;resize:none;padding:12px 14px;border-radius:14px;border:1px solid var(--line);font-family:inherit;font-size:14px;line-height:1.6;max-height:120px"></textarea>
      <button id="send" class="order" style="border:0;cursor:pointer;font-family:inherit;white-space:nowrap">إرسال</button>
@@ -82,11 +82,12 @@
 </main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span><span id="smTag2" aria-hidden="true">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="app.js?v=20261218a"></script><script src="auth.js?v=20261218a"></script><script src="i18n.js?v=20261218a"></script><script>
+<script src="app.js?v=20261218b"></script><script src="auth.js?v=20261218b"></script><script src="i18n.js?v=20261218b"></script><script>
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 const SB='https://lxurfcqzxcszkodlatls.supabase.co', KEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
 const stEl=document.getElementById('st'), msgsEl=document.getElementById('msgs');
-let SID=null, UID=null, lastCount=-1, lastTs=null, timer=null, rt=null;
+let SID=null, UID=null, lastCount=-1, lastTs=null, timer=null, tokTimer=null;
+let rt=null, rtCh=null, rtRetry=0, rtTimer=null, stick=true;
 const escH=s=>String(s==null?'':s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
 function tok(){ const s=AUTH.sess(); return s&&s.access_token?s.access_token:KEY; }
 async function rest(path,opts){
@@ -110,39 +111,86 @@ function pickId(v){
 }
 const TRC={};
 function T(){ return (window.SM_I18N&&SM_I18N.lang)?SM_I18N.lang():'ar'; }
+const LBL={
+  ar:{me:'أنا',support:'الدعم',empty:'ابدأ المحادثة — اكتب رسالتك تحت.',ph:'اكتب رسالتك…',send:'إرسال',translated:'مترجمة',original:'الأصل'},
+  en:{me:'Me',support:'Support',empty:'Start the conversation — write your message below.',ph:'Write your message…',send:'Send',translated:'Translated',original:'Original'},
+  fr:{me:'Moi',support:'Support',empty:'Commencez la conversation — écrivez votre message ci-dessous.',ph:'Écrivez votre message…',send:'Envoyer',translated:'Traduit',original:'Original'},
+  de:{me:'Ich',support:'Support',empty:'Starten Sie das Gespräch — schreiben Sie unten Ihre Nachricht.',ph:'Nachricht schreiben…',send:'Senden',translated:'Übersetzt',original:'Original'}
+};
+function L(){ const l=T(); return LBL[l]||LBL.ar; }
+function dfmt(when){
+  if(!when) return '';
+  const tag=T()==='ar'?'ar-EG':(T()==='fr'?'fr-FR':(T()==='de'?'de-DE':'en-GB'));
+  try{ return new Date(when).toLocaleString(tag,{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}); }catch(e){ return ''; }
+}
+/* the support side writes Arabic; the shared server function stores the customer-language copy in body_tr
+   (body_tr_lang says which language it is). Use it when it matches the reader, else translate in the browser.
+   The reader can flip any translated bubble back to the original text. */
+function view(m){
+  var orig=m.body||'';
+  if(String(m.sender||'')==='customer') return {text:orig,isTr:false,orig:orig};
+  var l=T();
+  if(l==='ar') return {text:orig,isTr:false,orig:orig};
+  var tl=String(m.body_tr_lang||'').slice(0,2);
+  if(m.body_tr&&tl===l&&m.body_tr!==orig) return {text:m.body_tr,isTr:true,orig:orig};
+  if(TRC[m.id]&&TRC[m.id]!==orig) return {text:TRC[m.id],isTr:true,orig:orig};
+  return {text:orig,isTr:false,orig:orig};
+}
 function bubble(m){
   const mine=String(m.sender||'')==='customer';
-  const shown=(!mine&&TRC[m.id])?TRC[m.id]:(m.body||'');
-  const when=m.created_at||m.ts||m.inserted_at||'';
-  const t=when?new Date(when).toLocaleString('ar-EG',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}):'';
-  return `<div data-mid="${escH(m.id)}" style="align-self:${mine?'flex-start':'flex-end'};max-width:78%">
-    <div style="background:${mine?'linear-gradient(180deg,var(--or2),var(--or))':'var(--card)'};color:${mine?'#fff':'var(--ink)'};border:${mine?'0':'1px solid var(--line)'};border-radius:16px;padding:11px 14px;font-size:14px;line-height:1.8;white-space:pre-wrap;word-break:break-word">${escH(shown)}</div>
-    <div class="min" style="font-size:11px;margin-top:3px;text-align:${mine?'right':'left'}">${mine?'أنا':'الدعم'} · ${escH(t)}</div>
+  const v=view(m);
+  const txt=L();
+  const t=dfmt(m.created_at||m.ts||m.inserted_at);
+  const tag=v.isTr?' · <a href="#" data-orig-toggle="1" style="color:var(--or);text-decoration:underline">'+escH(txt.translated)+'</a>':'';
+  return `<div data-mid="${escH(m.id)}" data-show="tr" data-tr="${escH(v.text)}" data-orig="${escH(v.orig)}" style="align-self:${mine?'flex-start':'flex-end'};max-width:78%">
+    <div data-body="1" style="background:${mine?'linear-gradient(180deg,var(--or2),var(--or))':'var(--card)'};color:${mine?'#fff':'var(--ink)'};border:${mine?'0':'1px solid var(--line)'};border-radius:16px;padding:11px 14px;font-size:14px;line-height:1.8;white-space:pre-wrap;word-break:break-word">${escH(v.text)}</div>
+    <div class="min" style="font-size:11px;margin-top:3px;text-align:${mine?'right':'left'}">${mine?txt.me:txt.support} · ${escH(t)}${tag}</div>
   </div>`;
 }
 function stamp(r){ const t=r&&(r.created_at||r.ts||r.inserted_at); return t?String(t):null; }
 function noteTs(r){ const t=stamp(r); if(t&&(!lastTs||t>lastTs)) lastTs=t; }
-async function load(){
+/* ---------- scrolling: open on the newest message and stay pinned to the bottom ---------- */
+function atBottom(){ try{ return (msgsEl.scrollHeight-msgsEl.scrollTop-msgsEl.clientHeight)<90; }catch(e){ return true; } }
+function toBottom(){ try{ msgsEl.scrollTop=msgsEl.scrollHeight; }catch(e){} }
+function bottomSoon(){ try{ requestAnimationFrame(function(){ toBottom(); requestAnimationFrame(toBottom); }); }catch(e){ toBottom(); } }
+try{ new MutationObserver(function(){ if(stick) bottomSoon(); }).observe(msgsEl,{childList:true,subtree:true,characterData:true}); }catch(e){}
+msgsEl.addEventListener('scroll',function(){ stick=atBottom(); });
+msgsEl.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('[data-orig-toggle]'):null;
+  if(!a) return;
+  e.preventDefault();
+  var box=a.closest('[data-mid]'); if(!box) return;
+  var body=box.querySelector('[data-body]'); if(!body) return;
+  var show=box.getAttribute('data-show')==='tr'?'orig':'tr';
+  box.setAttribute('data-show',show);
+  body.textContent=show==='tr'?box.getAttribute('data-tr'):box.getAttribute('data-orig');
+  a.textContent=show==='tr'?L().translated:L().original;
+  stick=atBottom();
+});
+async function load(force){
   if(!SID) return;
   try{
     const rows=await rest('/rest/v1/support_messages?select=*&session_id=eq.'+encodeURIComponent(SID)+'&order=created_at.asc&limit=200');
     if(!Array.isArray(rows)) return;
-    if(rows.length===lastCount) return;
+    if(rows.length===lastCount&&!force) return;
     lastCount=rows.length;
     rows.forEach(noteTs);
-    msgsEl.innerHTML=rows.length?rows.map(bubble).join(''):'<div class="empty" style="padding:20px">ابدأ المحادثة — اكتب رسالتك تحت.</div>';
-    msgsEl.scrollTop=msgsEl.scrollHeight;
+    const keep=stick, top=msgsEl.scrollTop;
+    msgsEl.innerHTML=rows.length?rows.map(bubble).join(''):'<div class="empty" style="padding:20px">'+escH(L().empty)+'</div>';
+    if(keep) bottomSoon(); else msgsEl.scrollTop=top;
     try{ localStorage.setItem('sm_sup_seen',new Date().toISOString()); }catch(e){}
     if(window.SM&&SM.setHelpBadge) SM.setHelpBadge(0);
     trSupport(rows);
-  }catch(e){ /* keep quiet; polling retries */ }
+  }catch(e){ /* keep quiet; the sweep retries */ }
 }
 function appendOne(m){
   if(!m||!msgsEl) return;
   if(msgsEl.querySelector('[data-mid="'+String(m.id)+'"]')) return;
   const ph=msgsEl.querySelector('.empty'); if(ph) ph.remove();
+  const mine=String(m.sender||'')==='customer';
+  const wasAt=atBottom();
   msgsEl.insertAdjacentHTML('beforeend',bubble(m));
-  msgsEl.scrollTop=msgsEl.scrollHeight;
+  if(wasAt||mine){ stick=true; bottomSoon(); }
   noteTs(m);
   trSupport([m]);
 }
@@ -151,7 +199,7 @@ async function loadNew(){
   if(!SID) return;
   try{
     if(!lastTs){ return load(); }
-    const rows=await rest('/rest/v1/support_messages?select=*&session_id=eq.'+encodeURIComponent(SID)+'&created_at=gt.'+encodeURIComponent(lastTs)+'&order=created_at.asc&limit=200');
+    const rows=await rest('/rest/v1/support_messages?select=*&session_id=eq.'+encodeURIComponent(SID)+'&created_at=gte.'+encodeURIComponent(lastTs)+'&order=created_at.asc&limit=200');
     if(!Array.isArray(rows)||!rows.length) return;
     rows.forEach(function(r){ appendOne(r); noteTs(r); });
   }catch(e){}
@@ -167,36 +215,57 @@ async function openSession(){
   stEl.textContent='متصل';
   return true;
 }
+/* ---------- live updates ---------- */
+function rtToken(){ const s=AUTH.sess(); return (s&&s.access_token)||KEY; }
+function scheduleRT(){
+  if(rtTimer) return;
+  rtRetry=Math.min(rtRetry+1,6);
+  const wait=Math.min(30000,1500*Math.pow(2,rtRetry-1));
+  rtTimer=setTimeout(function(){
+    rtTimer=null;
+    try{ if(rt&&rtCh) rt.removeChannel(rtCh); }catch(e){}
+    rtCh=null;
+    realtime().then(function(ok){ if(!ok) loadNew(); });
+  },wait);
+}
 function realtime(){
   return new Promise(function(resolve){
-  if(!window.supabase||!SID){ resolve(false); return; }
-  var settled=false;
-  function done(v){ if(!settled){ settled=true; resolve(v); } }
-  setTimeout(function(){ done(false); },8000);
-  try{
-    const s=AUTH.sess();
-    const c=supabase.createClient(SB,KEY,{auth:{persistSession:false}});
-    /* the socket carries the user's token so RLS decides what reaches the page */
-    try{ if(s&&s.access_token&&c.realtime&&c.realtime.setAuth) c.realtime.setAuth(s.access_token); }catch(e){}
-    /* no server-side filter: filtering on session_id needs REPLICA IDENTITY FULL on the table,
-       so subscribe to the table and drop other sessions here */
-    rt=c.channel('sm-chat-'+SID).on('postgres_changes',{event:'INSERT',schema:'public',table:'support_messages'},function(p){
-      const n=p&&p.new?p.new:null; if(!n) return;
-      if(String(n.session_id)!==String(SID)) return;
-      appendOne(n);
-      lastCount=-1; load();
-      try{ rpc('support_mark_read',{p_session:SID}); }catch(e){}
-    }).subscribe(function(status){ if(status==='SUBSCRIBED'){ done(true); } });
-  }catch(e){ done(false); }
+    if(!window.supabase||!SID){ resolve(false); return; }
+    var settled=false;
+    function done(v){ if(!settled){ settled=true; resolve(v); } }
+    var guard=setTimeout(function(){ done(false); scheduleRT(); },9000);
+    try{
+      rt=supabase.createClient(SB,KEY,{auth:{persistSession:false}});
+      /* the socket carries the user's token so RLS decides what reaches the page */
+      try{ if(rt.realtime&&rt.realtime.setAuth) rt.realtime.setAuth(rtToken()); }catch(e){}
+      rtCh=rt.channel('sm-chat-'+SID+'-'+Date.now());
+      rtCh.on('postgres_changes',{event:'*',schema:'public',table:'support_messages'},function(p){
+        var n=p&&(p.new||p.record)?(p.new||p.record):null;
+        if(!n||String(n.session_id)!==String(SID)) return;
+        appendOne(n);
+        lastCount=-1; load();
+        try{ rpc('support_mark_read',{p_session:SID}); }catch(e){}
+      });
+      rtCh.subscribe(function(status){
+        if(status==='SUBSCRIBED'){ rtRetry=0; clearTimeout(guard); done(true); return; }
+        if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){ clearTimeout(guard); done(false); scheduleRT(); }
+      });
+    }catch(e){ clearTimeout(guard); done(false); scheduleRT(); }
   });
 }
 async function trSupport(rows){
-  const L=T(); if(L==='ar'||!window.SM_I18N) return;
-  const need=rows.filter(r=>String(r.sender)!=='customer'&&r.body&&!TRC[r.id]);
+  const l=T(); if(l==='ar'||!window.SM_I18N) return;
+  const need=rows.filter(function(r){
+    if(String(r.sender)==='customer'||!r.body||TRC[r.id]) return false;
+    const tl=String(r.body_tr_lang||'').slice(0,2);
+    if(r.body_tr&&tl===l) return false;
+    return true;
+  });
   if(!need.length) return;
   try{
-    const m=await SM_I18N.translate(need.map(r=>r.body),L);
-    let got=false; need.forEach(r=>{ if(m[r.body]){ TRC[r.id]=m[r.body]; got=true; } });
+    const m=await SM_I18N.translate(need.map(function(r){ return r.body; }),l);
+    let got=false;
+    need.forEach(function(r){ if(m[r.body]){ TRC[r.id]=m[r.body]; got=true; } });
     if(got){ lastCount=-1; load(); }
   }catch(e){}
 }
@@ -204,7 +273,7 @@ async function send(){
   const el=document.getElementById('txt'); const body=el.value.trim();
   if(!body||!SID) return;
   const btn=document.getElementById('send'); btn.disabled=true;
-  /* the customer writes in their own language; the support side gets the Arabic in body_ar */
+  /* the customer writes in their own language; the support side reads the Arabic copy */
   let bodyAr=body;
   try{
     if(window.SM_I18N&&SM_I18N.detect){
@@ -215,7 +284,8 @@ async function send(){
   try{
     await rest('/rest/v1/support_messages',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify([{user_id:UID,session_id:SID,sender:'customer',body:body,body_ar:bodyAr,source:'site'}])});
     el.value=''; el.style.height='auto';
-    lastCount=-1; await load();
+    stick=true; lastCount=-1; await load(true);
+    bottomSoon();
   }catch(e){ stEl.textContent='الرسالة مبعتتش: '+e.message; }
   btn.disabled=false;
 }
@@ -227,16 +297,27 @@ document.getElementById('txt').addEventListener('input',function(){ this.style.h
   if(!s){ document.getElementById('needLogin').style.display=''; stEl.textContent='محتاج تسجيل دخول'; return; }
   UID=s.user&&s.user.id;
   document.getElementById('chatBox').style.display='';
+  document.getElementById('txt').setAttribute('placeholder',L().ph);
+  document.getElementById('send').textContent=L().send;
+  stick=true;
   const ok=await openSession();
   if(!ok) return;
   /* socket first, then the full read: a message that lands during page load cannot slip through */
   await realtime();
   lastCount=-1;
-  await load();
-  setTimeout(loadNew,8000);
-  /* fallback: a slow sweep in case the live socket drops */
-  timer=setInterval(loadNew,60000);
-  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible') loadNew(); });
+  await load(true);
+  stick=true; bottomSoon();
+  try{ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(bottomSoon); }catch(e){}
+  window.addEventListener('load',bottomSoon);
+  setTimeout(bottomSoon,600);
+  /* fallback: a slow sweep in case the live socket drops, and a token refresh that re-arms the socket */
+  timer=setInterval(loadNew,15000);
+  tokTimer=setInterval(function(){
+    AUTH.ensure().then(function(x){
+      try{ if(x&&rt&&rt.realtime&&rt.realtime.setAuth) rt.realtime.setAuth(x.access_token); }catch(e){}
+    });
+  },1200000);
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'){ stick=atBottom(); loadNew(); } });
   window.addEventListener('focus',loadNew);
   try{ localStorage.setItem('sm_sup_seen',new Date().toISOString()); }catch(e){}
   if(window.SM&&SM.setHelpBadge) SM.setHelpBadge(0);

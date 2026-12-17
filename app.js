@@ -733,15 +733,36 @@ function mountAds(el,list){
     /* slow fallback sweep, the live socket is the fast path */
     setInterval(function(){ if(document.visibilityState!=='hidden') count(badge); },60000);
     withSb(function(){
-      try{
-        var c=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}});
-        try{ if(c.realtime&&c.realtime.setAuth) c.realtime.setAuth(s.access_token); }catch(e){}
-        c.channel('sm-help-'+s.user.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'support_messages'},function(p){
-          var n=p&&p.new?p.new:null; if(!n) return;
-          if(String(n.sender)==='customer') return;
-          count(badge);
-        }).subscribe();
-      }catch(e){}
+      var c=null, ch=null, tries=0, tmr=null;
+      function auth(){ var x=sess(); return (x&&x.access_token)||''; }
+      function connect(){
+        try{
+          var tk=auth(); if(!tk) return;
+          if(!c) c=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}});
+          try{ if(c.realtime&&c.realtime.setAuth) c.realtime.setAuth(tk); }catch(e){}
+          if(ch){ try{ c.removeChannel(ch); }catch(e){} ch=null; }
+          ch=c.channel('sm-help-'+s.user.id+'-'+Date.now()).on('postgres_changes',{event:'INSERT',schema:'public',table:'support_messages',filter:'sender=neq.customer'},function(p){
+            var n=p&&p.new?p.new:null; if(!n) return;
+            if(String(n.sender)==='customer') return;
+            count(badge);
+          });
+          ch.subscribe(function(st){
+            if(st==='SUBSCRIBED'){ tries=0; return; }
+            if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'||st==='CLOSED'){ retry(); }
+          });
+        }catch(e){ retry(); }
+      }
+      function retry(){
+        if(tmr) return;
+        tries=Math.min(tries+1,6);
+        tmr=setTimeout(function(){ tmr=null; connect(); },Math.min(30000,1500*Math.pow(2,tries-1)));
+      }
+      connect();
+      /* a renewed access token has to reach the socket, or realtime drops it and the badge goes quiet */
+      setInterval(function(){
+        var x=sess(); if(!x||!x.access_token) return;
+        try{ if(c&&c.realtime&&c.realtime.setAuth) c.realtime.setAuth(x.access_token); }catch(e){}
+      },1200000);
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
