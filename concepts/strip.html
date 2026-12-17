@@ -65,7 +65,7 @@
 .strip .shd span{color:var(--mut);font-size:12.5px}
 .strip .vp{overflow:hidden;position:relative;padding:0 18px}
 .strip-track{display:flex;align-items:flex-start;gap:14px;width:max-content;will-change:transform}
-.sc{width:272px;flex:0 0 272px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 8px 20px rgba(31,25,18,.06)}
+.sc{width:300px;flex:0 0 300px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 8px 20px rgba(31,25,18,.06)}
 .sc .im{aspect-ratio:16/9;background:#171310;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .sc .im img{width:100%;height:100%;object-fit:contain;display:block}
 .sc .bd{padding:11px 13px 14px}
@@ -341,10 +341,10 @@
   var u=p.qty_unit||p.unit||'قطعة';
   var tail=(q>1)?(' — من '+q+' '+u):' — من قطعة واحدة';
   var pm=Number(p.print_min)||0;
-  if(pm>1) tail+='، والطباعة من '+pm;
+  if(pm>1 && t.length+tail.length<58) tail+='، طباعة من '+pm;
   if(o2.length){
     var cand=t+'، '+o2[0]+(o2.length>1?(' أو '+o2[o2.length-1]):'')+tail+'.';
-    if(cand.length<=85) return cand;
+    if(cand.length<=88) return cand;
   }
   return t+tail+'.';
  }
