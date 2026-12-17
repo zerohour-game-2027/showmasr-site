@@ -1,0 +1,158 @@
+# -*- coding: utf-8 -*-
+"""ShowMasr blog builder.
+Reads /tmp/site/blog/posts.json -> writes blog/index.html, blog/<slug>.html,
+and regenerates sitemap.xml (site URLs + /blog/ + every article).
+Post fields: slug, title, desc, date (YYYY-MM-DD), image (absolute or /path),
+body (HTML string), related (list of {href,label}).
+"""
+import io,json,re,html,os,sys,urllib.request
+SITE=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); BLOG=SITE+'/blog'
+VER='20261217x'
+BASE='https://showmasr.com'
+
+def esc(s): return html.escape(s or '', quote=True)
+
+HEAD_CSS = """<style>
+.art{max-width:780px;margin:10px auto 40px}
+.art h1{font-size:31px;font-weight:900;line-height:1.5;margin:14px 0 10px}
+.art .ameta{color:var(--mut);font-size:12.5px;margin-bottom:18px}
+.art .ahero{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px;display:block;margin:0 0 22px}
+.art .abody{font-size:16px;line-height:2.05;color:var(--ink2)}
+.art .abody h2{font-size:21px;font-weight:900;margin:26px 0 10px;color:var(--ink)}
+.art .abody h3{font-size:17.5px;font-weight:800;margin:20px 0 8px;color:var(--ink)}
+.art .abody p{margin:0 0 14px}
+.art .abody ul,.art .abody ol{margin:0 0 14px;padding-inline-start:22px}
+.art .abody li{margin-bottom:7px}
+.art .abody img{width:100%;border-radius:16px;margin:10px 0 16px}
+.art .arel{margin-top:26px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.art .arel b{display:block;font-size:14px;margin-bottom:8px}
+.art .arel a{display:inline-block;margin:4px 10px 4px 0;font-weight:700;color:var(--or)}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.bcard{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 8px 22px rgba(31,25,18,.06);transition:transform .25s,box-shadow .25s}
+.bcard:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(31,25,18,.12)}
+.bcard .im{aspect-ratio:16/9;background:linear-gradient(135deg,#FFE2CE,#FFD1E4);overflow:hidden}
+.bcard .im img{width:100%;height:100%;object-fit:cover;display:block}
+.bcard .bd{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px}
+.bcard .bd b{font-size:15.5px;font-weight:800;line-height:1.65}
+.bcard .bd .d{font-size:11.5px;color:var(--mut)}
+.bcard .bd p{margin:0;font-size:12.5px;color:var(--mut);line-height:1.85}
+@media(max-width:640px){.art h1{font-size:24px}.art .abody{font-size:15px}}
+</style>"""
+
+def page_head(title,desc,canon,og_img,extra=''):
+    et,ed=esc(title),esc(desc)
+    return ('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+      '<meta name="viewport" content="width=device-width,initial-scale=1">'
+      '<script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>'
+      f'<title>{title}</title><meta name="description" content="{ed}">'
+      f'<link rel="stylesheet" href="../styles.css?v={VER}"><link rel="canonical" href="{canon}">'
+      f'<meta property="og:type" content="article"><meta property="og:site_name" content="شومصر">'
+      f'<meta property="og:locale" content="ar_EG"><meta property="og:title" content="{et}">'
+      f'<meta property="og:description" content="{ed}"><meta property="og:url" content="{canon}">'
+      f'<meta property="og:image" content="{og_img}"><meta property="og:image:width" content="1200">'
+      f'<meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
+      f'<meta name="twitter:title" content="{et}"><meta name="twitter:description" content="{ed}">'
+      f'<meta name="twitter:image" content="{og_img}">'
+      '<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#FF8A3D">'
+      '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" href="/favicon.ico" sizes="any">'
+      f'<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">{extra}'
+      f'{HEAD_CSS}</head>')
+
+def shell_open(): return '<body><div id="hd"></div><main class="wrap">'
+def shell_js():
+    return (f'<script src="../app.js?v={VER}"></script><script src="../auth.js?v={VER}"></script>'
+            f'<script src="../i18n.js?v={VER}"></script><script>'
+            "document.getElementById('hd').innerHTML=SM.header('');"
+            "document.getElementById('ft').innerHTML=SM.footer();"
+            "document.getElementById('ct').innerHTML=SM.contact();</script></body></html>")
+def shell_close(): return '</main><div id="ft"></div><div id="ct"></div>'
+
+def fmt_date(d):
+    y,m,dd=d.split('-'); return f'{dd}/{m}/{y}'
+
+def build_index(posts):
+    canon=BASE+'/blog/'
+    cards=''.join(
+      f'<a class="bcard" href="{p["slug"]}.html"><div class="im">'
+      f'<img src="{p.get("image") or "/og-image.jpg"}" alt=""></div>'
+      f'<div class="bd"><b>{esc(p["title"])}</b><div class="d">{fmt_date(p["date"])}</div>'
+      f'<p>{esc(p.get("excerpt") or p.get("desc",""))}</p></div></a>' for p in posts)
+    empty=('<div class="empty" style="padding:34px 0;text-align:center;color:var(--mut);line-height:2">'
+           'لسه مفيش مقالات منشورة.<br>أول مقال هيظهر هنا أول ما ينشر.</div>')
+    body=(shell_open()
+      +'<div class="crumb"><a href="../index.html">الرئيسية</a> / <b style="color:var(--ink)">المدونة</b></div>'
+      +'<section class="sec" style="margin-top:14px"><div class="hd"><h2>المدونة</h2>'
+      +f'<span>{len(posts)} مقال</span></div>'
+      +'<p style="color:var(--mut);font-size:14px;line-height:1.9;margin:-6px 0 18px">مقالات عن التغليف والطباعة: مقاسات، خامات، وأفكار تخلي شغلك يبان أحسن.</p>'
+      +(f'<div class="bgrid">{cards}</div>' if posts else empty)
+      +'</section>'+shell_close())
+    head=page_head('المدونة — شومصر','مقالات شومصر عن التغليف والطباعة: مقاسات وخامات وأفكار للعرض والتغليف.',canon,BASE+'/og-image.jpg')
+    return head+body+shell_js()
+
+def build_post(p):
+    canon=f'{BASE}/blog/{p["slug"]}.html'
+    img=p.get('image') or '/og-image.jpg'
+    og=img if img.startswith('http') else BASE+img
+    rel=''.join(f'<a href="{esc(r["href"])}">{esc(r["label"])}</a>' for r in (p.get('related') or []))
+    ld={"@context":"https://schema.org","@type":"Article","headline":p['title'],
+        "description":p.get('desc',''),"datePublished":p['date'],"dateModified":p.get('date'),
+        "inLanguage":"ar","mainEntityOfPage":{"@type":"WebPage","@id":canon},
+        "image":[og],"author":{"@type":"Organization","name":"شومصر","url":BASE},
+        "publisher":{"@type":"Organization","name":"شومصر","url":BASE,
+                     "logo":{"@type":"ImageObject","url":BASE+"/icon-512.png"}}}
+    extra='<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>'
+    head=page_head(p['title']+' — شومصر',p.get('desc',''),canon,og,extra)
+    body=(shell_open()
+      +'<div class="crumb"><a href="../index.html">الرئيسية</a> / <a href="index.html">المدونة</a> / '
+      +f'<b style="color:var(--ink)">{esc(p["title"])}</b></div>'
+      +'<article class="art">'
+      +f'<h1>{esc(p["title"])}</h1>'
+      +f'<div class="ameta">{fmt_date(p["date"])} · شومصر</div>'
+      +(f'<img class="ahero" src="{img}" alt="">' if img else '')
+      +f'<div class="abody">{p.get("body","")}</div>'
+      +(f'<div class="arel"><b>روابط مفيدة</b>{rel}</div>' if rel else '')
+      +'</article>'+shell_close())
+    return head+body+shell_js()
+
+def build_sitemap(posts):
+    sm=io.open(SITE+'/sitemap.xml',encoding='utf-8').read()
+    # strip any previously added blog entries
+    sm=re.sub(r'\s*<url>\s*<loc>https://showmasr\.com/blog/[^<]*</loc>.*?</url>','',sm,flags=re.S)
+    today=max([p['date'] for p in posts],default='2026-12-17')
+    entries=[('https://showmasr.com/blog/',today)]+[(f'https://showmasr.com/blog/{p["slug"]}.html',p['date']) for p in posts]
+    block=''.join(f'\n  <url>\n    <loc>{u}</loc>\n    <lastmod>{d}</lastmod>\n  </url>' for u,d in entries)
+    return sm.replace('</urlset>',block+'\n</urlset>')
+
+SB='https://lxurfcqzxcszkodlatls.supabase.co'
+KEY=os.environ.get('SUPABASE_KEY') or 'sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6'
+
+def fetch_posts():
+    url=(SB+'/rest/v1/posts?select=slug,title,description,body_html,cover_image_url,published_at'
+         '&status=eq.published&order=published_at.desc')
+    req=urllib.request.Request(url,headers={'apikey':KEY,'Authorization':'Bearer '+KEY})
+    rows=json.loads(urllib.request.urlopen(req,timeout=60).read().decode())
+    out=[]
+    for r in rows:
+        if not r.get('slug') or not r.get('title'): continue
+        out.append({'slug':r['slug'],'title':r['title'],'desc':r.get('description') or '',
+                    'excerpt':r.get('description') or '','date':(r.get('published_at') or '')[:10],
+                    'image':r.get('cover_image_url') or '/og-image.jpg',
+                    'body':r.get('body_html') or '','related':r.get('related') or []})
+    return out
+
+def main():
+    try:
+        posts=fetch_posts()
+        print('posts from Supabase:',len(posts))
+    except Exception as e:
+        print('Supabase read failed ('+str(e)+'), falling back to posts.json',file=sys.stderr)
+        posts=json.load(io.open(BLOG+'/posts.json',encoding='utf-8'))
+    posts=sorted(posts,key=lambda p:p['date'],reverse=True)
+    io.open(BLOG+'/index.html','w',encoding='utf-8').write(build_index(posts))
+    for p in posts:
+        io.open(f'{BLOG}/{p["slug"]}.html','w',encoding='utf-8').write(build_post(p))
+    sm=build_sitemap(posts)
+    io.open(SITE+'/sitemap.xml','w',encoding='utf-8').write(sm)
+    print('built index +',len(posts),'posts; sitemap urls:',io.open(SITE+'/sitemap.xml',encoding='utf-8').read().count('<loc>'))
+
+if __name__=='__main__': main()
