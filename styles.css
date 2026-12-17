@@ -426,7 +426,7 @@ html[data-theme="dark"] .pchip{background:#221C18}
 .fmarq{margin-top:10px;overflow:hidden;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);
   background:linear-gradient(90deg,rgba(242,101,34,.07),rgba(236,0,140,.07))}
 .fmarq-track{display:block;width:auto;padding:9px 12px;text-align:center;direction:rtl}
-.fmarq-track span{font-size:12px;font-weight:700;color:var(--or);white-space:normal;letter-spacing:.2px;direction:rtl;unicode-bidi:isolate;display:block;line-height:1.9}
+.fmarq-track span{font-size:11.5px;font-weight:700;color:var(--or);white-space:normal;letter-spacing:0;direction:rtl;unicode-bidi:isolate;display:block;line-height:1.95}
 .fmarq-track span:nth-child(2){display:none}
 .fseo{margin-top:9px;font-size:11.5px;color:var(--mut)}
 @media (prefers-reduced-motion: reduce){.fmarq-track{animation:none;justify-content:center;width:auto}.fmarq-track span:nth-child(2){display:none}}
