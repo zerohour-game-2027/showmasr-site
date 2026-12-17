@@ -61,7 +61,7 @@ def page_head(title,desc,canon,og_img,extra=''):
 def shell_open(): return '<body><div id="hd"></div><main class="wrap">'
 def shell_js():
     return (f'<script src="../app.js?v={APP_VER}"></script><script src="../auth.js?v={VER}"></script>'
-            f'<script src="../i18n.js?v={VER}"></script><script>'
+            f'<script src="../i18n.js?v={APP_VER}"></script><script>'
             "document.getElementById('hd').innerHTML=SM.header('');"
             "document.getElementById('ft').innerHTML=SM.footer();"
             "document.getElementById('ct').innerHTML=SM.contact();</script></body></html>")

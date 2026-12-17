@@ -5,7 +5,7 @@ const SB_URL='https://lxurfcqzxcszkodlatls.supabase.co';
 const SB_KEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
 const FN=SB_URL+'/functions/v1/translate';
 const LANGS=[['ar','العربية'],['en','English'],['fr','Français'],['de','Deutsch']];
-const SK='sm_lang', CACHE='sm_tr_v4_';
+const SK='sm_lang', CACHE='sm_tr_v5_';
 const AR=/[\u0600-\u06FF]/;
 const SKIP='script,style,noscript,textarea,select,option,svg,canvas,video,iframe,audio,[data-notr],.ad,.ads,.banner,.pvid';
 const ATTRS=['placeholder','title','aria-label'];
@@ -123,6 +123,23 @@ function applyAttr(els,txt){
   });
 }
 let busy=false, again=false;
+const BRAND_AR=/شو\s*مصر/g;
+function brandedSource(src){ return src.replace(BRAND_AR,'ShowMasr'); }
+async function pageTr(texts,L){
+  const inputs=[...new Set(texts.map(brandedSource).filter(s=>AR.test(s)))];
+  const translations=inputs.length?await tr(inputs,L):{};
+  const out={};
+  texts.forEach(function(src){
+    const clean=brandedSource(src);
+    let txt=!AR.test(clean)?clean:translations[clean];
+    if(clean!==src&&typeof txt==='string'){
+      if(!/\bShowMasr\b/i.test(txt)) return;
+      txt=txt.replace(/\bShowMasr\b/gi,'ShowMasr');
+    }
+    if(txt) out[src]=txt;
+  });
+  return out;
+}
 function pageTranslation(src, translated){
   if(typeof translated!=='string'||!translated.trim()) return '';
   if(/\b(?:please select two distinct languages|invalid language (?:pair|code)|query length limit|mymemory warning)\b/i.test(translated)) return '';
@@ -158,7 +175,7 @@ async function pass(){
       for(let i=0;i<uniq.length;i+=80){
         const chunk=uniq.slice(i,i+80);
         let m={};
-        try{ m=await tr(chunk,L); }catch(e){ m={}; }
+        try{ m=await pageTr(chunk,L); }catch(e){ m={}; }
         chunk.forEach(function(t){ m[t]=pageTranslation(t,m[t]); if(!m[t]) delete m[t]; });
         cachePut(m);
         chunk.forEach(function(t){
@@ -174,7 +191,7 @@ async function pass(){
     /* page title */
     const tt=fnText();
     if(tt&&AR.test(tt)&&!document.documentElement.dataset.trTitle){
-      const m=await tr([tt],L);
+      const m=await pageTr([tt],L).catch(function(){return {};});
       const translated=pageTranslation(tt,m[tt]);
       if(translated){ document.title=translated; document.documentElement.dataset.trTitle='1'; }
     }
