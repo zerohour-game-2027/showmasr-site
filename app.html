@@ -66,6 +66,25 @@
    <a id="apkBtn" href="https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/ShowMasr-Customer-1.13.5-vc131.apk" rel="noopener">حمّل للأندرويد (APK)</a>
   </div>
 
+  <div class="info" id="installSteps" style="margin-top:14px">
+   <b style="font-size:15px">خطوات التثبيت</b>
+   <p class="min" style="font-size:13px;margin-top:6px;line-height:1.9">لو أندرويد طلّع رسالة تحذير، الملف مش تالف — الرسالة دي بتيجي لأن التطبيق مش على Google Play لسه.</p>
+   <ol style="list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px">
+    <li style="display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.9">
+     <span style="flex:0 0 24px;height:24px;border-radius:50%;background:linear-gradient(180deg,var(--or2),var(--or));color:#fff;font-weight:900;font-size:13px;display:inline-flex;align-items:center;justify-content:center;margin-top:3px">١</span>
+     <span>لما المتصفح يسألك، اختار «تثبيت» أو اسمح للمتصفح إنه ينزّل التطبيق.</span>
+    </li>
+    <li style="display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.9">
+     <span style="flex:0 0 24px;height:24px;border-radius:50%;background:linear-gradient(180deg,var(--or2),var(--or));color:#fff;font-weight:900;font-size:13px;display:inline-flex;align-items:center;justify-content:center;margin-top:3px">٢</span>
+     <span>لو أندرويد قال إن التطبيق «من مصدر غير معروف»، دوس «تثبيت على أي حال».</span>
+    </li>
+    <li style="display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.9">
+     <span style="flex:0 0 24px;height:24px;border-radius:50%;background:linear-gradient(180deg,var(--or2),var(--or));color:#fff;font-weight:900;font-size:13px;display:inline-flex;align-items:center;justify-content:center;margin-top:3px">٣</span>
+     <span>افتح التطبيق وسجّل دخول بنفس حسابك على الموقع.</span>
+    </li>
+   </ol>
+  </div>
+
   <div class="info" id="dlIos" style="margin-top:18px;display:none">
    <b style="font-size:15px">على الآيفون — من سفاري</b>
    <p class="min" style="font-size:13px;margin-top:6px;line-height:1.9">افتح الموقع من سفاري على الآيفون وهو بيشتغل زي التطبيق — نفس الحساب ونفس الطلبات، من غير ما تنزّل أي حاجة.</p>
@@ -87,6 +106,7 @@ document.getElementById('hd').innerHTML=SM.header('');document.getElementById('f
  var a=document.getElementById('dlAndroid'), b=document.getElementById('dlIos');
  if(a) a.style.display='none';
  if(b) b.style.display='';
+ var st=document.getElementById('installSteps'); if(st) st.style.display='none';
  var h=document.querySelector('.sec .hd h2'); if(h) h.textContent='تطبيق شومصر';
 })();
 /* latest release comes from settings.release_customer — no hard-coded version */
