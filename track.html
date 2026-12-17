@@ -5,7 +5,7 @@
 (function(){
   var SB='https://lxurfcqzxcszkodlatls.supabase.co', K='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
   var LAUNCH=Date.parse('2026-12-21T14:00:00+02:00');
-  if(/maintenance\.html|gate\.html|reset\.html/.test(location.pathname)) return;
+  if(/maintenance\.html|gate\.html|reset\.html|app\.html/.test(location.pathname)) return;
   function show(){ document.documentElement.style.visibility=''; }
   var q=(location.search.match(/[?&]mt=([01])/)||[])[1];
   if(q==='1'){ location.replace('maintenance.html?preview=1'); return; }
