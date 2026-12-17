@@ -358,7 +358,7 @@
   var rows=res[0]||[]; (res[1]||[]).forEach(function(g){GMAP[g.id]=g;});
   var list=rows.filter(function(p){return !p.parent_id;});
   if(!list.length){host.parentNode.parentNode.style.display='none';return;}
-  var html=list.slice(0,14).map(card).join('');
+  var html=list.map(card).join('');
   host.innerHTML=html+html;
   var off=0, half=0, paused=false, n=0;
   function measure(){ half=host.scrollWidth/2; }
