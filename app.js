@@ -242,6 +242,8 @@ function norm(s){
   return String(s==null?'':s).toLowerCase()
     .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
     .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+    .replace(/[\u00C0-\u017F]/g,c=>c.normalize('NFD').replace(/[\u0300-\u036f]/g,''))
+    .replace(/ß/g,'ss').replace(/œ/g,'oe')
     .replace(/[^\u0621-\u064A0-9a-z\s]/g,' ')
     .replace(/\s+/g,' ').trim();
 }
@@ -262,6 +264,23 @@ const SYN={
   'طباعه':['#طباعة'],'مطبوع':['#طباعة'],'طبع':['#طباعة'],'برنت':['#طباعة'],
   'دعايه':['#دعاية'],'اعلان':['#دعاية'],'اعلانات':['#دعاية'],'دعائي':['#دعاية'],'اعلانيه':['#دعاية']
 };
+// Localized search prompts must find the same catalog even when product names are stored in Arabic.
+const LOCAL_SEARCH_WORDS={
+  'g-box':'box boxes carton cardboard boite boites karton kartons schachtel schachteln',
+  'g-bags':'bag bags paper kraft sac sacs papier tasche taschen beutel papiertute papiertuten',
+  'g-couche':'bag bags paper coated sac sacs papier couche tasche taschen beutel',
+  'g-zipper':'bag bags zipper zip pouch pouches sac sacs sachet sachets beutel verschlussbeutel',
+  'g-gift':'gift gifts box boxes boite boites cadeau cadeaux geschenk geschenke geschenkbox',
+  'g-cards':'business card cards visit carte cartes visite karte karten visitenkarte visitenkarten',
+  'g-sticker':'sticker stickers labels label decal decals logo autocollant autocollants etiquette etiquettes aufkleber etikett etiketten',
+  'g-brochure':'flyer flyers brochure brochures leaflet leaflets depliant depliants broschure broschuren',
+  'g-cups':'cup cups mug mugs gobelet gobelets tasse tasses becher',
+  'g-rollup':'roll up rollup banner banners stand stands banniere bannieres banderole banderoles',
+  '#تغليف':'packaging emballage verpackung', '#طباعة':'printing impression druck', '#دعاية':'advertising publicite werbung'
+};
+Object.keys(LOCAL_SEARCH_WORDS).forEach(function(family){
+  LOCAL_SEARCH_WORDS[family].split(' ').forEach(function(word){ (SYN[word]||(SYN[word]=[])).push(family); });
+});
 let IDX=null;
 function loadIndex(){
   if(IDX) return IDX;
@@ -281,7 +300,9 @@ function loadIndex(){
 function search(q){
   const nq=norm(q);
   if(!nq) return Promise.resolve({q:'',items:[],total:0});
-  const toks=nq.split(' ').filter(Boolean);
+  const words=nq.split(' ').filter(Boolean);
+  const useful=words.filter(t=>!/^(?:of|for|de|du|des|la|le|les|en|fur|mit|aus)$/.test(t));
+  const toks=useful.length?useful:words;
   return loadIndex().then(function(d){
     const gById={}; d.groups.forEach(g=>{gById[g.id]=g;});
     const out=[];
@@ -388,7 +409,7 @@ window.SM={api,img,cover,money,priceOf,card,header,contact,footer,setMeta,CATS,W
     q.addEventListener('keydown',function(e){
       if(e.key==='Enter'){ e.preventDefault();
         var v=q.value.trim(); if(!v) return;
-        location.href='search.html?q='+encodeURIComponent(v); }
+        location.href='/search.html?q='+encodeURIComponent(v); }
       else if(e.key==='Escape'){ hide(); q.blur(); }
     });
     if(x) x.addEventListener('click',function(){ q.value=''; last=''; hide(); if(x) x.hidden=true; q.focus(); });
