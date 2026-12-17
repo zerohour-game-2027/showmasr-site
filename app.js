@@ -186,7 +186,7 @@ function smTagList(v){
 }
 /* كل هاشتاج في سطر في الإعدادات، والفاصل (•) بيتحط هنا لوحده */
 function smTagsText(v){
-  return smTagList(v).map(function(t){ return t.charAt(0)==='#'?t:('#'+t); }).join('   •   ');
+  return smTagList(v).map(function(t){ return String(t).replace(/^#+/,''); }).join('   •   ');
 }
 function smSeoText(v){ var t=String((v&&v.seo_line)||'').trim(); return t||smSeoDefault(); }
 function smApplySettings(v){
@@ -220,7 +220,6 @@ function footer(){
      <a href="${HOT_TEL_HREF}" style="display:block;margin-top:4px">خط ساخن ${HOT_TEL}</a>
      <a href="mailto:${MAIL}" style="display:block;margin-top:4px">${MAIL}</a></div></div>
    <div class="fbar"><div class="fcopy" id="smCopy">${esc(smCopyDefault())}</div>
-     <div class="fmarq" aria-label="هاشتاجات شومصر"><div class="fmarq-track"><span id="smTag1">${esc(smTagsText({}))}</span><span id="smTag2" aria-hidden="true">${esc(smTagsText({}))}</span></div></div>
      <div class="fseo" id="smSeo">${esc(smSeoDefault())}</div>
    </div></div></footer>`;
 }
