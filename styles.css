@@ -425,11 +425,17 @@ html[data-theme="dark"] .pchip{background:#221C18}
 .fcopy{font-size:12.5px;font-weight:700;color:var(--mut)}
 .fmarq{margin-top:10px;overflow:hidden;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);
   background:linear-gradient(90deg,rgba(242,101,34,.07),rgba(236,0,140,.07))}
-.fmarq-track{display:flex;gap:44px;width:max-content;padding:9px 0;animation:smmarq 28s linear infinite;will-change:transform}
-.fmarq-track span{font-size:12px;font-weight:700;color:var(--or);white-space:nowrap;letter-spacing:.2px}
+.fmarq-track{display:flex;gap:44px;width:max-content;padding:9px 0;animation:smmarq 28s linear infinite;will-change:transform;direction:ltr}
+.fmarq-track span{font-size:12px;font-weight:700;color:var(--or);white-space:nowrap;letter-spacing:.2px;direction:rtl;unicode-bidi:isolate;display:inline-block}
 @keyframes smmarq{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 .fseo{margin-top:9px;font-size:11.5px;color:var(--mut)}
 @media (prefers-reduced-motion: reduce){.fmarq-track{animation:none;justify-content:center;width:auto}.fmarq-track span:nth-child(2){display:none}}
 .ftags{background:#fff;margin-top:-46px;padding:0 0 40px;color:var(--mut);font-size:13px}
 .ftags .fmarq{margin-top:0}
 html[data-theme="dark"] .ftags{background:#12100e}
+
+@media (max-width:860px){
+  .fmarq-track{animation:none;display:block;width:auto;padding:8px 10px;text-align:center}
+  .fmarq-track span{white-space:normal;display:block;line-height:1.85;font-size:11.5px}
+  .fmarq-track span:nth-child(2){display:none}
+}
