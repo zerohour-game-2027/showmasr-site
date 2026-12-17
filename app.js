@@ -169,8 +169,8 @@ function contact(){
 var SITE_SET={v:{},t:0};
 function smYear(){ return new Date().getFullYear(); }
 function smCopyDefault(){ return '© '+smYear()+' شومصر — جميع الحقوق محفوظة'; }
-function smTagsDefault(){ return 'مطابع في شبرا الخيمة|بوكسات كرتون|تغليف|دعاية وإعلان|شومصر'; }
-function smSeoDefault(){ return 'تغليف وطباعة ودعاية في شبرا الخيمة'; }
+function smTagsDefault(){ return 'مطابع|بوكسات كرتون|تغليف|دعاية وإعلان|شومصر'; }
+function smSeoDefault(){ return 'تغليف وطباعة ودعاية'; }
 function smCopyText(v){
   var t=String((v&&v.copy_text)||'').trim();
   if(!t) return smCopyDefault();
@@ -212,7 +212,7 @@ else document.addEventListener('DOMContentLoaded',smLoadSettings);
 function footer(){
   return `<footer><div class="wrap fg">
    <div class="fbrand"><div class="fb-name"><img src="${SB_URL}/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr"><b>ShowMasr</b></div>
-     <div style="margin-top:8px">تغليف وطباعة ودعاية — شبرا الخيمة، القليوبية.</div>${socialRow()}</div>
+     <div style="margin-top:8px">تغليف وطباعة ودعاية</div>${socialRow()}</div>
    <div><b>الأقسام</b><div style="margin-top:6px">${CATS.map(([c,l])=>`<a target="_blank" rel="noopener" href="groups.html?c=${encodeURIComponent(c)}" style="display:block;margin-top:4px">${l}</a>`).join('')}</div></div>
    <div><b>تواصل</b><div style="margin-top:6px">
      <a href="contact.html" style="display:block;margin-top:4px">تواصل معنا</a>
