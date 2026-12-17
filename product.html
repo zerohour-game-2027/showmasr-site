@@ -18,6 +18,8 @@
   SM.setMeta(p.name+' | شومصر', (_d? _d.slice(0,158) : (p.name+' — متوفر من شومصر بمقاسات وأسعار وحد أدنى واضح للكمية.')));
   const imgs=(p.images||[]).map(function(x){return SM.img(x);}).filter(Boolean);
   const u=imgs[0]||SM.cover(p.group_id);
+  /* og:image وtwitter:image لصورة المنتج نفسه بدل صورة الموقع العامة */
+  try{ if(u && /^https?:/.test(u)){ var _oi=document.querySelector('meta[property="og:image"]'), _ti=document.querySelector('meta[name="twitter:image"]'); if(_oi)_oi.setAttribute('content',u); if(_ti)_ti.setAttribute('content',u); } }catch(e){}
   const sizes=(p.opt1||[]); const mats=(p.product_materials||[]).filter(m=>m.active!==false&&m.name);
   const unit=p.qty_unit||'قطعة';
   const MIN=Number(p.min_qty||1), STEP=Number(p.step||p.qty_step||1)||1;
