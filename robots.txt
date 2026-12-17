@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zerohour-game-2027.github.io/showmasr-site/sitemap.xml
