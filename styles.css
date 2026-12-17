@@ -114,7 +114,7 @@ footer b{color:var(--ink);font-size:15px}
  .acc-menu{min-width:172px}
  .hero{padding:50px 22px 46px;border-radius:20px}
  .hero .k{font-size:13.5px}
- .hero h1{font-size:25px;line-height:1.3;margin:13px 0 11px;white-space:nowrap}
+ .hero h1{font-size:25px;line-height:1.3;margin:13px 0 11px;white-space:normal;overflow-wrap:anywhere}
  .hero p{font-size:15.5px;line-height:1.7}
  .hero .hrow{margin-top:22px;gap:13px;align-items:stretch}
  .hero .cta a{min-height:48px;padding:0 18px;font-size:13.5px;gap:8px;flex:1 1 auto;justify-content:center;flex-direction:row}

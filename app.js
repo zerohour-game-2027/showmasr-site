@@ -663,7 +663,7 @@ function mountAds(el,list){
     var hb=t.closest('#smHelp [aria-haspopup]');
     if(hb){ e.preventDefault(); toggle(t.closest('.cn-it')); return; }
     var a=t.closest('.cn-it[data-cat] .cn-a');
-    if(a&&coarse()){ e.preventDefault(); toggle(a.closest('.cn-it')); return; }
+    if(a&&coarse()&&e.detail!==0){ e.preventDefault(); toggle(a.closest('.cn-it')); return; }
     if(!t.closest('.catbar')) closeAll(null);
     setTimeout(badge,40);
   });
@@ -671,7 +671,7 @@ function mountAds(el,list){
   document.addEventListener('focusin',function(e){
     var t=e.target; if(!t||!t.closest) return;
     var it=t.closest('.cn-it[data-cat]');
-    if(it&&!it.classList.contains('open')) openIt(it);
+    if(it&&!it.classList.contains('open')&&(!coarse()||t.matches(':focus-visible'))) openIt(it);
   });
   function boot(){ hydrate(); badge(); loadAds(); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
