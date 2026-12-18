@@ -87,6 +87,14 @@ def set_head(t, reps, title, desc, url, image):
                       '<meta name="twitter:image" content="%s">' % esc(image), 1)
     return t
 
+REL_FIX = [('src="app.js?', 'src="/app.js?'), ('src="auth.js?', 'src="/auth.js?'),
+           ('src="i18n.js?', 'src="/i18n.js?'), ('href="styles.css?', 'href="/styles.css?')]
+
+def absolutize(t):
+    for a, b in REL_FIX:
+        t = t.replace(a, b)
+    return t
+
 def write(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with io.open(path, 'w', encoding='utf-8') as f:
@@ -138,7 +146,7 @@ def build():
                  '<div class="min">أقل كمية %s %s</div><p style="margin-top:10px">%s</p></div>'
                  % (esc(name), money(price), esc(unit), money(mn), esc(unit), esc(desc)))
         t = t.replace('<div class="pd" id="pd"></div>', '<div class="pd" id="pd">%s</div>' % block, 1)
-        write(SITE + '/p/%s.html' % pid, t)
+        write(SITE + '/p/%s.html' % pid, absolutize(t))
         n_p += 1
 
     for g in groups:
@@ -158,7 +166,7 @@ def build():
         bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
         t = t.replace('<script src="app.js?v=', ld(bc, 'static') + '<script src="app.js?v=', 1)
         t = t.replace('<h1 id="ttl">القسم</h1>', '<h1 id="ttl">%s</h1>' % esc(name), 1)
-        write(SITE + '/c/%s.html' % gid, t)
+        write(SITE + '/c/%s.html' % gid, absolutize(t))
         n_c += 1
     print('prerendered %d products, %d categories' % (n_p, n_c))
 
