@@ -162,6 +162,9 @@ def build():
         block = ('<div class="info"><h1>%s</h1><div class="price"><b>%s ج.م</b><span>/ %s</span></div>'
                  '<div class="min">أقل كمية %s %s</div><p style="margin-top:10px">%s</p></div>'
                  % (esc(name), money(price), esc(unit), money(mn), esc(unit), esc(desc)))
+        crumb = ('<a href="/">الرئيسية</a> / <a href="/c/%s.html">%s</a> / <b style="color:var(--ink)">%s</b>'
+                 % (esc(str(gid or '')), esc(gname_s), esc(name)))
+        t = t.replace('<div class="crumb" id="crumb"></div>', '<div class="crumb" id="crumb">%s</div>' % crumb, 1)
         t = t.replace('<div class="pd" id="pd"></div>', '<div class="pd" id="pd">%s</div>' % block, 1)
         write(SITE + '/p/%s.html' % pid, absolutize(t))
         n_p += 1
@@ -182,6 +185,9 @@ def build():
                  {"@type": "ListItem", "position": 2, "name": name, "item": url}]
         bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
         t = t.replace('<script src="app.js?v=', ld(bc, 'static') + '<script src="app.js?v=', 1)
+        crumb = ('<a href="/">الرئيسية</a> / <a href="/#%s">%s</a> / <b style="color:var(--ink)">%s</b>'
+                 % (esc(cat), esc(cat), esc(name)))
+        t = t.replace('<div class="crumb" id="crumb"></div>', '<div class="crumb" id="crumb">%s</div>' % crumb, 1)
         t = t.replace('<h1 id="ttl">القسم</h1>', '<h1 id="ttl">%s</h1>' % esc(name), 1)
         if cover:
             gcount = len([x for x in products if x.get('group_id') == gid])
