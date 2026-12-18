@@ -23,6 +23,15 @@
   const list=size? all.filter(function(p){ return pick(p).indexOf(size)>=0; }) : all;
   SM.setMeta(grp.name+(size?' — '+size:'')+' — مقاسات وأسعار | شومصر', (list.length?list.length+' ':'')+'منتج في قسم '+grp.name+' — مقاسات وأسعار وحد أدنى واضح للكمية. من شومصر.');
   document.getElementById('crumb').innerHTML=`<a href="/">الرئيسية</a> / <a href="/#${encodeURIComponent(grp.cat||'')}">${grp.cat||''}</a> / <b style="color:var(--ink)">${grp.name}</b>`;
+  /* ---- بيانات منظمة: BreadcrumbList للقسم ---- */
+  try{ (function(){
+    var origin='https://showmasr.com';
+    var curl=origin+'/category.html?g='+encodeURIComponent(g);
+    var bc={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+      {"@type":"ListItem","position":1,"name":"الرئيسية","item":origin+"/"},
+      {"@type":"ListItem","position":2,"name":grp.name||"القسم","item":curl}]};
+    var s=document.createElement('script'); s.type='application/ld+json'; s.textContent=JSON.stringify(bc); document.head.appendChild(s);
+  })(); }catch(e){}
   document.getElementById('ttl').innerHTML=grp.name+(size?' — '+SM.bdi(size):'');
   document.getElementById('cnt').textContent=list.length+' منتج';
   if(sizes.length){
