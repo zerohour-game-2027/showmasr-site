@@ -231,7 +231,9 @@ function footer(){
      <a href="${WA_LINK}" target="_blank" rel="noopener" style="display:block;margin-top:4px">واتساب ${WA_DISP}</a>
      <a href="${HOT_TEL_HREF}" style="display:block;margin-top:4px">خط ساخن ${HOT_TEL}</a>
      <a href="mailto:${MAIL}" style="display:block;margin-top:4px">${MAIL}</a>
-     <a href="https://share.google/EcyxUO2w2sXqye2iA" target="_blank" rel="noopener" style="display:block;margin-top:4px">مكاننا على الخريطة</a></div></div>
+     <a href="https://share.google/EcyxUO2w2sXqye2iA" target="_blank" rel="noopener" style="display:block;margin-top:4px">مكاننا على الخريطة</a>
+     <a href="/privacy.html" style="display:block;margin-top:4px">سياسة الخصوصية</a>
+     <a href="/terms.html" style="display:block;margin-top:4px">الشروط والأحكام</a></div></div>
    <div class="fbar"><div class="fcopy" id="smCopy">${esc(smCopyDefault())}</div>
      <div class="fseo" id="smSeo">${esc(smSeoDefault())}</div>
    </div></div></footer>`;
