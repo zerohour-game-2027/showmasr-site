@@ -100,6 +100,22 @@ def write(path, text):
     with io.open(path, 'w', encoding='utf-8') as f:
         f.write(text)
 
+
+def card_html(p, gid):
+    pid = str(p.get('id') or '')
+    img = image_of(p)
+    unit = p.get('qty_unit') or 'قطعة'
+    price = price_of(p)
+    mn = p.get('min_qty') or 1
+    name = str(p.get('name') or '')
+    printed = (' · مطبوع من ' + money(p.get('print_min'))) if p.get('print_min') else ''
+    im = ('<img src="%s" alt="" loading="lazy">' % esc(img)) if img else ''
+    return ('<a class="p" target="_blank" rel="noopener" href="/p/%s.html"><div class="im">%s</div>'
+            '<div class="bd"><div class="nm">%s</div>'
+            '<div class="pr"><b>%s ج.م</b><span>/ %s</span></div>'
+            '<div class="mins">ساده من %s %s%s</div></div></a>'
+            % (esc(pid), im, esc(name), money(price), esc(unit), money(mn), esc(unit), printed))
+
 def build():
     prod_tpl = io.open(SITE + '/product.html', encoding='utf-8').read()
     cat_tpl = io.open(SITE + '/category.html', encoding='utf-8').read()
@@ -166,6 +182,13 @@ def build():
         bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
         t = t.replace('<script src="app.js?v=', ld(bc, 'static') + '<script src="app.js?v=', 1)
         t = t.replace('<h1 id="ttl">القسم</h1>', '<h1 id="ttl">%s</h1>' % esc(name), 1)
+        gp = [x for x in products if x.get('group_id') == gid]
+        gp.sort(key=lambda x: (x.get('sort') if isinstance(x.get('sort'), (int, float)) else 0))
+        if gp:
+            cards = ''.join(card_html(x, gid) for x in gp)
+            t = t.replace('<div class="grid prods" id="grid"></div>',
+                          '<div class="grid prods" id="grid">%s</div>' % cards, 1)
+            t = t.replace('<span id="cnt"></span>', '<span id="cnt">%d منتج</span>' % len(gp), 1)
         write(SITE + '/c/%s.html' % gid, absolutize(t))
         n_c += 1
     print('prerendered %d products, %d categories' % (n_p, n_c))
