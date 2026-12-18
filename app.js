@@ -476,8 +476,10 @@ function loadAds(){
 function mountAds(el,list){
   var slides=list.map(function(a,i){
     var u=adMedia(adArt(a)), href=adLink(a);
+    var poster=String(a.poster_path||'').trim();
+    var pAttr=poster? ' poster="'+esc(adMedia(poster))+'"' : '';
     var media = adKind(a)==='video'
-      ? '<video src="'+esc(u)+'" muted autoplay loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>'
+      ? '<video src="'+esc(u)+'"'+pAttr+' muted autoplay loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>'
       : '<img src="'+esc(u)+'" alt="'+esc(a.title||'إعلان')+'" loading="eager" decoding="async">';
     var inner = media + (href?'<span class="adcta">اعرف أكثر</span>':'');
     var cls='ads'+(i===0?' on':'');
