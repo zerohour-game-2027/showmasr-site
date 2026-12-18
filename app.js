@@ -64,7 +64,7 @@ function sizeSort(list){
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function card(p){
   const u=img((p.images||[])[0])||cover(p.group_id);
-  return `<a class="p" target="_blank" rel="noopener" href="/product.html?p=${encodeURIComponent(p.id)}"><div class="im">${u?`<img src="${u}" alt="" loading="lazy">`:ICON}</div>
+  return `<a class="p" target="_blank" rel="noopener" href="/p/${encodeURIComponent(p.id)}.html"><div class="im">${u?`<img src="${u}" alt="" loading="lazy">`:ICON}</div>
    <div class="bd"><div class="nm">${bdi(p.name||'')}</div>
     <div class="pr"><b>${money(priceOf(p))} ج.م</b><span>/ ${p.qty_unit||'قطعة'}</span></div>
     <div class="mins">ساده من ${money(p.min_qty||1)} ${p.qty_unit||'قطعة'}${p.print_min?' · مطبوع من '+money(p.print_min):''}</div></div></a>`;
@@ -116,7 +116,7 @@ function panelHTML(cat,groups,prods){
   if(!gs.length) return '<div class="cn-hold">مفيش أقسام في القسم ده لسه.</div>';
   const secs=gs.map(function(g,i){
     const n=prods.filter(function(p){ return p.group_id===g.id; }).length;
-    return `<a class="cn-sec${i===0?' sel':''}" href="/category.html?g=${encodeURIComponent(g.id)}" data-g="${esc(g.id)}"><b>${bdi(esc(g.name))}</b><i>${n?n+' منتج':'قريباً'}</i></a>`;
+    return `<a class="cn-sec${i===0?' sel':''}" href="/c/${encodeURIComponent(g.id)}.html" data-g="${esc(g.id)}"><b>${bdi(esc(g.name))}</b><i>${n?n+' منتج':'قريباً'}</i></a>`;
   }).join('');
   return `<div class="cn-cols"><div class="cn-secs">${secs}</div><div class="cn-sizes"></div></div>`;
 }
@@ -127,10 +127,10 @@ function sizesHTML(gid,groups,prods){
   ps.forEach(function(p){ (p.opt1||[]).forEach(function(s){ s=String(s||'').trim(); if(s&&!seen[s]){ seen[s]=1; raw.push(s); } }); });
   const sizes=sizeSort(raw);
   const label=sizes.some(function(s){ return s.indexOf('×')>=0||/\d/.test(s); })?'اختار المقاس':'اختار الخيار';
-  const chips=sizes.map(function(s){ return `<a class="cn-chip" href="/category.html?g=${encodeURIComponent(gid)}&size=${encodeURIComponent(s)}">${bdi(esc(s))}</a>`; }).join('');
+  const chips=sizes.map(function(s){ return `<a class="cn-chip" href="/c/${encodeURIComponent(gid)}.html?size=${encodeURIComponent(s)}">${bdi(esc(s))}</a>`; }).join('');
   return `<div class="cn-ttl">${sizes.length?label:'المقاسات'}</div>
     ${sizes.length?`<div class="cn-chips">${chips}</div>`:'<div class="cn-none">مفيش مقاسات متسجلة في القسم ده لسه.</div>'}
-    <a class="cn-all" href="/category.html?g=${encodeURIComponent(gid)}">شوف كل اللي في ${esc((g&&g.name)||'القسم')} — بالأسعار</a>`;
+    <a class="cn-all" href="/c/${encodeURIComponent(gid)}.html">شوف كل اللي في ${esc((g&&g.name)||'القسم')} — بالأسعار</a>`;
 }
 function cartCount(){
   try{
@@ -335,7 +335,7 @@ function resultHTML(res){
   }
   const rows=res.items.slice(0,6).map(function(it){
     const u=img((it.p.images||[])[0])||cover(it.p.group_id);
-    return `<a class="srow" role="option" target="_blank" rel="noopener" href="/product.html?p=${encodeURIComponent(it.p.id)}">
+    return `<a class="srow" role="option" target="_blank" rel="noopener" href="/p/${encodeURIComponent(it.p.id)}.html">
       <span class="sim">${u?`<img src="${u}" alt="" loading="lazy">`:ICON}</span>
       <span class="stx"><b>${esc(it.p.name)}</b><i>${esc((it.g&&it.g.name)||it.p.cat||'')}</i></span>
       <span class="spr">${money(priceOf(it.p))} ج.م</span></a>`;
@@ -429,11 +429,11 @@ function adLink(a){
   if(!val||kind==='none') return '';
   if(kind==='family'){
     var parts=val.split('|'), cat=(parts[0]||'').trim(), gid=(parts[1]||'').trim();
-    if(gid) return 'category.html?g='+encodeURIComponent(gid);
+    if(gid) return '/c/'+encodeURIComponent(gid)+'.html';
     if(cat) return 'groups.html?c='+encodeURIComponent(cat);
     return '';
   }
-  if(kind==='product') return 'product.html?p='+encodeURIComponent(val);
+  if(kind==='product') return '/p/'+encodeURIComponent(val)+'.html';
   return val;
 }
 function adArt(a){

@@ -11,16 +11,16 @@
 - [دعاية](https://showmasr.com/groups.html?c=%D8%AF%D8%B9%D8%A7%D9%8A%D8%A9): رول أب وأكواب مطبوعة وعلب هدايا للدعاية والإعلان.
 
 ## المنتجات المهمة
-- [بوكسات كرافت](https://showmasr.com/category.html?g=g-box): بوكسات كرافت بمقاسات مختلفة للتغليف.
-- [استيكرات](https://showmasr.com/category.html?g=g-sticker): استيكرات لوجو وملصقات للبراند.
-- [شنط كرافت](https://showmasr.com/category.html?g=g-bags): شنط ورق كرافت بمقاسات مختلفة.
-- [شنط كوشيه](https://showmasr.com/category.html?g=g-couche): شنط كوشيه للتغليف.
-- [أكياس جرار](https://showmasr.com/category.html?g=g-zipper): أكياس جرار شفافة بمقاسات مختلفة.
-- [كروت شخصية](https://showmasr.com/product.html?p=p3): كروت شخصية مطبوعة.
-- [استيكر لوجو](https://showmasr.com/product.html?p=p6): استيكر لوجو بلاصق.
-- [أكواب مطبوعة](https://showmasr.com/product.html?p=p7): أكواب مطبوعة بالشعار.
-- [رول أب 80×200](https://showmasr.com/product.html?p=p5): رول أب للعرض في المعارض والفرعين.
-- [علب هدايا](https://showmasr.com/product.html?p=p8): علب هدايا مطبوعة.
+- [بوكسات كرافت](https://showmasr.com/c/g-box.html): بوكسات كرافت بمقاسات مختلفة للتغليف.
+- [استيكرات](https://showmasr.com/c/g-sticker.html): استيكرات لوجو وملصقات للبراند.
+- [شنط كرافت](https://showmasr.com/c/g-bags.html): شنط ورق كرافت بمقاسات مختلفة.
+- [شنط كوشيه](https://showmasr.com/c/g-couche.html): شنط كوشيه للتغليف.
+- [أكياس جرار](https://showmasr.com/c/g-zipper.html): أكياس جرار شفافة بمقاسات مختلفة.
+- [كروت شخصية](https://showmasr.com/p/p3.html): كروت شخصية مطبوعة.
+- [استيكر لوجو](https://showmasr.com/p/p6.html): استيكر لوجو بلاصق.
+- [أكواب مطبوعة](https://showmasr.com/p/p7.html): أكواب مطبوعة بالشعار.
+- [رول أب 80×200](https://showmasr.com/p/p5.html): رول أب للعرض في المعارض والفرعين.
+- [علب هدايا](https://showmasr.com/p/p8.html): علب هدايا مطبوعة.
 
 ## المدونة
 - [المدونة](https://showmasr.com/blog/): مقالات عن الورق والمقاسات والطباعة.
