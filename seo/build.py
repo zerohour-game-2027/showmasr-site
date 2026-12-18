@@ -7,7 +7,8 @@ SB = 'https://lxurfcqzxcszkodlatls.supabase.co'
 KEY = os.environ.get('SUPABASE_KEY') or 'sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6'
 BASE = 'https://showmasr.com'
 IMG = SB + '/storage/v1/object/public/product-images/'
-COVER_BASE = 'https://showmasr.com/img/covers/'
+COVER_BASE = SB + '/storage/v1/object/public/site/v1/cat/'
+COVERS = {'g-box','g-bags','g-couche','g-cards','g-sticker','g-zipper','g-brochure'}
 
 def api(path):
     req = urllib.request.Request(SB + '/rest/v1/' + path,
@@ -173,7 +174,7 @@ def build():
         cat = str(g.get('cat') or '').strip()
         desc = (name + ' — مقاسات وأسعار وحد أدنى واضح للكمية من شومصر' + ((' — ' + cat) if cat else '') + '.')
         title = name + ' — مقاسات وأسعار | شومصر'
-        cover = COVER_BASE + gid + '.jpg'
+        cover = (COVER_BASE + gid + '.jpg') if gid in COVERS else None
         t = set_head(cat_tpl, CAT_HEAD_REPL, title, desc[:158], url, cover)
         t = t.replace('<meta charset="utf-8">',
                       '<meta charset="utf-8"><script>window.__GID=%s;</script>' % json.dumps(gid), 1)
@@ -182,6 +183,13 @@ def build():
         bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
         t = t.replace('<script src="app.js?v=', ld(bc, 'static') + '<script src="app.js?v=', 1)
         t = t.replace('<h1 id="ttl">القسم</h1>', '<h1 id="ttl">%s</h1>' % esc(name), 1)
+        if cover:
+            gcount = len([x for x in products if x.get('group_id') == gid])
+            banner = ('<img src="%s" alt=""><div class="ov"><strong class="bh1">%s</strong>'
+                      '<p>%d منتج · الأسعار بالوحدة وحدود الكمية مكتوبة على كل منتج</p></div>'
+                      % (esc(cover), esc(name), gcount))
+            t = t.replace('<div class="banner" id="banner" style="display:none"></div>',
+                          '<div class="banner" id="banner">%s</div>' % banner, 1)
         gp = [x for x in products if x.get('group_id') == gid]
         gp.sort(key=lambda x: (x.get('sort') if isinstance(x.get('sort'), (int, float)) else 0))
         if gp:
