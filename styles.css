@@ -4,7 +4,9 @@ body{font-family:"Noto Sans Arabic","Segoe UI",system-ui,-apple-system,sans-seri
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1200px;margin:0 auto;padding:0 22px}
 /* the header block (main header + category bar) stays pinned on every page — Dec 15 2026 */
-#hd{position:sticky;top:0;left:0;right:0;z-index:40}
+#hd{position:sticky;top:0;left:0;right:0;z-index:40;min-height:157px}
+/* احتياطي مساحة الهيدر قبل ما الجافاسكريبت يرسمه — بيمنع القفزة (CLS) */
+@media(min-width:861px){#hd{min-height:126px}}
 header.top{position:relative;z-index:1;background:linear-gradient(100deg,var(--or) 0%,#F04E63 52%,var(--pink) 100%);box-shadow:0 6px 24px rgba(226,60,120,.22)}
 .bar{display:flex;align-items:center;gap:16px;height:76px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;color:#fff}
