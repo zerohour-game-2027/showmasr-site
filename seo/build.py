@@ -110,7 +110,7 @@ def card_html(p, gid):
     mn = p.get('min_qty') or 1
     name = str(p.get('name') or '')
     printed = (' · مطبوع من ' + money(p.get('print_min'))) if p.get('print_min') else ''
-    im = ('<img src="%s" alt="" loading="lazy">' % esc(img)) if img else ''
+    im = ('<img src="%s" alt="%s" loading="lazy">' % (esc(img), esc(name))) if img else ''
     return ('<a class="p" target="_blank" rel="noopener" href="/p/%s.html"><div class="im">%s</div>'
             '<div class="bd"><div class="nm">%s</div>'
             '<div class="pr"><b>%s ج.م</b><span>/ %s</span></div>'
@@ -191,9 +191,9 @@ def build():
         t = t.replace('<h1 id="ttl">القسم</h1>', '<h1 id="ttl">%s</h1>' % esc(name), 1)
         if cover:
             gcount = len([x for x in products if x.get('group_id') == gid])
-            banner = ('<img src="%s" alt=""><div class="ov"><strong class="bh1">%s</strong>'
+            banner = ('<img src="%s" alt="%s"><div class="ov"><strong class="bh1">%s</strong>'
                       '<p>%d منتج · الأسعار بالوحدة وحدود الكمية مكتوبة على كل منتج</p></div>'
-                      % (esc(cover), esc(name), gcount))
+                      % (esc(cover), esc(name), esc(name), gcount))
             t = t.replace('<div class="banner" id="banner" style="display:none"></div>',
                           '<div class="banner" id="banner">%s</div>' % banner, 1)
         gp = [x for x in products if x.get('group_id') == gid]

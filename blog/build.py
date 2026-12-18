@@ -7,8 +7,8 @@ body (HTML string), related (list of {href,label}).
 """
 import io,json,re,html,os,sys,urllib.request
 SITE=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); BLOG=SITE+'/blog'
-VER='20261218k'
-APP_VER='20261218k'
+VER='20261218m'
+APP_VER='20261218m'
 BASE='https://showmasr.com'
 
 def esc(s): return html.escape(s or '', quote=True)
@@ -40,21 +40,21 @@ HEAD_CSS = """<style>
 @media(max-width:640px){.art h1{font-size:24px}.art .abody{font-size:15px}}
 </style>"""
 
-def page_head(title,desc,canon,og_img,extra=''):
+def page_head(title,desc,canon,og_img,extra='',ogtype='article'):
     et,ed=esc(title),esc(desc)
     return ('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
       '<meta name="viewport" content="width=device-width,initial-scale=1">'
       '<script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>'
       f'<title>{title}</title><meta name="description" content="{ed}">'
       f'<link rel="stylesheet" href="../styles.css?v={VER}"><link rel="canonical" href="{canon}">'
-      f'<meta property="og:type" content="article"><meta property="og:site_name" content="شومصر">'
+      f'<meta property="og:type" content="{ogtype}"><meta property="og:site_name" content="شومصر">'
       f'<meta property="og:locale" content="ar_EG"><meta property="og:title" content="{et}">'
       f'<meta property="og:description" content="{ed}"><meta property="og:url" content="{canon}">'
       f'<meta property="og:image" content="{og_img}"><meta property="og:image:width" content="1200">'
       f'<meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
       f'<meta name="twitter:title" content="{et}"><meta name="twitter:description" content="{ed}">'
       f'<meta name="twitter:image" content="{og_img}">'
-      '<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#FF8A3D">'
+      '<link rel="alternate" type="application/rss+xml" title="ShowMasr blog" href="/blog/rss.xml"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#FF8A3D">'
       '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">'
       '<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">'
       '<link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png">'
@@ -91,13 +91,16 @@ def build_index(posts):
       +'<p style="color:var(--mut);font-size:14px;line-height:1.9;margin:-6px 0 18px">مقالات عن التغليف والطباعة: مقاسات، خامات، وأفكار تخلي شغلك يبان أحسن.</p>'
       +(f'<div class="bgrid">{cards}</div>' if posts else empty)
       +'</section>'+shell_close())
-    head=page_head('المدونة — شومصر','مقالات شومصر عن التغليف والطباعة: مقاسات وخامات وأفكار للعرض والتغليف.',canon,BASE+'/og-image.jpg')
+    head=page_head('المدونة — شومصر','مقالات شومصر عن التغليف والطباعة: مقاسات وخامات وأفكار للعرض والتغليف.',canon,BASE+'/og-image.jpg',ogtype='website')
     return head+body+shell_js()
 
 def build_post(p):
     canon=f'{BASE}/blog/{p["slug"]}.html'
     img=p.get('image') or '/og-image.jpg'
     og=img if img.startswith('http') else BASE+img
+    _card=SITE+'/blog/og/'+p['slug']+'.jpg'
+    if os.path.exists(_card):
+        og=BASE+'/blog/og/'+p['slug']+'.jpg'
     rel=''.join(f'<a href="{esc(r["href"])}">{esc(r["label"])}</a>' for r in (p.get('related') or []))
     ld={"@context":"https://schema.org","@type":"Article","headline":p['title'],
         "description":p.get('desc',''),"datePublished":p['date'],"dateModified":p.get('date'),
@@ -118,6 +121,25 @@ def build_post(p):
       +(f'<div class="arel"><b>روابط مفيدة</b>{rel}</div>' if rel else '')
       +'</article>'+shell_close())
     return head+body+shell_js()
+
+def build_rss(posts):
+    items=''
+    for p in posts:
+        u=BASE+'/blog/'+p['slug']+'.html'
+        _card=SITE+'/blog/og/'+p['slug']+'.jpg'
+        im=BASE+'/blog/og/'+p['slug']+'.jpg' if os.path.exists(_card) else (p.get('image') or BASE+'/og-image.jpg')
+        items+=('<item><title>'+esc(p['title'])+'</title><link>'+u+'</link>'
+                '<guid isPermaLink="true">'+u+'</guid>'
+                '<pubDate>'+p['date']+'T09:00:00+02:00</pubDate>'
+                '<description>'+esc(p.get('excerpt') or p.get('desc',''))+'</description>'
+                '<enclosure url="'+esc(im)+'" type="image/jpeg"/></item>')
+    return ('<?xml version="1.0" encoding="UTF-8"?>'
+            '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
+            '<title>مدونة شومصر</title><link>'+BASE+'/blog/</link>'
+            '<description>مقالات شومصر عن التغليف والطباعة: مقاسات، خامات، وأفكار.</description>'
+            '<language>ar</language>'
+            '<atom:link href="'+BASE+'/blog/rss.xml" rel="self" type="application/rss+xml"/>'
+            +items+'</channel></rss>')
 
 def build_sitemap(posts):
     sm=io.open(SITE+'/sitemap.xml',encoding='utf-8').read()
@@ -164,6 +186,7 @@ def main():
         io.open(f'{BLOG}/{p["slug"]}.html','w',encoding='utf-8').write(build_post(p))
     sm=build_sitemap(posts)
     io.open(SITE+'/sitemap.xml','w',encoding='utf-8').write(sm)
+    io.open(BLOG+'/rss.xml','w',encoding='utf-8').write(build_rss(posts))
     print('built index +',len(posts),'posts; sitemap urls:',io.open(SITE+'/sitemap.xml',encoding='utf-8').read().count('<loc>'))
 
 if __name__=='__main__': main()
