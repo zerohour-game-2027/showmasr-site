@@ -221,7 +221,7 @@ def build():
         unit = p.get('qty_unit') or 'قطعة'
         mn = p.get('min_qty') or 1
         gid = p.get('group_id')
-        gname_s = p.get('cat') or gname.get(gid) or 'القسم'
+        gname_s = gname.get(gid) or p.get('cat') or 'القسم'
 
         t = set_head(prod_tpl, HEAD_REPL, title, desc[:158], url, img)
         t = t.replace('<meta charset="utf-8">',

@@ -51,7 +51,11 @@
     window.open(SM.waHref('عايز أطلب: '+p.name+' — كمية '+q+' '+unit+(fee?(' — الطباعة '+SM.money(fee)+' ج.م'):'')+'\nمطبوع: لوجو لون واحد وجه واحد — هبعت ملف اللوجو هنا في نفس المحادثة'),'_blank','noopener');
   };
 
-  var _cr=document.getElementById('crumb'); if(!_cr.innerHTML.trim()) _cr.innerHTML=`<a href="/">الرئيسية</a> / <a href="/c/${encodeURIComponent(p.group_id||'')}.html">${p.cat||''}</a> / <b style="color:var(--ink)">${p.name}</b>`;
+  /* اسم المجموعة الحقيقي للـbreadcrumb (مش الفئة) — بس على الصفحة القديمة اللي ملهاش نسخة مترندرة */
+  var _gname='';
+  try{ if(p.group_id && !document.querySelector('script[data-ld="static"]')){ var _gr=await SM.api('product_groups?select=name&id=eq.'+encodeURIComponent(p.group_id)); if(_gr&&_gr[0]&&_gr[0].name) _gname=_gr[0].name; } }catch(_e){}
+  if(!_gname) _gname=(p.cat||'القسم');
+  var _cr=document.getElementById('crumb'); if(!_cr.innerHTML.trim()) _cr.innerHTML=`<a href="/">الرئيسية</a> / <a href="/c/${encodeURIComponent(p.group_id||'')}.html">${_gname}</a> / <b style="color:var(--ink)">${p.name}</b>`;
   /* ---- بيانات منظمة: Product + Offer + BreadcrumbList (من بيانات المنتج نفسه، مفيش تقييمات مختلقة) ---- */
   try{ if(!document.querySelector('script[data-ld="static"]')) (function(){
     var origin='https://showmasr.com';
@@ -66,7 +70,7 @@
       "availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition",
       "seller":{"@type":"Organization","name":"شومصر"}};
     var items=[{"@type":"ListItem","position":1,"name":"الرئيسية","item":origin+"/"}];
-    if(p.group_id) items.push({"@type":"ListItem","position":2,"name":p.cat||"القسم","item":origin+"/c/"+encodeURIComponent(p.group_id)+".html"});
+    if(p.group_id) items.push({"@type":"ListItem","position":2,"name":_gname,"item":origin+"/c/"+encodeURIComponent(p.group_id)+".html"});
     items.push({"@type":"ListItem","position":items.length+1,"name":p.name,"item":purl});
     var bc={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":items};
     [prod,bc].forEach(function(o){ var s=document.createElement('script'); s.type='application/ld+json'; s.textContent=JSON.stringify(o); document.head.appendChild(s); });
