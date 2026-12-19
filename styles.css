@@ -457,9 +457,11 @@ html[data-theme="dark"] .ftags{background:#12100e}
 .cpage .contact .row{font-size:12.5px;line-height:1.9}
 .cpage .cfollow{min-width:150px}
 .cpage .grid{gap:14px}
-.cpage .info{padding:18px;border-radius:16px;box-shadow:0 6px 18px rgba(31,25,18,.05)}
+.cpage .info{padding:18px;border-radius:16px;box-shadow:0 6px 18px rgba(31,25,18,.05);
+  display:flex;flex-direction:column}
+.cpage .info .min:last-of-type{margin-bottom:14px}
 .cpage .info h1{font-size:15px;line-height:1.4;margin:0}
 .cpage .info .min{margin-top:8px;font-size:12.5px;line-height:1.95}
-.cpage .info .order{margin-top:14px;padding:11px 14px;font-size:13.5px;border-radius:12px;
+.cpage .info .order{margin-top:auto;padding:11px 14px;font-size:13.5px;border-radius:12px;
   box-shadow:0 6px 16px rgba(242,101,34,.22)}
 @media(max-width:640px){.cpage .info{padding:16px}.cpage .contact{padding:16px}}
