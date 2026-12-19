@@ -5,7 +5,7 @@
 (function(){try{var q=new URLSearchParams(location.search),c0=q.get('c')||'تغليف';var u='https://showmasr.com/groups.html?c='+encodeURIComponent(c0);var c=document.querySelector('link[rel="canonical"]');if(c)c.setAttribute('href',u);var o=document.querySelector('meta[property="og:url"]');if(o)o.setAttribute('content',u);}catch(e){}})();</script></head>
 <body><div id="hd"></div>
 <main class="wrap"><div class="crumb"><a href="/">الرئيسية</a> / <b style="color:#fff" id="catname"></b></div>
- <section class="sec" style="margin-top:10px"><div class="hd"><h2 id="ttl"></h2><span id="cnt"></span></div><div class="grid cats" id="grid"></div></section>
+ <section class="sec" style="margin-top:10px"><div class="hd"><h2 id="ttl"></h2><span id="cnt"></span></div><div class="grid cats" id="grid"><div class="empty" style="grid-column:1/-1">جارٍ التحميل…</div></div></section>
  <div id="ct"></div></main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
 <script src="app.js?v=20261218p"></script><script src="auth.js?v=20261218p"></script><script src="i18n.js?v=20261218p"></script><script>
@@ -21,6 +21,6 @@
   document.getElementById('cnt').textContent=gs.length+' أقسام';
   document.getElementById('grid').innerHTML=gs.map(g=>{const n=products.filter(p=>p.group_id===g.id&&!p.parent_id).length;const c=SM.cover(g.id);
    return `<a class="cat" target="_blank" rel="noopener" href="category.html?g=${encodeURIComponent(g.id)}">${c?`<img src="${c}" alt="">`:`<div class="ph">${SM.ICON}</div>`}<div class="ov"><b>${g.name}</b><span>${n?n+' منتج':'قريباً'}</span></div></a>`;}).join('');
- }catch(e){document.getElementById('grid').innerHTML='<div class="empty">تعذر تحميل الأقسام.</div>';}
+ }catch(e){var _g=document.getElementById('grid');if(!_g.innerHTML.trim())_g.innerHTML='<div class="empty" style="grid-column:1/-1">جارٍ التحميل…</div>';}
 })();
 </script></body></html>

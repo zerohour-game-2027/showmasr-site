@@ -165,7 +165,7 @@ def build():
         crumb = ('<a href="/">الرئيسية</a> / <a href="/c/%s.html">%s</a> / <b style="color:var(--ink)">%s</b>'
                  % (esc(str(gid or '')), esc(gname_s), esc(name)))
         t = t.replace('<div class="crumb" id="crumb"></div>', '<div class="crumb" id="crumb">%s</div>' % crumb, 1)
-        t = t.replace('<div class="pd" id="pd"></div>', '<div class="pd" id="pd">%s</div>' % block, 1)
+        t = t.replace('<div class="pd" id="pd"><div class="empty">جارٍ التحميل…</div></div>', '<div class="pd" id="pd">%s</div>' % block, 1)
         write(SITE + '/p/%s.html' % pid, absolutize(t))
         n_p += 1
 
@@ -200,7 +200,7 @@ def build():
         gp.sort(key=lambda x: (x.get('sort') if isinstance(x.get('sort'), (int, float)) else 0))
         if gp:
             cards = ''.join(card_html(x, gid) for x in gp)
-            t = t.replace('<div class="grid prods" id="grid"></div>',
+            t = t.replace('<div class="grid prods" id="grid"><div class="empty" style="grid-column:1/-1">جارٍ التحميل…</div></div>',
                           '<div class="grid prods" id="grid">%s</div>' % cards, 1)
             t = t.replace('<span id="cnt"></span>', '<span id="cnt">%d منتج</span>' % len(gp), 1)
         write(SITE + '/c/%s.html' % gid, absolutize(t))

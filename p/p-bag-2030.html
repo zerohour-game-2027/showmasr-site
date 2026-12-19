@@ -212,6 +212,6 @@
    else { vd.remove(); box.classList.add('solo'); }
    box.style.display='';
   }
- }catch(e){document.getElementById('pd').innerHTML='<div class="empty">المنتج مش موجود.</div>';}
+ }catch(e){var _pd=document.getElementById('pd');if(e===0){_pd.innerHTML='<div class="empty">المنتج مش موجود.</div>';}else if(!_pd.innerHTML.trim()){_pd.innerHTML='<div class="empty">جارٍ التحميل…</div>';}}
 })();
 </script></body></html>
