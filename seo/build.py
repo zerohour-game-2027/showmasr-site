@@ -102,6 +102,89 @@ def write(path, text):
         f.write(text)
 
 
+# ---------------------------------------------------------------- home page
+CATS = [('تغليف', 'التغليف'), ('طباعة', 'الطباعة'), ('دعاية', 'الدعاية')]
+ICON = ('<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+        'stroke-width="1.4"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z"/>'
+        '<path d="M4 8.5 12 13l8-4.5M12 13v7"/></svg>')
+
+def money_loc(n):
+    """Mirror of SM.money: round to 2dp, en-US thousands separators, no trailing zeros."""
+    try: v = round(float(n or 0), 2)
+    except Exception: v = 0.0
+    if v == int(v): return '{:,}'.format(int(v))
+    return ('{:,.2f}'.format(v)).rstrip('0').rstrip('.')
+
+def bdi(s):
+    """Mirror of SM.bdi: wrap numeric size runs (15 × 25 × 8) in <bdi dir=ltr>."""
+    import re as _re
+    return _re.sub(r'(\d+(?:\.\d+)?(?:\s*×\s*\d+(?:\.\d+)?)+)', r'<bdi dir="ltr">\1</bdi>', str(s if s is not None else ''))
+
+def img_of(p):
+    return (SB + '/storage/v1/object/public/product-images/' + str(p)) if p else None
+
+def cover_of(g):
+    return (COVER_BASE + str(g) + '.jpg') if g in COVERS else None
+
+def home_card(p):
+    u = img_of((p.get('images') or [None])[0]) or cover_of(p.get('group_id'))
+    unit = esc(p.get('qty_unit') or 'قطعة')
+    pr = p.get('print_min')
+    im = ('<img src="%s" alt="%s" loading="lazy">' % (esc(u), esc(p.get('name') or ''))) if u else ICON
+    return ('<a class="p" target="_blank" rel="noopener" href="/p/%s.html"><div class="im">%s</div>\n'
+            '   <div class="bd"><div class="nm">%s</div>\n'
+            '    <div class="pr"><b>%s ج.م</b><span>/ %s</span></div>\n'
+            '    <div class="mins">ساده من %s %s%s</div></div></a>'
+            % (esc(str(p.get('id') or '')), im, bdi(p.get('name') or ''), money_loc(price_of(p)), unit,
+               money_loc(p.get('min_qty') or 1), unit,
+               (' · مطبوع من ' + money_loc(pr)) if pr else ''))
+
+def sections_html(groups, products):
+    by_group = {}
+    for p in products:
+        if p.get('parent_id'): continue
+        by_group.setdefault(p.get('group_id') or '-', []).append(p)
+    out = []
+    for cat, label in CATS:
+        gs = [g for g in groups if (g.get('cat') == cat)]
+        if not gs: continue
+        cards = []
+        for g in gs:
+            gid = g.get('id')
+            gp = by_group.get(gid) or []
+            c = cover_of(gid) or img_of((gp[0].get('images') or [None])[0]) if gp else cover_of(gid)
+            pic = ('<img src="%s" alt="">' % esc(c)) if c else ('<div class="ph">%s</div>' % ICON)
+            cards.append('<a class="cat" href="category.html?g=%s">%s\n     <div class="ov"><b>%s</b><span>%s</span></div></a>'
+                         % (esc(str(gid)), pic, esc(g.get('name') or ''),
+                            ('%d منتج' % len(gp)) if gp else 'قريباً'))
+        out.append('<section class="sec" id="%s" data-accent="%s"><div class="hd"><h2>%s</h2>'
+                   '<span>%d أقسام</span></div><div class="grid cats">%s</div></section>'
+                   % (esc(cat), esc(cat), esc(label), len(gs), ''.join(cards)))
+    return ''.join(out)
+
+def top_products(products):
+    prods = [p for p in products if not p.get('parent_id')]
+    with_img = [p for p in prods if (p.get('images') or [])]
+    return (with_img or prods)[:8]
+
+def home(groups, products):
+    path = SITE + '/index.html'
+    t = io.open(path, encoding='utf-8').read()
+    top = top_products(products)
+    reps = [
+        ('<!--seo:sections:start-->', '<!--seo:sections:end-->', sections_html(groups, products)),
+        ('<!--seo:top:start-->', '<!--seo:top:end-->', ''.join(home_card(p) for p in top)),
+    ]
+    for a, b, payload in reps:
+        i, j = t.find(a), t.find(b)
+        if i < 0 or j < 0 or j < i:
+            print('home: marker %s missing, skipped' % a); continue
+        t = t[:i + len(a)] + payload + t[j:]
+    if '<span id="topCount"></span>' in t:
+        t = t.replace('<span id="topCount"></span>', '<span id="topCount">%d منتجات</span>' % len(top), 1)
+    io.open(path, 'w', encoding='utf-8').write(t)
+    print('home prerendered: %d sections, %d top products' % (len(CATS), len(top)))
+
 def card_html(p, gid):
     pid = str(p.get('id') or '')
     img = image_of(p)
@@ -120,8 +203,8 @@ def card_html(p, gid):
 def build():
     prod_tpl = io.open(SITE + '/product.html', encoding='utf-8').read()
     cat_tpl = io.open(SITE + '/category.html', encoding='utf-8').read()
-    products = api('products?select=*,product_materials(name,prices,active)&active=eq.true&order=sort.asc')
-    groups = api('product_groups?select=*&active=eq.true')
+    products = api('products?select=*,product_materials(name,prices,active)&active=eq.true&order=sort.asc,created_at.desc')
+    groups = api('product_groups?select=*&active=eq.true&order=sort.asc')
     gname = {g['id']: (g.get('name') or '') for g in groups}
 
     n_p = n_c = 0
@@ -206,6 +289,7 @@ def build():
         write(SITE + '/c/%s.html' % gid, absolutize(t))
         n_c += 1
     print('prerendered %d products, %d categories' % (n_p, n_c))
+    home(groups, products)
 
 if __name__ == '__main__':
     build()
