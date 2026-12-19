@@ -359,13 +359,13 @@ html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::pla
 html[data-theme="dark"] .sm-toast{background:#F5F0E9;color:#141110}
 
 /* ================= social icons + brand + product media (Dec 15 2026) ================= */
-.soc{display:flex;gap:10px;flex-wrap:nowrap;justify-content:center;align-items:center;margin-top:12px}
-.soc a{width:40px;height:40px;min-width:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;
+.soc{display:flex;gap:8px;flex-wrap:nowrap;justify-content:center;align-items:center;margin-top:8px}
+.soc a{width:32px;height:32px;min-width:32px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;
   background:#FFFFFF;border:1px solid #EFE4D6;color:#3A322C;box-shadow:none;
   transition:background .15s,color .15s,border-color .15s}
 .soc a:hover{background:#FFFFFF;border-color:#EFE4D6;color:#3A322C}
 .soc a:active,.soc a:focus-visible{background:#F26522;border-color:#F26522;color:#FFFFFF}
-.soc svg{width:20px;height:20px;display:block;flex:none}
+.soc svg{width:16px;height:16px;display:block;flex:none}
 .contact .cbrand{display:flex;gap:14px;align-items:flex-start}
 .contact .clogo{width:48px;height:48px;border-radius:50%;background:#fff;padding:7px;object-fit:contain;flex:0 0 auto;box-shadow:0 6px 14px rgba(90,20,0,.14)}
 footer .fbrand{max-width:360px}
@@ -449,3 +449,17 @@ html[data-theme="dark"] .ftags{background:#12100e}
 #top{min-height:1200px}
 @media(min-width:861px){#sections{min-height:520px}#top{min-height:700px}}
 @media(max-width:520px){#sections{min-height:1100px}#top{min-height:1400px}}
+
+/* ---- contact page: tighter cards and buttons (Dec 19 2026) ---- */
+.cpage .contact{padding:20px 22px;border-radius:18px;gap:18px}
+.cpage .contact .clogo{width:40px;height:40px;padding:6px}
+.cpage .contact b{font-size:14px;margin-bottom:6px}
+.cpage .contact .row{font-size:12.5px;line-height:1.9}
+.cpage .cfollow{min-width:150px}
+.cpage .grid{gap:14px}
+.cpage .info{padding:18px;border-radius:16px;box-shadow:0 6px 18px rgba(31,25,18,.05)}
+.cpage .info h1{font-size:15px;line-height:1.4;margin:0}
+.cpage .info .min{margin-top:8px;font-size:12.5px;line-height:1.95}
+.cpage .info .order{margin-top:14px;padding:11px 14px;font-size:13.5px;border-radius:12px;
+  box-shadow:0 6px 16px rgba(242,101,34,.22)}
+@media(max-width:640px){.cpage .info{padding:16px}.cpage .contact{padding:16px}}
