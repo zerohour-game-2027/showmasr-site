@@ -120,7 +120,7 @@ async function placeOrder(customer){
     notes:(customer&&customer.notes)||null,
     items:c.map(l=>({product_id:l.id,product_name:l.name,qty:Number(l.qty)||1,qty_unit:l.unit||null,
       size:l.size||null,material_id:l.material_id||null,material_name:l.material_name||null,
-      print_on:!!l.print_on,file:l.file||null,file_url:l.file_url||null,notes:null}))
+      print_on:!!l.print_on,print_state:(l.print_on?'on':'none'),file:l.file||null,file_url:l.file_url||null,notes:null}))
   };
   const r=await call('/rest/v1/rpc/sm_site_order_create',{method:'POST',body:JSON.stringify({payload:payload})});
   const o=Array.isArray(r)?r[0]:r;
