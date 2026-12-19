@@ -66,7 +66,7 @@
       "availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition",
       "seller":{"@type":"Organization","name":"شومصر"}};
     var items=[{"@type":"ListItem","position":1,"name":"الرئيسية","item":origin+"/"}];
-    if(p.group_id) items.push({"@type":"ListItem","position":2,"name":p.cat||"القسم","item":origin+"/category.html?g="+encodeURIComponent(p.group_id)});
+    if(p.group_id) items.push({"@type":"ListItem","position":2,"name":p.cat||"القسم","item":origin+"/c/"+encodeURIComponent(p.group_id)+".html"});
     items.push({"@type":"ListItem","position":items.length+1,"name":p.name,"item":purl});
     var bc={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":items};
     [prod,bc].forEach(function(o){ var s=document.createElement('script'); s.type='application/ld+json'; s.textContent=JSON.stringify(o); document.head.appendChild(s); });

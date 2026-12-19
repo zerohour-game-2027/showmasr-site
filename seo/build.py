@@ -154,7 +154,7 @@ def sections_html(groups, products):
             gp = by_group.get(gid) or []
             c = cover_of(gid) or img_of((gp[0].get('images') or [None])[0]) if gp else cover_of(gid)
             pic = ('<img src="%s" alt="">' % esc(c)) if c else ('<div class="ph">%s</div>' % ICON)
-            cards.append('<a class="cat" href="category.html?g=%s">%s\n     <div class="ov"><b>%s</b><span>%s</span></div></a>'
+            cards.append('<a class="cat" href="/c/%s.html">%s\n     <div class="ov"><b>%s</b><span>%s</span></div></a>'
                          % (esc(str(gid)), pic, esc(g.get('name') or ''),
                             ('%d منتج' % len(gp)) if gp else 'قريباً'))
         out.append('<section class="sec" id="%s" data-accent="%s"><div class="hd"><h2>%s</h2>'

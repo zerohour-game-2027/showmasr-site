@@ -26,7 +26,7 @@
   /* ---- بيانات منظمة: BreadcrumbList للقسم ---- */
   try{ if(!document.querySelector('script[data-ld="static"]')) (function(){
     var origin='https://showmasr.com';
-    var curl=origin+'/category.html?g='+encodeURIComponent(g);
+    var curl=origin+'/c/'+encodeURIComponent(g)+'.html';
     var bc={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
       {"@type":"ListItem","position":1,"name":"الرئيسية","item":origin+"/"},
       {"@type":"ListItem","position":2,"name":grp.name||"القسم","item":curl}]};
