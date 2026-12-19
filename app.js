@@ -64,7 +64,7 @@ function sizeSort(list){
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function card(p){
   const u=img((p.images||[])[0])||cover(p.group_id);
-  return `<a class="p" target="_blank" rel="noopener" href="/p/${encodeURIComponent(p.id)}.html"><div class="im">${u?`<img src="${u}" alt="${esc(p.name||"")}" loading="lazy">`:ICON}</div>
+  return `<a class="p" target="_blank" rel="noopener" href="/p/${encodeURIComponent(p.id)}.html"><div class="im">${u?`<img src="${u}" alt="${esc(p.name||"")}" width="640" height="360" loading="lazy" decoding="async">`:ICON}</div>
    <div class="bd"><div class="nm">${bdi(p.name||'')}</div>
     <div class="pr"><b>${money(priceOf(p))} ج.م</b><span>/ ${p.qty_unit||'قطعة'}</span></div>
     <div class="mins">ساده من ${money(p.min_qty||1)} ${p.qty_unit||'قطعة'}${p.print_min?' · مطبوع من '+money(p.print_min):''}</div></div></a>`;
