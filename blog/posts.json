@@ -90,5 +90,28 @@
     "label": "أقسام التغليف"
    }
   ]
+ },
+ {
+  "slug": "flyers-starting-quantity",
+  "title": "طباعة الفلايرز: تبدأ بكمية قد إيه",
+  "desc": "الكمية هي أول قرار في الفلاير، مش المقاس ولا الورق. إزاي تحسب النسخ اللي هتتوزع فعلاً، وإمتى الزيادة بتوفر وإمتى بتتحول لمخزون قديم.",
+  "excerpt": "ابدأ من التوزيع مش من السعر: احسب النسخ اللي هتتوزع فعلاً، وبعدين اختار الكمية.",
+  "date": "2026-12-19",
+  "image": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/product-images/p4.jpg",
+  "body": "",
+  "related": [
+   {
+    "href": "/c/g-brochure.html",
+    "label": "الفلايرات"
+   },
+   {
+    "href": "/c/g-cards.html",
+    "label": "الكروت"
+   },
+   {
+    "href": "/groups.html?c=%D8%B7%D8%A8%D8%A7%D8%B9%D8%A9",
+    "label": "كل الطباعة"
+   }
+  ]
  }
 ]
