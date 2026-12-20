@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta name="robots" content="noindex,follow"><script src="/ga.js?v=1" async></script><script src="/fbpixel.js?v=1" async></script><meta charset="utf-8">
 
 <meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
-<title>السلة — شومصر</title><meta name="description" content="سلة شومصر — راجع طلبك وكمياته قبل ما تبعته."><link rel="stylesheet" href="styles.css?v=20261220p"><link rel="canonical" href="https://showmasr.com/cart.html"><meta property="og:type" content="website"><meta property="og:site_name" content="شومصر"><meta property="og:locale" content="ar_EG"><meta property="og:title" content="السلة — شومصر"><meta property="og:description" content="سلة شومصر — راجع طلبك وكمياته قبل ما تبعته."><meta property="og:url" content="https://showmasr.com/cart.html"><meta property="og:image" content="https://showmasr.com/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="السلة — شومصر"><meta name="twitter:description" content="سلة شومصر — راجع طلبك وكمياته قبل ما تبعته."><meta name="twitter:image" content="https://showmasr.com/og-image.jpg"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#FF8A3D"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256"><link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"></head>
+<title>السلة — شومصر</title><meta name="description" content="سلة شومصر — راجع طلبك وكمياته قبل ما تبعته."><link rel="stylesheet" href="styles.css?v=20261220q"><link rel="canonical" href="https://showmasr.com/cart.html"><meta property="og:type" content="website"><meta property="og:site_name" content="شومصر"><meta property="og:locale" content="ar_EG"><meta property="og:title" content="السلة — شومصر"><meta property="og:description" content="سلة شومصر — راجع طلبك وكمياته قبل ما تبعته."><meta property="og:url" content="https://showmasr.com/cart.html"><meta property="og:image" content="https://showmasr.com/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="السلة — شومصر"><meta name="twitter:description" content="سلة شومصر — راجع طلبك وكمياته قبل ما تبعته."><meta name="twitter:image" content="https://showmasr.com/og-image.jpg"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#FF8A3D"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256"><link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"></head>
 <body><div id="hd"></div>
 <main class="wrap">
  <div class="crumb"><a href="/">الرئيسية</a> / <b style="color:var(--ink)">السلة</b></div>
@@ -22,7 +22,7 @@
  <div id="ct"></div>
 </main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="app.js?v=20261220p"></script><script src="auth.js?v=20261220p"></script><script src="i18n.js?v=20261220p"></script><script>
+<script src="app.js?v=20261220q"></script><script src="auth.js?v=20261220q"></script><script src="i18n.js?v=20261220q"></script><script>
 const escH=s=>String(s==null?'':s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 const msg=t=>document.getElementById('msg').textContent=t||'';
@@ -43,7 +43,8 @@ function waOrder(){
   if(l.print_on){ L.push('   مطبوع: لوجو لون واحد وجه واحد'+(Number(l.print_price)>0?(' — الطباعة '+SM.money(l.print_price)+' ج.م'):'')+(l.file?(' — الملف: '+l.file):(l.file_mode==='whatsapp'?' — التصميم هيتبعت على واتساب':' — هبعت ملف اللوجو هنا'))); }
   else { L.push('   سادة: من غير طباعة ومن غير ملف'); }
  });
- L.push('إجمالي البنود: '+SM.money(AUTH.cartTotal())+' ج.م'+(c.some(function(l){return !(Number(l.price)>0);})?' (+ بنود حسب المقاس بتتحدد بعرض سعر)':''));
+ var _ask=c.some(function(l){return !(Number(l.price)>0);}); var _tn=Number(AUTH.cartTotal())||0;
+ L.push(_ask ? ('إجمالي البنود: '+(_tn>0?SM.money(_tn)+' ج.م (+ بنود حسب المقاس بتتحدد بعرض سعر)':'حسب المقاس — بيتحدد بعد عرض سعر')) : ('إجمالي البنود: '+SM.money(_tn)+' ج.م'));
  const name=g('cName'),phone=g('cPhone'),gov=g('cGov'),area=g('cArea'),street=g('cStreet'),bld=g('cBld');
  const addr=[gov,area,street,bld].filter(Boolean).join(' — ');
  if(name) L.push('الاسم: '+name);
@@ -67,7 +68,9 @@ function paint(){
  const t=document.getElementById('total'); if(t) t.textContent='';
  try{ if(c.length&&window.SM_FB) SM_FB.track('InitiateCheckout',{content_ids:c.map(function(l){return String(l.id);}),contents:c.map(function(l){return {id:String(l.id),quantity:Number(l.qty)||1};}),value:AUTH.cartTotal(),currency:'EGP',num_items:c.length}); }catch(e){}
  const askLines=c.some(function(l){return !(Number(l.price)>0);});
- if(c.length) el.insertAdjacentHTML('beforeend',`<div class="info" style="display:flex;justify-content:space-between"><b>إجمالي البنود</b><b style="color:var(--or);font-size:18px">${SM.money(AUTH.cartTotal())} ج.م${askLines?' <span style="font-size:12.5px;font-weight:700;color:var(--mut)">+ بنود حسب المقاس</span>':''}</b></div>`);
+ const totNum=Number(AUTH.cartTotal())||0;
+ const totHtml=askLines ? (totNum>0 ? SM.money(totNum)+' ج.م <span style="font-size:12.5px;font-weight:700;color:var(--mut)">+ بنود حسب المقاس</span>' : 'حسب المقاس — اطلب عرض سعر') : SM.money(totNum)+' ج.م';
+ if(c.length) el.insertAdjacentHTML('beforeend',`<div class="info" style="display:flex;justify-content:space-between"><b>إجمالي البنود</b><b style="color:var(--or);font-size:18px">${totHtml}</b></div>`);
 }
 /* رفع ملف اللوجو لبند مطبوع بعد الدخول */
 const upOne=document.createElement('input'); upOne.type='file'; upOne.hidden=true;
