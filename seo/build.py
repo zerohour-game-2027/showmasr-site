@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Prerender static product (/p/<id>.html) and category (/c/<g>.html) pages."""
-import io, json, os, html, urllib.request
+import io, json, os, html, re, glob, datetime, urllib.request
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SB = 'https://lxurfcqzxcszkodlatls.supabase.co'
@@ -224,6 +224,50 @@ def card_html(p, gid):
             '<div class="mins">%s</div></div></a>'
             % (esc(pid), im, esc(name), money(price), unit_label(p), mins_line(p)))
 
+def sync_sitemap(products, groups):
+    """Keep /p/ and /c/ entries in sitemap.xml in step with the database."""
+    path = SITE + '/sitemap.xml'
+    sm = io.open(path, encoding='utf-8').read()
+    old = {}
+    for m in re.finditer(r'<loc>(https://showmasr\.com/(?:p|c)/[^<]*)</loc>\s*<lastmod>([^<]*)</lastmod>', sm):
+        old[m.group(1)] = m.group(2)
+    sm = re.sub(r'\s*<url>\s*<loc>https://showmasr\.com/(?:p|c)/[^<]*</loc>.*?</url>', '', sm, flags=re.S)
+    today = datetime.date.today().isoformat()
+    blocks = []
+    for g in groups:
+        gid = str(g.get('id') or '').strip()
+        if not gid: continue
+        u = '%s/c/%s.html' % (BASE, gid)
+        blocks.append((u, old.get(u, today), 'weekly', '0.7'))
+    for p in products:
+        pid = str(p.get('id') or '').strip()
+        if not pid: continue
+        u = '%s/p/%s.html' % (BASE, pid)
+        blocks.append((u, old.get(u, today), 'weekly', '0.8'))
+    body = ''.join('\n  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>%s</changefreq>\n    <priority>%s</priority>\n  </url>' % b for b in blocks)
+    sm = sm.replace('</urlset>', body + '\n</urlset>')
+    io.open(path, 'w', encoding='utf-8').write(sm)
+    return len(blocks)
+
+
+def prune(active_products, active_groups):
+    """Remove generated pages whose product/group went inactive or was deleted."""
+    keep_p = {str(p.get('id') or '').strip() for p in active_products}
+    keep_c = {str(g.get('id') or '').strip() for g in active_groups}
+    known_p = {str(p.get('id') or '').strip() for p in api('products?select=id')}
+    known_c = {str(g.get('id') or '').strip() for g in api('product_groups?select=id')}
+    gone = []
+    for f in glob.glob(SITE + '/p/*.html'):
+        pid = os.path.basename(f)[:-5]
+        if pid in keep_p or pid not in known_p: continue
+        os.remove(f); gone.append('p/' + pid)
+    for f in glob.glob(SITE + '/c/*.html'):
+        gid = os.path.basename(f)[:-5]
+        if gid in keep_c or gid not in known_c: continue
+        os.remove(f); gone.append('c/' + gid)
+    return gone
+
+
 def build():
     prod_tpl = io.open(SITE + '/product.html', encoding='utf-8').read()
     cat_tpl = io.open(SITE + '/category.html', encoding='utf-8').read()
@@ -333,6 +377,11 @@ def build():
         n_c += 1
     print('prerendered %d products, %d categories' % (n_p, n_c))
     home(groups, products)
+    n_sm = sync_sitemap(products, groups)
+    print('sitemap: %d product/category urls' % n_sm)
+    gone = prune(products, groups)
+    if gone:
+        print('pruned stale pages:', ', '.join(gone))
 
 if __name__ == '__main__':
     build()
