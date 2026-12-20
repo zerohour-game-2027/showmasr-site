@@ -265,6 +265,17 @@ def build():
                                                "referenceQuantity": {"@type": "QuantitativeValue",
                                                                      "value": int(per) if per == int(per) else per,
                                                                      "unitText": p.get('qty_unit') or 'قطعة'}}
+            offer["shippingDetails"] = [{
+                "@type": "OfferShippingDetails",
+                "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "EG"},
+                "deliveryTime": {"@type": "ShippingDeliveryTime",
+                                 "handlingTime": {"@type": "QuantitativeValue", "minValue": 2, "maxValue": 5, "unitCode": "DAY"},
+                                 "transitTime": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 5, "unitCode": "DAY"}},
+                "description": "الشحن داخل مصر. تكلفة الشحن بتتحسب حسب الحجم والوزن والكمية، وبتتحدد وقت تجهيز الطلب."}]
+            offer["hasMerchantReturnPolicy"] = {
+                "@type": "MerchantReturnPolicy", "applicableCountry": "EG",
+                "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+                "description": "المنتجات المطبوعة أو المخصوصة غير متاح استرجاعها إلا لو فيها عيب من عندنا، ولو العيب من عندنا بنعيده على حسابنا."}
             prod_ld['offers'] = offer
         items = [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": BASE + "/"}]
         if gid:
