@@ -220,9 +220,12 @@ def card_html(p, gid):
     im = ('<img src="%s" alt="%s" width="640" height="360" loading="lazy" decoding="async">' % (esc(img), esc(name))) if img else ''
     return ('<a class="p" target="_blank" rel="noopener" href="/p/%s.html"><div class="im">%s</div>'
             '<div class="bd"><div class="nm">%s</div>'
-            '<div class="pr"><b>%s ج.م</b><span>/ %s</span></div>'
+            '%s'
             '<div class="mins">%s</div></div></a>'
-            % (esc(pid), im, esc(name), money(price), unit_label(p), mins_line(p)))
+            % (esc(pid), im, esc(name),
+               ('<div class="pr"><b>%s ج.م</b><span>/ %s</span></div>' % (money(price), unit_label(p))) if price > 0
+               else '<div class="pr"><b>حسب المقاس</b><span>— اطلب عرض سعر</span></div>',
+               mins_line(p)))
 
 def sync_sitemap(products, groups):
     """Keep /p/ and /c/ entries in sitemap.xml in step with the database."""
@@ -329,9 +332,11 @@ def build():
         bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
         static_ld = ld(prod_ld, 'static') + ld(bc, 'static')
         t = t.replace('<script src="app.js?v=', static_ld + '<script src="app.js?v=', 1)
-        block = ('<div class="info"><h1>%s</h1><div class="price"><b>%s ج.م</b><span>/ %s</span></div>'
+        price_html = ('<b>%s ج.م</b><span>/ %s</span>' % (money(price), unit_label(p))) if price > 0 \
+                     else '<b>حسب المقاس</b><span>— اطلب عرض سعر</span>'
+        block = ('<div class="info"><h1>%s</h1><div class="price">%s</div>'
                  '<div class="min">أقل كمية %s %s</div><p style="margin-top:10px">%s</p></div>'
-                 % (esc(name), money(price), unit_label(p), money(mn), esc(unit), esc(desc)))
+                 % (esc(name), price_html, money(mn), esc(unit), esc(desc)))
         crumb = ('<a href="/">الرئيسية</a> / <a href="/c/%s.html">%s</a> / <b style="color:var(--ink)">%s</b>'
                  % (esc(str(gid or '')), esc(gname_s), esc(name)))
         t = t.replace('<div class="crumb" id="crumb"></div>', '<div class="crumb" id="crumb">%s</div>' % crumb, 1)
