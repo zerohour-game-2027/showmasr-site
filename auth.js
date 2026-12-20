@@ -87,8 +87,8 @@ function saveCart(c){ localStorage.setItem(CART,JSON.stringify(c)); }
 function addToCart(p,qty,extra){ const c=cart(); const i=c.findIndex(x=>x.id===p.id);
   const line={id:p.id,name:p.name,unit:p.qty_unit||'قطعة',price:window.SM.priceOf(p),qty:Number(qty)||Number(p.min_qty)||1,
     step:Number(p.step||1)||1,min:Number(p.min_qty||1)||1};
-  if(extra){ line.print_on=!!extra.print_on; line.file=extra.file||null; line.file_url=extra.file_url||null; line.print_price=Number(extra.print_price||0)||0; }
-  if(i>=0){ c[i].qty=line.qty; c[i].step=line.step; c[i].min=line.min; if(extra){ c[i].print_on=line.print_on; c[i].file=line.file; c[i].file_url=line.file_url; c[i].print_price=line.print_price; } } else c.push(line);
+  if(extra){ line.print_on=!!extra.print_on; line.file=extra.file||null; line.file_url=extra.file_url||null; line.print_price=Number(extra.print_price||0)||0; line.file_mode=extra.file_mode||null; }
+  if(i>=0){ c[i].qty=line.qty; c[i].step=line.step; c[i].min=line.min; if(extra){ c[i].print_on=line.print_on; c[i].file=line.file; c[i].file_url=line.file_url; c[i].print_price=line.print_price; c[i].file_mode=line.file_mode; } } else c.push(line);
   saveCart(c); return c.length; }
 function setLineFile(id,name,path){ const c=cart(); const i=c.findIndex(x=>x.id===id); if(i<0) return; c[i].file=name||null; c[i].file_url=path||null; saveCart(c); }
 /* upload a print/logo file to the same bucket the app uses, under the signed-in user's folder */
@@ -120,7 +120,7 @@ async function placeOrder(customer){
     notes:(customer&&customer.notes)||null,
     items:c.map(l=>({product_id:l.id,product_name:l.name,qty:Number(l.qty)||1,qty_unit:l.unit||null,
       size:l.size||null,material_id:l.material_id||null,material_name:l.material_name||null,
-      print_on:!!l.print_on,print_state:(l.print_on?'on':'none'),file:l.file||null,file_url:l.file_url||null,notes:null}))
+      print_on:!!l.print_on,print_state:(l.print_on?'on':'none'),file_mode:(l.print_on?(l.file_mode||(l.file?'upload':'whatsapp')):null),file:l.file||null,file_url:l.file_url||null,notes:null}))
   };
   const r=await call('/rest/v1/rpc/sm_site_order_create',{method:'POST',body:JSON.stringify({payload:payload})});
   const o=Array.isArray(r)?r[0]:r;

@@ -126,6 +126,19 @@ def img_of(p):
 def cover_of(g):
     return (COVER_BASE + str(g) + '.jpg') if g in COVERS else None
 
+def mins_line(p):
+    """Card minimum line: print_only shows only the printed minimum, plain_only never mentions print."""
+    mn = p.get('min_qty') or 1
+    unit = p.get('qty_unit') or 'قطعة'
+    pr = p.get('print_min')
+    mode = p.get('print_mode') or ('plain_and_print' if p.get('print_enabled') else 'plain_only')
+    if mode == 'print_only' and pr:
+        return 'مطبوع من %s %s' % (money_loc(max(float(mn or 0), float(pr or 0))), unit)
+    s = 'ساده من %s %s' % (money_loc(mn), unit)
+    if mode != 'plain_only' and pr:
+        s += ' · مطبوع من ' + money_loc(pr)
+    return s
+
 def home_card(p):
     u = img_of((p.get('images') or [None])[0]) or cover_of(p.get('group_id'))
     unit = esc(p.get('qty_unit') or 'قطعة')
@@ -134,10 +147,9 @@ def home_card(p):
     return ('<a class="p" target="_blank" rel="noopener" href="/p/%s.html"><div class="im">%s</div>\n'
             '   <div class="bd"><div class="nm">%s</div>\n'
             '    <div class="pr"><b>%s ج.م</b><span>/ %s</span></div>\n'
-            '    <div class="mins">ساده من %s %s%s</div></div></a>'
+            '    <div class="mins">%s</div></div></a>'
             % (esc(str(p.get('id') or '')), im, bdi(p.get('name') or ''), money_loc(price_of(p)), unit,
-               money_loc(p.get('min_qty') or 1), unit,
-               (' · مطبوع من ' + money_loc(pr)) if pr else ''))
+               mins_line(p)) )
 
 def sections_html(groups, products):
     by_group = {}
@@ -197,8 +209,8 @@ def card_html(p, gid):
     return ('<a class="p" target="_blank" rel="noopener" href="/p/%s.html"><div class="im">%s</div>'
             '<div class="bd"><div class="nm">%s</div>'
             '<div class="pr"><b>%s ج.م</b><span>/ %s</span></div>'
-            '<div class="mins">ساده من %s %s%s</div></div></a>'
-            % (esc(pid), im, esc(name), money(price), esc(unit), money(mn), esc(unit), printed))
+            '<div class="mins">%s</div></div></a>'
+            % (esc(pid), im, esc(name), money(price), esc(unit), mins_line(p)))
 
 def build():
     prod_tpl = io.open(SITE + '/product.html', encoding='utf-8').read()
