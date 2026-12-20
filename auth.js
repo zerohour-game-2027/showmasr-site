@@ -52,7 +52,7 @@ async function signOut(){ try{ await call('/auth/v1/logout',{method:'POST'}); }c
 function identClean(x){ return String(x||'').replace(/\s/g,''); }
 function authMsg(e){
   var m=String((e&&e.message)||e||'');
-  if(/invalid login|invalid credentials|invalid_grant/i.test(m)) return 'بيانات الدخول غلط، راجع الإيميل/الموبايل/اسم المستخدم وكلمة السر';
+  if(/invalid login|invalid credentials|invalid_grant/i.test(m)) return 'الإيميل أو كلمة السر مش متطابقين — جرّب تاني بهدوء';
   if(/email not confirmed/i.test(m)) return 'لازم تأكد الإيميل الأول من الرسالة اللي وصلتك';
   if(/rate limit|too many|over_/i.test(m)) return 'محاولات كتير — استنى دقيقة وجرب تاني';
   return m;
@@ -70,7 +70,7 @@ async function signInIdent(ident,pw){
   if(!mail) throw new Error('اكتب الإيميل أو الموبايل أو اسم المستخدم');
   if(mail.indexOf('@')<0){
     var r=await resolveEmail(mail);
-    if(!r) throw new Error('بيانات الدخول غلط، راجع الإيميل/الموبايل/اسم المستخدم وكلمة السر');
+    if(!r) throw new Error('الإيميل أو كلمة السر مش متطابقين — جرّب تاني بهدوء');
     mail=r;
   }
   try{ return await signIn(mail,pw); }catch(e){ throw new Error(authMsg(e)); }

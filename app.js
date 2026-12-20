@@ -160,7 +160,7 @@ function header(active){
     <button type="button" class="srch-x" id="smQx" aria-label="مسح البحث" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="sres" id="smRes" role="listbox" aria-label="نتايج البحث" hidden></div>
    </div>
-   <a class="wa" href="https://wa.me/${WA}" target="_blank" rel="noopener">${WAI}<span>اطلب على واتساب</span></a>
+   <a class="wa" href="https://wa.me/${WA}" target="_blank" rel="noopener" onclick="fbLead()">${WAI}<span>اطلب على واتساب</span></a>
    <div class="acc" id="smAcc">
     <button type="button" class="acc-btn" aria-haspopup="true" aria-expanded="false" aria-controls="smAccMenu"><span>تسجيل الدخول</span><svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="acc-menu" id="smAccMenu" role="menu"><a role="menuitem" href="/gate.html#login">دخول</a><a role="menuitem" href="/gate.html#signup">إنشاء حساب</a></div>
@@ -372,6 +372,7 @@ function waText(extra){
   if(extra) L.push(extra);
   return L.join('\n');
 }
+function fbLead(){ try{ if(window.SM_FB) SM_FB.track('Lead',{content_category:'whatsapp_contact'}); }catch(e){} }
 function waHref(extra){ return 'https://wa.me/'+WA+'?text='+encodeURIComponent(waText(extra)); }
 (function patchWa(){
   document.addEventListener('click',function(ev){
@@ -384,7 +385,7 @@ function waHref(extra){ return 'https://wa.me/'+WA+'?text='+encodeURIComponent(w
   },true);
 })();
 
-window.SM={api,img,cover,money,priceOf,perOf,unitLabel,lotTotal,card,header,contact,footer,setMeta,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
+window.SM={api,img,cover,money,priceOf,perOf,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
 
 (function(){
   /* --- login dropdown --- */

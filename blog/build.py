@@ -7,7 +7,7 @@ body (HTML string), related (list of {href,label}).
 """
 import io,json,re,html,os,sys,urllib.request
 SITE=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); BLOG=SITE+'/blog'
-VER='20261220i'
+VER='20261220j'
 APP_VER='20261218p'
 BASE='https://showmasr.com'
 
@@ -42,7 +42,7 @@ HEAD_CSS = """<style>
 
 def page_head(title,desc,canon,og_img,extra='',ogtype='article'):
     et,ed=esc(title),esc(desc)
-    return ('<!doctype html><html lang="ar" dir="rtl"><head><script src="/ga.js?v=1" async></script><meta charset="utf-8">'
+    return ('<!doctype html><html lang="ar" dir="rtl"><head><script src="/ga.js?v=1" async></script><script src="/fbpixel.js?v=1" async></script><meta charset="utf-8">'
       '<meta name="viewport" content="width=device-width,initial-scale=1">'
       '<script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>'
       f'<title>{title}</title><meta name="description" content="{ed}">'
@@ -86,7 +86,7 @@ def build_index(posts):
            'لسه مفيش مقالات منشورة.<br>أول مقال هيظهر هنا أول ما ينشر.</div>')
     body=(shell_open()
       +'<div class="crumb"><a href="/">الرئيسية</a> / <b style="color:var(--ink)">المدونة</b></div>'
-      +'<section class="sec" style="margin-top:14px"><div class="hd"><h2>المدونة</h2>'
+      +'<section class="sec" style="margin-top:14px"><div class="hd"><h1>المدونة</h1>'
       +f'<span>{len(posts)} مقال</span></div>'
       +'<p style="color:var(--mut);font-size:14px;line-height:1.9;margin:-6px 0 18px">مقالات عن التغليف والطباعة: مقاسات، خامات، وأفكار تخلي شغلك يبان أحسن.</p>'
       +(f'<div class="bgrid">{cards}</div>' if posts else empty)
