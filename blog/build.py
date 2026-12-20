@@ -94,6 +94,14 @@ def build_index(posts):
     head=page_head('المدونة — شومصر','مقالات شومصر عن التغليف والطباعة: مقاسات وخامات وأفكار للعرض والتغليف.',canon,BASE+'/og-image.jpg',ogtype='website')
     return head+body+shell_js()
 
+def fix_links(t):
+    """روابط المنتجات/الأقسام تروح على الصفحات الثابتة بس (مفيش ?g= ولا ?c=)"""
+    t=re.sub(r'href="(?:https://showmasr\.com)?/?category\.html\?g=([A-Za-z0-9_-]+)"', r'href="/c/\1.html"', t)
+    t=re.sub(r'href="(?:https://showmasr\.com)?/?groups\.html\?c=%D8%AA%D8%BA%D9%84%D9%8A%D9%81"', 'href="/cat/packaging.html"', t)
+    t=re.sub(r'href="(?:https://showmasr\.com)?/?groups\.html\?c=%D8%B7%D8%A8%D8%A7%D8%B9%D8%A9"', 'href="/cat/printing.html"', t)
+    t=re.sub(r'href="(?:https://showmasr\.com)?/?groups\.html\?c=%D8%AF%D8%B9%D8%A7%D9%8A%D8%A9"', 'href="/cat/ads.html"', t)
+    return t
+
 def build_post(p):
     canon=f'{BASE}/blog/{p["slug"]}.html'
     img=p.get('image') or '/og-image.jpg'
@@ -101,7 +109,7 @@ def build_post(p):
     _card=SITE+'/blog/og/'+p['slug']+'.jpg'
     if os.path.exists(_card):
         og=BASE+'/blog/og/'+p['slug']+'.jpg'
-    rel=''.join(f'<a href="{esc(r["href"])}">{esc(r["label"])}</a>' for r in (p.get('related') or []))
+    rel=fix_links(''.join(f'<a href="{esc(str(r["href"]))}">{esc(r["label"])}</a>' for r in (p.get('related') or [])))
     ld={"@context":"https://schema.org","@type":"Article","headline":p['title'],
         "description":p.get('desc',''),"datePublished":p['date'],"dateModified":p.get('date'),
         "inLanguage":"ar","mainEntityOfPage":{"@type":"WebPage","@id":canon},
@@ -117,7 +125,7 @@ def build_post(p):
       +f'<h1>{esc(p["title"])}</h1>'
       +f'<div class="ameta">{fmt_date(p["date"])} · شومصر</div>'
       +(f'<img class="ahero" src="{img}" alt="">' if img else '')
-      +f'<div class="abody">{p.get("body","")}</div>'
+      +f'<div class="abody">{fix_links(p.get("body",""))}</div>'
       +(f'<div class="arel"><b>روابط مفيدة</b>{rel}</div>' if rel else '')
       +'</article>'+shell_close())
     return head+body+shell_js()
