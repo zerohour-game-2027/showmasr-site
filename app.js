@@ -2,6 +2,9 @@ const SB_URL='https://lxurfcqzxcszkodlatls.supabase.co';
 const SB_KEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
 const WA='201270203871';
 const CATS=[['تغليف','التغليف'],['طباعة','الطباعة'],['دعاية','الدعاية']];
+/* كل قسم ليه صفحة ثابتة /cat/<slug>.html — مفيش روابط بباراميتر عشان الـcanonical */
+const CAT_SLUG={'تغليف':'packaging','طباعة':'printing','دعاية':'ads'};
+function catHref(cat){ var sl=CAT_SLUG[cat]; return sl?('/cat/'+sl+'.html'):'/groups.html'; }
 const COVER_BASE=SB_URL+'/storage/v1/object/public/site/v1/cat/';
 const COVERS={'g-box':1,'g-bags':1,'g-couche':1,'g-cards':1,'g-sticker':1,'g-zipper':1,'g-brochure':1};
 const ICON='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z"/><path d="M4 8.5 12 13l8-4.5M12 13v7"/></svg>';
@@ -94,7 +97,7 @@ function catbar(active){
   const dd=CATS.map(function(c){
     const [key,label]=c;
     return `<div class="cn-it" data-cat="${esc(key)}">
-      <a class="cn-a${active===key?' on':''}" href="/groups.html?c=${encodeURIComponent(key)}" aria-haspopup="true" aria-expanded="false">${label}${CHV}</a>
+      <a class="cn-a${active===key?' on':''}" href="${catHref(key)}" aria-haspopup="true" aria-expanded="false">${label}${CHV}</a>
       <div class="cn-pan" role="group" aria-label="${esc(label)}"><div class="cn-hold">بيتحمّل…</div></div></div>`;
   }).join('');
   return `<nav class="catbar" aria-label="شريط الأقسام"><div class="wrap cati">
@@ -241,7 +244,7 @@ function footer(){
   return `<footer><div class="wrap fg">
    <div class="fbrand"><div class="fb-name"><img src="${SB_URL}/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr"><b>ShowMasr</b></div>
      <div style="margin-top:8px">تغليف وطباعة ودعاية</div>${socialRow()}</div>
-   <div><b>الأقسام</b><div style="margin-top:6px">${CATS.map(([c,l])=>`<a target="_blank" rel="noopener" href="/groups.html?c=${encodeURIComponent(c)}" style="display:block;margin-top:4px">${l}</a>`).join('')}</div></div>
+   <div><b>الأقسام</b><div style="margin-top:6px">${CATS.map(([c,l])=>`<a target="_blank" rel="noopener" href="${catHref(c)}" style="display:block;margin-top:4px">${l}</a>`).join('')}</div></div>
    <div><b>تواصل</b><div style="margin-top:6px">
      <a href="/contact.html" style="display:block;margin-top:4px">تواصل معنا</a>
      <a href="${WA_LINK}" target="_blank" rel="noopener" style="display:block;margin-top:4px">واتساب ${WA_DISP}</a>
@@ -387,7 +390,7 @@ function waHref(extra){ return 'https://wa.me/'+WA+'?text='+encodeURIComponent(w
   },true);
 })();
 
-window.SM={api,img,cover,money,priceOf,hasPrice,perOf,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
+window.SM={api,img,cover,money,priceOf,hasPrice,perOf,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
 
 (function(){
   /* --- login dropdown --- */
@@ -449,7 +452,7 @@ function adLink(a){
   if(kind==='family'){
     var parts=val.split('|'), cat=(parts[0]||'').trim(), gid=(parts[1]||'').trim();
     if(gid) return '/c/'+encodeURIComponent(gid)+'.html';
-    if(cat) return 'groups.html?c='+encodeURIComponent(cat);
+    if(cat) return catHref(cat);
     return '';
   }
   if(kind==='product') return '/p/'+encodeURIComponent(val)+'.html';

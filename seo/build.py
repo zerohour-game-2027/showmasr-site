@@ -227,6 +227,37 @@ def card_html(p, gid):
                else '<div class="pr"><b>حسب المقاس</b><span>— اطلب عرض سعر</span></div>',
                mins_line(p)))
 
+CAT_SLUG = {'تغليف': 'packaging', 'طباعة': 'printing', 'دعاية': 'ads'}
+CAT_META = {
+    'تغليف': ('التغليف — بوكسات وشنط وأكياس | شومصر',
+              'بوكسات وشنط كرافت وكوشيه وأكياس جرار وعلب هدايا، بمقاسات وأسعار الوحدة وحد أدنى واضح للكمية. من شومصر.'),
+    'طباعة': ('الطباعة — كروت واستيكرات وفلايرات | شومصر',
+              'كروت شخصية واستيكرات وفلايرات وبروشورات وأكواب ورول أب، بأسعار وحدود كمية مكتوبة. طباعة من شومصر.'),
+    'دعاية': ('الدعاية — رول أب وأكواب وهدايا | شومصر',
+              'رول أب وأكواب مطبوعة وعلب هدايا ومواد دعاية وإعلان بأسعار واضحة وحدود كمية مكتوبة. من شومصر.'),
+}
+
+
+def build_cat_pages(groups):
+    """Static /cat/<slug>.html per category so no page needs a ?c= query URL."""
+    tpl = io.open(SITE + '/groups.html', encoding='utf-8').read()
+    made = []
+    for cat, slug in CAT_SLUG.items():
+        url = '%s/cat/%s.html' % (BASE, slug)
+        title, desc = CAT_META[cat]
+        t = tpl
+        t = re.sub(r'<link rel="canonical" href="[^"]*"', '<link rel="canonical" href="%s"' % url, t, count=1)
+        t = re.sub(r'<meta property="og:url" content="[^"]*"', '<meta property="og:url" content="%s"' % url, t, count=1)
+        t = re.sub(r'<title>[^<]*</title>', '<title>%s</title>' % esc(title), t, count=1)
+        t = re.sub(r'<meta name="description" content="[^"]*"',
+                   '<meta name="description" content="%s"' % esc(desc), t, count=1)
+        t = t.replace('<body>', '<body><script>window.__CAT=%s;</script>' % json.dumps(cat, ensure_ascii=False), 1)
+        os.makedirs(SITE + '/cat', exist_ok=True)
+        io.open(SITE + '/cat/%s.html' % slug, 'w', encoding='utf-8').write(absolutize(t))
+        made.append(url)
+    return made
+
+
 def sync_sitemap(products, groups):
     """Keep /p/ and /c/ entries in sitemap.xml in step with the database."""
     path = SITE + '/sitemap.xml'
@@ -234,7 +265,8 @@ def sync_sitemap(products, groups):
     old = {}
     for m in re.finditer(r'<loc>(https://showmasr\.com/(?:p|c)/[^<]*)</loc>\s*<lastmod>([^<]*)</lastmod>', sm):
         old[m.group(1)] = m.group(2)
-    sm = re.sub(r'\s*<url>\s*<loc>https://showmasr\.com/(?:p|c)/[^<]*</loc>.*?</url>', '', sm, flags=re.S)
+    sm = re.sub(r'\s*<url>\s*<loc>https://showmasr\.com/(?:p|c|cat)/[^<]*</loc>.*?</url>', '', sm, flags=re.S)
+    sm = re.sub(r'\s*<url>\s*<loc>https://showmasr\.com/groups\.html\?[^<]*</loc>.*?</url>', '', sm, flags=re.S)
     today = datetime.date.today().isoformat()
     blocks = []
     for g in groups:
@@ -242,6 +274,9 @@ def sync_sitemap(products, groups):
         if not gid: continue
         u = '%s/c/%s.html' % (BASE, gid)
         blocks.append((u, old.get(u, today), 'weekly', '0.7'))
+    for cat, slug in CAT_SLUG.items():
+        u = '%s/cat/%s.html' % (BASE, slug)
+        blocks.append((u, old.get(u, today), 'weekly', '0.8'))
     for p in products:
         pid = str(p.get('id') or '').strip()
         if not pid: continue
@@ -383,6 +418,8 @@ def build():
         n_c += 1
     print('prerendered %d products, %d categories' % (n_p, n_c))
     home(groups, products)
+    cats = build_cat_pages(groups)
+    print('category pages: %d' % len(cats))
     n_sm = sync_sitemap(products, groups)
     print('sitemap: %d product/category urls' % n_sm)
     gone = prune(products, groups)

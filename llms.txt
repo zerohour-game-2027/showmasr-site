@@ -6,9 +6,9 @@
 - [الرئيسية](https://showmasr.com/): نظرة سريعة على خدمات شومصر والأقسام والمنتجات.
 
 ## الأقسام
-- [تغليف](https://showmasr.com/groups.html?c=%D8%AA%D8%BA%D9%84%D9%8A%D9%81): شنط ورقية وعلب وأكياس تغليف بمقاسات مختلفة.
-- [طباعة](https://showmasr.com/groups.html?c=%D8%B7%D8%A8%D8%A7%D8%B9%D8%A9): كروت شخصية وفلايرات وبروشورات وطباعة أوفست.
-- [دعاية](https://showmasr.com/groups.html?c=%D8%AF%D8%B9%D8%A7%D9%8A%D8%A9): رول أب وأكواب مطبوعة وعلب هدايا للدعاية والإعلان.
+- [تغليف](https://showmasr.com/cat/packaging.html): شنط ورقية وعلب وأكياس تغليف بمقاسات مختلفة.
+- [طباعة](https://showmasr.com/cat/printing.html): كروت شخصية وفلايرات وبروشورات وطباعة أوفست.
+- [دعاية](https://showmasr.com/cat/ads.html): رول أب وأكواب مطبوعة وعلب هدايا للدعاية والإعلان.
 
 ## المنتجات المهمة
 - [بوكسات كرافت](https://showmasr.com/c/g-box.html): بوكسات كرافت بمقاسات مختلفة للتغليف.
