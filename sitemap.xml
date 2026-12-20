@@ -193,12 +193,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://showmasr.com/p/p6.html</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://showmasr.com/p/p7.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
@@ -207,6 +201,12 @@
   <url>
     <loc>https://showmasr.com/p/p8.html</loc>
     <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://showmasr.com/p/p-stk-5r.html</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -235,6 +235,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://showmasr.com/p/p-stk-4r.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://showmasr.com/p/p-flyer-3540.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -259,6 +265,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://showmasr.com/p/p-stk-188.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://showmasr.com/p/p-flyer-4550.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -273,6 +285,12 @@
   <url>
     <loc>https://showmasr.com/p/p-box-15208.html</loc>
     <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://showmasr.com/p/p-stk-custom.html</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -296,6 +314,12 @@
   </url>
   <url>
     <loc>https://showmasr.com/p/p-box-30408.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://showmasr.com/p/p6.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

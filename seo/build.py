@@ -367,7 +367,8 @@ def build():
             t = t.replace('<div class="banner" id="banner" style="display:none"></div>',
                           '<div class="banner" id="banner">%s</div>' % banner, 1)
         gp = [x for x in products if x.get('group_id') == gid]
-        gp.sort(key=lambda x: (x.get('sort') if isinstance(x.get('sort'), (int, float)) else 0))
+        gp.sort(key=lambda x: str(x.get('created_at') or ''), reverse=True)  # نفس ترتيب الـAPI: created_at desc
+        gp.sort(key=lambda x: (x.get('sort') if isinstance(x.get('sort'), (int, float)) else 0))  # وبعدين sort تصاعدي
         if gp:
             cards = ''.join(card_html(x, gid) for x in gp)
             t = t.replace('<div class="grid prods" id="grid"><div class="empty" style="grid-column:1/-1">جارٍ التحميل…</div></div>',
