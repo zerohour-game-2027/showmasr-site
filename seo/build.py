@@ -108,6 +108,18 @@ ICON = ('<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="cur
         'stroke-width="1.4"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z"/>'
         '<path d="M4 8.5 12 13l8-4.5M12 13v7"/></svg>')
 
+def per_of(p):
+    try:
+        n = float(p.get('per') or 1)
+    except Exception:
+        n = 1.0
+    return n if n > 1 else 1.0
+
+def unit_label(p):
+    per = per_of(p)
+    u = esc(p.get('qty_unit') or 'قطعة')
+    return (money_loc(per) + ' ' + u) if per > 1 else u
+
 def money_loc(n):
     """Mirror of SM.money: round to 2dp, en-US thousands separators, no trailing zeros."""
     try: v = round(float(n or 0), 2)
@@ -148,7 +160,7 @@ def home_card(p):
             '   <div class="bd"><div class="nm">%s</div>\n'
             '    <div class="pr"><b>%s ج.م</b><span>/ %s</span></div>\n'
             '    <div class="mins">%s</div></div></a>'
-            % (esc(str(p.get('id') or '')), im, bdi(p.get('name') or ''), money_loc(price_of(p)), unit,
+            % (esc(str(p.get('id') or '')), im, bdi(p.get('name') or ''), money_loc(price_of(p)), unit_label(p),
                mins_line(p)) )
 
 def sections_html(groups, products):
@@ -210,7 +222,7 @@ def card_html(p, gid):
             '<div class="bd"><div class="nm">%s</div>'
             '<div class="pr"><b>%s ج.م</b><span>/ %s</span></div>'
             '<div class="mins">%s</div></div></a>'
-            % (esc(pid), im, esc(name), money(price), esc(unit), mins_line(p)))
+            % (esc(pid), im, esc(name), money(price), unit_label(p), mins_line(p)))
 
 def build():
     prod_tpl = io.open(SITE + '/product.html', encoding='utf-8').read()
@@ -242,10 +254,18 @@ def build():
                    "url": url, "brand": {"@type": "Brand", "name": "شومصر"}, "description": desc}
         if img: prod_ld['image'] = [img]
         if price > 0:
-            prod_ld['offers'] = {"@type": "Offer", "price": money(price), "priceCurrency": "EGP",
-                                 "url": url, "availability": "https://schema.org/InStock",
-                                 "itemCondition": "https://schema.org/NewCondition",
-                                 "seller": {"@type": "Organization", "name": "شومصر"}}
+            offer = {"@type": "Offer", "price": money(price), "priceCurrency": "EGP",
+                     "url": url, "availability": "https://schema.org/InStock",
+                     "itemCondition": "https://schema.org/NewCondition",
+                     "seller": {"@type": "Organization", "name": "شومصر"}}
+            per = per_of(p)
+            if per > 1:
+                offer["priceSpecification"] = {"@type": "UnitPriceSpecification", "price": money(price / per),
+                                               "priceCurrency": "EGP",
+                                               "referenceQuantity": {"@type": "QuantitativeValue",
+                                                                     "value": int(per) if per == int(per) else per,
+                                                                     "unitText": p.get('qty_unit') or 'قطعة'}}
+            prod_ld['offers'] = offer
         items = [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": BASE + "/"}]
         if gid:
             items.append({"@type": "ListItem", "position": 2, "name": gname_s,
@@ -256,7 +276,7 @@ def build():
         t = t.replace('<script src="app.js?v=', static_ld + '<script src="app.js?v=', 1)
         block = ('<div class="info"><h1>%s</h1><div class="price"><b>%s ج.م</b><span>/ %s</span></div>'
                  '<div class="min">أقل كمية %s %s</div><p style="margin-top:10px">%s</p></div>'
-                 % (esc(name), money(price), esc(unit), money(mn), esc(unit), esc(desc)))
+                 % (esc(name), money(price), unit_label(p), money(mn), esc(unit), esc(desc)))
         crumb = ('<a href="/">الرئيسية</a> / <a href="/c/%s.html">%s</a> / <b style="color:var(--ink)">%s</b>'
                  % (esc(str(gid or '')), esc(gname_s), esc(name)))
         t = t.replace('<div class="crumb" id="crumb"></div>', '<div class="crumb" id="crumb">%s</div>' % crumb, 1)

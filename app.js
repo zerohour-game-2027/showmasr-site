@@ -49,6 +49,11 @@ function priceOf(p){
   });
   if(v===null) v=Number(p.base)||0; return v;
 }
+function perOf(p){ var n=Number(p&&p.per); return (isFinite(n)&&n>0)?n:1; }
+/* السعر بيتكتب «price ج.م / per وحدة» — يعني 290 ج.م / 100 كارت */
+function unitLabel(p){ var per=perOf(p), u=(p&&p.qty_unit)||'قطعة'; return per>1?(money(per)+' '+u):u; }
+/* إجمالي البند = price × الكمية ÷ per */
+function lotTotal(price,per,qty){ var pt=Number(price)||0, pz=Number(per); if(!isFinite(pz)||pz<=0) pz=1; return pt*(Number(qty)||0)/pz; }
 function bdi(s){ return String(s==null?'':s).replace(/(\d+(?:\.\d+)?(?:\s*×\s*\d+(?:\.\d+)?)+)/g,'<bdi dir="ltr">$1</bdi>'); }
 function sizeSort(list){
   const arr=(list||[]).slice();
@@ -70,7 +75,7 @@ function card(p){
   const u=img((p.images||[])[0])||cover(p.group_id);
   return `<a class="p" target="_blank" rel="noopener" href="/p/${encodeURIComponent(p.id)}.html"><div class="im">${u?`<img src="${u}" alt="${esc(p.name||"")}" width="640" height="360" loading="lazy" decoding="async">`:ICON}</div>
    <div class="bd"><div class="nm">${bdi(p.name||'')}</div>
-    <div class="pr"><b>${money(priceOf(p))} ج.م</b><span>/ ${p.qty_unit||'قطعة'}</span></div>
+    <div class="pr"><b>${money(priceOf(p))} ج.م</b><span>/ ${unitLabel(p)}</span></div>
     <div class="mins">${minsLine(p)}</div></div></a>`;
 }
 /* ---- browsing bar under the main header ---- */
@@ -349,7 +354,7 @@ function resultHTML(res){
     return `<a class="srow" role="option" target="_blank" rel="noopener" href="/p/${encodeURIComponent(it.p.id)}.html">
       <span class="sim">${u?`<img src="${u}" alt="" loading="lazy">`:ICON}</span>
       <span class="stx"><b>${esc(it.p.name)}</b><i>${esc((it.g&&it.g.name)||it.p.cat||'')}</i></span>
-      <span class="spr">${money(priceOf(it.p))} ج.م</span></a>`;
+      <span class="spr">${money(priceOf(it.p))} ج.م<span style="font-size:11px;color:var(--mut)"> / ${unitLabel(it.p)}</span></span></a>`;
   }).join('');
   return rows+`<a class="sall" href="/search.html?q=${encodeURIComponent(res.q)}">شوف كل النتايج (${res.total})</a>`;
 }
@@ -379,7 +384,7 @@ function waHref(extra){ return 'https://wa.me/'+WA+'?text='+encodeURIComponent(w
   },true);
 })();
 
-window.SM={api,img,cover,money,priceOf,card,header,contact,footer,setMeta,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
+window.SM={api,img,cover,money,priceOf,perOf,unitLabel,lotTotal,card,header,contact,footer,setMeta,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
 
 (function(){
   /* --- login dropdown --- */
