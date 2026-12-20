@@ -11,7 +11,7 @@ const WAI='<svg class="wa-i" viewBox="0 0 24 24" fill="currentColor" aria-hidden
 const WA_DISP='01270203871';
 const HOT_TEL='01287777379';
 const HOT_TEL_HREF='tel:+201287777379';
-const MAIL='showmasrofficial@gmail.com';
+const MAIL='support@showmasr.com';
 const WA_LINK='https://wa.me/'+WA;
 /* the platform row is exactly these four, in this order */
 const SOCIAL_ORDER=['facebook','instagram','tiktok','youtube'];
