@@ -1,9 +1,9 @@
 {
- "version": "1.13.76",
- "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.76.apk",
- "apkSha256": "7473caf01b398adef1798e9440ddd39a68cb60a19516988749608a6229ec36e6",
- "notes": "إصلاح خطأ esc2 عند الإضافة للسلة + بار الإضافة معتم ومساحة تحته + عزل المقاسات والأرقام + أيقونات الأقسام الناقصة + شيل تكرار اسم القسم + توحيد تسمية حالة الطلب",
- "versionCode": 202,
+ "version": "1.13.79",
+ "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.79.apk",
+ "apkSha256": "c6965251c26a1d6b0f77b0a6faa88bc640daf6a4924b1aa107492c043ca44f66",
+ "notes": "شيل تكرار سطر تكلفة الطباعة (سطر واحد بس تحت السعر) + سعر الطباعة مش بيتحسب في التطبيق + البند المطبوع مينزلش تحت أقل كمية طباعة",
+ "versionCode": 205,
  "size": 19138160,
- "lastModified": "2026-12-21T14:35:00.045Z"
+ "lastModified": "2026-12-21T15:11:35.936Z"
 }

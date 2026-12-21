@@ -178,7 +178,7 @@ def home_card(p):
     unit = esc(p.get('qty_unit') or 'قطعة')
     pr = p.get('print_min')
     im = ('<img src="%s" alt="%s" width="640" height="360" loading="lazy" decoding="async">' % (esc(u), esc(p.get('name') or ''))) if u else ICON
-    return ('<a class="p" target="_blank" rel="noopener" href="/p/%s.html"><div class="im">%s</div>\n'
+    return ('<a class="p" href="/p/%s.html"><div class="im">%s</div>\n'
             '   <div class="bd"><div class="nm">%s</div>\n'
             '    <div class="pr"><b>%s ج.م</b><span>/ %s</span></div>\n'
             '    <div class="mins">%s</div></div></a>'
@@ -240,7 +240,7 @@ def card_html(p, gid):
     name = str(p.get('name') or '')
     printed = (' · مطبوع من ' + money(p.get('print_min'))) if p.get('print_min') else ''
     im = ('<img src="%s" alt="%s" width="640" height="360" loading="lazy" decoding="async">' % (esc(img), esc(name))) if img else ''
-    return ('<a class="p" target="_blank" rel="noopener" href="/p/%s.html"><div class="im">%s</div>'
+    return ('<a class="p" href="/p/%s.html"><div class="im">%s</div>'
             '<div class="bd"><div class="nm">%s</div>'
             '%s'
             '<div class="mins">%s</div></div></a>'
