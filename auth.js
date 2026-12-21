@@ -145,7 +145,7 @@ function addToCart(p,qty,extra){ const c=cart(); const i=c.findIndex(x=>x.id===p
   const line={id:p.id,name:p.name,unit:p.qty_unit||'قطعة',per:window.SM.perOf(p),price:window.SM.priceOf(p),qty:Number(qty)||Number(p.min_qty)||1,
     step:Number(p.step||1)||1,min:Number(p.min_qty||1)||1,
     print_min:Number(p.print_min||0)||0};
-  if(extra){ line.print_on=!!extra.print_on; line.file=extra.file||null; line.file_url=extra.file_url||null; line.print_price=Number(extra.print_price||0)||0; line.file_mode=extra.file_mode||null; line.print_color_name=extra.print_color_name||null; line.print_note=extra.print_note||null; line.print_faces=Number(extra.print_faces||1)||1; line.print_option_id=extra.print_option_id||null; }
+  if(extra){ line.print_on=!!extra.print_on; line.file=extra.file||null; line.file_url=extra.file_url||null; line.print_price=0; line.file_mode=extra.file_mode||null; line.print_color_name=extra.print_color_name||null; line.print_note=extra.print_note||null; line.print_faces=Number(extra.print_faces||1)||1; line.print_option_id=extra.print_option_id||null; }
   if(i>=0){ c[i].qty=line.qty; c[i].step=line.step; c[i].min=line.min; c[i].per=line.per; c[i].price=line.price; if(extra){ c[i].print_on=line.print_on; c[i].file=line.file; c[i].file_url=line.file_url; c[i].print_price=line.print_price; c[i].file_mode=line.file_mode; c[i].print_color_name=line.print_color_name; c[i].print_note=line.print_note; c[i].print_faces=line.print_faces; c[i].print_option_id=line.print_option_id; } } else c.push(line);
   saveCart(c); return c.length; }
 function setLineFile(id,name,path){ const c=cart(); const i=c.findIndex(x=>x.id===id); if(i<0) return; c[i].file=name||null; c[i].file_url=path||null; saveCart(c); }
@@ -185,7 +185,7 @@ function bumpQty(id,dir){ const c=cart(); const i=c.findIndex(x=>x.id===id); if(
   const st=Number(c[i].step||1)||1, mn=Number(c[i].min||1)||1;
   setQty(id, Number(c[i].qty||mn)+dir*st); }
 function removeLine(id){ saveCart(cart().filter(x=>x.id!==id)); }
-function cartTotal(){ return cart().reduce((s,l)=>s+window.SM.lotTotal(l.price,l.per,l.qty)+(Number(l.print_price)||0),0); }
+function cartTotal(){ return cart().reduce((s,l)=>s+window.SM.lotTotal(l.price,l.per,l.qty),0); }
 async function placeOrder(customer){
   const s=sess(); if(!s) throw new Error('سجّل دخول الأول');
   const c=cart(); if(!c.length) throw new Error('السلة فاضية');
