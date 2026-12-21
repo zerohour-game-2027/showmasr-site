@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>معاينة: منتجات مشابهة — شومصر</title>
 <script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
-<link rel="stylesheet" href="../styles.css?v=20261221a2">
+<link rel="stylesheet" href="../styles.css?v=20261221a3">
 </head>
 <body><div id="hd"></div>
 <main class="wrap">
@@ -14,7 +14,7 @@
  </section>
  <div id="ct"></div>
 </main><div id="ft"></div>
-<script src="../app.js?v=20261221a2"></script><script src="../auth.js?v=20261221a2"></script><script src="../i18n.js?v=20261221a2"></script>
+<script src="../app.js?v=20261221a3"></script><script src="../auth.js?v=20261221a3"></script><script src="../i18n.js?v=20261221a3"></script>
 <script>
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 (async function(){
@@ -25,6 +25,8 @@ document.getElementById('hd').innerHTML=SM.header('');document.getElementById('f
   var all=await SM.api(SEL+'&limit=60');
   all=all||[];
   /* مختلط: ناخد من كل قسم منتج، وبعدين نكمل من الباقي */
+  all=all.filter(function(x){ return (x.group_id||'')!=='g-rollup' && !/رول\s*اب/.test(x.name||''); });
+  all.sort(function(){ return Math.random()-0.5; });
   var byG={},order=[],list=[];
   all.forEach(function(x){ var g=x.group_id||'x'; if(!byG[g]){byG[g]=[];order.push(g);} byG[g].push(x); });
   order.forEach(function(g){ byG[g].sort(function(a,b){ return ((b.images&&b.images.length)?1:0)-((a.images&&a.images.length)?1:0); }); });
@@ -36,11 +38,21 @@ document.getElementById('hd').innerHTML=SM.header('');document.getElementById('f
    +'<div class="simtrack" id="simTrack">'+list.map(function(x){
       var u=SM.img((x.images||[])[0])||SM.cover(x.group_id);
       var hp=SM.hasPrice(x);
-      return '<a class="simcard" href="/p/'+encodeURIComponent(x.id)+'.html">'
-       +'<span class="simim">'+(u?'<img src="'+u+'" alt="'+SM.esc(x.name||'')+'" loading="lazy" decoding="async">':SM.ICON)+'</span>'
-       +'<b class="simnm">'+SM.bdi(x.name||'')+'</b>'
-       +'<span class="simpr">'+(hp?SM.money(SM.priceOf(x))+' ج.م':'حسب المقاس')+'</span></a>';
+      return '<div class="simcard">'
+       +'<a class="simim" href="/p/'+encodeURIComponent(x.id)+'.html">'+(u?'<img src="'+u+'" alt="'+SM.esc(x.name||'')+'" loading="lazy" decoding="async">':SM.ICON)+'</a>'
+       +'<button type="button" class="simadd" data-add="'+SM.esc(x.id)+'" aria-label="أضف للسلة">+</button>'
+       +'<a class="simnm" href="/p/'+encodeURIComponent(x.id)+'.html" style="text-decoration:none;color:inherit">'+SM.bdi(x.name||'')+'</a>'
+       +'<span class="simpr">'+(hp?SM.money(SM.priceOf(x))+' ج.م':'حسب المقاس')+'</span></div>';
     }).join('')+'</div></div>';
+  wrap.querySelectorAll('[data-add]').forEach(function(b){
+    b.onclick=function(ev){ ev.preventDefault(); ev.stopPropagation();
+      var id=b.getAttribute('data-add'), it=null;
+      for(var i=0;i<list.length;i++){ if(list[i].id===id) it=list[i]; }
+      if(!it) return;
+      try{ AUTH.addToCart(it, Number(it.min_qty)||1, null); SM.updateCartBadge(); b.textContent='✓'; b.classList.add('done'); }
+      catch(e){ b.textContent='!'; }
+    };
+  });
   /* حركة بطيئة، بتقف أول ما الماوس أو الإيد تيجي على الشريط */
   var tr=document.getElementById('simTrack'); if(!tr) return;
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
