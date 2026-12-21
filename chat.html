@@ -164,16 +164,30 @@ async function loadNew(){
     rows.forEach(function(r){ appendOne(r); noteTs(r); });
   }catch(e){}
 }
+let ALLOW_ATT=false;
 async function openSession(){
   try{
     const r=await rpc('sm_support_open_src',{p_kind:'request',p_source:'site'});
     SID=pickId(r);
+    if(r&&typeof r.allow_attachments!=='undefined') setAllow(!!r.allow_attachments);
   }catch(e){
     try{ const m=await rpc('sm_support_mine',{}); SID=pickId(m); }catch(e2){ SID=null; }
   }
   if(!SID){ stEl.textContent='مش قادر أفتح المحادثة'; return false; }
   stEl.textContent='متصل';
   return true;
+}
+/* زرار رفع الصور بيظهر بس لما الإدارة تسمح بيه في المحادثة دي */
+function setAllow(v){
+  ALLOW_ATT=!!v;
+  var a=document.getElementById('attach');
+  if(a) a.style.display=ALLOW_ATT?'flex':'none';
+}
+async function refreshAllow(){
+  try{
+    var m=await rpc('sm_support_mine',{});
+    if(m&&typeof m.allow_attachments!=='undefined') setAllow(!!m.allow_attachments);
+  }catch(e){}
 }
 /* ---------- live updates ---------- */
 function rtToken(){ const s=AUTH.sess(); return (s&&s.access_token)||KEY; }
@@ -252,7 +266,17 @@ async function send(){
   try{
     const row={user_id:UID,session_id:SID,sender:'customer',body:body||(uploaded?('📎 '+(uploaded.name||'مرفق')):''),body_ar:bodyAr||body,source:'site'};
     if(uploaded){ row.attachment=uploaded.url; row.attachment_name=uploaded.name; }
-    await rest('/rest/v1/support_messages',{method:'POST',headers:{'Prefer':'return:minimal'},body:JSON.stringify([row])});
+    try{
+      await rest('/rest/v1/support_messages',{method:'POST',headers:{'Prefer':'return:minimal'},body:JSON.stringify([row])});
+    }catch(e1){
+      var m1=String((e1&&e1.message)||'');
+      if(/قفل|closed/i.test(m1)){
+        await openSession();
+        if(!SID) throw e1;
+        row.session_id=SID;
+        await rest('/rest/v1/support_messages',{method:'POST',headers:{'Prefer':'return:minimal'},body:JSON.stringify([row])});
+      } else { throw e1; }
+    }
     el.value=''; el.style.height='auto';
     PEND=null; paintPend();
     stick=true; lastCount=-1; await load(true);
@@ -289,6 +313,7 @@ document.getElementById('txt').addEventListener('input',function(){ this.style.h
   document.getElementById('txt').setAttribute('placeholder',L().ph);
   document.getElementById('send').textContent=L().send;
   stick=true;
+  setAllow(false);
   const ok=await openSession();
   if(!ok) return;
   /* socket first, then the full read: a message that lands during page load cannot slip through */
@@ -301,6 +326,7 @@ document.getElementById('txt').addEventListener('input',function(){ this.style.h
   setTimeout(bottomSoon,600);
   /* fallback: a slow sweep in case the live socket drops, and a token refresh that re-arms the socket */
   timer=setInterval(loadNew,15000);
+  setInterval(refreshAllow,20000);
   tokTimer=setInterval(function(){
     AUTH.ensure().then(function(x){
       try{ if(x&&rt&&rt.realtime&&rt.realtime.setAuth) rt.realtime.setAuth(x.access_token); }catch(e){}
