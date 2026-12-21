@@ -394,7 +394,7 @@ function resultHTML(res){
     const u=img((it.p.images||[])[0])||cover(it.p.group_id);
     return `<a class="srow" role="option" target="_blank" rel="noopener" href="/p/${encodeURIComponent(it.p.id)}.html">
       <span class="sim">${u?`<img src="${u}" alt="" loading="lazy">`:ICON}</span>
-      <span class="stx"><b>${esc(it.p.name)}</b><i>${esc((it.g&&it.g.name)||it.p.cat||'')}</i></span>
+      <span class="stx"><b>${bdi(esc(it.p.name))}</b><i>${esc((it.g&&it.g.name)||it.p.cat||'')}</i></span>
       ${hasPrice(it.p)?`<span class="spr">${money(priceOf(it.p))} ج.م<span style="font-size:11px;color:var(--mut)"> / ${unitLabel(it.p)}</span></span>`:`<span class="spr">حسب المقاس</span>`}</a>`;
   }).join('');
   return rows+`<a class="sall" href="/search.html?q=${encodeURIComponent(res.q)}">شوف كل النتايج (${res.total})</a>`;
