@@ -254,8 +254,11 @@ footer b{color:var(--ink);font-size:15px}
 .sec[id]{scroll-margin-top:132px}
 /* phone: the nav scrolls between the two fixed icon ends, and the panel drops as a full-width sheet under the bar */
 @media(max-width:860px){
- .catbar .cati{height:auto;gap:6px;padding:6px 12px}
- .cnav{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:0}
+ .catbar .cati{height:auto;gap:6px;padding:6px 12px;flex-wrap:wrap}
+ .cnav{order:3;flex:1 0 100%;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:0;padding:2px 0}
+ .cn-app{order:1}
+ .cn-ic{order:1}
+ .cend{order:2;margin-inline-start:auto}
  .cnav::-webkit-scrollbar{display:none}
  .cn-a{font-size:12.5px;padding:6px 9px}
  .cn-ic{padding:0 8px}
