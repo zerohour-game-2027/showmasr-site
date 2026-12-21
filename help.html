@@ -79,11 +79,11 @@
    </div>
    <textarea id="tmsg" rows="5" placeholder="اكتب التفاصيل هنا — لو عندك رقم طلب اكتبه معاك"></textarea>
    <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:13px">
-    <button type="button" id="tsend" class="order" style="border:0;cursor:pointer;font-family:inherit;flex:1 1 230px;margin:0">ابعت على واتساب</button>
+    <button type="button" id="tsend" class="order" style="border:0;cursor:pointer;font-family:inherit;flex:1 1 230px;margin:0">ابعت للدعم</button>
     <a class="order" style="background:var(--card);color:var(--or);border:1px solid var(--or);box-shadow:none;flex:1 1 230px;margin:0" href="mailto:support@showmasr.com?subject=%D8%B1%D8%B3%D8%A7%D9%84%D8%A9%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%20%D8%B4%D9%88%D9%85%D8%B5%D8%B1">ابعت إيميل</a>
    </div>
    <div id="tnote" class="min" style="font-size:12px;color:#C0390F;margin-top:9px"></div>
-   <p class="min" style="font-size:12px;margin-top:12px">أو كلّمنا مباشرة: خط ساخن <a href="tel:+201287777379" style="color:var(--or);font-weight:800">01287777379</a> — واتساب <a href="https://wa.me/201270203871" target="_blank" rel="noopener" style="color:var(--or);font-weight:800">01270203871</a> — من الأحد للخميس 10ص لـ6م.</p>
+   <p class="min" style="font-size:12px;margin-top:12px">أو كلّمنا على الخط الساخن <a href="tel:+201287777379" style="color:var(--or);font-weight:800">01287777379</a> — من الأحد للخميس 10ص لـ6م. الواتساب للمبيعات والاستفسارات السريعة بس، مش للشكاوى.</p>
   </div>
  </section>
 
@@ -100,13 +100,38 @@ document.getElementById('hd').innerHTML=SM.header('');document.getElementById('f
   kind=b.dataset.k;
   Array.prototype.forEach.call(kinds.querySelectorAll('.tk'),function(x){ x.classList.toggle('on',x===b); });
  });
- document.getElementById('tsend').onclick=function(){
+ /* الدعم بيتسجل في صندوق الدعم في الإدارة — مفيش واتساب هنا خالص */
+ async function tApi(path,opts){
+  opts=opts||{};
+  var s=await AUTH.ensure(); if(!s) throw new Error('سجّل دخول الأول');
+  var r=await fetch('https://lxurfcqzxcszkodlatls.supabase.co'+path,{method:opts.method||'GET',
+   headers:Object.assign({'apikey':'sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6','Authorization':'Bearer '+s.access_token,'Content-Type':'application/json'},opts.headers||{}),
+   body:opts.body?JSON.stringify(opts.body):undefined});
+  var txt=await r.text(); var j=null; try{ j=txt?JSON.parse(txt):null; }catch(e){ j=txt; }
+  if(!r.ok){ throw new Error((j&&(j.message||j.msg||j.hint))||('HTTP '+r.status)); }
+  return j;
+ }
+ var KIND_RPC={'مشكلة':'complaint','اقتراح':'request','طلب':'request'};
+ document.getElementById('tsend').onclick=async function(){
+  var b=this, old=b.textContent;
   var t=document.getElementById('tmsg').value.trim();
   var note=document.getElementById('tnote');
+  note.style.color='#C0390F';
   if(t.length<5){ note.textContent='اكتب التفاصيل الأول (5 حروف على الأقل).'; return; }
-  note.textContent='';
-  var body='['+kind+'] '+t+'\n\nمن صفحة مركز المساعدة — ShowMasr';
-  window.open('https://wa.me/'+SM.WA+'?text='+encodeURIComponent(body),'_blank','noopener');
+  b.disabled=true; b.textContent='بيتبعت…';
+  try{
+   var s=await AUTH.ensure();
+   if(!s){ note.innerHTML='الدعم بيتسجل من حسابك عشان تقدر تتابع الرد — <a href="/account.html" style="color:var(--or);font-weight:800">سجّل دخول</a>، أو ابعت إيميل على support@showmasr.com.'; return; }
+   var tk=await tApi('/rest/v1/rpc/sm_support_open_src',{method:'POST',body:{p_kind:KIND_RPC[kind]||'request',p_source:'site'}});
+   await tApi('/rest/v1/support_messages',{method:'POST',headers:{'Prefer':'return=minimal'},
+    body:{user_id:s.user.id,session_id:tk.id,sender:'customer',body:'['+kind+'] '+t}});
+   note.style.color='#1E7A46';
+   note.textContent='وصلتنا رسالتك ✓ — رقم التذكرة '+(tk.no||'—')+'. هنرد عليك من حسابك هنا، ومش محتاج تبعت حاجة على واتساب.';
+   document.getElementById('tmsg').value='';
+  }catch(e){
+   note.style.color='#C0390F';
+   note.textContent='مش قادر أبعت دلوقتي: '+((e&&e.message)||'')+' — ابعت إيميل على support@showmasr.com';
+  }finally{ b.disabled=false; b.textContent=old; }
  };
 })();
 </script></body></html>
