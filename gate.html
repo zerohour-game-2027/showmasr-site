@@ -6,8 +6,9 @@
 .gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:26px;
  background:linear-gradient(120deg,var(--or) 0%,#F0525E 48%,var(--pink) 100%)}
 .gcard{width:100%;max-width:430px;background:var(--card);border-radius:26px;padding:30px 26px 26px;box-shadow:0 30px 70px rgba(90,20,40,.28)}
-.glogo{display:flex;justify-content:center;margin-bottom:6px}
-.glogo img{height:78px}
+.glogo{display:flex;justify-content:center;margin-bottom:10px}
+.glogo .mk{width:92px;height:92px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 26px rgba(90,20,40,.18),0 0 0 1px rgba(20,10,0,.06)}
+.glogo .mk img{width:56px;height:56px;object-fit:contain;display:block;filter:none}
 .gsub{text-align:center;color:var(--mut);font-size:12.5px;margin-bottom:22px}
 .gbtn{width:100%;border:0;border-radius:14px;padding:15px;font-family:inherit;font-size:15px;font-weight:900;cursor:pointer}
 .gbtn.p{background:linear-gradient(180deg,var(--or2),var(--or));color:#fff;box-shadow:0 12px 26px rgba(242,101,34,.3)}
@@ -25,7 +26,7 @@ body.sm-bars-fixed .gate{min-height:calc(100vh - var(--smbars,152px))}
 <body class="sm-bars-fixed">
 <div id="hd"></div>
 <div class="gate"><div class="gcard">
- <div class="glogo"><img src="https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr"></div>
+ <div class="glogo"><span class="mk"><img src="https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr"></span></div>
  <div class="gsub">تغليف · طباعة · دعاية</div>
  <button class="gbtn p" id="bIn">تسجيل الدخول</button>
  <button class="gbtn s" id="bUp">سجل الآن</button>
