@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>معاينة: منتجات مشابهة — شومصر</title>
+<script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+<link rel="stylesheet" href="../styles.css?v=20261221a1">
+</head>
+<body><div id="hd"></div>
+<main class="wrap">
+ <div class="crumb"><a href="/">الرئيسية</a> / <b style="color:var(--ink)">معاينة منتجات مشابهة</b></div>
+ <section class="sec">
+  <div class="hd"><h1>معاينة «منتجات مشابهة»</h1><span>الشريط ده بيتحط تحت التقييم في صفحة المنتج — دي معاينة للحجم بس</span></div>
+  <div id="simWrap"></div>
+ </section>
+ <div id="ct"></div>
+</main><div id="ft"></div>
+<script src="../app.js?v=20261221a1"></script><script src="../auth.js?v=20261221a1"></script><script src="../i18n.js?v=20261221a1"></script>
+<script>
+document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
+(async function(){
+ var wrap=document.getElementById('simWrap');
+ var SEL='products?select=id,name,group_id,cat,base,min_qty,step,qty_unit,images,opt1,tiers,qty_discounts,print_mode,print_enabled,print_min,print_note,product_materials(name,prices,active)&active=eq.true&parent_id=is.null';
+ var MAXSIM=10;
+ try{
+  var all=await SM.api(SEL+'&limit=60');
+  all=all||[];
+  /* مختلط: ناخد من كل قسم منتج، وبعدين نكمل من الباقي */
+  var byG={},order=[],list=[];
+  all.forEach(function(x){ var g=x.group_id||'x'; if(!byG[g]){byG[g]=[];order.push(g);} byG[g].push(x); });
+  for(var k=0;k<3 && list.length<MAXSIM;k++){ order.forEach(function(g){ if(byG[g][k] && list.length<MAXSIM) list.push(byG[g][k]); }); }
+  all.forEach(function(x){ if(list.length<MAXSIM && !list.some(function(y){return y.id===x.id;})) list.push(x); });
+  if(!list.length){ wrap.innerHTML='<div class="empty">مفيش منتجات</div>'; return; }
+  wrap.innerHTML='<div class="simbox">'
+   +'<div class="simhead"><h2>منتجات مشابهة</h2><span>'+SM.arCount(list.length,'product')+'</span></div>'
+   +'<div class="simtrack" id="simTrack">'+list.map(function(x){
+      var u=SM.img((x.images||[])[0])||SM.cover(x.group_id);
+      var hp=SM.hasPrice(x);
+      return '<a class="simcard" href="/p/'+encodeURIComponent(x.id)+'.html">'
+       +'<span class="simim">'+(u?'<img src="'+u+'" alt="'+SM.esc(x.name||'')+'" loading="lazy" decoding="async">':SM.ICON)+'</span>'
+       +'<b class="simnm">'+SM.bdi(x.name||'')+'</b>'
+       +'<span class="simpr">'+(hp?SM.money(SM.priceOf(x))+' ج.م':'حسب المقاس')+'</span></a>';
+    }).join('')+'</div></div>';
+  /* حركة بطيئة، بتقف أول ما الماوس أو الإيد تيجي على الشريط */
+  var tr=document.getElementById('simTrack'); if(!tr) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var paused=false,last=0,dir=1;
+  function tick(t){ if(!paused && t-last>16){ tr.scrollLeft+=0.45*dir; last=t;
+      if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-1) dir=-1;
+      if(tr.scrollLeft<=0) dir=1; } requestAnimationFrame(tick); }
+  tr.addEventListener('pointerenter',function(){paused=true;});
+  tr.addEventListener('pointerleave',function(){paused=false;});
+  tr.addEventListener('touchstart',function(){paused=true;},{passive:true});
+  tr.addEventListener('touchend',function(){ setTimeout(function(){paused=false;},2500); });
+  requestAnimationFrame(tick);
+ }catch(e){ wrap.innerHTML='<div class="empty">مش قادر أجيب المنتجات: '+SM.esc(e.message)+'</div>'; }
+})();
+</script></body></html>
