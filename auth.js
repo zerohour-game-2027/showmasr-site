@@ -176,6 +176,15 @@ async function myOrders(){
   return await call('/rest/v1/orders?select=*,order_items(*)&user_id=eq.'+s.user.id+'&order=created_at.desc&limit=50');
 }
 function require_(){ if(!sess()){ location.replace('gate.html'); return false; } return true; }
+/* جلسة محفوظة بس الحساب اتمسح أو التوكن بقى مش صالح: بنتأكد من السيرفر ونمسح الجلسة */
+async function verifySession(){
+  var s=await ensure(); if(!s||!s.access_token) return null;
+  try{
+    var r=await fetch(SB_URL+'/auth/v1/user',{headers:{apikey:SB_KEY,Authorization:'Bearer '+s.access_token}});
+    if(r.status===401||r.status===403||r.status===404){ clear(); return null; }
+    return s;
+  }catch(e){ return s; }
+}
 async function changePassword(pw){
   const s=await ensure(); if(!s||!s.access_token) throw new Error('سجّل دخول الأول');
   const r=await fetch(SB_URL+'/auth/v1/user',{method:'PUT',
@@ -189,7 +198,7 @@ async function changePassword(pw){
   }
   return true;
 }
-window.AUTH={require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,authMsg,resolveEmail,requestPasswordHelp,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,removeLine,setLineFile,uploadOrderFile,cartTotal,placeOrder,myOrders,myAddress,saveAddress};
+window.AUTH={require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,authMsg,resolveEmail,requestPasswordHelp,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,removeLine,setLineFile,uploadOrderFile,cartTotal,placeOrder,myOrders,myAddress,saveAddress};
 
 /* ---- stay signed in between visits ---- */
 (function(){ try{ var s=sess(); if(s&&expired(s)) refresh(); }catch(e){} })();
