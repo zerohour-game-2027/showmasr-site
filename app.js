@@ -400,7 +400,8 @@ function search(q){
     const out=[];
     d.products.forEach(function(p){
       const g=gById[p.group_id]||null;
-      const hay=norm([p.name,p.qty_unit,g&&g.name,g&&g.cat,p.cat].join(' '));
+      const mats=((p.product_materials)||[]).filter(m=>m&&m.active!==false).map(m=>m.name).join(' ');
+      const hay=norm([p.name,p.qty_unit,g&&g.name,g&&g.cat,p.cat,mats].join(' '));
       let ok=true, score=0;
       toks.forEach(function(t){
         let hit=false, byFamily=false;
