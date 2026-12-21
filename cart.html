@@ -57,7 +57,7 @@ function logoBtn(l){
  if(!l.print_on||l.file) return '';
  const st='margin-top:8px;border:1px dashed var(--or);background:var(--card);color:var(--or);border-radius:12px;padding:8px 12px;font-family:inherit;cursor:pointer';
  return AUTH.sess()
-  ? '<button type="button" onclick="pickFor(\''+l.id+'\')" style="'+st+'">ارفع ملف اللوجو</button>'
+  ? '<button type="button" onclick="pickFor(\''+(l.lid||l.id)+'\')" style="'+st+'">ارفع ملف اللوجو</button>'
   : '<button type="button" onclick="waOrder()" style="'+st+'">هبعت اللوجو للدعم على الواتساب</button>';
 }
 function waOrder(){
@@ -91,7 +91,7 @@ function customCard(l){
      <div class="min" style="font-size:12px;margin-top:6px">بكميات فقط — السعر بتحدده المبيعات على حسب المقاس.</div></div>
     <div style="display:flex;align-items:center;gap:10px">
      <span style="color:var(--or);font-weight:900">حسب المقاس</span>
-     <button onclick="AUTH.removeLine('${l.id}');paint()" style="border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-family:inherit;cursor:pointer">إلغاء</button></div>
+     <button onclick="AUTH.removeLine('${l.lid||l.id}');paint()" style="border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-family:inherit;cursor:pointer">إلغاء</button></div>
    </div></div>`;
 }
 function paint(){
@@ -101,9 +101,9 @@ function paint(){
  el.innerHTML=c.length?c.map(l=>l.custom?customCard(l):`<div class="info" style="margin-bottom:10px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center">
    <div><div style="font-weight:800">${SM.bdi(esc(l.name))}${l.material_name?`<span style="font-weight:800;color:var(--or)"> — ${esc(l.material_name)}</span>`:""}</div><div class="min" style="font-size:12.5px">${Number(l.price)>0?`${SM.money(l.price)} ج.م / ${esc(Number(l.per)>1?(SM.money(l.per)+' '+l.unit):l.unit)}`:'حسب المقاس — اطلب عرض سعر'}</div>${l.print_on?'<div class="min" style="font-size:12px;margin-top:4px">مطبوع · '+esc(l.print_note||'لوجو لون واحد وجه واحد')+((Number(l.print_faces)===2&&!/وجه/.test(String(l.print_note||'')))?' — وجهين':'')+(l.print_color_name?' — لون: '+esc(l.print_color_name):'')+(l.file?' — '+esc(l.file):(l.file_mode==='whatsapp'?' — التصميم هيتبعت على واتساب':''))+'</div>'+logoBtn(l):'<div class="min" style="font-size:12px;margin-top:4px">من غير طباعة ومن غير ملف</div>'}</div>
    <div style="display:flex;align-items:center;gap:10px">
-    <div class="qty" style="margin:0;gap:6px"><button type="button" aria-label="أقل" onclick="try{AUTH.bumpQty('${l.id}',-1);}catch(e){};paint();if(AUTH.cart().filter(x=>x.id==='${l.id}')[0].qty<=AUTH.lineFloor(AUTH.cart().filter(x=>x.id==='${l.id}')[0]))msg('${Number(l.print_min)>0&&l.print_on?'الطباعة بتبدأ من '+l.print_min+' — لو عايز كمية أقل اختار سادة الأول':'أقل كمية للبند ده '+l.min}')">−</button><input value="${l.qty}" readonly aria-label="الكمية" style="width:78px"><button type="button" aria-label="أكتر" onclick="AUTH.bumpQty('${l.id}',1);paint()">+</button></div>
+    <div class="qty" style="margin:0;gap:6px"><button type="button" aria-label="أقل" onclick="try{AUTH.bumpQty('${l.lid||l.id}',-1);}catch(e){};paint();if(AUTH.cart().filter(x=>(x.lid||x.id)==='${l.lid||l.id}')[0].qty<=AUTH.lineFloor(AUTH.cart().filter(x=>(x.lid||x.id)==='${l.lid||l.id}')[0]))msg('${Number(l.print_min)>0&&l.print_on?'الطباعة بتبدأ من '+l.print_min+' — لو عايز كمية أقل اختار سادة الأول':'أقل كمية للبند ده '+l.min}')">−</button><input value="${l.qty}" readonly aria-label="الكمية" style="width:78px"><button type="button" aria-label="أكتر" onclick="AUTH.bumpQty('${l.lid||l.id}',1);paint()">+</button></div>
     <span style="color:var(--or);font-weight:900">${Number(l.price)>0?SM.money(SM.lotTotal(l.price,l.per,l.qty))+' ج.م':'حسب المقاس'}</span>
-    <button onclick="AUTH.removeLine('${l.id}');paint()" style="border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-family:inherit;cursor:pointer">إلغاء</button></div></div>`).join('')
+    <button onclick="AUTH.removeLine('${l.lid||l.id}');paint()" style="border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-family:inherit;cursor:pointer">إلغاء</button></div></div>`).join('')
   :'<div class="empty">السلة فاضية. <a href="/" style="color:var(--or);font-weight:800">اتفرج على المنتجات</a></div>';
  document.getElementById('checkout').style.display=c.length?'':'none';
  const wn=document.getElementById('waNote'); if(wn) wn.style.display=AUTH.sess()?'none':'';
