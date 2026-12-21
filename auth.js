@@ -148,7 +148,20 @@ async function myOrders(){
   return await call('/rest/v1/orders?select=*,order_items(*)&user_id=eq.'+s.user.id+'&order=created_at.desc&limit=50');
 }
 function require_(){ if(!sess()){ location.replace('gate.html'); return false; } return true; }
-window.AUTH={require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,authMsg,resolveEmail,requestPasswordHelp,redeemResetCode,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,removeLine,setLineFile,uploadOrderFile,cartTotal,placeOrder,myOrders,myAddress,saveAddress};
+async function changePassword(pw){
+  const s=await ensure(); if(!s||!s.access_token) throw new Error('سجّل دخول الأول');
+  const r=await fetch(SB_URL+'/auth/v1/user',{method:'PUT',
+    headers:{'apikey':SB_KEY,'Authorization':'Bearer '+s.access_token,'Content-Type':'application/json'},
+    body:JSON.stringify({password:String(pw||'')})});
+  if(!r.ok){ let j=null; try{ j=await r.json(); }catch(e){}
+    const m=(j&&(j.msg||j.message||j.error_description||j.error))||('HTTP '+r.status);
+    try{ if(window.SM_ERR) window.SM_ERR('account','change password: '+m,null); }catch(e){}
+    if(/least|short|weak/i.test(m)) throw new Error('كلمة السر قصيرة — 6 حروف أو أكتر');
+    throw new Error('مش قادر أغيّر كلمة السر دلوقتي — جرّب تاني');
+  }
+  return true;
+}
+window.AUTH={require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,authMsg,resolveEmail,requestPasswordHelp,redeemResetCode,changePassword,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,removeLine,setLineFile,uploadOrderFile,cartTotal,placeOrder,myOrders,myAddress,saveAddress};
 
 /* ---- stay signed in between visits ---- */
 (function(){ try{ var s=sess(); if(s&&expired(s)) refresh(); }catch(e){} })();

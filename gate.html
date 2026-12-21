@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><script src="/errlog.js?v=1"></script><script src="/ga.js?v=1" async></script><script src="/fbpixel.js?v=1" async></script><meta charset="utf-8">
 
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
-<title>ShowMasr — دخول</title><link rel="stylesheet" href="styles.css?v=20261221a">
+<title>ShowMasr — دخول</title><link rel="stylesheet" href="styles.css?v=20261221b">
 <style>
 .gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:26px;
  background:linear-gradient(120deg,var(--or) 0%,#F0525E 48%,var(--pink) 100%)}
@@ -53,7 +53,7 @@ body.sm-bars-fixed .gate{min-height:calc(100vh - var(--smbars,152px))}
  </div>
  <div class="gmsg" id="msg"></div>
 </div></div>
-<script src="app.js?v=20261221a"></script><script src="auth.js?v=20261221a"></script><script src="i18n.js?v=20261221a"></script><script>
+<script src="app.js?v=20261221b"></script><script src="auth.js?v=20261221b"></script><script src="i18n.js?v=20261221b"></script><script>
 const msg=t=>document.getElementById('msg').textContent=t||'';
 document.getElementById('bIn').onclick=()=>{document.getElementById('fIn').style.display='block';document.getElementById('fUp').style.display='none';};
 document.getElementById('bUp').onclick=()=>{document.getElementById('fUp').style.display='block';document.getElementById('fIn').style.display='none';};
@@ -78,7 +78,16 @@ document.getElementById('doUp').onclick=async()=>{msg('');
  try{ await AUTH.signUp(mail,pw,name,phone); if(AUTH.sess()){ location.replace('/'); } else { msg('الحساب اتعمل — أكّد الإيميل بعدين سجّل دخول.'); } }
  catch(e){ const m=String(e.message||'');
    if(/duplicate|profiles_phone_key|already registered|already exists/i.test(m)){ msg('الرقم أو الإيميل ده مسجل قبل كده — سجّل دخول من ناحية «تسجيل الدخول».'); }
-   else { msg('مش قادر أعمل الحساب: '+m); } } };
+   else { msg(arSignup(m)); } } };
+function arSignup(m){
+  m=String(m||'');
+  if(/invalid format|validate email|email address/i.test(m)) return 'الإيميل مش مكتوب صح — اكتبه بالشكل name@example.com';
+  if(/password/i.test(m)&&/least|short|weak/i.test(m)) return 'كلمة السر قصيرة — 6 حروف أو أكتر';
+  if(/rate limit|too many|over_/i.test(m)) return 'محاولات كتير — استنى دقيقة وجرّب تاني';
+  if(/signups? (not allowed|disabled)|signup_disabled/i.test(m)) return 'التسجيل مقفول دلوقتي — كلم الدعم على واتساب';
+  if(/invalid phone|phone/i.test(m)) return 'رقم الموبايل مش مكتوب صح — اكتبه 11 رقم';
+  return 'مش قادر أعمل الحساب دلوقتي — جرّب تاني بعد شوية، ولو كرر معاك كلم الدعم';
+}
 document.getElementById('forgot').onclick=function(e){ e.preventDefault();
  var b=document.getElementById('fgBox'); b.style.display=b.style.display==='none'?'block':'none'; };
 document.getElementById('doFg').onclick=async function(){ msg('');
