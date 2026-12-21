@@ -1,9 +1,9 @@
 {
- "version": "1.13.44",
- "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.44.apk",
- "apkSha256": "fef72274bd7a55eb9965ed672102bb6d3d2c4562fb5c48424882f0167721e8c2",
- "notes": "إصلاح حاسم: إنشاء حساب جديد كان مرفوض دايمًا برسالة «من فضلك اختر النوع» — اتصلح",
- "versionCode": 170,
- "size": 15976048,
- "lastModified": "2026-12-21T01:04:11.107Z"
+ "version": "1.13.46",
+ "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.46.apk",
+ "apkSha256": "400480a5a1e41066265f7dd10d315bdb91e4338d94398ee14e4bdcd7223a0830",
+ "notes": "لو البند المطبوع من غير اسم لون، التطبيق بيوقّف الإرسال ويطلب الاسم بدل ما البند يضيع.",
+ "versionCode": 172,
+ "size": 16533104,
+ "lastModified": "2026-12-21T01:17:35.726Z"
 }

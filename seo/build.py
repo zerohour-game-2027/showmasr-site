@@ -365,20 +365,38 @@ def sync_sitemap(products, groups):
 
 
 def prune(active_products, active_groups):
-    """Remove generated pages whose product/group went inactive or was deleted."""
+    """Products/groups that went inactive or were deleted: turn their page into a redirect to the group (no 404s)."""
     keep_p = {str(p.get('id') or '').strip() for p in active_products}
     keep_c = {str(g.get('id') or '').strip() for g in active_groups}
-    known_p = {str(p.get('id') or '').strip() for p in api('products?select=id')}
-    known_c = {str(g.get('id') or '').strip() for g in api('product_groups?select=id')}
     gone = []
     for f in glob.glob(SITE + '/p/*.html'):
         pid = os.path.basename(f)[:-5]
-        if pid in keep_p or pid not in known_p: continue
-        os.remove(f); gone.append('p/' + pid)
+        if pid in keep_p:
+            continue
+        try:
+            t = io.open(f, encoding='utf-8').read()
+        except Exception:
+            continue
+        m = re.search(r'href="/c/([A-Za-z0-9_-]+\.html)"', t)
+        target = ('/c/' + m.group(1)) if m else '/groups.html'
+        stub = ('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+                '<meta name="viewport" content="width=device-width,initial-scale=1">'
+                '<title>المنتج ده اتغيّر — شومصر</title>'
+                '<link rel="canonical" href="%s%s">'
+                '<meta name="robots" content="noindex,follow">'
+                '<meta http-equiv="refresh" content="0; url=%s">'
+                '<script>location.replace(%s);</script></head>'
+                '<body style="font-family:system-ui,sans-serif;padding:28px;text-align:center">'
+                '<p>المنتج ده اتغيّر. <a href="%s" style="color:#F06A24;font-weight:800">شوف باقي المنتجات هنا</a>.</p>'
+                '</body></html>' % (BASE, target, target, json.dumps(target), target))
+        io.open(f, 'w', encoding='utf-8').write(stub)
+        gone.append('p/' + pid + ' -> ' + target)
     for f in glob.glob(SITE + '/c/*.html'):
         gid = os.path.basename(f)[:-5]
-        if gid in keep_c or gid not in known_c: continue
-        os.remove(f); gone.append('c/' + gid)
+        if gid in keep_c:
+            continue
+        os.remove(f)
+        gone.append('c/' + gid + ' (removed)')
     return gone
 
 
