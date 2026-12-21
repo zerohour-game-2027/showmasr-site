@@ -224,7 +224,29 @@ async function changePassword(pw){
   }
   return true;
 }
-window.AUTH={isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,removeLine,setLineFile,uploadOrderFile,cartTotal,placeOrder,myOrders,myProfile,myAddress,saveAddress};
+
+/* إضافة/تغيير بريد الحساب: PUT /auth/v1/user {email} -> كود على البريد الجديد -> verify type=email_change */
+async function requestEmailChange(newMail){
+  var mail=String(newMail||'').trim().toLowerCase();
+  if(!isRealMail(mail)) throw new Error('EMAIL_REQUIRED');
+  var s=await ensure(); if(!s||!s.access_token) throw new Error('سجّل دخول الأول');
+  var r=await fetch(SB_URL+'/auth/v1/user',{method:'PUT',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+s.access_token,'Content-Type':'application/json'},body:JSON.stringify({email:mail})});
+  var j=null; try{ j=await r.json(); }catch(e){}
+  if(!r.ok){ var m=String((j&&(j.msg||j.message||j.error_description||j.error_code))||('HTTP '+r.status));
+    try{ if(window.SM_ERR) window.SM_ERR('account','email change request: '+m,null); }catch(e){}
+    if(/already|registered|exists/i.test(m)) throw new Error('البريد ده مربوط بحساب تاني — استخدم بريد مختلف أو سجّل دخول بيه.');
+    if(/rate|too many|over_/i.test(m)) throw new Error('محاولات كتير — استنى دقيقة وجرّب تاني');
+    throw new Error('مش قادر أبعت كود التأكيد دلوقتي — جرّب تاني بعد لحظة'); }
+  return j||{};
+}
+async function verifyEmailChange(newMail,code){
+  var j=await call('/auth/v1/verify',{auth:false,method:'POST',body:JSON.stringify({type:'email_change',email:String(newMail||'').trim().toLowerCase(),token:String(code||'').trim()})});
+  if(j&&j.access_token){ save(j); return true; }
+  try{ var s=sess(); if(s&&s.access_token){ var r=await fetch(SB_URL+'/auth/v1/user',{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+s.access_token}}); var u=await r.json(); if(u&&u.id){ s.user=u; localStorage.setItem(SK,JSON.stringify(s)); } } }catch(e){}
+  return true;
+}
+
+window.AUTH={isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,removeLine,setLineFile,uploadOrderFile,cartTotal,placeOrder,myOrders,myProfile,myAddress,saveAddress,requestEmailChange,verifyEmailChange};
 
 /* ---- stay signed in between visits ---- */
 (function(){ try{ var s=sess(); if(s&&expired(s)) refresh(); }catch(e){} })();
