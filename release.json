@@ -1,9 +1,9 @@
 {
- "version": "1.13.43",
- "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.43.apk",
- "apkSha256": "523aa14f94d5ee4bfbc1618b40aa8f238c66d6875b9f4b6cfb6a480c4997f1dc",
- "notes": "أزرار أسعار الطباعة الفاضية اتشالت، ومنتج المقاس المخصوص بيدخل السلة كطلب تسعير مش بسعر 0",
- "versionCode": 169,
- "size": 15873648,
- "lastModified": "2026-12-20T22:53:05.424Z"
+ "version": "1.13.44",
+ "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.44.apk",
+ "apkSha256": "fef72274bd7a55eb9965ed672102bb6d3d2c4562fb5c48424882f0167721e8c2",
+ "notes": "إصلاح حاسم: إنشاء حساب جديد كان مرفوض دايمًا برسالة «من فضلك اختر النوع» — اتصلح",
+ "versionCode": 170,
+ "size": 15976048,
+ "lastModified": "2026-12-21T01:04:11.107Z"
 }
