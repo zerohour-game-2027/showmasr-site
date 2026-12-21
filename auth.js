@@ -44,7 +44,13 @@ async function call(path,opts){
   }
   return j;
 }
+function isRealMail(m){
+  var v=String(m||'').trim().toLowerCase();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)) return false;
+  return !isSyntheticMail(v);
+}
 async function signUp(mail,pw,name,phone){
+  if(!isRealMail(mail)) throw new Error('EMAIL_REQUIRED');
   const j=await call('/auth/v1/signup',{auth:false,method:'POST',body:JSON.stringify({email:mail,password:pw,data:{name:name,phone:phone}})});
   if(j&&j.access_token) save(j); return j;
 }
@@ -84,25 +90,14 @@ async function requestPasswordHelp(ident){
 }
 /* إيميلات شكلية للحسابات المسجلة بالموبايل بس — مفيش بريد حقيقي يتبعت عليه */
 function isSyntheticMail(m){ return /@showmasr\.(app|test)$/i.test(String(m||'')); }
-/* الاستعادة: إيميل حقيقي -> كود على البريد. موبايل من غير بريد حقيقي -> طلب استعادة للدعم */
+/* الاستعادة بالبريد بس: إيميل حقيقي -> كود على البريد. إيميل شكلي (@showmasr.app) -> رسالة الدعم */
 async function requestResetEmail(ident){
   var raw=String(ident||'').trim();
   var mail=raw.toLowerCase();
-  var viaEmail=mail.indexOf('@')>-1 && !isSyntheticMail(mail);
-  if(!viaEmail && raw){
-    try{
-      var r=await call('/rest/v1/rpc/resolve_login',{auth:false,method:'POST',body:JSON.stringify({ident:identClean(raw)})});
-      mail=String(r||'').replace(/^"|"$/g,'').toLowerCase();
-      viaEmail=!!mail && mail.indexOf('@')>-1 && !isSyntheticMail(mail);
-    }catch(e){ viaEmail=false; }
-  }
-  if(viaEmail){
-    await call('/auth/v1/recover',{auth:false,method:'POST',body:JSON.stringify({email:mail,redirect_to:'https://showmasr.com'})});
-    return {channel:'email'};
-  }
-  /* مسجل بالموبايل بس: بنفتح طلب استعادة للدعم فيه الرقم */
-  if(raw){ try{ await requestPasswordHelp(raw); }catch(e){} }
-  return {channel:'support'};
+  if(!mail || mail.indexOf('@')<0) throw new Error('EMAIL_REQUIRED');
+  if(isSyntheticMail(mail)) throw new Error('NO_EMAIL_ON_ACCOUNT');
+  await call('/auth/v1/recover',{auth:false,method:'POST',body:JSON.stringify({email:mail,redirect_to:'https://showmasr.com'})});
+  return {channel:'email'};
 }
 /* الكود اللي في الإيميل: بنتحقق منه ونعمل جلسة، وبعدها بنحفظ كلمة السر الجديدة */
 async function verifyRecoveryCode(mail,code){
@@ -213,7 +208,7 @@ async function changePassword(pw){
   }
   return true;
 }
-window.AUTH={isSyntheticMail,require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,authMsg,resolveEmail,requestPasswordHelp,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,removeLine,setLineFile,uploadOrderFile,cartTotal,placeOrder,myOrders,myAddress,saveAddress};
+window.AUTH={isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,authMsg,resolveEmail,requestPasswordHelp,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,removeLine,setLineFile,uploadOrderFile,cartTotal,placeOrder,myOrders,myAddress,saveAddress};
 
 /* ---- stay signed in between visits ---- */
 (function(){ try{ var s=sess(); if(s&&expired(s)) refresh(); }catch(e){} })();

@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><script src="/errlog.js?v=2"></script><script src="/ga.js?v=1" async></script><script src="/fbpixel.js?v=1" async></script><meta charset="utf-8">
 
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
-<title>ShowMasr — دخول</title><link rel="stylesheet" href="styles.css?v=20261221r">
+<title>ShowMasr — دخول</title><link rel="stylesheet" href="styles.css?v=20261221s">
 <style>
 .gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:26px;
  background:linear-gradient(120deg,var(--or) 0%,#F0525E 48%,var(--pink) 100%)}
@@ -37,7 +37,7 @@ body.sm-bars-fixed .gate{min-height:calc(100vh - var(--smbars,152px))}
   </form>
   <a href="#" id="forgot" style="display:block;text-align:center;margin-top:12px;font-size:12.5px;font-weight:800;color:var(--or)">نسيت كلمة السر؟</a>
   <div id="fgBox" style="display:none;margin-top:10px">
-   <label>الموبايل أو الإيميل</label><input id="fgMail">
+   <label>البريد الإلكتروني</label><input id="fgMail" type="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="name@example.com">
    <button class="gbtn s" id="doFg" style="margin-top:10px">اطلب كود استعادة كلمة السر</button>
    <a href="reset.html" style="display:block;text-align:center;margin-top:10px;font-size:12.5px;font-weight:800;color:var(--or)">عندي كود — أحدد كلمة سر جديدة</a>
   </div>
@@ -53,7 +53,7 @@ body.sm-bars-fixed .gate{min-height:calc(100vh - var(--smbars,152px))}
  </div>
  <div class="gmsg" id="msg"></div>
 </div></div>
-<script src="app.js?v=20261221r"></script><script src="auth.js?v=20261221r"></script><script src="i18n.js?v=20261221r"></script><script>
+<script src="app.js?v=20261221s"></script><script src="auth.js?v=20261221s"></script><script src="i18n.js?v=20261221s"></script><script>
 const msg=t=>document.getElementById('msg').textContent=t||'';
 document.getElementById('bIn').onclick=()=>{document.getElementById('fIn').style.display='block';document.getElementById('fUp').style.display='none';};
 document.getElementById('bUp').onclick=()=>{document.getElementById('fUp').style.display='block';document.getElementById('fIn').style.display='none';};
@@ -75,6 +75,7 @@ document.getElementById('doUp').onclick=async()=>{msg('');
  const name=document.getElementById('upName').value.trim(), phone=document.getElementById('upPhone').value.trim(),
        mail=document.getElementById('upMail').value.trim(), pw=document.getElementById('upPass').value;
  if(!name||phone.replace(/\D/g,'').length<8||!mail||pw.length<6){msg('كمّل البيانات، وكلمة السر 6 حروف أو أكتر');return;}
+ if(!AUTH.isRealMail(mail)){msg('لازم بريد إلكتروني حقيقي — الحساب مش بيتعمل من غير بريد.');return;}
  try{ await AUTH.signUp(mail,pw,name,phone); if(AUTH.sess()){ location.replace('/'); } else { msg('الحساب اتعمل — أكّد الإيميل بعدين سجّل دخول.'); } }
  catch(e){ const m=String(e.message||'');
    if(/duplicate|profiles_phone_key|already registered|already exists/i.test(m)){ msg('الرقم أو الإيميل ده مسجل قبل كده — سجّل دخول من ناحية «تسجيل الدخول».'); }
@@ -94,13 +95,15 @@ document.getElementById('doFg').onclick=async function(){ msg('');
  var m=document.getElementById('fgMail').value.trim()||document.getElementById('inMail').value.trim();
  if(!m){ msg('اكتب إيميل الحساب'); return; }
  var btn=this; btn.disabled=true;
+ if(m.indexOf('@')<0){ msg('اكتب البريد الإلكتروني — الاستعادة بالبريد بس.'); btn.disabled=false; return; }
  try{
    await AUTH.requestResetEmail(m);
-   var _isMail=m.indexOf('@')>-1;
-   msg('✓ '+(_isMail?'لو البريد مسجل، هيوصلك كود على بريدك خلال دقايق. راجع السبام كمان.':'لو الرقم مسجل عندنا، هيتفتح طلب استعادة ونتواصل معك على واتساب بكود خلال دقايق.'));
+   msg('✓ لو البريد مسجل، هيوصلك كود على بريدك خلال دقايق. راجع السبام كمان.');
  }catch(e){
-   try{ await AUTH.requestPasswordHelp(m); msg('طلبك وصل للدعم — هيبعتلك كود على '+m+'، وبعدها تحدد كلمة السر من صفحة «كلمة سر جديدة».'); }
-   catch(e2){ const t=String(e2.message||e.message||''); msg(/PGRST202|does not exist|schema cache/i.test(t)?'خدمة استعادة كلمة السر لسه بتتفعّل — كلّم الدعم على واتساب.':('مش قادر أطلب الكود دلوقتي: '+t)); }
+   const t=String(e.message||'');
+   if(/NO_EMAIL_ON_ACCOUNT/.test(t)) msg('حسابك مش مربوط ببريد — كلّم الدعم');
+   else if(/EMAIL_REQUIRED/.test(t)) msg('اكتب البريد الإلكتروني — الاستعادة بالبريد بس.');
+   else msg('مش قادر أطلب الكود دلوقتي — جرّب تاني بعد لحظة أو كلّمنا على واتساب.');
  }
  finally{ btn.disabled=false; }
 };
