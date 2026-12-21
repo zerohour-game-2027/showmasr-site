@@ -87,7 +87,7 @@
    </div>
    <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:13px">
     <button type="button" id="tsend" class="order" style="border:0;cursor:pointer;font-family:inherit;flex:1 1 230px;margin:0">ابعت للدعم</button>
-    <a class="order" style="background:var(--card);color:var(--or);border:1px solid var(--or);box-shadow:none;flex:1 1 230px;margin:0" href="mailto:support@showmasr.com?subject=%D8%B1%D8%B3%D8%A7%D9%84%D8%A9%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%20%D8%B4%D9%88%D9%85%D8%B5%D8%B1">ابعت إيميل</a>
+    <a class="order" id="tMail" style="background:var(--card);color:var(--or);border:1px solid var(--or);box-shadow:none;flex:1 1 230px;margin:0" href="mailto:support@showmasr.com?subject=%D8%B1%D8%B3%D8%A7%D9%84%D8%A9%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%20%D8%B4%D9%88%D9%85%D8%B5%D8%B1">ابعت إيميل</a>
    </div>
    <div id="tnote" class="min" style="font-size:12.5px;margin-top:10px"></div>
    <p class="min" style="font-size:12px;margin-top:12px">الرد بييجي في مواعيد العمل الرسمية: من الأحد للخميس، من 10 صباحًا لـ6 مساءً. أو كلّمنا على الخط الساخن <a href="tel:+201287777379" style="color:var(--or);font-weight:800">01287777379</a>. الواتساب للمبيعات والاستفسارات السريعة بس، مش للشكاوى.</p>
@@ -206,8 +206,9 @@ document.getElementById('hd').innerHTML=SM.header('');document.getElementById('f
  function applyAuth(){
   var s=(window.AUTH&&AUTH.sess)?AUTH.sess():null;
   var on=!!(s&&s.access_token);
-  var b=document.getElementById('tsend'), g=document.getElementById('guestBox');
+  var b=document.getElementById('tsend'), g=document.getElementById('guestBox'), m=document.getElementById('tMail');
   if(b) b.style.display=on?'':'none';
+  if(m) m.style.display=on?'':'none';
   if(g) g.style.display=on?'none':'';
  }
  function waText(){
