@@ -1,9 +1,9 @@
 {
- "version": "1.13.69",
- "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.69.apk",
- "apkSha256": "69f0e3b9f71060c5274c69da75eda09c740841bfe1bf930d47aa86e6d1cacea2",
- "notes": "الكمية بالخطوة بس: أزرار +/- بخطوة الشريحة + ×2/×5/+خطوة، بدون كتابة يدوية، في المنتج والسلة",
- "versionCode": 195,
+ "version": "1.13.72",
+ "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.72.apk",
+ "apkSha256": "c52d768fd315f8b3ccbfd2bff90f6a7997a79bc49352c99f68c5aac0e514f761",
+ "notes": "استعادة كلمة السر بالبريد فقط + الإيميل إجباري في التسجيل + الدعم من داخل الحساب بس",
+ "versionCode": 198,
  "size": 19134064,
- "lastModified": "2026-12-21T12:03:56.555Z"
+ "lastModified": "2026-12-21T12:09:34.870Z"
 }
