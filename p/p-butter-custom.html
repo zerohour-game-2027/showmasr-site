@@ -213,7 +213,7 @@
     if(!CUST_OK){ w.innerHTML=''; return; }
     var h='<div class="printbox"><div class="printlab">المقاس</div>';
     h+='<div class="chips" style="margin-top:8px"><button type="button" class="pchip'+(CUST.on?' on':'')+'" data-cust="1">مقاس مخصوص</button></div>';
-    h+='<div class="min" style="margin-top:6px;line-height:1.9">المقاس المخصوص بكميات فقط — اكتب المقاس والمواصفات، والمبيعات هتبلغك بالكمية على حسب المقاس.</div>';
+    h+='<div class="min" style="margin-top:6px;line-height:1.9">المقاس المخصوص بكميات فقط — اكتب المقاس والمواصفات والكمية، والسعر بتحدده المبيعات على حسب المقاس.</div>';
     if(CUST.on){
       h+='<input id="custSize" placeholder="المقاس — مثال: 30 × 20 × 10 سم" value="'+SM.esc(CUST.size)+'" style="width:100%;margin-top:10px;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-family:inherit;font-size:14px;color:inherit;text-align:right">';
       h+='<div class="note-box" style="margin-top:8px"><textarea id="custSpecs" rows="4" style="min-height:96px;width:100%;box-sizing:border-box" placeholder="المواصفات — الخامة، الطباعة، أي تفاصيل محتاجها">'+SM.esc(CUST.specs)+'</textarea></div>';
