@@ -82,13 +82,27 @@ async function signInIdent(ident,pw){
 async function requestPasswordHelp(ident){
   return await call('/rest/v1/rpc/request_password_help',{auth:false,method:'POST',body:JSON.stringify({p_ident:identClean(ident).toLowerCase()})});
 }
-/* مسار الإيميل: بنطلب من Supabase يبعت كود على البريد (نفس القالب العربي بالكود) */
+/* إيميلات شكلية للحسابات المسجلة بالموبايل بس — مفيش بريد حقيقي يتبعت عليه */
+function isSyntheticMail(m){ return /@showmasr\.(app|test)$/i.test(String(m||'')); }
+/* الاستعادة: إيميل حقيقي -> كود على البريد. موبايل من غير بريد حقيقي -> طلب استعادة للدعم */
 async function requestResetEmail(ident){
-  var mail=String(ident||'').trim().toLowerCase();
-  if(!mail||mail.indexOf('@')<0){ var r=await call('/rest/v1/rpc/resolve_login',{auth:false,method:'POST',body:JSON.stringify({ident:identClean(ident)})}); mail=String(r||'').replace(/^"|"$/g,''); }
-  if(!mail||mail.indexOf('@')<0) return true;   /* مش بنقول إن الإيميل مش موجود */
-  await call('/auth/v1/recover',{auth:false,method:'POST',body:JSON.stringify({email:mail,redirect_to:'https://showmasr.com'})});
-  return true;
+  var raw=String(ident||'').trim();
+  var mail=raw.toLowerCase();
+  var viaEmail=mail.indexOf('@')>-1 && !isSyntheticMail(mail);
+  if(!viaEmail && raw){
+    try{
+      var r=await call('/rest/v1/rpc/resolve_login',{auth:false,method:'POST',body:JSON.stringify({ident:identClean(raw)})});
+      mail=String(r||'').replace(/^"|"$/g,'').toLowerCase();
+      viaEmail=!!mail && mail.indexOf('@')>-1 && !isSyntheticMail(mail);
+    }catch(e){ viaEmail=false; }
+  }
+  if(viaEmail){
+    await call('/auth/v1/recover',{auth:false,method:'POST',body:JSON.stringify({email:mail,redirect_to:'https://showmasr.com'})});
+    return {channel:'email'};
+  }
+  /* مسجل بالموبايل بس: بنفتح طلب استعادة للدعم فيه الرقم */
+  if(raw){ try{ await requestPasswordHelp(raw); }catch(e){} }
+  return {channel:'support'};
 }
 /* الكود اللي في الإيميل: بنتحقق منه ونعمل جلسة، وبعدها بنحفظ كلمة السر الجديدة */
 async function verifyRecoveryCode(mail,code){
@@ -199,7 +213,7 @@ async function changePassword(pw){
   }
   return true;
 }
-window.AUTH={require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,authMsg,resolveEmail,requestPasswordHelp,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,removeLine,setLineFile,uploadOrderFile,cartTotal,placeOrder,myOrders,myAddress,saveAddress};
+window.AUTH={isSyntheticMail,require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,authMsg,resolveEmail,requestPasswordHelp,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,removeLine,setLineFile,uploadOrderFile,cartTotal,placeOrder,myOrders,myAddress,saveAddress};
 
 /* ---- stay signed in between visits ---- */
 (function(){ try{ var s=sess(); if(s&&expired(s)) refresh(); }catch(e){} })();
