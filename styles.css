@@ -517,3 +517,16 @@ html[data-theme="dark"] .simim{background:#241D18}
 html[data-theme="dark"] input:not([type=checkbox]):not([type=radio]):not(.srch input),html[data-theme="dark"] textarea,html[data-theme="dark"] select{background:#221C18 !important;color:#F3EDE7 !important;border-color:#3A322C !important;-webkit-text-fill-color:#F3EDE7}
 html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#8F8378 !important;opacity:1}
 html[data-theme="dark"] .srch input{background:#221C18;color:#F3EDE7}
+
+/* ---- cart: two columns on desktop (lines + checkout) ---- */
+@media(min-width:861px){
+ .cartsec{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:22px;align-items:start}
+ .cartsec>.hd{grid-column:1/-1}
+ .cartsec>#lines{grid-column:1;min-width:0}
+ .cartsec>#checkout{grid-column:2;max-width:none;margin-top:0;position:sticky;top:14px}
+ .cartsec>#done{grid-column:1/-1}
+ .cartsec>#ct{grid-column:1/-1}
+}
+#lines .info{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+#lines .info>div:last-child{display:flex;align-items:center;gap:10px;justify-self:end}
+@media(max-width:520px){#lines .info{grid-template-columns:1fr}#lines .info>div:last-child{justify-self:stretch;justify-content:space-between;margin-top:8px}}
