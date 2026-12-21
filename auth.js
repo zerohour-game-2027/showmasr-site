@@ -166,6 +166,13 @@ async function placeOrder(customer){
   saveCart([]);
   return o;
 }
+async function myProfile(){
+  const s=sess(); if(!s||!s.user) return null;
+  try{
+    const r=await call('/rest/v1/sm_profiles?select=name,phone,email,username&user_id=eq.'+s.user.id);
+    return (Array.isArray(r)&&r.length)?r[0]:null;
+  }catch(e){ return null; }
+}
 async function myAddress(){
   const s=sess(); if(!s) return null;
   const r=await call('/rest/v1/sm_customer_private?select=*&user_id=eq.'+s.user.id);
@@ -205,20 +212,20 @@ async function changePassword(pw){
   }
   return true;
 }
-window.AUTH={isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,removeLine,setLineFile,uploadOrderFile,cartTotal,placeOrder,myOrders,myAddress,saveAddress};
+window.AUTH={isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,removeLine,setLineFile,uploadOrderFile,cartTotal,placeOrder,myOrders,myProfile,myAddress,saveAddress};
 
 /* ---- stay signed in between visits ---- */
 (function(){ try{ var s=sess(); if(s&&expired(s)) refresh(); }catch(e){} })();
 
 /* ---- header account button follows the session ---- */
 (function(){
-  var LOGGED='<a role="menuitem" href="/account.html">حسابي وطلباتي</a><a role="menuitem" href="#" id="smSignOut">تسجيل الخروج</a>';
+  var LOGGED='<a role="menuitem" href="/account.html">حسابي</a><a role="menuitem" href="/orders.html">طلباتي</a><a role="menuitem" href="#" id="smSignOut">تسجيل الخروج</a>';
   var GUEST='<a role="menuitem" href="/gate.html#login">دخول</a><a role="menuitem" href="/gate.html#signup">إنشاء حساب</a>';
   function paint(){
     var box=document.getElementById('smAcc'); if(!box) return;
     var menu=document.getElementById('smAccMenu');
     var lbl=box.querySelector('.acc-btn span');
-    var s=sess(); var on=!!(s&&s.user);
+    var s=sess(); var on=!!(s&&(s.user||s.access_token));
     if(lbl) lbl.textContent = on?'حسابي':'تسجيل الدخول';
     if(menu) menu.innerHTML = on?LOGGED:GUEST;
   }
