@@ -1,9 +1,9 @@
 {
- "version": "1.13.72",
- "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.72.apk",
- "apkSha256": "c52d768fd315f8b3ccbfd2bff90f6a7997a79bc49352c99f68c5aac0e514f761",
- "notes": "استعادة كلمة السر بالبريد فقط + الإيميل إجباري في التسجيل + الدعم من داخل الحساب بس",
- "versionCode": 198,
+ "version": "1.13.73",
+ "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.73.apk",
+ "apkSha256": "1b2d3186559501c134fda196d515a0a333c103784d4fee610c951e17947ae40e",
+ "notes": "منتجات مشابهة (4 كروت + زرار + عشوائي) + الوضع الليلي + فورم العنوان + الطباعة سادة افتراضي + مسح المنتجات التجريبية",
+ "versionCode": 199,
  "size": 19134064,
- "lastModified": "2026-12-21T12:09:34.870Z"
+ "lastModified": "2026-12-21T12:54:59.794Z"
 }

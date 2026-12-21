@@ -499,7 +499,7 @@ html[data-theme="dark"] .ftags{background:#12100e}
 .simcard{flex:0 0 120px;scroll-snap-align:start;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
 .simcard:hover{box-shadow:0 8px 18px rgba(31,25,18,.12)}
 .simcard{position:relative}
-.simadd{position:absolute;inset-inline-start:6px;top:auto;bottom:34px;width:26px;height:26px;border-radius:50%;border:0;background:var(--or);color:#fff;font-size:16px;font-weight:900;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(242,101,34,.35);z-index:2}
+.simadd{position:absolute;inset-inline-start:6px;top:6px;width:26px;height:26px;border-radius:50%;border:0;background:var(--or);color:#fff;font-size:16px;font-weight:900;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(242,101,34,.35);z-index:2}
 .simadd:hover{background:var(--or2)}
 .simadd.done{background:#1E7A46}
 .simim{display:block;width:100%;aspect-ratio:1/1;background:#F7F2ED;overflow:hidden}
