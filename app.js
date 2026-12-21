@@ -36,7 +36,7 @@ const SI={
 };
 function socialRow(){
   return '<div class="soc">'+SOCIAL_ORDER.filter(function(k){return !!SOCIAL[k];}).map(function(k){
-    return '<a href="'+SOCIAL[k]+'" target="_blank" rel="noopener" aria-label="'+SOCIAL_NAMES[k]+'" title="'+SOCIAL_NAMES[k]+'">'+SI[k]+'</a>';
+    return '<a href="'+SOCIAL[k]+'" aria-label="'+SOCIAL_NAMES[k]+'" title="'+SOCIAL_NAMES[k]+'">'+SI[k]+'</a>';
   }).join('')+'</div>';
 }
 async function api(path){
@@ -97,7 +97,7 @@ function arCount(n, kind){
 
 function card(p){
   const u=img((p.images||[])[0])||cover(p.group_id);
-  return `<a class="p" target="_blank" rel="noopener" href="/p/${encodeURIComponent(p.id)}.html"><div class="im">${u?`<img src="${u}" alt="${esc(p.name||"")}" width="640" height="360" loading="lazy" decoding="async">`:ICON}</div>
+  return `<a class="p" href="/p/${encodeURIComponent(p.id)}.html"><div class="im">${u?`<img src="${u}" alt="${esc(p.name||"")}" width="640" height="360" loading="lazy" decoding="async">`:ICON}</div>
    <div class="bd"><div class="nm">${bdi(p.name||'')}</div>
     ${hasPrice(p)?`<div class="pr"><b>${money(priceOf(p))} ج.م</b><span>/ ${unitLabel(p)}</span></div>`:`<div class="pr"><b>حسب المقاس</b><span>— اطلب عرض سعر</span></div>`}
     <div class="mins">${minsLine(p)}</div></div></a>`;
@@ -213,7 +213,7 @@ function contact(){
   return `<div class="contact" id="contact">
     <div class="cbrand"><img class="clogo" src="${SB_URL}/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr">
       <div><b>تواصل مع شومصر</b><div class="row">خط ساخن: <a href="${HOT_TEL_HREF}">${HOT_TEL}</a></div>
-      <div class="row">واتساب: <a href="${WA_LINK}" target="_blank" rel="noopener">${WA_DISP}</a></div>
+      <div class="row">واتساب: <a href="${WA_LINK}">${WA_DISP}</a></div>
       <div class="row">إيميل: <a href="mailto:${MAIL}">${MAIL}</a></div></div></div>
     <div class="cfollow"><b>تابعنا</b>${socialRow()}</div></div>`;
 }
@@ -281,10 +281,10 @@ function footer(){
   return `<footer><div class="wrap fg">
    <div class="fbrand"><div class="fb-name"><img src="${SB_URL}/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr"><b>ShowMasr</b></div>
      <div style="margin-top:8px">تغليف وطباعة ودعاية</div>${socialRow()}</div>
-   <div><b>الأقسام</b><div style="margin-top:6px">${CATS.map(([c,l])=>`<a target="_blank" rel="noopener" data-cat="${esc(c)}" href="${catHref(c)}" style="display:block;margin-top:4px">${l}</a>`).join('')}</div></div>
+   <div><b>الأقسام</b><div style="margin-top:6px">${CATS.map(([c,l])=>`<a data-cat="${esc(c)}" href="${catHref(c)}" style="display:block;margin-top:4px">${l}</a>`).join('')}</div></div>
    <div><b>تواصل</b><div style="margin-top:6px">
      <a href="/contact.html" style="display:block;margin-top:4px">تواصل معنا</a>
-     <a href="${WA_LINK}" target="_blank" rel="noopener" style="display:block;margin-top:4px">واتساب ${WA_DISP}</a>
+     <a href="${WA_LINK}" style="display:block;margin-top:4px">واتساب ${WA_DISP}</a>
      <a href="${HOT_TEL_HREF}" style="display:block;margin-top:4px">خط ساخن ${HOT_TEL}</a>
      <a href="mailto:${MAIL}" style="display:block;margin-top:4px">${MAIL}</a>
      <a href="https://share.google/EcyxUO2w2sXqye2iA" target="_blank" rel="noopener" style="display:block;margin-top:4px">مكاننا على الخريطة</a>
@@ -393,7 +393,7 @@ function resultHTML(res){
   }
   const rows=res.items.slice(0,6).map(function(it){
     const u=img((it.p.images||[])[0])||cover(it.p.group_id);
-    return `<a class="srow" role="option" target="_blank" rel="noopener" href="/p/${encodeURIComponent(it.p.id)}.html">
+    return `<a class="srow" role="option" href="/p/${encodeURIComponent(it.p.id)}.html">
       <span class="sim">${u?`<img src="${u}" alt="" loading="lazy">`:ICON}</span>
       <span class="stx"><b>${bdi(esc(it.p.name))}</b><i>${esc((it.g&&it.g.name)||it.p.cat||'')}</i></span>
       ${hasPrice(it.p)?`<span class="spr">${money(priceOf(it.p))} ج.م<span style="font-size:11px;color:var(--mut)"> / ${unitLabel(it.p)}</span></span>`:`<span class="spr">حسب المقاس</span>`}</a>`;
