@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><script src="/errlog.js?v=3"></script><meta name="robots" content="noindex,follow"><script src="/ga.js?v=1" async></script><script src="/fbpixel.js?v=1" async></script><meta charset="utf-8">
 
 <meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
-<title>شات الدعم — شومصر</title><meta name="description" content="شات دعم شومصر — اسأل عن منتج أو طلب."><link rel="stylesheet" href="styles.css?v=20261221a50"><link rel="canonical" href="https://showmasr.com/chat.html"><meta property="og:type" content="website"><meta property="og:site_name" content="شومصر"><meta property="og:locale" content="ar_EG"><meta property="og:title" content="شات الدعم — شومصر"><meta property="og:description" content="شات دعم شومصر — اسأل عن منتج أو طلب."><meta property="og:url" content="https://showmasr.com/chat.html"><meta property="og:image" content="https://showmasr.com/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="شات الدعم — شومصر"><meta name="twitter:description" content="شات دعم شومصر — اسأل عن منتج أو طلب."><meta name="twitter:image" content="https://showmasr.com/og-image.jpg"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#FF8A3D"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256"><link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"></head>
+<title>شات الدعم — شومصر</title><meta name="description" content="شات دعم شومصر — اسأل عن منتج أو طلب."><link rel="stylesheet" href="styles.css?v=20261221a51"><link rel="canonical" href="https://showmasr.com/chat.html"><meta property="og:type" content="website"><meta property="og:site_name" content="شومصر"><meta property="og:locale" content="ar_EG"><meta property="og:title" content="شات الدعم — شومصر"><meta property="og:description" content="شات دعم شومصر — اسأل عن منتج أو طلب."><meta property="og:url" content="https://showmasr.com/chat.html"><meta property="og:image" content="https://showmasr.com/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="شات الدعم — شومصر"><meta name="twitter:description" content="شات دعم شومصر — اسأل عن منتج أو طلب."><meta name="twitter:image" content="https://showmasr.com/og-image.jpg"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#FF8A3D"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256"><link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"></head>
 <body><div id="hd"></div>
 <main class="wrap">
  <div class="crumb"><a href="/">الرئيسية</a> / <a href="support.html">الدعم</a> / <b style="color:var(--ink)">شات الدعم</b></div>
@@ -17,7 +17,12 @@
    <div class="info" style="max-width:760px;padding:0;overflow:hidden">
     <div id="msgs" data-notr style="padding:18px;max-height:56vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px;min-height:220px"></div>
     <div style="border-top:1px solid var(--line);padding:12px;display:flex;gap:8px;align-items:flex-end">
-     <textarea id="txt" rows="1" placeholder="اكتب رسالتك…" style="flex:1;resize:none;padding:12px 14px;border-radius:14px;border:1px solid var(--line);font-family:inherit;font-size:14px;line-height:1.6;max-height:120px"></textarea>
+     <button type="button" id="attach" aria-label="إرفاق صورة أو ملف" title="إرفاق صورة أو ملف" style="border:1px solid var(--line);background:var(--card);color:var(--or);width:44px;height:44px;border-radius:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:0 0 auto"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.1l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9"/></svg></button>
+     <input type="file" id="file" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.zip" hidden>
+     <div style="flex:1;min-width:0">
+      <div id="pend" class="min" style="display:none;font-size:12px;margin-bottom:6px"></div>
+      <textarea id="txt" rows="1" placeholder="اكتب رسالتك…" style="flex:1;resize:none;padding:12px 14px;border-radius:14px;border:1px solid var(--line);font-family:inherit;font-size:14px;line-height:1.6;max-height:120px"></textarea>
+     </div>
      <button id="send" class="order" style="border:0;cursor:pointer;font-family:inherit;white-space:nowrap">إرسال</button>
     </div>
    </div>
@@ -28,7 +33,7 @@
 </main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="app.js?v=20261221a50"></script><script src="auth.js?v=20261221a50"></script><script src="i18n.js?v=20261221a50"></script><script>
+<script src="app.js?v=20261221a51"></script><script src="auth.js?v=20261221a51"></script><script src="i18n.js?v=20261221a51"></script><script>
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 const SB='https://lxurfcqzxcszkodlatls.supabase.co', KEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
 const stEl=document.getElementById('st'), msgsEl=document.getElementById('msgs');
@@ -87,9 +92,15 @@ function bubble(m){
   const v=view(m);
   const txt=L();
   const t=dfmt(m.created_at||m.ts||m.inserted_at);
+  const AU=String(m.attachment||'');
+  const att=AU?('<div style="margin-top:7px">'+(/\.(png|jpe?g|gif|webp|heic|bmp)$/i.test(AU)
+      ? '<a href="'+escH(AU)+'" target="_blank" rel="noopener"><img src="'+escH(AU)+'" alt="'+escH(m.attachment_name||'مرفق')+'" style="max-width:200px;max-height:200px;border-radius:10px;display:block;border:1px solid rgba(0,0,0,.08)"></a>'
+      : '<a href="'+escH(AU)+'" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;text-decoration:underline;color:inherit;font-size:13px">📄 '+escH(m.attachment_name||'ملف مرفق')+'</a>')
+    +'</div>'):'';
   const tag=v.isTr?' · <a href="#" data-orig-toggle="1" style="color:var(--or);text-decoration:underline">'+escH(txt.translated)+'</a>':'';
   return `<div data-mid="${escH(m.id)}" data-show="tr" data-tr="${escH(v.text)}" data-orig="${escH(v.orig)}" style="align-self:${mine?'flex-start':'flex-end'};max-width:78%">
     <div data-body="1" style="background:${mine?'linear-gradient(180deg,var(--or2),var(--or))':'var(--card)'};color:${mine?'#fff':'var(--ink)'};border:${mine?'0':'1px solid var(--line)'};border-radius:16px;padding:11px 14px;font-size:14px;line-height:1.8;white-space:pre-wrap;word-break:break-word">${escH(v.text)}</div>
+    ${att}
     <div class="min" style="font-size:11px;margin-top:3px;text-align:${mine?'right':'left'}">${mine?txt.me:txt.support} · ${escH(t)}${tag}</div>
   </div>`;
 }
@@ -220,8 +231,16 @@ async function trSupport(rows){
 }
 async function send(){
   const el=document.getElementById('txt'); const body=el.value.trim();
-  if(!body||!SID) return;
+  if((!body&&!PEND)||!SID) return;
   const btn=document.getElementById('send'); btn.disabled=true;
+  let uploaded=null;
+  if(PEND){
+    try{
+      stEl.textContent='بيترفع المرفق…';
+      uploaded=await uploadSupportFile(PEND);
+      stEl.textContent='';
+    }catch(e){ stEl.textContent='المرفق مش اترفع: '+(e.message||'')+' — جرّب تاني'; btn.disabled=false; return; }
+  }
   /* the customer writes in their own language; the support side reads the Arabic copy */
   let bodyAr=body;
   try{
@@ -231,13 +250,34 @@ async function send(){
     }
   }catch(e){}
   try{
-    await rest('/rest/v1/support_messages',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify([{user_id:UID,session_id:SID,sender:'customer',body:body,body_ar:bodyAr,source:'site'}])});
+    const row={user_id:UID,session_id:SID,sender:'customer',body:body||(uploaded?('📎 '+(uploaded.name||'مرفق')):''),body_ar:bodyAr||body,source:'site'};
+    if(uploaded){ row.attachment=uploaded.url; row.attachment_name=uploaded.name; }
+    await rest('/rest/v1/support_messages',{method:'POST',headers:{'Prefer':'return:minimal'},body:JSON.stringify([row])});
     el.value=''; el.style.height='auto';
+    PEND=null; paintPend();
     stick=true; lastCount=-1; await load(true);
     bottomSoon();
   }catch(e){ stEl.textContent='الرسالة مبعتتش: '+e.message; }
   btn.disabled=false;
 }
+let PEND=null;
+function paintPend(){
+  const p=document.getElementById('pend'); if(!p) return;
+  if(PEND){ p.style.display=''; p.innerHTML='مرفق: <b>'+escH(PEND.name)+'</b> · <a href="#" id="pendX" style="color:var(--or)">شيله</a>'; }
+  else { p.style.display='none'; p.innerHTML=''; }
+}
+async function uploadSupportFile(f){
+  const s=await AUTH.ensure(); if(!s) throw new Error('سجّل دخول الأول');
+  const safe=String(f.name||'file').replace(/[^\w.\-\u0600-\u06FF]/g,'_');
+  const path=s.user.id+'/'+Date.now()+'-'+safe;
+  const r=await fetch(SB+'/storage/v1/object/support-files/'+path,{method:'POST',
+    headers:{'apikey':KEY,'Authorization':'Bearer '+s.access_token,'x-upsert':'true','Content-Type':f.type||'application/octet-stream'},body:f});
+  if(!r.ok){ let m='HTTP '+r.status; try{ const j=await r.json(); m=j.message||j.error||m; }catch(e){} throw new Error(m); }
+  return {url:SB+'/storage/v1/object/public/support-files/'+path,name:f.name};
+}
+document.getElementById('attach').onclick=function(){ document.getElementById('file').click(); };
+document.getElementById('file').onchange=function(){ const f=this.files&&this.files[0]; PEND=f||null; paintPend(); this.value=''; };
+document.addEventListener('click',function(e){ if(e.target&&e.target.id==='pendX'){ e.preventDefault(); PEND=null; paintPend(); } });
 document.getElementById('send').onclick=send;
 document.getElementById('txt').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); send(); } });
 document.getElementById('txt').addEventListener('input',function(){ this.style.height='auto'; this.style.height=Math.min(120,this.scrollHeight)+'px'; });
