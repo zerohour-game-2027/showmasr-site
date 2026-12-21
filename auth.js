@@ -114,8 +114,8 @@ function saveCart(c){ localStorage.setItem(CART,JSON.stringify(c)); }
 function addToCart(p,qty,extra){ const c=cart(); const i=c.findIndex(x=>x.id===p.id);
   const line={id:p.id,name:p.name,unit:p.qty_unit||'قطعة',per:window.SM.perOf(p),price:window.SM.priceOf(p),qty:Number(qty)||Number(p.min_qty)||1,
     step:Number(p.step||1)||1,min:Number(p.min_qty||1)||1};
-  if(extra){ line.print_on=!!extra.print_on; line.file=extra.file||null; line.file_url=extra.file_url||null; line.print_price=Number(extra.print_price||0)||0; line.file_mode=extra.file_mode||null; line.print_color_name=extra.print_color_name||null; line.print_note=extra.print_note||null; line.print_faces=Number(extra.print_faces||1)||1; }
-  if(i>=0){ c[i].qty=line.qty; c[i].step=line.step; c[i].min=line.min; c[i].per=line.per; c[i].price=line.price; if(extra){ c[i].print_on=line.print_on; c[i].file=line.file; c[i].file_url=line.file_url; c[i].print_price=line.print_price; c[i].file_mode=line.file_mode; c[i].print_color_name=line.print_color_name; c[i].print_note=line.print_note; c[i].print_faces=line.print_faces; } } else c.push(line);
+  if(extra){ line.print_on=!!extra.print_on; line.file=extra.file||null; line.file_url=extra.file_url||null; line.print_price=Number(extra.print_price||0)||0; line.file_mode=extra.file_mode||null; line.print_color_name=extra.print_color_name||null; line.print_note=extra.print_note||null; line.print_faces=Number(extra.print_faces||1)||1; line.print_option_id=extra.print_option_id||null; }
+  if(i>=0){ c[i].qty=line.qty; c[i].step=line.step; c[i].min=line.min; c[i].per=line.per; c[i].price=line.price; if(extra){ c[i].print_on=line.print_on; c[i].file=line.file; c[i].file_url=line.file_url; c[i].print_price=line.print_price; c[i].file_mode=line.file_mode; c[i].print_color_name=line.print_color_name; c[i].print_note=line.print_note; c[i].print_faces=line.print_faces; c[i].print_option_id=line.print_option_id; } } else c.push(line);
   saveCart(c); return c.length; }
 function setLineFile(id,name,path){ const c=cart(); const i=c.findIndex(x=>x.id===id); if(i<0) return; c[i].file=name||null; c[i].file_url=path||null; saveCart(c); }
 /* upload a print/logo file to the same bucket the app uses, under the signed-in user's folder */
@@ -152,6 +152,7 @@ async function placeOrder(customer){
       print_colors:(l.print_on?(Number(l.print_colors)||1):null),
       print_faces:(l.print_on?(Number(l.print_faces)||1):null),
       print_color_names:(l.print_on&&l.print_color_name?[String(l.print_color_name).trim()]:null),
+      print_option_id:(l.print_on?(l.print_option_id||null):null),
       notes:null}))
   };
   const r=await call('/rest/v1/rpc/sm_site_order_create',{method:'POST',body:JSON.stringify({payload:payload})});
