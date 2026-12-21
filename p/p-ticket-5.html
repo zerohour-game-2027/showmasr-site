@@ -136,7 +136,7 @@
 
   /* مقاس مخصوص: البوكسات وشنط الكرافت بس — بكميات فقط، والمبيعات هتبلغ الكمية حسب المقاس */
   const CUST_OK=(p.group_id==='g-box'||p.group_id==='g-bags');
-  const CUST={on:false,size:'',specs:'',qty:''};
+  const CUST={on:false,size:'',specs:''};
   /* بلوك المواصفات: صفوف مسمّاة بدل شيبس مكررة (المقاس/الخامة/الوحدة/أقل كمية/حد الطباعة) */
   const SPECS=[];
   (function(){
@@ -205,21 +205,17 @@
   document.getElementById('qp').onclick=function(){ qEl.value=normQ(Number(qEl.value||MIN)+STEP); paintQty(); };
 
   /* ---- مقاس مخصوص (بوكسات + شنط كرافت) ---- */
-  function custQty(){ var n=parseInt(String(CUST.qty||'').replace(/[^0-9]/g,''),10); return (n>0)?n:0; }
-  function custOk(){ return String(CUST.size||'').trim().length>=2 && String(CUST.specs||'').trim().length>=5 && custQty()>0; }
-  function custWaText(){ return 'عايز مقاس مخصوص: '+p.name+'\nالمقاس: '+String(CUST.size||'').trim()+'\nالمواصفات: '+String(CUST.specs||'').trim()+'\nالكمية المطلوبة: '+(custQty()||'—')+'\nبكميات فقط — السعر تحدده المبيعات على حسب المقاس.'; }
+  function custOk(){ return String(CUST.size||'').trim().length>=2 && String(CUST.specs||'').trim().length>=5; }
+  function custWaText(){ return 'عايز مقاس مخصوص: '+p.name+'\nالمقاس: '+String(CUST.size||'').trim()+'\nالمواصفات: '+String(CUST.specs||'').trim()+'\nبكميات فقط — المبيعات هتبلغني بالكمية على حسب المقاس.'; }
   function renderCust(){
     var w=document.getElementById('custWrap'); if(!w) return;
     if(!CUST_OK){ w.innerHTML=''; return; }
     var h='<div class="printbox"><div class="printlab">المقاس</div>';
     h+='<div class="chips" style="margin-top:8px"><button type="button" class="pchip'+(CUST.on?' on':'')+'" data-cust="1">مقاس مخصوص</button></div>';
-    h+='<div class="min" style="margin-top:6px;line-height:1.9">المقاس المخصوص بكميات فقط — اكتب المقاس والمواصفات والكمية، والسعر بتحدده المبيعات على حسب المقاس.</div>';
+    h+='<div class="min" style="margin-top:6px;line-height:1.9">المقاس المخصوص بكميات فقط — اكتب المقاس والمواصفات، والمبيعات هتبلغك بالكمية على حسب المقاس.</div>';
     if(CUST.on){
       h+='<input id="custSize" placeholder="المقاس — مثال: 30 × 20 × 10 سم" value="'+SM.esc(CUST.size)+'" style="width:100%;margin-top:10px;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-family:inherit;font-size:14px;color:inherit;text-align:right">';
       h+='<div class="note-box" style="margin-top:8px"><textarea id="custSpecs" rows="4" style="min-height:96px;width:100%;box-sizing:border-box" placeholder="المواصفات — الخامة، الطباعة، أي تفاصيل محتاجها">'+SM.esc(CUST.specs)+'</textarea></div>';
-      h+='<div style="margin-top:12px;font-weight:800;font-size:13px">الكمية المطلوبة</div>';
-      h+='<input id="custQty" inputmode="numeric" placeholder="الكمية — مثال: 500" value="'+SM.esc(CUST.qty)+'" style="width:100%;margin-top:8px;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-family:inherit;font-size:14px;color:inherit;text-align:right">';
-      h+='<div class="min" style="margin-top:6px;font-size:12px">اكتب الكمية اللي محتاجها، والسعر بتحدده المبيعات على حسب المقاس.</div>';
       h+='<div class="min" id="custErr" style="color:#C0390F;font-size:12px;margin-top:6px"></div>';
     }
     h+='</div>';
@@ -236,8 +232,7 @@
     cw.addEventListener('input',function(e){
       if(e.target&&e.target.id==='custSize') CUST.size=e.target.value;
       if(e.target&&e.target.id==='custSpecs') CUST.specs=e.target.value;
-      if(e.target&&e.target.id==='custQty') CUST.qty=e.target.value;
-      var er=document.getElementById('custErr'); if(er) er.textContent=custOk()?'':'اكتب المقاس والمواصفات والكمية';
+      var er=document.getElementById('custErr'); if(er) er.textContent=custOk()?'':'اكتب المقاس والمواصفات';
       var wb=document.getElementById('waBtn'); if(wb&&CUST.on) wb.href=SM.waHref(custWaText());
     });
     cw.addEventListener('click',function(e){
@@ -405,8 +400,8 @@
   document.getElementById('addc').onclick=async function(){
     say('');
     if(CUST.on){
-      if(!custOk()){ say('اكتب المقاس والمواصفات والكمية'); var _ce=document.getElementById('custErr'); if(_ce) _ce.textContent='اكتب المقاس والمواصفات والكمية'; return; }
-      const n2=AUTH.addCustomLine(p,CUST.size,CUST.specs,custQty());
+      if(!custOk()){ say('اكتب المقاس والمواصفات'); var _ce=document.getElementById('custErr'); if(_ce) _ce.textContent='اكتب المقاس والمواصفات'; return; }
+      const n2=AUTH.addCustomLine(p,CUST.size,CUST.specs);
       this.textContent='اتضاف للسلة ('+n2+') — افتح السلة';
       this.onclick=function(){ location.href='/cart.html'; };
       SM.updateCartBadge();
