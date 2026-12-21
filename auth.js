@@ -105,7 +105,15 @@ async function requestResetEmail(ident){
   var mail=raw.toLowerCase();
   if(!mail || mail.indexOf('@')<0) throw new Error('EMAIL_REQUIRED');
   if(isSyntheticMail(mail)) throw new Error('NO_EMAIL_ON_ACCOUNT');
-  await call('/auth/v1/recover',{auth:false,method:'POST',body:JSON.stringify({email:mail,redirect_to:'https://showmasr.com'})});
+  try{
+    await call('/auth/v1/recover',{auth:false,method:'POST',body:JSON.stringify({email:mail,redirect_to:'https://showmasr.com'})});
+  }catch(e){
+    var m=String((e&&e.message)||'');
+    var w=m.match(/after (\d+) seconds?/i);
+    if(w) throw new Error('RATE_WAIT:'+w[1]);
+    if(/rate limit|too many|over_/i.test(m)) throw new Error('RATE_HOUR');
+    throw e;
+  }
   return {channel:'email'};
 }
 /* الكود اللي في الإيميل: بنتحقق منه ونعمل جلسة، وبعدها بنحفظ كلمة السر الجديدة */
