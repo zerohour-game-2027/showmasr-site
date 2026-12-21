@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><script src="/errlog.js?v=2"></script><meta name="robots" content="noindex,follow"><script src="/ga.js?v=1" async></script><script src="/fbpixel.js?v=1" async></script><meta charset="utf-8">
 
 <meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
-<title>الدعم والتذاكر — شومصر</title><meta name="description" content="افتح تذكرة شكوى أو طلب وتابع رد فريق شومصر عليها."><link rel="stylesheet" href="styles.css?v=20261221l"><link rel="canonical" href="https://showmasr.com/support.html"><meta property="og:type" content="website"><meta property="og:site_name" content="شومصر"><meta property="og:locale" content="ar_EG"><meta property="og:title" content="الدعم والتذاكر — شومصر"><meta property="og:description" content="افتح تذكرة شكوى أو طلب وتابع رد فريق شومصر عليها."><meta property="og:url" content="https://showmasr.com/support.html"><meta property="og:image" content="https://showmasr.com/og-image.jpg"><meta name="theme-color" content="#FF8A3D">
+<title>الدعم والتذاكر — شومصر</title><meta name="description" content="افتح تذكرة شكوى أو طلب وتابع رد فريق شومصر عليها."><link rel="stylesheet" href="styles.css?v=20261221m"><link rel="canonical" href="https://showmasr.com/support.html"><meta property="og:type" content="website"><meta property="og:site_name" content="شومصر"><meta property="og:locale" content="ar_EG"><meta property="og:title" content="الدعم والتذاكر — شومصر"><meta property="og:description" content="افتح تذكرة شكوى أو طلب وتابع رد فريق شومصر عليها."><meta property="og:url" content="https://showmasr.com/support.html"><meta property="og:image" content="https://showmasr.com/og-image.jpg"><meta name="theme-color" content="#FF8A3D">
 </head>
 <body><div id="hd"></div>
 <main class="wrap">
@@ -57,11 +57,19 @@
  </section>
  <div id="ct"></div>
 </main><div id="ft"></div>
-<script src="app.js?v=20261221l"></script><script src="auth.js?v=20261221l"></script><script src="i18n.js?v=20261221l"></script>
+<script src="app.js?v=20261221m"></script><script src="auth.js?v=20261221m"></script><script src="i18n.js?v=20261221m"></script>
 <script>
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 var SESS=null, KIND='request', STARS=0;
 function say(t,ok){var e=document.getElementById('msg');e.textContent=t||'';e.style.color=ok?'#1E7A46':'#C0390F';}
+/* أخطاء قاعدة البيانات الخام (حساب من غير صف في profiles مثلاً) بتتحول لرسالة مفهومة */
+function dbMsg(e,kind){
+  var m=String((e&&e.message)||e||'');
+  if(/foreign key|profiles|row-level|42501|permission denied|violates/i.test(m))
+    return kind==='open' ? 'مش قادرين نفتح التذكرة — جرّب تسجل خروج ودخول تاني.'
+                         : 'مش قادرين نبعت الرسالة — جرّب تسجل خروج ودخول تاني.';
+  return (kind==='open'?'مش قادر أفتح التذكرة: ':'مش قادر أبعت: ')+m;
+}
 function esc(t){return SM.esc(t==null?'':t);}
 function when(ts){try{return new Date(ts).toLocaleString('ar-EG',{hour12:true});}catch(e){return '';}}
 async function api(path,opts){
@@ -123,7 +131,7 @@ async function sendMsg(text){
     await api('/rest/v1/support_messages',{method:'POST',headers:{'Prefer':'return=minimal'},body:{user_id:SESS.user.id,session_id:SESS_TICKET_ID,sender:'customer',body:body}});
     say('');
     return true;
-  }catch(e){ say('مش قادر أبعت: '+e.message); return false; }
+  }catch(e){ say(dbMsg(e,'send')); return false; }
 }
 var SESS_TICKET_ID=null;
 document.getElementById('openBtn').onclick=async function(){
@@ -138,7 +146,7 @@ document.getElementById('openBtn').onclick=async function(){
     document.getElementById('firstBody').value='';
     renderTicket(t);
     say('التذكرة اتفتحت — رقمها '+t.no,true);
-  }catch(e){ say('مش قادر أفتح التذكرة: '+e.message); }
+  }catch(e){ say(dbMsg(e,'open')); }
   finally{ b.disabled=false; b.textContent='افتح التذكرة'; }
 };
 document.getElementById('send').onclick=async function(){
