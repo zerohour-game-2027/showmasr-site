@@ -459,8 +459,8 @@ function qrInto(el,text){
   try{
     if(!window.qrcode){ el.textContent=''; return; }
     const q=window.qrcode(0,'M'); q.addData(String(text)); q.make();
-    el.innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true});
-    const svg=el.querySelector('svg'); if(svg){ svg.setAttribute('width','132'); svg.setAttribute('height','132'); }
+    el.innerHTML=q.createSvgTag({cellSize:8,margin:4,scalable:true});
+    const svg=el.querySelector('svg'); if(svg){ svg.setAttribute('width','264'); svg.setAttribute('height','264'); svg.style.display='block'; }
   }catch(e){ el.textContent=''; }
 }
 function copyText(t){
