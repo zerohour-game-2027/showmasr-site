@@ -140,6 +140,7 @@ function card(p,_i,all){
 /* ---- category bar: dropdown menus, app icon, help + cart (Dec 15 2026) ---- */
 const APPI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.9" y="2.5" width="10.2" height="19" rx="2.9"/><path d="M12 7.2v6.4"/><path d="M9.2 10.8 12 13.6l2.8-2.8"/></svg>';
 const HELPI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.7 9.3a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1.2.9-1.2 1.9"/><path d="M12 17.1v0" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const BELLI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8.5a6 6 0 1 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14.5 18 8.5z"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>';
 const CARTI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.6 3.8h2.2l3.1 10.9h9.6l2.3-7.6H6.4"/><circle cx="9.4" cy="19.2" r="1.5"/><circle cx="17.2" cy="19.2" r="1.5"/></svg>';
 const GLBI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.2 9.2h17.6M3.2 14.8h17.6"/><path d="M12 3c2.4 2.4 3.6 5.4 3.6 9s-1.2 6.6-3.6 9c-2.4-2.4-3.6-5.4-3.6-9S9.6 5.4 12 3z"/></svg>';
 /* رجوع من لينك استعادة كلمة السر: Supabase بيرجّع التوكن في الـhash — بنحوّله لصفحة كلمة سر جديدة */
@@ -177,11 +178,15 @@ function catbar(active){
     </div>
     <div class="cend">
       <div class="cn-it" id="smHelp">
-        <button type="button" class="cn-ic" aria-haspopup="true" aria-expanded="false" aria-label="المساعدة والدعم">${HELPI}<span class="cn-t">المساعدة</span><b class="cn-badge" id="smHelpBadge" hidden></b></button>
+        <button type="button" class="cn-ic" aria-haspopup="true" aria-expanded="false" aria-label="المساعدة والدعم">${HELPI}<span class="cn-t">المساعدة</span></button>
         <div class="cn-pan cn-help" role="menu">
           <a role="menuitem" href="/help.html"><b>مركز المساعدة</b><i>أسئلة عن الطلبات والطباعة والتطبيق والخصوصية</i></a>
           <a role="menuitem" href="/help.html#talk"><b>تحدث مع الدعم</b><i>مشكلة، اقتراح، أو طلب</i></a>
         </div>
+      </div>
+      <div class="acc" id="smNotif" style="position:relative">
+        <button type="button" class="cn-ic" id="smNotifBtn" aria-haspopup="true" aria-expanded="false" aria-controls="smNotifPanel" aria-label="الإشعارات">${BELLI}<b class="cn-badge" id="smNotifBadge" hidden></b></button>
+        <div class="acc-menu" id="smNotifPanel" role="menu" style="width:330px;max-width:calc(100vw - 24px);padding:12px;max-height:60vh;overflow:auto"></div>
       </div>
       <a class="cn-cart" href="/cart.html" aria-label="سلة التسوق">${CARTI}<span>سلة التسوق</span><b class="cn-badge" hidden></b></a>
     </div>
@@ -861,12 +866,45 @@ function mountAds(el,list){
   try{ new MutationObserver(sync).observe(document.body,{childList:true,subtree:true}); }catch(e){}
 })();
 
+/* ---- جرس الإشعارات في الهيدر: ردود الدعم وحالة الطلبات ---- */
+(function(){
+  var LAB={sent:'اتسجل ووصل لفريق شومصر',confirmed:'اتأكد',in_production:'تحت التنفيذ',ready:'جاهز',shipped:'اتشحن',delivered:'اتسلّم',cancelled:'ملغي'};
+  function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function when(ts){ try{ return new Date(ts).toLocaleString('ar-EG',{hour12:true}); }catch(e){ return ''; } }
+  function sess(){ try{ return (window.AUTH&&AUTH.sess)?AUTH.sess():null; }catch(e){ return null; } }
+  function wrap(){ return document.getElementById('smNotif'); }
+  function close(){ var w=wrap(); if(w) w.classList.remove('open'); var b=document.getElementById('smNotifBtn'); if(b) b.setAttribute('aria-expanded','false'); }
+  function open(){ var w=wrap(); if(w) w.classList.add('open'); var b=document.getElementById('smNotifBtn'); if(b) b.setAttribute('aria-expanded','true'); }
+  async function fill(){
+    var p=document.getElementById('smNotifPanel'); if(!p) return;
+    var s=sess();
+    if(!s||!s.access_token){
+      p.innerHTML='<div style="font-size:13px;line-height:1.9">سجّل دخول عشان تشوف ردود الدعم وحالة طلباتك.<div style="margin-top:10px"><a href="/gate.html#login" style="display:inline-block;background:linear-gradient(180deg,var(--or2),var(--or));color:#fff;border-radius:11px;padding:9px 16px;font-weight:800;font-size:13px">تسجيل الدخول</a></div></div>';
+      return;
+    }
+    p.innerHTML='<div class="min" style="font-size:12.5px">جارٍ التحميل…</div>';
+    var h={apikey:SB_KEY,Authorization:'Bearer '+s.access_token};
+    var rep=[],ord=[];
+    try{ var r1=await fetch(SB_URL+'/rest/v1/support_messages?select=body,created_at&sender=neq.customer&user_id=eq.'+s.user.id+'&order=created_at.desc&limit=5',{headers:h}); if(r1.ok) rep=await r1.json(); }catch(e){}
+    try{ var r2=await fetch(SB_URL+'/rest/v1/orders?select=id,status,created_at&user_id=eq.'+s.user.id+'&order=created_at.desc&limit=5',{headers:h}); if(r2.ok) ord=await r2.json(); }catch(e){}
+    var h1='<div style="font-size:12px;font-weight:900;color:var(--mut);margin:2px 0 8px">ردود الدعم</div>';
+    var b1=rep.length?rep.map(function(m){ return '<a href="/chat.html" style="display:block;padding:9px 10px;border-radius:11px;border:1px solid var(--line);margin-bottom:7px;text-decoration:none;color:inherit"><div style="font-size:13px;line-height:1.8">'+esc(String(m.body||'').slice(0,120))+'</div><div style="font-size:11px;color:var(--mut);margin-top:3px">'+when(m.created_at)+'</div></a>'; }).join(''):'<div style="font-size:12.5px;color:var(--mut);margin-bottom:10px">مفيش ردود جديدة.</div>';
+    var h2='<div style="font-size:12px;font-weight:900;color:var(--mut);margin:12px 0 8px">طلباتك</div>';
+    var b2=ord.length?ord.map(function(d){ return '<a href="/track.html" style="display:flex;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:11px;border:1px solid var(--line);margin-bottom:7px;text-decoration:none;color:inherit"><b style="font-size:13px">'+esc(d.id)+'</b><span style="font-size:12.5px;color:var(--or);font-weight:800">'+esc(LAB[d.status]||d.status||'—')+'</span></a>'; }).join(''):'<div style="font-size:12.5px;color:var(--mut)">مفيش طلبات لسه.</div>';
+    p.innerHTML=h1+b1+h2+b2;
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('#smNotifBtn');
+    if(b){ e.preventDefault(); var w=wrap(); var on=w&&w.classList.contains('open'); if(on){ close(); } else { open(); fill(); } return; }
+    var w2=wrap(); if(w2&&!e.target.closest('#smNotif')) close();
+  });
+})();
 /* ---- badge on the support icon: a support reply that arrived while you are not in the chat ---- */
 (function(){
   var SEEN='sm_sup_seen';
   function chatPage(){ return /chat\.html/.test(location.pathname); }
   function badge(n){
-    var b=document.getElementById('smHelpBadge'); if(!b) return;
+    var b=document.getElementById('smNotifBadge'); if(!b) return;
     if(n>0){ b.textContent=n>9?'9+':String(n); b.hidden=false; } else { b.hidden=true; }
   }
   window.SM.setHelpBadge=badge;

@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><script src="/errlog.js?v=3"></script><script src="/ga.js?v=1" async></script><script src="/fbpixel.js?v=1" async></script><meta charset="utf-8">
 
 <meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
-<title>مركز المساعدة — شومصر</title><meta name="description" content="أسئلة وأجوبة عن الطلب والمقاسات والحد الأدنى والطباعة والتوصيل في شومصر."><link rel="stylesheet" href="styles.css?v=20261221a47"><link rel="canonical" href="https://showmasr.com/help.html"><meta property="og:type" content="website"><meta property="og:site_name" content="شومصر"><meta property="og:locale" content="ar_EG"><meta property="og:title" content="مركز المساعدة — شومصر"><meta property="og:description" content="أسئلة وأجوبة عن الطلب والمقاسات والحد الأدنى والطباعة والتوصيل في شومصر."><meta property="og:url" content="https://showmasr.com/help.html"><meta property="og:image" content="https://showmasr.com/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="مركز المساعدة — شومصر"><meta name="twitter:description" content="أسئلة وأجوبة عن الطلب والمقاسات والحد الأدنى والطباعة والتوصيل في شومصر."><meta name="twitter:image" content="https://showmasr.com/og-image.jpg"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#FF8A3D"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256"><link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"></head>
+<title>مركز المساعدة — شومصر</title><meta name="description" content="أسئلة وأجوبة عن الطلب والمقاسات والحد الأدنى والطباعة والتوصيل في شومصر."><link rel="stylesheet" href="styles.css?v=20261221a48"><link rel="canonical" href="https://showmasr.com/help.html"><meta property="og:type" content="website"><meta property="og:site_name" content="شومصر"><meta property="og:locale" content="ar_EG"><meta property="og:title" content="مركز المساعدة — شومصر"><meta property="og:description" content="أسئلة وأجوبة عن الطلب والمقاسات والحد الأدنى والطباعة والتوصيل في شومصر."><meta property="og:url" content="https://showmasr.com/help.html"><meta property="og:image" content="https://showmasr.com/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="مركز المساعدة — شومصر"><meta name="twitter:description" content="أسئلة وأجوبة عن الطلب والمقاسات والحد الأدنى والطباعة والتوصيل في شومصر."><meta name="twitter:image" content="https://showmasr.com/og-image.jpg"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#FF8A3D"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256"><link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"></head>
 <body><div id="hd"></div>
 <main class="wrap">
  <div class="crumb"><a href="/">الرئيسية</a> / <b style="color:var(--ink)">مركز المساعدة</b></div>
@@ -70,68 +70,132 @@
   </div>
  </section>
 
- <section class="sec" id="talk"><div class="hd"><h2>تحدث مع الدعم</h2><span>اختار نوع الرسالة واكتب التفاصيل</span></div>
+ <section class="sec" id="talk"><div class="hd"><h2>تحدث مع الدعم</h2><span>اختار النوع واكتب التفاصيل</span></div>
   <div class="info">
    <div class="tkind" id="tkinds">
     <button type="button" class="tk on" data-k="مشكلة">مشكلة</button>
     <button type="button" class="tk" data-k="اقتراح">اقتراح</button>
     <button type="button" class="tk" data-k="طلب">طلب</button>
    </div>
-   <textarea id="tmsg" rows="5" placeholder="اكتب التفاصيل هنا — لو عندك رقم طلب اكتبه معاك"></textarea>
+   <div id="tfields"></div>
    <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:13px">
     <button type="button" id="tsend" class="order" style="border:0;cursor:pointer;font-family:inherit;flex:1 1 230px;margin:0">ابعت للدعم</button>
     <a class="order" style="background:var(--card);color:var(--or);border:1px solid var(--or);box-shadow:none;flex:1 1 230px;margin:0" href="mailto:support@showmasr.com?subject=%D8%B1%D8%B3%D8%A7%D9%84%D8%A9%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%20%D8%B4%D9%88%D9%85%D8%B5%D8%B1">ابعت إيميل</a>
    </div>
-   <div id="tnote" class="min" style="font-size:12px;color:#C0390F;margin-top:9px"></div>
-   <p class="min" style="font-size:12px;margin-top:12px">أو كلّمنا على الخط الساخن <a href="tel:+201287777379" style="color:var(--or);font-weight:800">01287777379</a> — من الأحد للخميس 10ص لـ6م. الواتساب للمبيعات والاستفسارات السريعة بس، مش للشكاوى.</p>
+   <div id="tnote" class="min" style="font-size:12.5px;margin-top:10px"></div>
+   <p class="min" style="font-size:12px;margin-top:12px">الرد بييجي في مواعيد العمل الرسمية: من الأحد للخميس، من 10 صباحًا لـ6 مساءً. أو كلّمنا على الخط الساخن <a href="tel:+201287777379" style="color:var(--or);font-weight:800">01287777379</a>. الواتساب للمبيعات والاستفسارات السريعة بس، مش للشكاوى.</p>
   </div>
  </section>
 
  <div id="ct"></div>
 </main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="app.js?v=20261221a47"></script><script src="auth.js?v=20261221a47"></script><script src="i18n.js?v=20261221a47"></script><script>
+<script src="app.js?v=20261221a48"></script><script src="auth.js?v=20261221a48"></script><script src="i18n.js?v=20261221a48"></script><script>
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 (function(){
  var kind='مشكلة';
- var kinds=document.getElementById('tkinds');
- kinds.addEventListener('click',function(e){
-  var b=e.target.closest('.tk'); if(!b) return;
-  kind=b.dataset.k;
-  Array.prototype.forEach.call(kinds.querySelectorAll('.tk'),function(x){ x.classList.toggle('on',x===b); });
- });
- /* الدعم بيتسجل في صندوق الدعم في الإدارة — مفيش واتساب هنا خالص */
+ var SB='https://lxurfcqzxcszkodlatls.supabase.co';
+ var KEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
+ var FORMS={
+  'مشكلة':[
+   {id:'f_what',label:'إيه اللي حصل؟',type:'textarea',ph:'احكيلنا المشكلة بالتفصيل — إمتى حصلت وعلى أنهي طلب',req:true},
+   {id:'f_order',label:'رقم الطلب (لو موجود)',type:'text',ph:'SM-0000'},
+   {id:'f_file',label:'صورة أو سكرين شوت (اختياري)',type:'file'}
+  ],
+  'اقتراح':[
+   {id:'f_idea',label:'الاقتراح',type:'textarea',ph:'إيه اللي عايز نقترحه أو نضيفه؟',req:true},
+   {id:'f_benefit',label:'هيفيدك إزاي؟',type:'textarea',ph:'إيه اللي هيتحسن لو نفذناه؟',req:true}
+  ],
+  'طلب':[
+   {id:'f_need',label:'إيه اللي محتاجه؟',type:'textarea',ph:'اكتب الطلب نفسه',req:true},
+   {id:'f_details',label:'تفاصيل الطلب',type:'textarea',ph:'مقاس، كمية، خامة، لون، موعد التسليم…',req:true}
+  ]
+ };
+ var LBL='display:block;font-size:12.5px;font-weight:800;margin:12px 0 6px;color:var(--ink)';
+ var INP='width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-family:inherit;font-size:14px;color:inherit;text-align:right';
+ function renderFields(){
+  var box=document.getElementById('tfields');
+  box.innerHTML=FORMS[kind].map(function(f){
+   var h='<label style="'+LBL+'" for="'+f.id+'">'+f.label+'</label>';
+   if(f.type==='textarea') h+='<textarea id="'+f.id+'" rows="4" placeholder="'+f.ph+'" style="'+INP+'"></textarea>';
+   else if(f.type==='file') h+='<input id="'+f.id+'" type="file" accept="image/*,.pdf" style="'+INP+';padding:9px">';
+   else h+='<input id="'+f.id+'" type="text" placeholder="'+f.ph+'" style="'+INP+'">';
+   return h;
+  }).join('');
+ }
+ function val(id){ var e=document.getElementById(id); return e?String(e.value||'').trim():''; }
+ function note(t,ok){ var n=document.getElementById('tnote'); n.style.color=ok?'#1E7A46':'#C0390F'; n.innerHTML=t||''; }
+ function friendly(e){
+  var m=String((e&&e.message)||e||'');
+  var sec=m.match(/(\d+)\s*second/i)||m.match(/after (\d+)/i);
+  if(/rate limit|too many|429|over_/i.test(m))
+   return 'الضغط على الدعم عالي دلوقتي — استنى '+(sec?sec[1]+' ثانية':'دقيقة')+' وجرّب تاني. كلامك لسه مكتوب هنا ومش هيضيع.';
+  if(/not signed in|jwt|401/i.test(m))
+   return 'محتاج تسجل دخول الأول عشان تتابع الرد — <a href="/gate.html#login" style="color:var(--or);font-weight:800">سجّل دخول</a>، وكلامك هيفضل مكانه.';
+  return 'مش قادر أبعت دلوقتي: '+m+' — كلامك لسه مكتوب هنا، جرّب تاني أو ابعت إيميل على support@showmasr.com.';
+ }
  async function tApi(path,opts){
   opts=opts||{};
-  var s=await AUTH.ensure(); if(!s) throw new Error('سجّل دخول الأول');
-  var r=await fetch('https://lxurfcqzxcszkodlatls.supabase.co'+path,{method:opts.method||'GET',
-   headers:Object.assign({'apikey':'sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6','Authorization':'Bearer '+s.access_token,'Content-Type':'application/json'},opts.headers||{}),
+  var s=await AUTH.ensure(); if(!s) throw new Error('not signed in');
+  var r=await fetch(SB+path,{method:opts.method||'GET',
+   headers:Object.assign({'apikey':KEY,'Authorization':'Bearer '+s.access_token,'Content-Type':'application/json'},opts.headers||{}),
    body:opts.body?JSON.stringify(opts.body):undefined});
   var txt=await r.text(); var j=null; try{ j=txt?JSON.parse(txt):null; }catch(e){ j=txt; }
-  if(!r.ok){ throw new Error((j&&(j.message||j.msg||j.hint))||('HTTP '+r.status)); }
+  if(!r.ok){ var err=new Error((j&&(j.message||j.msg||j.hint))||('HTTP '+r.status)); err.status=r.status; throw err; }
   return j;
  }
+ function buildBody(){
+  if(kind==='مشكلة'){
+   var what=val('f_what'); if(what.length<10) return {err:'اكتب اللي حصل بالتفصيل (10 حروف على الأقل).'};
+   var o=val('f_order');
+   return {text:'[مشكلة] '+what+(o?'\nرقم الطلب: '+o:''), file:document.getElementById('f_file')};
+  }
+  if(kind==='اقتراح'){
+   var idea=val('f_idea'), ben=val('f_benefit');
+   if(idea.length<5) return {err:'اكتب الاقتراح الأول.'};
+   if(ben.length<5) return {err:'اكتب هيفيدك إزاي.'};
+   return {text:'[اقتراح] '+idea+'\nالفايدة: '+ben};
+  }
+  var need=val('f_need'), det=val('f_details');
+  if(need.length<5) return {err:'اكتب إيه اللي محتاجه.'};
+  if(det.length<5) return {err:'اكتب تفاصيل الطلب.'};
+  return {text:'[طلب] '+need+'\nالتفاصيل: '+det};
+ }
+ async function upload(file,s){
+  if(!file||!file.files||!file.files[0]) return null;
+  var f=file.files[0];
+  var path=s.user.id+'/'+Date.now()+'-'+String(f.name||'file').replace(/[^\w.\-\u0600-\u06FF]/g,'_');
+  var r=await fetch(SB+'/storage/v1/object/support-files/'+path,{method:'POST',
+   headers:{'apikey':KEY,'Authorization':'Bearer '+s.access_token,'x-upsert':'true','Content-Type':f.type||'application/octet-stream'},body:f});
+  if(!r.ok) return null;
+  return {url:SB+'/storage/v1/object/public/support-files/'+path,name:f.name};
+ }
  var KIND_RPC={'مشكلة':'complaint','اقتراح':'request','طلب':'request'};
+ document.getElementById('tkinds').addEventListener('click',function(e){
+  var b=e.target.closest('.tk'); if(!b) return;
+  kind=b.dataset.k;
+  Array.prototype.forEach.call(document.querySelectorAll('#tkinds .tk'),function(x){ x.classList.toggle('on',x===b); });
+  renderFields(); note('');
+ });
  document.getElementById('tsend').onclick=async function(){
   var b=this, old=b.textContent;
-  var t=document.getElementById('tmsg').value.trim();
-  var note=document.getElementById('tnote');
-  note.style.color='#C0390F';
-  if(t.length<5){ note.textContent='اكتب التفاصيل الأول (5 حروف على الأقل).'; return; }
-  b.disabled=true; b.textContent='بيتبعت…';
+  var body=buildBody();
+  if(body.err){ note(body.err); return; }
+  b.disabled=true; b.textContent='بيتبعت…'; note('');
   try{
    var s=await AUTH.ensure();
-   if(!s){ note.innerHTML='الدعم بيتسجل من حسابك عشان تقدر تتابع الرد — <a href="/account.html" style="color:var(--or);font-weight:800">سجّل دخول</a>، أو ابعت إيميل على support@showmasr.com.'; return; }
+   if(!s){ note('الدعم بيتسجل من حسابك عشان تتابع الرد — <a href="/gate.html#login" style="color:var(--or);font-weight:800">سجّل دخول</a>، وكلامك هيفضل مكانه.'); return; }
+   var att=null; try{ att=await upload(body.file,s); }catch(e){ att=null; }
    var tk=await tApi('/rest/v1/rpc/sm_support_open_src',{method:'POST',body:{p_kind:KIND_RPC[kind]||'request',p_source:'site'}});
-   await tApi('/rest/v1/support_messages',{method:'POST',headers:{'Prefer':'return=minimal'},
-    body:{user_id:s.user.id,session_id:tk.id,sender:'customer',body:'['+kind+'] '+t}});
-   note.style.color='#1E7A46';
-   note.textContent='وصلتنا رسالتك ✓ — رقم التذكرة '+(tk.no||'—')+'. هنرد عليك من حسابك هنا، ومش محتاج تبعت حاجة على واتساب.';
-   document.getElementById('tmsg').value='';
+   var msg={user_id:s.user.id,session_id:tk.id,sender:'customer',body:body.text,source:'site'};
+   if(att){ msg.attachment=att.url; msg.attachment_name=att.name; }
+   await tApi('/rest/v1/support_messages',{method:'POST',headers:{'Prefer':'return=minimal'},body:msg});
+   note('وصلتنا رسالتك ✓ — رقم التذكرة '+(tk.no||'—')+'.<br>الرد بييجي في مواعيد العمل الرسمية: من الأحد للخميس، من 10 صباحًا لـ6 مساءً.',true);
+   renderFields();
   }catch(e){
-   note.style.color='#C0390F';
-   note.textContent='مش قادر أبعت دلوقتي: '+((e&&e.message)||'')+' — ابعت إيميل على support@showmasr.com';
+   note(friendly(e));
   }finally{ b.disabled=false; b.textContent=old; }
  };
+ renderFields();
 })();
 </script></body></html>
