@@ -79,7 +79,9 @@
         var url=String((input&&input.url)||input||'');
         return _f.apply(this,arguments).then(function(res){
           try{ if(!res.ok&&/supabase\.co\/(rest|auth|storage)\/v1\//.test(url)&&res.status>=400){
-            send('api','HTTP '+res.status,{k:'http',status:res.status,res:safePath(url)});
+            /* أخطاء متوقعة مش عيوب: باسورد غلط/توكن قديم (400 على token)، وتذكرة مفتوحة أصلاً (409) */
+            var expected=(/\/auth\/v1\/token/.test(url)&&res.status===400)||(/sm_support_open_src/.test(url)&&res.status===409);
+            if(!expected) send('api','HTTP '+res.status,{k:'http',status:res.status,res:safePath(url)});
           } }catch(x){}
           return res;
         },function(err){
