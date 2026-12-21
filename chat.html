@@ -93,9 +93,10 @@ function bubble(m){
   const txt=L();
   const t=dfmt(m.created_at||m.ts||m.inserted_at);
   const AU=String(m.attachment||'');
-  const att=AU?('<div style="margin-top:7px">'+(/\.(png|jpe?g|gif|webp|heic|bmp)$/i.test(AU)
-      ? '<a href="'+escH(AU)+'" target="_blank" rel="noopener"><img src="'+escH(AU)+'" alt="'+escH(m.attachment_name||'مرفق')+'" style="max-width:200px;max-height:200px;border-radius:10px;display:block;border:1px solid rgba(0,0,0,.08)"></a>'
-      : '<a href="'+escH(AU)+'" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;text-decoration:underline;color:inherit;font-size:13px">📄 '+escH(m.attachment_name||'ملف مرفق')+'</a>')
+  const attPath=AU?String(m.attachment||''):'';
+  const att=attPath?('<div style="margin-top:7px">'+(/\.(png|jpe?g|gif|webp|heic|bmp)$/i.test(attPath)
+      ? '<a data-att="'+escH(attPath)+'" href="#" target="_blank" rel="noopener"><img data-attimg="'+escH(attPath)+'" alt="'+escH(m.attachment_name||'مرفق')+'" style="max-width:200px;max-height:200px;border-radius:10px;display:block;border:1px solid rgba(0,0,0,.08);min-width:60px;min-height:60px;background:rgba(0,0,0,.05)"></a>'
+      : '<a data-att="'+escH(attPath)+'" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;text-decoration:underline;color:inherit;font-size:13px">📄 '+escH(m.attachment_name||'ملف مرفق')+'</a>')
     +'</div>'):'';
   const tag=v.isTr?' · <a href="#" data-orig-toggle="1" style="color:var(--or);text-decoration:underline">'+escH(txt.translated)+'</a>':'';
   return `<div data-mid="${escH(m.id)}" data-show="tr" data-tr="${escH(v.text)}" data-orig="${escH(v.orig)}" style="align-self:${mine?'flex-start':'flex-end'};max-width:78%">
@@ -141,6 +142,7 @@ async function load(force){
     try{ localStorage.setItem('sm_sup_seen',new Date().toISOString()); }catch(e){}
     if(window.SM&&SM.setHelpBadge) SM.setHelpBadge(0);
     trSupport(rows);
+    paintAtts();
   }catch(e){ /* keep quiet; the sweep retries */ }
 }
 function appendOne(m){
@@ -189,6 +191,37 @@ async function refreshAllow(){
     if(m&&typeof m.allow_attachments!=='undefined') setAllow(!!m.allow_attachments);
   }catch(e){}
 }
+/* ---------- المرفقات: الـbucket خاص، فبنطلّع رابط موقّع مؤقت لكل مرفق ---------- */
+const ATT_TTL=3600, ATT_CACHE={};
+async function signAtt(path){
+  if(!path) return '';
+  if(/^https?:/i.test(path)) return path;
+  if(ATT_CACHE[path]) return ATT_CACHE[path];
+  try{
+    const r=await fetch(SB+'/storage/v1/object/sign/support-files/'+path.split('/').map(encodeURIComponent).join('/'),{
+      method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+tok(),'Content-Type':'application/json'},
+      body:JSON.stringify({expiresIn:ATT_TTL})});
+    const j=await r.json();
+    if(!r.ok) throw new Error(j.message||j.error||('HTTP '+r.status));
+    const u=SB+'/storage/v1/object/sign/support-files/'+path.split('/').map(encodeURIComponent).join('/')+'?token='+encodeURIComponent(j.signedURL.split('token=')[1]||j.signedURL);
+    ATT_CACHE[path]=u; return u;
+  }catch(e){ return ''; }
+}
+async function paintAtts(){
+  const imgs=msgsEl.querySelectorAll('[data-attimg]');
+  for(const im of imgs){
+    if(im.getAttribute('src')) continue;
+    const u=await signAtt(im.getAttribute('data-attimg'));
+    if(u) im.setAttribute('src',u);
+  }
+}
+msgsEl.addEventListener('click',async function(e){
+  const a=e.target&&e.target.closest?e.target.closest('[data-att]'):null;
+  if(!a) return;
+  e.preventDefault();
+  const u=await signAtt(a.getAttribute('data-att'));
+  if(u) window.open(u,'_blank','noopener');
+});
 /* ---------- live updates ---------- */
 function rtToken(){ const s=AUTH.sess(); return (s&&s.access_token)||KEY; }
 function scheduleRT(){
@@ -297,7 +330,7 @@ async function uploadSupportFile(f){
   const r=await fetch(SB+'/storage/v1/object/support-files/'+path,{method:'POST',
     headers:{'apikey':KEY,'Authorization':'Bearer '+s.access_token,'x-upsert':'true','Content-Type':f.type||'application/octet-stream'},body:f});
   if(!r.ok){ let m='HTTP '+r.status; try{ const j=await r.json(); m=j.message||j.error||m; }catch(e){} throw new Error(m); }
-  return {url:SB+'/storage/v1/object/public/support-files/'+path,name:f.name};
+  return {url:path,name:f.name};
 }
 document.getElementById('attach').onclick=function(){ document.getElementById('file').click(); };
 document.getElementById('file').onchange=function(){ const f=this.files&&this.files[0]; PEND=f||null; paintPend(); this.value=''; };
