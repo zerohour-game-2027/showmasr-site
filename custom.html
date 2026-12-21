@@ -187,6 +187,17 @@
   el.addEventListener('input',function(){ const e=$(p[0]).closest('.cfield').querySelector('.cerr'); if(e && e.textContent) p[1](); });
  });
 
+ /* ---------- تعبئة بيانات العميل من حسابه (اسم/تليفون/إيميل) ---------- */
+ try{
+  if(typeof myProfile==='function'){ myProfile().then(function(p){
+   if(!p) return;
+   var n=$('csName'), t=$('csPhone'), e=$('csMail');
+   if(n && !n.value && p.name) n.value=p.name;
+   if(t && !t.value && p.phone) t.value=p.phone;
+   if(e && !e.value && p.email) e.value=p.email;
+  }).catch(function(){}); }
+ }catch(_e){}
+
  /* ---------- الرفع ---------- */
  function safeName(n){
   const s=String(n||'file').replace(/[^\w.\-]+/g,'_').slice(-70);
