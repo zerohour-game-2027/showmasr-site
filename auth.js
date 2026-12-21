@@ -147,7 +147,12 @@ async function placeOrder(customer){
     notes:(customer&&customer.notes)||null,
     items:c.map(l=>({product_id:l.id,product_name:l.name,qty:Number(l.qty)||1,qty_unit:l.unit||null,
       size:l.size||null,material_id:l.material_id||null,material_name:l.material_name||null,
-      print_on:!!l.print_on,print_state:(l.print_on?'on':'none'),file_mode:(l.print_on?(l.file_mode||(l.file?'upload':'whatsapp')):null),file:l.file||null,file_url:l.file_url||null,notes:(l.print_on?[ (l.print_color_name?('لون اللوجو: '+l.print_color_name):''), (Number(l.print_faces)===2?'وجهين':(l.print_faces?'وجه واحد':'')), (l.print_note||'') ].filter(Boolean).join(' · ')||null:null)}))
+      print_on:!!l.print_on,print_state:(l.print_on?'on':'none'),file_mode:(l.print_on?(l.file_mode||(l.file?'upload':'whatsapp')):null),file:l.file||null,file_url:l.file_url||null,
+      print_variant:(l.print_on?'normal':null),
+      print_colors:(l.print_on?(Number(l.print_colors)||1):null),
+      print_faces:(l.print_on?(Number(l.print_faces)||1):null),
+      print_color_names:(l.print_on&&l.print_color_name?[String(l.print_color_name).trim()]:null),
+      notes:null}))
   };
   const r=await call('/rest/v1/rpc/sm_site_order_create',{method:'POST',body:JSON.stringify({payload:payload})});
   const o=Array.isArray(r)?r[0]:r;
