@@ -227,14 +227,14 @@
      product_id:pid, product_name:pname, qty:Number($('csQty').value), size:$('csSize').value.trim(),
      notes:$('csNotes').value.trim(), design_path:dpath, design_name:designFile.name,
      mockup_path:mpath, mockup_name:mockFile.name, source:'site'}});
-   const id=(res&&res.id)||'';
+   const id=(res&&res.id)||''; const code=(res&&res.code)||'';
    /* البريد مش بيوقف الطلب: الطلب محفوظ في الإدارة، والإيميل محاولة إضافية */
    try{
     await fetch(SB+'/functions/v1/custom-request-notify',{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({id:id})});
    }catch(e){ try{ if(window.SM_ERR) window.SM_ERR('custom-notify','notify failed',''); }catch(e2){} }
    try{ if(window.SM_FB) SM_FB.track('Lead',{content_type:'product',content_ids:[pid],content_name:pname,value:0,currency:'EGP'}); }catch(e){}
    $('formSec').querySelector('#csForm').style.display='none';
-   $('csDoneMeta').textContent=id?('رقم الطلب: '+id):'';
+   $('csDoneMeta').textContent=code?('رقم الطلب: '+code):(id?('رقم الطلب: '+id):'');
    $('csDone').style.display='';
    window.scrollTo(0,0);
   }catch(e){
