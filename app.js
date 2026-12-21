@@ -871,7 +871,7 @@ function mountAds(el,list){
   var LAB={sent:'اتسجل ووصل لفريق شومصر',confirmed:'اتأكد',in_production:'تحت التنفيذ',ready:'جاهز',shipped:'اتشحن',delivered:'اتسلّم',cancelled:'ملغي'};
   function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function when(ts){ try{ return new Date(ts).toLocaleString('ar-EG',{hour12:true}); }catch(e){ return ''; } }
-  function sess(){ try{ return (window.AUTH&&AUTH.sess)?AUTH.sess():null; }catch(e){ return null; } }
+  function sess(){ try{ var x=(window.AUTH&&AUTH.sess)?AUTH.sess():null; if(x&&x.expires_at&&(Number(x.expires_at)*1000-Date.now()<60000)) return null; return x; }catch(e){ return null; } }
   function wrap(){ return document.getElementById('smNotif'); }
   function close(){ var w=wrap(); if(w) w.classList.remove('open'); var b=document.getElementById('smNotifBtn'); if(b) b.setAttribute('aria-expanded','false'); }
   function open(){ var w=wrap(); if(w) w.classList.add('open'); var b=document.getElementById('smNotifBtn'); if(b) b.setAttribute('aria-expanded','true'); }
@@ -916,7 +916,7 @@ function mountAds(el,list){
     s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
     s.onload=cb; document.head.appendChild(s);
   }
-  function sess(){ return (window.AUTH&&AUTH.sess)?AUTH.sess():null; }
+  function sess(){ try{ var x=(window.AUTH&&AUTH.sess)?AUTH.sess():null; if(x&&x.expires_at&&(Number(x.expires_at)*1000-Date.now()<60000)) return null; return x; }catch(e){ return null; } }
   function seen(){ try{ return localStorage.getItem(SEEN)||''; }catch(e){ return ''; } }
   /* البادج = ردود دعم لسه مقروءة عند السيرفر (read_by_customer) + طلبات اتغيرت حالتها بعد آخر فتح للجرس */
   function ordSeenKey(uid){ return 'sm_ord_seen_'+uid; }
