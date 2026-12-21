@@ -78,6 +78,13 @@
     <button type="button" class="tk" data-k="طلب">طلب</button>
    </div>
    <div id="tfields"></div>
+   <div id="guestBox" style="display:none;margin-top:13px;border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:var(--card)">
+    <div style="font-size:13px;font-weight:800;margin-bottom:9px">الفورم ده للحسابات المسجلة. كلم خدمة العملاء أو ابعت إيميل وهنساعدك على طول.</div>
+    <div style="display:flex;gap:9px;flex-wrap:wrap">
+     <a class="order" href="tel:+201287777379" style="margin:0;flex:1 1 150px;background:var(--card);color:var(--or);border:1px solid var(--or);box-shadow:none;text-decoration:none">خدمة العملاء 01287777379</a>
+     <a class="order" id="gMail" href="mailto:support@showmasr.com" style="margin:0;flex:1 1 150px;text-decoration:none">ابعت إيميل</a>
+    </div>
+   </div>
    <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:13px">
     <button type="button" id="tsend" class="order" style="border:0;cursor:pointer;font-family:inherit;flex:1 1 230px;margin:0">ابعت للدعم</button>
     <a class="order" style="background:var(--card);color:var(--or);border:1px solid var(--or);box-shadow:none;flex:1 1 230px;margin:0" href="mailto:support@showmasr.com?subject=%D8%B1%D8%B3%D8%A7%D9%84%D8%A9%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%20%D8%B4%D9%88%D9%85%D8%B5%D8%B1">ابعت إيميل</a>
@@ -184,7 +191,7 @@ document.getElementById('hd').innerHTML=SM.header('');document.getElementById('f
   b.disabled=true; b.textContent='بيتبعت…'; note('');
   try{
    var s=await AUTH.ensure();
-   if(!s){ note('الدعم بيتسجل من حسابك عشان تتابع الرد — <a href="/gate.html#login" style="color:var(--or);font-weight:800">سجّل دخول</a>، وكلامك هيفضل مكانه.'); return; }
+   if(!s){ applyAuth(); note('كلامك محفوظ هنا — ابعت إيميل أو كلم خدمة العملاء وهنساعدك على طول.',true); return; }
    var att=null; try{ att=await upload(body.file,s); }catch(e){ att=null; }
    var tk=await tApi('/rest/v1/rpc/sm_support_open_src',{method:'POST',body:{p_kind:KIND_RPC[kind]||'request',p_source:'site'}});
    var msg={user_id:s.user.id,session_id:tk.id,sender:'customer',body:body.text,source:'site'};
@@ -196,6 +203,25 @@ document.getElementById('hd').innerHTML=SM.header('');document.getElementById('f
    note(friendly(e));
   }finally{ b.disabled=false; b.textContent=old; }
  };
+ function applyAuth(){
+  var s=(window.AUTH&&AUTH.sess)?AUTH.sess():null;
+  var on=!!(s&&s.access_token);
+  var b=document.getElementById('tsend'), g=document.getElementById('guestBox');
+  if(b) b.style.display=on?'':'none';
+  if(g) g.style.display=on?'none':'';
+ }
+ function waText(){
+  var r=buildBody();
+  var head='[الدعم من الموقع] ';
+  if(r&&r.text) return head+r.text;
+  return 'عايز أسأل خدمة العملاء في شومصر';
+ }
+ document.getElementById('gMail').addEventListener('click',function(){
+  var body=waText();
+  this.href='mailto:support@showmasr.com?subject='+encodeURIComponent('رسالة من موقع شومصر')+'&body='+encodeURIComponent(body);
+ });
+ applyAuth();
+ setTimeout(applyAuth,1500);
  renderFields();
 })();
 </script></body></html>
