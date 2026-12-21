@@ -1,9 +1,9 @@
 {
- "version": "1.13.88",
- "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.88.apk",
- "apkSha256": "19b0b47faa7fb0b56e1ef2fee8356aa154cd0efb40c4295d7e3fc02c4708994a",
- "notes": "خانة «الكمية المطلوبة» جوه المقاس المخصوص في البوكسات وشنط الكرافت — العميل بيكتب الكمية بنفسه، وبتظهر في السلة والطلب ورسالة واتساب للمبيعات",
- "versionCode": 214,
- "size": 19699312,
- "lastModified": "2026-12-21T21:33:07.343Z"
+ "version": "1.13.89",
+ "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.89.apk",
+ "apkSha256": "e86ca8839e433c994e63144978badbabf6d93864363848c2a186161763290fbd",
+ "notes": "فورمه المقاس المخصوص: الاسم والتليفون والإيميل والمنتج والكمية والمقاس والتصميم وصورة الشكل — الطلب بيروح على بريد الأوردرات والرد على بريد العميل",
+ "versionCode": 215,
+ "size": 19977840,
+ "lastModified": "2026-12-21T22:04:06.849Z"
 }
