@@ -1,9 +1,9 @@
 {
- "version": "1.13.46",
- "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.46.apk",
- "apkSha256": "400480a5a1e41066265f7dd10d315bdb91e4338d94398ee14e4bdcd7223a0830",
- "notes": "لو البند المطبوع من غير اسم لون، التطبيق بيوقّف الإرسال ويطلب الاسم بدل ما البند يضيع.",
- "versionCode": 172,
- "size": 16533104,
- "lastModified": "2026-12-21T01:17:35.726Z"
+ "version": "1.13.47",
+ "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.47.apk",
+ "apkSha256": "265b39beb8e00c19bb891b11e5c7b3f71cfa993ca6afca1d795f3a99e63c807a",
+ "notes": "الأقسام الفاضية مش بتظهر ومش بتتحسب في العدد.",
+ "versionCode": 173,
+ "size": 16811632,
+ "lastModified": "2026-12-21T01:37:41.965Z"
 }

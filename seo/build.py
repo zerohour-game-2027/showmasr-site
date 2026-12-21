@@ -190,7 +190,7 @@ def sections_html(groups, products):
         by_group.setdefault(p.get('group_id') or '-', []).append(p)
     out = []
     for cat, label in CATS:
-        gs = [g for g in groups if (g.get('cat') == cat)]
+        gs = [g for g in groups if (g.get('cat') == cat) and (by_group.get(g.get('id')) or [])]
         if not gs: continue
         cards = []
         for g in gs:
@@ -200,7 +200,7 @@ def sections_html(groups, products):
             pic = ('<img src="%s" alt="">' % esc(c)) if c else ('<div class="ph">%s</div>' % ICON)
             cards.append('<a class="cat" href="/c/%s.html">%s\n     <div class="ov"><b>%s</b><span>%s</span></div></a>'
                          % (esc(str(gid)), pic, esc(g.get('name') or ''),
-                            ar_count(len(gp), 'product') if gp else 'قريباً'))
+                            ar_count(len(gp), 'product')))
         out.append('<section class="sec" id="%s" data-accent="%s"><div class="hd"><h2>%s</h2>'
                    '<span>%s</span></div><div class="grid cats">%s</div></section>'
                    % (esc(cat), esc(cat), esc(label), ar_count(len(gs), 'group'), ''.join(cards)))
@@ -314,12 +314,27 @@ CAT_META = {
 }
 
 
-def build_cat_pages(groups):
-    """Static /cat/<slug>.html per category so no page needs a ?c= query URL."""
+def build_cat_pages(groups, products):
+    """Static /cat/<slug>.html per category so no page needs a ?c= query URL. Empty categories redirect."""
     tpl = io.open(SITE + '/groups.html', encoding='utf-8').read()
+    live_ids = {str(p.get('group_id') or '') for p in products if not p.get('parent_id')}
     made = []
     for cat, slug in CAT_SLUG.items():
         url = '%s/cat/%s.html' % (BASE, slug)
+        if not any(str(g.get('id') or '') in live_ids for g in groups if g.get('cat') == cat):
+            stub = ('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+                    '<meta name="viewport" content="width=device-width,initial-scale=1">'
+                    '<title>القسم ده لسه فاضي — شومصر</title>'
+                    '<link rel="canonical" href="%s/groups.html">'
+                    '<meta name="robots" content="noindex,follow">'
+                    '<meta http-equiv="refresh" content="0; url=/groups.html">'
+                    '<script>location.replace("/groups.html");</script></head>'
+                    '<body style="font-family:system-ui,sans-serif;padding:28px;text-align:center">'
+                    '<p>القسم ده لسه فاضي. <a href="/groups.html" style="color:#F06A24;font-weight:800">شوف كل الأقسام</a>.</p>'
+                    '</body></html>' % BASE)
+            os.makedirs(SITE + '/cat', exist_ok=True)
+            io.open(SITE + '/cat/%s.html' % slug, 'w', encoding='utf-8').write(stub)
+            continue
         title, desc = CAT_META[cat]
         t = tpl
         t = re.sub(r'<link rel="canonical" href="[^"]*"', '<link rel="canonical" href="%s"' % url, t, count=1)
@@ -334,7 +349,7 @@ def build_cat_pages(groups):
     return made
 
 
-def sync_sitemap(products, groups):
+def sync_sitemap(products, groups, cats):
     """Keep /p/ and /c/ entries in sitemap.xml in step with the database."""
     path = SITE + '/sitemap.xml'
     sm = io.open(path, encoding='utf-8').read()
@@ -345,13 +360,13 @@ def sync_sitemap(products, groups):
     sm = re.sub(r'\s*<url>\s*<loc>https://showmasr\.com/groups\.html\?[^<]*</loc>.*?</url>', '', sm, flags=re.S)
     today = datetime.date.today().isoformat()
     blocks = []
+    live_ids = {str(p.get('group_id') or '') for p in products if not p.get('parent_id')}
     for g in groups:
         gid = str(g.get('id') or '').strip()
-        if not gid: continue
+        if not gid or gid not in live_ids: continue
         u = '%s/c/%s.html' % (BASE, gid)
         blocks.append((u, old.get(u, today), 'weekly', '0.7'))
-    for cat, slug in CAT_SLUG.items():
-        u = '%s/cat/%s.html' % (BASE, slug)
+    for u in cats:
         blocks.append((u, old.get(u, today), 'weekly', '0.8'))
     for p in products:
         pid = str(p.get('id') or '').strip()
@@ -391,9 +406,35 @@ def prune(active_products, active_groups):
                 '</body></html>' % (BASE, target, target, json.dumps(target), target))
         io.open(f, 'w', encoding='utf-8').write(stub)
         gone.append('p/' + pid + ' -> ' + target)
+    live_ids = {str(p.get('group_id') or '') for p in active_products if not p.get('parent_id')}
     for f in glob.glob(SITE + '/c/*.html'):
         gid = os.path.basename(f)[:-5]
+        if gid in keep_c and gid in live_ids:
+            continue
         if gid in keep_c:
+            # قسم لسه مفعّل بس مفيهوش منتجات: صفحته بتحوّل لصفحة القسم الرئيسي بدل ما تفضل فاضية
+            cat = ''
+            try:
+                cat = str((api('product_groups?select=cat&id=eq.' + gid) or [{}])[0].get('cat') or '')
+            except Exception:
+                cat = ''
+            slug = CAT_SLUG.get(cat)
+            target = ('/cat/%s.html' % slug) if slug else '/groups.html'
+            tf = SITE + target if target != '/groups.html' else ''
+            if tf and os.path.exists(tf) and 'noindex,follow' in io.open(tf, encoding='utf-8').read():
+                target = '/groups.html'   # القسم الرئيسي نفسه فاضي، فمنلفّش على صفحة بتحوّل
+            stub = ('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+                    '<meta name="viewport" content="width=device-width,initial-scale=1">'
+                    '<title>القسم ده لسه فاضي — شومصر</title>'
+                    '<link rel="canonical" href="%s%s">'
+                    '<meta name="robots" content="noindex,follow">'
+                    '<meta http-equiv="refresh" content="0; url=%s">'
+                    '<script>location.replace(%s);</script></head>'
+                    '<body style="font-family:system-ui,sans-serif;padding:28px;text-align:center">'
+                    '<p>القسم ده لسه فاضي. <a href="%s" style="color:#F06A24;font-weight:800">شوف الأقسام المتاحة</a>.</p>'
+                    '</body></html>' % (BASE, target, target, json.dumps(target), target))
+            io.open(f, 'w', encoding='utf-8').write(stub)
+            gone.append('c/' + gid + ' -> ' + target)
             continue
         os.remove(f)
         gone.append('c/' + gid + ' (removed)')
@@ -513,9 +554,9 @@ def build():
     print('prerendered %d products, %d categories' % (n_p, n_c))
     home(groups, products)
     sync_release()
-    cats = build_cat_pages(groups)
+    cats = build_cat_pages(groups, products)
     print('category pages: %d' % len(cats))
-    n_sm = sync_sitemap(products, groups)
+    n_sm = sync_sitemap(products, groups, cats)
     print('sitemap: %d product/category urls' % n_sm)
     gone = prune(products, groups)
     if gone:

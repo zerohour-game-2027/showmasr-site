@@ -144,11 +144,12 @@ function catbar(active){
   </div></nav>`;
 }
 function panelHTML(cat,groups,prods){
-  const gs=groups.filter(function(g){ return g.cat===cat; });
+  /* الأقسام اللي ملهاش منتجات مبتظهرش خالص في التنقل */
+  const gs=groups.filter(function(g){ return g.cat===cat && prods.some(function(p){ return p.group_id===g.id; }); });
   if(!gs.length) return '<div class="cn-hold">مفيش أقسام في القسم ده لسه.</div>';
   const secs=gs.map(function(g,i){
     const n=prods.filter(function(p){ return p.group_id===g.id; }).length;
-    return `<a class="cn-sec${i===0?' sel':''}" href="/c/${encodeURIComponent(g.id)}.html" data-g="${esc(g.id)}"><b>${bdi(esc(g.name))}</b><i>${n?arCount(n,'product'):'قريباً'}</i></a>`;
+    return `<a class="cn-sec${i===0?' sel':''}" href="/c/${encodeURIComponent(g.id)}.html" data-g="${esc(g.id)}"><b>${bdi(esc(g.name))}</b><i>${arCount(n,'product')}</i></a>`;
   }).join('');
   return `<div class="cn-cols"><div class="cn-secs">${secs}</div><div class="cn-sizes"></div></div>`;
 }
@@ -262,7 +263,7 @@ function footer(){
   return `<footer><div class="wrap fg">
    <div class="fbrand"><div class="fb-name"><img src="${SB_URL}/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr"><b>ShowMasr</b></div>
      <div style="margin-top:8px">تغليف وطباعة ودعاية</div>${socialRow()}</div>
-   <div><b>الأقسام</b><div style="margin-top:6px">${CATS.map(([c,l])=>`<a target="_blank" rel="noopener" href="${catHref(c)}" style="display:block;margin-top:4px">${l}</a>`).join('')}</div></div>
+   <div><b>الأقسام</b><div style="margin-top:6px">${CATS.map(([c,l])=>`<a target="_blank" rel="noopener" data-cat="${esc(c)}" href="${catHref(c)}" style="display:block;margin-top:4px">${l}</a>`).join('')}</div></div>
    <div><b>تواصل</b><div style="margin-top:6px">
      <a href="/contact.html" style="display:block;margin-top:4px">تواصل معنا</a>
      <a href="${WA_LINK}" target="_blank" rel="noopener" style="display:block;margin-top:4px">واتساب ${WA_DISP}</a>
@@ -665,6 +666,11 @@ function mountAds(el,list){
     loadIndex().then(function(d){
       var prods=(d.products||[]).filter(function(p){ return !p.parent_id; });
       var groups=d.groups||[];
+      /* أي قسم رئيسي ملهوش ولا منتج واحد ميظهرش في التنقل ولا في الفوتر */
+      var catOf={}; groups.forEach(function(g){ catOf[g.id]=g.cat; });
+      var liveCats={}; prods.forEach(function(p){ var c=catOf[p.group_id]; if(c) liveCats[c]=1; });
+      bar.querySelectorAll('.cn-it[data-cat]').forEach(function(it){ if(!liveCats[it.dataset.cat]) it.remove(); });
+      document.querySelectorAll('footer a[data-cat]').forEach(function(a){ if(!liveCats[a.dataset.cat]) a.remove(); });
       bar.querySelectorAll('.cn-it[data-cat]').forEach(function(it){
         var pan=it.querySelector('.cn-pan');
         pan.innerHTML=panelHTML(it.dataset.cat,groups,prods);
