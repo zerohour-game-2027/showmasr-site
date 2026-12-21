@@ -189,7 +189,7 @@
 
  /* ---------- تعبئة بيانات العميل من حسابه (اسم/تليفون/إيميل) ---------- */
  try{
-  if(typeof myProfile==='function'){ myProfile().then(function(p){
+  if(typeof AUTH!=='undefined' && AUTH && typeof AUTH.myProfile==='function'){ AUTH.myProfile().then(function(p){
    if(!p) return;
    var n=$('csName'), t=$('csPhone'), e=$('csMail');
    if(n && !n.value && p.name) n.value=p.name;
