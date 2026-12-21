@@ -314,14 +314,21 @@ CAT_META = {
 }
 
 
+CAT_FALLBACK = {
+    'دعاية': ['g-sticker', 'g-brochure', 'g-cards', 'g-cups', 'g-ticket'],
+}
+
+
 def build_cat_pages(groups, products):
-    """Static /cat/<slug>.html per category so no page needs a ?c= query URL. Empty categories redirect."""
+    """Static /cat/<slug>.html per category so no page needs a ?c= query URL. Empty categories fall back to their sub-groups, else redirect."""
     tpl = io.open(SITE + '/groups.html', encoding='utf-8').read()
     live_ids = {str(p.get('group_id') or '') for p in products if not p.get('parent_id')}
     made = []
     for cat, slug in CAT_SLUG.items():
         url = '%s/cat/%s.html' % (BASE, slug)
-        if not any(str(g.get('id') or '') in live_ids for g in groups if g.get('cat') == cat):
+        has_own = any(str(g.get('id') or '') in live_ids for g in groups if g.get('cat') == cat)
+        fb = [gid for gid in CAT_FALLBACK.get(cat, []) if gid in live_ids]
+        if not has_own and not fb:
             stub = ('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
                     '<meta name="viewport" content="width=device-width,initial-scale=1">'
                     '<title>القسم ده لسه فاضي — شومصر</title>'
@@ -342,7 +349,11 @@ def build_cat_pages(groups, products):
         t = re.sub(r'<title>[^<]*</title>', '<title>%s</title>' % esc(title), t, count=1)
         t = re.sub(r'<meta name="description" content="[^"]*"',
                    '<meta name="description" content="%s"' % esc(desc), t, count=1)
-        t = t.replace('<body>', '<body><script>window.__CAT=%s;</script>' % json.dumps(cat, ensure_ascii=False), 1)
+        inject = '<script>window.__CAT=%s;' % json.dumps(cat, ensure_ascii=False)
+        if not has_own and fb:
+            inject += 'window.__CAT_GROUPS=%s;' % json.dumps(fb)
+        inject += '</script>'
+        t = t.replace('<body>', '<body>' + inject, 1)
         os.makedirs(SITE + '/cat', exist_ok=True)
         io.open(SITE + '/cat/%s.html' % slug, 'w', encoding='utf-8').write(absolutize(t))
         made.append(url)

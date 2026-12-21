@@ -1,9 +1,9 @@
 {
- "version": "1.13.75",
- "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.75.apk",
- "apkSha256": "762d9448830f5a05508539b6d15a1888d7aa15150c092aee50f51646146f2b16",
- "notes": "كروت منتجات مشابهة بصور/أيقونات المنتج وألوان مقروءة في الوضع الليلي + عنوان التوصيل كراديو وزرار الإتمام مقفول لحد وجود عنوان + الإيميل في حسابي: اسم المستخدم للهاندل وإضافة بريد",
- "versionCode": 201,
+ "version": "1.13.76",
+ "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.76.apk",
+ "apkSha256": "7473caf01b398adef1798e9440ddd39a68cb60a19516988749608a6229ec36e6",
+ "notes": "إصلاح خطأ esc2 عند الإضافة للسلة + بار الإضافة معتم ومساحة تحته + عزل المقاسات والأرقام + أيقونات الأقسام الناقصة + شيل تكرار اسم القسم + توحيد تسمية حالة الطلب",
+ "versionCode": 202,
  "size": 19138160,
- "lastModified": "2026-12-21T13:00:19.167Z"
+ "lastModified": "2026-12-21T14:35:00.045Z"
 }
