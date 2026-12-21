@@ -7,7 +7,7 @@ body (HTML string), related (list of {href,label}).
 """
 import io,json,re,html,os,sys,urllib.request
 SITE=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); BLOG=SITE+'/blog'
-VER='20261221f'
+VER='20261221g'
 APP_VER='20261218p'
 BASE='https://showmasr.com'
 
@@ -42,7 +42,7 @@ HEAD_CSS = """<style>
 
 def page_head(title,desc,canon,og_img,extra='',ogtype='article'):
     et,ed=esc(title),esc(desc)
-    return ('<!doctype html><html lang="ar" dir="rtl"><head><script src="/errlog.js?v=1"></script><script src="/ga.js?v=1" async></script><script src="/fbpixel.js?v=1" async></script><meta charset="utf-8">'
+    return ('<!doctype html><html lang="ar" dir="rtl"><head><script src="/errlog.js?v=2"></script><script src="/ga.js?v=1" async></script><script src="/fbpixel.js?v=1" async></script><meta charset="utf-8">'
       '<meta name="viewport" content="width=device-width,initial-scale=1">'
       '<script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>'
       f'<title>{title}</title><meta name="description" content="{ed}">'
