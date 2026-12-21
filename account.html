@@ -124,7 +124,7 @@ document.getElementById('doFg').onclick=async function(){
  const fEl=document.getElementById('fgIdent'); const ident=((fEl&&fEl.value)||document.getElementById('inMail').value||'').trim();
  const out=document.getElementById('fgMsg')||{textContent:''};
  if(!ident){ out.style.color='#C0390F'; out.textContent='اكتب الإيميل أو رقم الموبايل الأول'; if(fEl) fEl.focus(); return; }
- try{ await AUTH.requestResetEmail(ident); out.style.color='#1B7A3D'; out.textContent='لو الحساب مسجل هيوصلك كود على إيميله — راجع السبام كمان. ولو حسابك مسجل بالموبايل بس، فريق الدعم هيتواصل معاك على نفس الرقم.'; }
+ try{ await AUTH.requestResetEmail(ident); out.style.color='#1B7A3D'; out.textContent='لو الحساب مسجل، هيوصلك كود على بريدك خلال دقايق. راجع السبام كمان.'; }
  catch(e){ out.style.color='#C0390F'; out.textContent='مش قادر أبعت الكود دلوقتي — جرّب تاني بعد لحظة أو كلّمنا على واتساب.'; } };
 paint();
 </script></body></html>
