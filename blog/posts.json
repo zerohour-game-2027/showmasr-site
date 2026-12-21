@@ -113,5 +113,32 @@
     "label": "كل الطباعة"
    }
   ]
+ },
+ {
+  "slug": "design-file-for-print-cmyk-bleed-dpi",
+  "title": "إزاي تجهّز ملف التصميم للمطبعة صح (CMYK والهوامش والدقة)",
+  "excerpt": "أغلب مشاكل الطباعة بتبدأ من الملف مش من الماكينة: خمس خطوات بتخلي ملفك يطلع زي ما شفته على الشاشة.",
+  "related": [
+   {
+    "href": "/p/p-card-95.html",
+    "label": "كروت 9 × 5 سم"
+   },
+   {
+    "href": "/p/p-flyer-2530.html",
+    "label": "فلايرات شحن 25 × 30"
+   },
+   {
+    "href": "/p/p-stk-5r.html",
+    "label": "استيكر 5 سم مدور"
+   },
+   {
+    "href": "/c/g-sticker.html",
+    "label": "كل الاستيكرات"
+   },
+   {
+    "href": "/c/g-cards.html",
+    "label": "كل الكروت"
+   }
+  ]
  }
 ]
