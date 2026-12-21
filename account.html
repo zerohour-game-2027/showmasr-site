@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><script src="/errlog.js?v=2"></script><meta name="robots" content="noindex,follow"><script src="/ga.js?v=1" async></script><script src="/fbpixel.js?v=1" async></script><meta charset="utf-8">
 
 <meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
-<title>حسابي — شومصر</title><meta name="description" content="حسابك في شومصر — طلباتك وعنوانك."><link rel="stylesheet" href="styles.css?v=20261221a7"><link rel="canonical" href="https://showmasr.com/account.html"><meta property="og:type" content="website"><meta property="og:site_name" content="شومصر"><meta property="og:locale" content="ar_EG"><meta property="og:title" content="حسابي — شومصر"><meta property="og:description" content="حسابك في شومصر — طلباتك وعنوانك."><meta property="og:url" content="https://showmasr.com/account.html"><meta property="og:image" content="https://showmasr.com/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="حسابي — شومصر"><meta name="twitter:description" content="حسابك في شومصر — طلباتك وعنوانك."><meta name="twitter:image" content="https://showmasr.com/og-image.jpg"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#FF8A3D"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256"><link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"><style>
+<title>حسابي — شومصر</title><meta name="description" content="حسابك في شومصر — طلباتك وعنوانك."><link rel="stylesheet" href="styles.css?v=20261221a8"><link rel="canonical" href="https://showmasr.com/account.html"><meta property="og:type" content="website"><meta property="og:site_name" content="شومصر"><meta property="og:locale" content="ar_EG"><meta property="og:title" content="حسابي — شومصر"><meta property="og:description" content="حسابك في شومصر — طلباتك وعنوانك."><meta property="og:url" content="https://showmasr.com/account.html"><meta property="og:image" content="https://showmasr.com/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="حسابي — شومصر"><meta name="twitter:description" content="حسابك في شومصر — طلباتك وعنوانك."><meta name="twitter:image" content="https://showmasr.com/og-image.jpg"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#FF8A3D"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256"><link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"><style>
 .acct{max-width:760px;margin:0 auto}
 .acct-h{text-align:center;margin:6px 0 4px}
 .acct-h h1{font-size:24px;margin:0}
@@ -89,11 +89,13 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
     <div id="mailBox">
       <button id="btnAddMail" class="mailbtn" type="button">إضافة بريد</button>
       <div id="mailFlow" style="display:none">
-        <div class="min" id="mailHint">اكتب بريدك الحقيقي وهنبعتلك كود تأكيد عليه، وبعدها البريد يتربط بحسابك.</div>
+        <div class="min" id="mailHint">اكتب بريدك الحقيقي وهنبعتلك رسالة تأكيد عليه.</div>
         <input id="newMail" type="email" dir="ltr" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="name@example.com">
-        <button id="btnSendCode" class="order" type="button">ابعتلي كود التأكيد</button>
+        <button id="btnSendCode" class="order" type="button">ابعتلي رسالة التأكيد</button>
         <div id="codeBox" style="display:none">
-          <div class="min" style="margin-top:10px">وصل كود على البريد ده — اكتبه هنا:</div>
+          <div class="min" style="margin-top:10px;line-height:1.7">وصلتك رسالة على بريدك — افتحها واضغط <b>لينك التأكيد</b>، وبعدها ارجع هنا واضغط «تحققت — حدّث الحالة».</div>
+          <button id="btnCheck" class="order" type="button">تحققت — حدّث الحالة</button>
+          <div class="min" style="margin-top:12px">أو حط الكود اللي في الرسالة:</div>
           <input id="mailCode" dir="ltr" inputmode="numeric" autocomplete="one-time-code" placeholder="123456">
           <button id="btnVerifyCode" class="order" type="button">تأكيد البريد</button>
         </div>
@@ -127,7 +129,7 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
  </section>
  <div id="ct"></div>
 </main><div id="ft"></div><div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="app.js?v=20261221a7"></script><script src="auth.js?v=20261221a7"></script><script src="i18n.js?v=20261221a7"></script><script>(async function(){ if(!(await AUTH.ensure())){ location.replace('gate.html'); return; } window.__ready=1; })();</script><script>
+<script src="app.js?v=20261221a8"></script><script src="auth.js?v=20261221a8"></script><script src="i18n.js?v=20261221a8"></script><script>(async function(){ if(!(await AUTH.ensure())){ location.replace('gate.html'); return; } window.__ready=1; })();</script><script>
 const LAB={sent:'اتسجل ووصل لفريق شومصر',confirmed:'تم تأكيد السعر',progress:'تحت التنفيذ',ready:'جاهز للتسليم',done:'تم التسليم',canceled:'ملغي',cancelled:'ملغي',in_production:'تحت التنفيذ',shipped:'اتشحن',delivered:'اتسلّم'};
 const SHIP={pickup:'استلام من المكتب',carrier:'شركة الشحن',transport:'عربية نقل'};
 const statusLab=s=>LAB[s]||'قيد المتابعة';
@@ -162,7 +164,8 @@ async function paint(){
  document.getElementById('pPhone').textContent=(pr&&pr.phone)||md.phone||'—';
  const realMail=((pr&&pr.email)||em||'').trim();
  const synth=AUTH.isSyntheticMail(realMail)||!realMail;
- const handle=(pr&&pr.username)||(synth?realMail:(realMail.split('@')[0]||'—'));
+ const uname=String((pr&&pr.username)||md.username||'').trim().replace(/^@+/,'');
+ const handle=uname?('@'+uname):(synth?realMail:(realMail.split('@')[0]||'—'));
  document.getElementById('pUser').textContent=handle||'—';
  document.getElementById('pMail').textContent=synth?'مش مربوط ببريد':realMail;
  document.getElementById('who').textContent=handle||'—';
@@ -219,8 +222,21 @@ document.getElementById('btnSendCode').onclick=async function(){
   if(!AUTH.isRealMail(mail)){ mMsg('اكتب بريد إلكتروني حقيقي — مش بريد شكلي.'); return; }
   var b=this, old=b.textContent; b.disabled=true; b.textContent='بيبعت…';
   try{ await AUTH.requestEmailChange(mail); document.getElementById('codeBox').style.display='block';
-       mMsg('بعتنالك كود على '+mail+' — راجع البريد والسبام.',true); document.getElementById('mailCode').focus(); }
+       mMsg('بعتنالك رسالة على '+mail+' — افتحها واضغط لينك التأكيد، وبعدها ارجع هنا واضغط «تحققت».',true); }
   catch(e){ mMsg((e&&e.message)||'مش قادر أبعت الكود دلوقتي — جرّب تاني'); }
+  finally{ b.disabled=false; b.textContent=old; }
+};
+document.getElementById('btnCheck').onclick=async function(){
+  var b=this, old=b.textContent; b.disabled=true; b.textContent='بيتحقق…';
+  mMsg('');
+  try{
+    var u=await AUTH.refreshUser();
+    var mail=(u&&u.email)||'';
+    if(!mail || AUTH.isSyntheticMail(mail)){ mMsg('لسه مش متأكد — افتح الرسالة واضغط لينك التأكيد، وبعدها اضغط «تحققت» تاني.'); }
+    else { mMsg('تم ✓ البريد '+mail+' اتربط بحسابك.',true);
+           document.getElementById('codeBox').style.display='none'; document.getElementById('mailFlow').style.display='none';
+           document.getElementById('newMail').value=''; await paint(); }
+  }catch(e){ mMsg('مش قادر أقرأ حالة الحساب دلوقتي — جرّب تاني'); }
   finally{ b.disabled=false; b.textContent=old; }
 };
 document.getElementById('btnVerifyCode').onclick=async function(){

@@ -246,7 +246,16 @@ async function verifyEmailChange(newMail,code){
   return true;
 }
 
-window.AUTH={isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,removeLine,setLineFile,uploadOrderFile,cartTotal,placeOrder,myOrders,myProfile,myAddress,saveAddress,requestEmailChange,verifyEmailChange};
+
+/* يقرأ بيانات المستخدم الحالية من السيرفر ويحدّث الجلسة (بعد تأكيد تغيير البريد من اللينك) */
+async function refreshUser(){
+  var s=sess(); if(!s||!s.access_token) return null;
+  try{ var r=await fetch(SB_URL+'/auth/v1/user',{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+s.access_token}});
+       var u=await r.json(); if(u&&u.id){ s.user=u; localStorage.setItem(SK,JSON.stringify(s)); return u; } }catch(e){}
+  return null;
+}
+
+window.AUTH={isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,removeLine,setLineFile,uploadOrderFile,cartTotal,placeOrder,myOrders,myProfile,myAddress,saveAddress,requestEmailChange,verifyEmailChange,refreshUser};
 
 /* ---- stay signed in between visits ---- */
 (function(){ try{ var s=sess(); if(s&&expired(s)) refresh(); }catch(e){} })();
