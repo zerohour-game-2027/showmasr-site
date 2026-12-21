@@ -273,8 +273,8 @@
   const prods=products.filter(p=>!p.parent_id);
   const byGroup={}; prods.forEach(p=>{const g=p.group_id||'-'; (byGroup[g]=byGroup[g]||[]).push(p);});
   document.getElementById('sections').innerHTML=SM.CATS.map(([cat,label])=>{
-   const gs=groups.filter(g=>g.cat===cat); if(!gs.length) return '';
-   return `<section class="sec" id="${cat}" data-accent="${cat}"><div class="hd"><h2>${label}</h2><span>${gs.length} أقسام</span></div><div class="grid cats">${gs.map(g=>{
+   const gs=groups.filter(g=>g.cat===cat&&(byGroup[g.id]||[]).length); if(!gs.length) return ''; /* الأقسام الفاضية متظهرش */
+   return `<section class="sec" id="${cat}" data-accent="${cat}"><div class="hd"><h2>${label}</h2><span>${SM.arCount(gs.length,'group')}</span></div><div class="grid cats">${gs.map(g=>{
     const gp=byGroup[g.id]||[]; const n=gp.length; const c=SM.cover(g.id)||SM.img((gp[0]&&gp[0].images||[])[0]);
     return `<a class="cat" href="/c/${encodeURIComponent(g.id)}.html">${c?`<img src="${c}" alt="">`:`<div class="ph">${SM.ICON}</div>`}
      <div class="ov"><b>${g.name}</b><span>${n?`${n} منتج`:''}</span></div></a>`;}).join('')}</div></section>`;}).join('');

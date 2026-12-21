@@ -1,9 +1,9 @@
 {
- "version": "1.13.47",
- "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.47.apk",
- "apkSha256": "265b39beb8e00c19bb891b11e5c7b3f71cfa993ca6afca1d795f3a99e63c807a",
- "notes": "الأقسام الفاضية مش بتظهر ومش بتتحسب في العدد.",
- "versionCode": 173,
- "size": 16811632,
- "lastModified": "2026-12-21T01:37:41.965Z"
+ "version": "1.13.48",
+ "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.48.apk",
+ "apkSha256": "0b7f89a2e328544349dc63bcb01d45c045328ab1b7bc060806d1015095949a0c",
+ "notes": "اختيار سادة/مطبوع بيظهر لما الكمية توصل حد الطباعة على المنتجات بخامات (شنط/بوكسات).",
+ "versionCode": 174,
+ "size": 17090160,
+ "lastModified": "2026-12-21T01:41:37.596Z"
 }
