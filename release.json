@@ -1,9 +1,9 @@
 {
- "version": "1.13.54",
- "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.54.apk",
- "apkSha256": "f7365076cc6579d7f4f307aa6196266a5c31f7d9477d6725ab65a0d1a96bb410",
- "notes": "قايمة طباعة جاهزة + اسم اللون بيظهر حسب نوع الطباعة.",
- "versionCode": 180,
- "size": 18761328,
- "lastModified": "2026-12-21T01:57:40.971Z"
+ "version": "1.13.55",
+ "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.55.apk",
+ "apkSha256": "2a5cca8017b2000f5e54c703cd9a47c0b0666cc16b9d16577108336ad9987481",
+ "notes": "منتجات مشابهة في صفحة المنتج + زر رجوع.",
+ "versionCode": 181,
+ "size": 19076720,
+ "lastModified": "2026-12-21T02:31:36.020Z"
 }
