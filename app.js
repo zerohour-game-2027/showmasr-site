@@ -921,7 +921,7 @@ function mountAds(el,list){
   function count(cb){
     var s=sess(); if(!s||!s.access_token){ cb(0); return; }
     var since=seen()||'1970-01-01T00:00:00Z';
-    fetch(SB_URL+'/rest/v1/support_messages?select=id&sender=neq.customer&created_at=gt.'+encodeURIComponent(since)+'&limit=50',
+    fetch(SB_URL+'/rest/v1/support_messages?select=id&sender=neq.customer&user_id=eq.'+s.user.id+'&created_at=gt.'+encodeURIComponent(since)+'&limit=50',
       {headers:{apikey:SB_KEY,Authorization:'Bearer '+s.access_token}})
       .then(function(r){ return r.ok?r.json():[]; })
       .then(function(rows){ cb(Array.isArray(rows)?rows.length:0); })
