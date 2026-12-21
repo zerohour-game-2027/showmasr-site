@@ -149,13 +149,12 @@ function addToCart(p,qty,extra){ const c=cart(); const i=c.findIndex(x=>x.id===p
   if(i>=0){ c[i].qty=line.qty; c[i].step=line.step; c[i].min=line.min; c[i].per=line.per; c[i].price=line.price; if(extra){ c[i].material_id=line.material_id; c[i].material_name=line.material_name; c[i].print_on=line.print_on; c[i].file=line.file; c[i].file_url=line.file_url; c[i].print_price=line.print_price; c[i].file_mode=line.file_mode; c[i].print_color_name=line.print_color_name; c[i].print_note=line.print_note; c[i].print_faces=line.print_faces; c[i].print_option_id=line.print_option_id; } } else c.push(line);
   saveCart(c); return c.length; }
 /* مقاس مخصوص: بند تسعير من غير سعر — المقاس والمواصفات بيروحوا للمبيعات، والكمية والسعر بتحددهم المبيعات حسب المقاس */
-function addCustomLine(p,size,specs){
+function addCustomLine(p,size,specs,qty){
   const c=cart();
-  const mn=Number(p.min_qty||1)||1, st=Number(p.step||1)||1;
-  let q=mn; if(st>1 && q%st!==0) q=Math.ceil(q/st)*st;
+  let q=Math.round(Number(qty)||0); if(!(q>0)) q=1;
   const lid='cust-'+p.id;
   const line={id:lid,pid:p.id,custom:true,name:String(p.name||'')+' — مقاس مخصوص',unit:'طلب',per:1,price:0,qty:q,step:1,min:1,
-    custom_size:String(size||'').trim(),custom_specs:String(specs||'').trim(),quote_needed:true,print_on:false,print_min:0};
+    custom_size:String(size||'').trim(),custom_specs:String(specs||'').trim(),custom_qty:q,quote_needed:true,print_on:false,print_min:0};
   const i=c.findIndex(x=>x.id===lid);
   if(i>=0) c[i]=line; else c.push(line);
   saveCart(c); return c.length;
@@ -206,7 +205,7 @@ async function placeOrder(customer){
     notes:(customer&&customer.notes)||null,
     items:c.map(l=>({product_id:(l.pid||l.id),product_name:l.name,qty:Number(l.qty)||1,qty_unit:l.unit||null,
       custom_size:l.custom_size||null,custom_specs:l.custom_specs||null,quote_needed:!!l.quote_needed,
-      notes:(l.custom?('مقاس مخصوص بكميات فقط — المقاس: '+l.custom_size+' — المواصفات: '+l.custom_specs+' — الكمية والسعر تحددهما المبيعات حسب المقاس'):null),
+      notes:(l.custom?('مقاس مخصوص بكميات فقط — المقاس: '+l.custom_size+' — المواصفات: '+l.custom_specs+' — الكمية المطلوبة: '+l.qty+' — السعر تحدده المبيعات حسب المقاس'):null),
       size:l.size||null,material_id:l.material_id||null,material_name:l.material_name||null,
       print_on:!!l.print_on,print_state:(l.print_on?'on':'none'),file_mode:(l.print_on?(l.file_mode||(l.file?'upload':'whatsapp')):null),file:l.file||null,file_url:l.file_url||null,
       print_variant:(l.print_on?'normal':null),
