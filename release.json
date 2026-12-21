@@ -1,9 +1,9 @@
 {
- "version": "1.13.81",
- "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.81.apk",
- "apkSha256": "49ed3d1cedc657cf090e8b150be1f6e6cc8ee5cc121211282869ea2f56a44dad",
- "notes": "كروت من غير صور: أيقونة القسم على تدرّج الهوية بدل المربع الأبيض + منتجات مشابهة عيّنة عشوائية حقيقية بتخلط الأقسام وتتغير كل فتحة",
- "versionCode": 207,
- "size": 19142256,
- "lastModified": "2026-12-21T17:18:12.789Z"
+ "version": "1.13.88",
+ "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.88.apk",
+ "apkSha256": "19b0b47faa7fb0b56e1ef2fee8356aa154cd0efb40c4295d7e3fc02c4708994a",
+ "notes": "خانة «الكمية المطلوبة» جوه المقاس المخصوص في البوكسات وشنط الكرافت — العميل بيكتب الكمية بنفسه، وبتظهر في السلة والطلب ورسالة واتساب للمبيعات",
+ "versionCode": 214,
+ "size": 19699312,
+ "lastModified": "2026-12-21T21:33:07.343Z"
 }

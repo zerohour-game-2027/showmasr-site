@@ -148,17 +148,6 @@ function addToCart(p,qty,extra){ const c=cart(); const i=c.findIndex(x=>x.id===p
   if(extra){ line.material_id=extra.material_id||null; line.material_name=extra.material_name||null; line.print_on=!!extra.print_on; line.file=extra.file||null; line.file_url=extra.file_url||null; line.print_price=0; line.file_mode=extra.file_mode||null; line.print_color_name=extra.print_color_name||null; line.print_note=extra.print_note||null; line.print_faces=Number(extra.print_faces||1)||1; line.print_option_id=extra.print_option_id||null; }
   if(i>=0){ c[i].qty=line.qty; c[i].step=line.step; c[i].min=line.min; c[i].per=line.per; c[i].price=line.price; if(extra){ c[i].material_id=line.material_id; c[i].material_name=line.material_name; c[i].print_on=line.print_on; c[i].file=line.file; c[i].file_url=line.file_url; c[i].print_price=line.print_price; c[i].file_mode=line.file_mode; c[i].print_color_name=line.print_color_name; c[i].print_note=line.print_note; c[i].print_faces=line.print_faces; c[i].print_option_id=line.print_option_id; } } else c.push(line);
   saveCart(c); return c.length; }
-/* مقاس مخصوص: بند تسعير من غير سعر — المقاس والمواصفات بيروحوا للمبيعات، والكمية والسعر بتحددهم المبيعات حسب المقاس */
-function addCustomLine(p,size,specs,qty){
-  const c=cart();
-  let q=Math.round(Number(qty)||0); if(!(q>0)) q=1;
-  const lid='cust-'+p.id;
-  const line={id:lid,pid:p.id,custom:true,name:String(p.name||'')+' — مقاس مخصوص',unit:'طلب',per:1,price:0,qty:q,step:1,min:1,
-    custom_size:String(size||'').trim(),custom_specs:String(specs||'').trim(),custom_qty:q,quote_needed:true,print_on:false,print_min:0};
-  const i=c.findIndex(x=>x.id===lid);
-  if(i>=0) c[i]=line; else c.push(line);
-  saveCart(c); return c.length;
-}
 function setLineFile(id,name,path){ const c=cart(); const i=c.findIndex(x=>x.id===id); if(i<0) return; c[i].file=name||null; c[i].file_url=path||null; saveCart(c); }
 /* upload a print/logo file to the same bucket the app uses, under the signed-in user's folder */
 async function uploadOrderFile(f){
@@ -297,7 +286,7 @@ async function refreshUser(){
   return null;
 }
 
-window.AUTH={isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,addCustomLine,setQty,bumpQty,revalidatePrint,lineFloor,removeLine,setLineFile,uploadOrderFile,cartTotal,placeOrder,myOrders,myProfile,myAddress,saveAddress,requestEmailChange,verifyEmailChange,refreshUser};
+window.AUTH={isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,revalidatePrint,lineFloor,removeLine,setLineFile,uploadOrderFile,cartTotal,placeOrder,myOrders,myProfile,myAddress,saveAddress,requestEmailChange,verifyEmailChange,refreshUser};
 
 /* ---- stay signed in between visits ---- */
 (function(){ try{ var s=sess(); if(s&&expired(s)) refresh(); }catch(e){} })();

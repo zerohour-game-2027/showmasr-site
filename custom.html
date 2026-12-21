@@ -1,0 +1,260 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><script src="/errlog.js?v=3"></script><script src="/ga.js?v=1" async></script><script src="/fbpixel.js?v=1" async></script><meta charset="utf-8"><meta name="robots" content="noindex,follow">
+<meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+<title>طلب مقاس مخصوص — شومصر</title><meta name="description" content="اطلب مقاس مخصوص من شومصر: اختار المنتج، اكتب الكمية والمقاس، ارفع التصميم وصورة الشكل، وهيوصلك الرد على بريدك."><link rel="stylesheet" href="styles.css?v=20261221c1"><link rel="canonical" href="https://showmasr.com/custom.html"><meta property="og:type" content="website"><meta property="og:site_name" content="شومصر"><meta property="og:locale" content="ar_EG"><meta property="og:title" content="طلب مقاس مخصوص — شومصر"><meta property="og:description" content="اطلب مقاس مخصوص من شومصر: اختار المنتج، اكتب الكمية والمقاس، ارفع التصميم وصورة الشكل، وهيوصلك الرد على بريدك."><meta property="og:url" content="https://showmasr.com/custom.html"><meta property="og:image" content="https://showmasr.com/og-image.jpg"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#FF8A3D"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256"><link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"></head>
+<body><div id="hd"></div>
+<main class="wrap">
+ <div class="crumb"><a href="/">الرئيسية</a> / <b style="color:var(--ink)">طلب مقاس مخصوص</b></div>
+
+ <section class="sec" id="formSec" style="margin-top:10px">
+  <div class="hd"><h1>طلب مقاس مخصوص</h1></div>
+  <p class="min" style="font-size:13px;line-height:1.9;margin:-8px 0 14px">مقاس أو شكل مش من الكتالوج — بنسعّرهولك ونرد على بريدك</p>
+
+  <div class="info" style="max-width:760px;margin-bottom:14px">
+   <p class="min" style="font-size:13px;line-height:1.95">املأ البيانات كلها وارفع التصميم وصورة الشكل اللي في دماغك — فريق المبيعات بيشوف الطلب ويبعتلك الرد على بريدك حسب حالة الطلب، فتابع بريدك بعد الإرسال.</p>
+  </div>
+
+  <form id="csForm" novalidate autocomplete="on" style="max-width:760px;display:grid;gap:14px">
+
+   <div class="cfield">
+    <label for="csName" style="font-weight:800;font-size:13px">الاسم ثلاثي <span style="color:#C0390F">*</span></label>
+    <input id="csName" name="name" type="text" autocomplete="name" placeholder="مثال: محمود السيد علي" style="width:100%;margin-top:6px;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-family:inherit;font-size:14px;color:inherit;text-align:right">
+    <div class="cerr" id="eName"></div>
+   </div>
+
+   <div class="cfield">
+    <label for="csPhone" style="font-weight:800;font-size:13px">رقم التليفون <span style="color:#C0390F">*</span></label>
+    <input id="csPhone" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" style="width:100%;margin-top:6px;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-family:inherit;font-size:14px;color:inherit;text-align:left">
+    <div class="cerr" id="ePhone"></div>
+   </div>
+
+   <div class="cfield">
+    <label for="csMail" style="font-weight:800;font-size:13px">البريد الإلكتروني للتواصل <span style="color:#C0390F">*</span></label>
+    <input id="csMail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" dir="ltr" style="width:100%;margin-top:6px;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-family:inherit;font-size:14px;color:inherit;text-align:left">
+    <div class="cerr" id="eMail"></div>
+   </div>
+
+   <div class="cfield">
+    <label for="csProduct" style="font-weight:800;font-size:13px">المنتج <span style="color:#C0390F">*</span></label>
+    <select id="csProduct" name="product" style="width:100%;margin-top:6px;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-family:inherit;font-size:14px;color:inherit;text-align:right">
+     <option value="">جارٍ تحميل المنتجات…</option>
+    </select>
+    <div class="cerr" id="eProduct"></div>
+   </div>
+
+   <div class="cfield">
+    <label for="csQty" style="font-weight:800;font-size:13px">الكمية المطلوبة <span style="color:#C0390F">*</span></label>
+    <input id="csQty" name="qty" type="number" inputmode="numeric" min="1" step="1" placeholder="مثال: 2000" style="width:100%;margin-top:6px;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-family:inherit;font-size:14px;color:inherit;text-align:right">
+    <div class="cerr" id="eQty"></div>
+   </div>
+
+   <div class="cfield">
+    <label for="csSize" style="font-weight:800;font-size:13px">المقاس المطلوب <span style="color:#C0390F">*</span></label>
+    <input id="csSize" name="size" type="text" placeholder="مثال: 30 × 20 × 10 سم" style="width:100%;margin-top:6px;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-family:inherit;font-size:14px;color:inherit;text-align:right">
+    <div class="cerr" id="eSize"></div>
+   </div>
+
+   <div class="cfield">
+    <label style="font-weight:800;font-size:13px">ملف التصميم <span style="color:#C0390F">*</span></label>
+    <input type="file" id="csDesign" accept=".pdf,.ai,.psd,.cdr,.svg,.eps,.zip,.jpg,.jpeg,.png,.tif,.tiff" hidden>
+    <button type="button" class="cup" id="csDesignBtn">
+     <span class="cic">↑</span>
+     <span style="flex:1"><b id="csDesignName">ارفع ملف التصميم</b><span class="csub" id="csDesignSub">PDF / AI / PSD / CDR / SVG / ZIP / JPG / PNG — لحد 20 ميجا</span></span>
+    </button>
+    <div class="cerr" id="eDesign"></div>
+   </div>
+
+   <div class="cfield">
+    <label style="font-weight:800;font-size:13px">صورة لشكل المنتج <span style="color:#C0390F">*</span></label>
+    <input type="file" id="csMock" accept="image/*,.heic,.heif" hidden>
+    <button type="button" class="cup" id="csMockBtn">
+     <span class="cic">↑</span>
+     <span style="flex:1"><b id="csMockName">ارفع صورة الشكل (موك أب أو صورة ذكاء اصطناعي)</b><span class="csub" id="csMockSub">JPG / PNG / WEBP — لحد 20 ميجا</span></span>
+    </button>
+    <div class="cerr" id="eMock"></div>
+   </div>
+
+   <div class="cfield">
+    <label for="csNotes" style="font-weight:800;font-size:13px">ملاحظات <span class="min" style="font-weight:600">(اختياري)</span></label>
+    <textarea id="csNotes" rows="4" placeholder="أي تفاصيل تانية: الخامة، الطباعة، اللون، ميعاد التسليم" style="width:100%;margin-top:6px;min-height:96px;box-sizing:border-box;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-family:inherit;font-size:14px;color:inherit;text-align:right"></textarea>
+   </div>
+
+   <div id="csMsg" class="min" style="color:#C0390F;font-size:12.5px"></div>
+   <button type="submit" id="csSend" class="order" style="border:0;width:100%;cursor:pointer;font-family:inherit">إرسال الطلب</button>
+   <p class="min" style="font-size:11.5px;line-height:1.8;margin:0">بالضغط على «إرسال الطلب» إنت موافق إننا نستخدم بياناتك عشان نرد على طلبك ده. <a href="/privacy.html" style="color:var(--or);font-weight:800">الخصوصية</a></p>
+  </form>
+
+  <div id="csDone" class="info" style="max-width:760px;display:none">
+   <div style="display:flex;align-items:center;gap:10px">
+    <span style="flex:0 0 40px;height:40px;border-radius:50%;background:linear-gradient(180deg,var(--or2),var(--or));color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:20px;font-weight:900">✓</span>
+    <b style="font-size:17px">تم إرسال طلبك</b>
+   </div>
+   <p style="font-size:13.5px;line-height:1.95;margin-top:10px">الرد هيجيلك على بريدك حسب حالة الطلب، برجاء متابعة البريد.</p>
+   <p class="min" style="font-size:12px;line-height:1.9" id="csDoneMeta"></p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+    <a class="order" href="/" style="text-decoration:none;text-align:center">رجوع للمتجر</a>
+    <button type="button" class="order" id="csAgain" style="background:var(--card);color:var(--or);border:1px solid var(--or);box-shadow:none;cursor:pointer;font-family:inherit">طلب تاني</button>
+   </div>
+  </div>
+ </section>
+ <div id="ct"></div>
+</main><div id="ft"></div>
+<div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
+<style>
+.cup{display:flex;align-items:center;gap:11px;width:100%;margin-top:6px;padding:13px 14px;border-radius:14px;border:1.5px dashed var(--line);background:var(--card);color:inherit;font-family:inherit;text-align:right;cursor:pointer}
+.cup.on{border-style:solid;border-color:var(--or)}
+.cup .cic{flex:0 0 34px;height:34px;border-radius:50%;background:linear-gradient(180deg,var(--or2),var(--or));color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:16px}
+.cup b{display:block;font-size:13px;line-height:1.6;word-break:break-word}
+.cup .csub{display:block;font-size:11.5px;opacity:.72;line-height:1.7;margin-top:2px}
+.cerr{color:#C0390F;font-size:11.5px;line-height:1.7;margin-top:5px;min-height:0}
+</style>
+<script src="app.js?v=20261221c1"></script><script src="auth.js?v=20261221c1"></script><script src="i18n.js?v=20261221c1"></script>
+<script>
+(function(){
+ const SB=SM.SB_URL, KEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
+ const BUCKET='custom-requests';
+ const MAX=20*1024*1024;
+ document.getElementById('hd').innerHTML=SM.header('');
+ document.getElementById('ft').innerHTML=SM.footer();
+ document.getElementById('ct').innerHTML=SM.contact();
+
+ const q=new URLSearchParams(location.search);
+ const preselect=q.get('p')||q.get('id')||'';
+
+ const $=function(id){ return document.getElementById(id); };
+ const design=$('csDesign'), mock=$('csMock');
+ let designFile=null, mockFile=null;
+
+ /* ---------- المنتجات: كل منتجات المتجر في قايمة واحدة، مقسّمة بالأقسام ---------- */
+ (async function(){
+  const sel=$('csProduct');
+  try{
+   const rows=await SM.api('products?select=id,name,cat,group_id&active=eq.true&parent_id=is.null&order=cat.asc,name.asc');
+   let groups={};
+   (rows||[]).forEach(function(p){ var g=(p.cat||'منتجات'); (groups[g]=groups[g]||[]).push(p); });
+   let h='<option value="">اختار المنتج</option>';
+   Object.keys(groups).forEach(function(g){
+     h+='<optgroup label="'+SM.esc(g)+'">';
+     groups[g].forEach(function(p){ h+='<option value="'+SM.esc(p.id)+'" data-name="'+SM.esc(p.name)+'">'+SM.esc(p.name)+'</option>'; });
+     h+='</optgroup>';
+   });
+   sel.innerHTML=h;
+   if(preselect && sel.querySelector('option[value="'+preselect+'"]')) sel.value=preselect;
+   sel.dataset.ready='1';
+  }catch(e){
+   sel.innerHTML='<option value="">تعذر تحميل المنتجات — حدّث الصفحة</option>';
+   err('eProduct','تعذر تحميل قايمة المنتجات. حدّث الصفحة وجرّب تاني.');
+  }
+ })();
+
+ /* ---------- اختيار الملفات ---------- */
+ function pick(btn,input,kind){
+  btn.addEventListener('click',function(){ input.click(); });
+  input.addEventListener('change',function(){
+   const f=(input.files||[])[0]; if(!f) return;
+   const nm=(kind==='design')?$('csDesignName'):$('csMockName');
+   const sub=(kind==='design')?$('csDesignSub'):$('csMockSub');
+   if(f.size>MAX){ err(kind==='design'?'eDesign':'eMock','الملف أكبر من 20 ميجا — صغّره وجرّب تاني'); input.value=''; return; }
+   if(kind==='design'){ designFile=f; err('eDesign',''); }
+   else { mockFile=f; err('eMock',''); }
+   nm.textContent=f.name;
+   sub.textContent=(Math.round(f.size/1024/1024*10)/10)+' ميجا — دوس تغيير لو عايز ملف تاني';
+   btn.classList.add('on');
+  });
+ }
+ pick($('csDesignBtn'),design,'design');
+ pick($('csMockBtn'),mock,'mock');
+
+ /* ---------- التحقق ---------- */
+ function err(id,msg){ const e=$(id); if(e) e.textContent=msg||''; }
+ function normPhone(v){
+  let d=String(v||'').replace(/[^0-9]/g,'');
+  if(d.indexOf('0020')===0) d='0'+d.slice(4);
+  if(d.length===12 && d.indexOf('20')===0) d='0'+d.slice(2);
+  return d;
+ }
+ function nameParts(v){ return String(v||'').trim().split(/\s+/).filter(Boolean).length; }
+ function checkName(){ const v=$('csName').value.trim(); if(nameParts(v)<3){ err('eName','اكتب الاسم ثلاثي — تلات مقاطع على الأقل'); return false; } err('eName',''); return true; }
+ function checkPhone(){ const d=normPhone($('csPhone').value); if(!/^01[0125][0-9]{8}$/.test(d)){ err('ePhone','رقم مش صحيح — اكتب رقم مصري زي 01012345678'); return false; } err('ePhone',''); return true; }
+ function checkMail(){ const v=$('csMail').value.trim(); if(!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(v)){ err('eMail','اكتب بريد إلكتروني صحيح'); return false; } err('eMail',''); return true; }
+ function checkProduct(){ if(!$('csProduct').value){ err('eProduct','اختار المنتج'); return false; } err('eProduct',''); return true; }
+ function checkQty(){ const n=Number($('csQty').value); if(!(n>0)){ err('eQty','اكتب الكمية المطلوبة — رقم أكبر من صفر'); return false; } err('eQty',''); return true; }
+ function checkSize(){ if($('csSize').value.trim().length<2){ err('eSize','اكتب المقاس المطلوب'); return false; } err('eSize',''); return true; }
+ function checkFiles(){ let ok=true; if(!designFile){ err('eDesign','ارفع ملف التصميم'); ok=false; } if(!mockFile){ err('eMock','ارفع صورة لشكل المنتج'); ok=false; } return ok; }
+
+ [['csName',checkName],['csPhone',checkPhone],['csMail',checkMail],['csProduct',checkProduct],['csQty',checkQty],['csSize',checkSize]].forEach(function(p){
+  const el=$(p[0]); if(!el) return;
+  el.addEventListener('blur',p[1]);
+  el.addEventListener('input',function(){ const e=$(p[0]).closest('.cfield').querySelector('.cerr'); if(e && e.textContent) p[1](); });
+ });
+
+ /* ---------- الرفع ---------- */
+ function safeName(n){
+  const s=String(n||'file').replace(/[^\w.\-]+/g,'_').slice(-70);
+  const dot=s.lastIndexOf('.'); const ext=dot>0?s.slice(dot).toLowerCase():'';
+  return (dot>0?s.slice(0,dot):s)+ext;
+ }
+ async function upload(file,kind){
+  const dir='req/'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
+  const path=dir+'/'+kind+'-'+safeName(file.name);
+  const r=await fetch(SB+'/storage/v1/object/'+BUCKET+'/'+path,{method:'POST',
+   headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'x-upsert':'false','Content-Type':file.type||'application/octet-stream'},
+   body:file});
+  if(!r.ok){ let t=''; try{ t=await r.text(); }catch(e){} throw new Error('رفع '+kind+' فشل: HTTP '+r.status+' '+String(t).slice(0,120)); }
+  return path;
+ }
+ async function rpc(fn,body){
+  const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const t=await r.text(); let j=null; try{ j=t?JSON.parse(t):null; }catch(e){ j=t; }
+  if(!r.ok) throw new Error((j&&(j.message||j.hint||j.error))||('HTTP '+r.status));
+  return j;
+ }
+ function say(t){ const m=$('csMsg'); m.textContent=t||''; }
+
+ /* ---------- الإرسال ---------- */
+ let busy=false;
+ $('csForm').addEventListener('submit',async function(ev){
+  ev.preventDefault();
+  if(busy) return;
+  say('');
+  const ok=[checkName(),checkPhone(),checkMail(),checkProduct(),checkQty(),checkSize(),checkFiles()].every(Boolean);
+  if(!ok){ say('راجع الخانات اللي فوق الأول'); const first=document.querySelector('.cerr:not(:empty)'); if(first&&first.scrollIntoView) first.scrollIntoView({block:'center',behavior:'smooth'}); return; }
+  const btn=$('csSend'); busy=true; btn.disabled=true; btn.textContent='بيبعت…';
+  try{
+   const [dpath,mpath]=await Promise.all([upload(designFile,'design'),upload(mockFile,'mockup')]);
+   const sel=$('csProduct'); const pid=sel.value; const pname=(sel.selectedOptions&&sel.selectedOptions[0]?sel.selectedOptions[0].getAttribute('data-name'):'')||'';
+   const res=await rpc('sm_custom_request_create',{p:{
+     full_name:$('csName').value.trim(), phone:normPhone($('csPhone').value), email:$('csMail').value.trim(),
+     product_id:pid, product_name:pname, qty:Number($('csQty').value), size:$('csSize').value.trim(),
+     notes:$('csNotes').value.trim(), design_path:dpath, design_name:designFile.name,
+     mockup_path:mpath, mockup_name:mockFile.name, source:'site'}});
+   const id=(res&&res.id)||'';
+   /* البريد مش بيوقف الطلب: الطلب محفوظ في الإدارة، والإيميل محاولة إضافية */
+   try{
+    await fetch(SB+'/functions/v1/custom-request-notify',{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({id:id})});
+   }catch(e){ try{ if(window.SM_ERR) window.SM_ERR('custom-notify','notify failed',''); }catch(e2){} }
+   try{ if(window.SM_FB) SM_FB.track('Lead',{content_type:'product',content_ids:[pid],content_name:pname,value:0,currency:'EGP'}); }catch(e){}
+   $('formSec').querySelector('#csForm').style.display='none';
+   $('csDoneMeta').textContent=id?('رقم الطلب: '+id):'';
+   $('csDone').style.display='';
+   window.scrollTo(0,0);
+  }catch(e){
+   busy=false; btn.disabled=false; btn.textContent='إرسال الطلب';
+   const m=String(e&&e.message||'');
+   if(/اسم|تليفون|الإيميل|الكمية|المقاس|المنتج|الملف/.test(m)) say(m);
+   else say('حصلت مشكلة وإحنا بنبعت الطلب. جرّب تاني، ولو كررت نفس المشكلة كلّمنا على واتساب.');
+  }
+ });
+
+ $('csAgain').addEventListener('click',function(){
+  $('csForm').reset(); designFile=null; mockFile=null;
+  $('csDesignName').textContent='ارفع ملف التصميم'; $('csMockName').textContent='ارفع صورة الشكل (موك أب أو صورة ذكاء اصطناعي)';
+  $('csDesignSub').textContent='PDF / AI / PSD / CDR / SVG / ZIP / JPG / PNG — لحد 20 ميجا';
+  $('csMockSub').textContent='JPG / PNG / WEBP — لحد 20 ميجا';
+  $('csDesignBtn').classList.remove('on'); $('csMockBtn').classList.remove('on');
+  $('csDone').style.display='none'; $('csForm').style.display='';
+  busy=false; $('csSend').disabled=false; $('csSend').textContent='إرسال الطلب';
+  if(preselect) $('csProduct').value=preselect;
+  say('');
+ });
+})();
+</script></body></html>

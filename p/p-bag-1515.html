@@ -134,9 +134,7 @@
   const printed=(MODE!=='plain_only'&&PMIN)?`مطبوع: أقل كمية ${SM.money(PMIN)} ${unit}، <span id="printedTxt">${SM.esc(printLabel())}</span>`:'';
   const HASP=SM.hasPrice(p); /* سعر صفر = مقاس مخصوص */
 
-  /* مقاس مخصوص: البوكسات وشنط الكرافت بس — بكميات فقط، والمبيعات هتبلغ الكمية حسب المقاس */
-  const CUST_OK=(p.group_id==='g-box'||p.group_id==='g-bags');
-  const CUST={on:false,size:'',specs:''};
+  /* مقاس مخصوص: بقى فورمه لوحدها (custom.html) — مفيش خانات جوه صفحة المنتج */
   /* بلوك المواصفات: صفوف مسمّاة بدل شيبس مكررة (المقاس/الخامة/الوحدة/أقل كمية/حد الطباعة) */
   const SPECS=[];
   (function(){
@@ -204,42 +202,18 @@
   document.getElementById('qm').onclick=function(){ qEl.value=normQ(Number(qEl.value||MIN)-STEP); paintQty(); };
   document.getElementById('qp').onclick=function(){ qEl.value=normQ(Number(qEl.value||MIN)+STEP); paintQty(); };
 
-  /* ---- مقاس مخصوص (بوكسات + شنط كرافت) ---- */
-  function custOk(){ return String(CUST.size||'').trim().length>=2 && String(CUST.specs||'').trim().length>=5; }
-  function custWaText(){ return 'عايز مقاس مخصوص: '+p.name+'\nالمقاس: '+String(CUST.size||'').trim()+'\nالمواصفات: '+String(CUST.specs||'').trim()+'\nبكميات فقط — المبيعات هتبلغني بالكمية على حسب المقاس.'; }
-  function renderCust(){
-    var w=document.getElementById('custWrap'); if(!w) return;
-    if(!CUST_OK){ w.innerHTML=''; return; }
-    var h='<div class="printbox"><div class="printlab">المقاس</div>';
-    h+='<div class="chips" style="margin-top:8px"><button type="button" class="pchip'+(CUST.on?' on':'')+'" data-cust="1">مقاس مخصوص</button></div>';
-    h+='<div class="min" style="margin-top:6px;line-height:1.9">المقاس المخصوص بكميات فقط — اكتب المقاس والمواصفات، والمبيعات هتبلغك بالكمية على حسب المقاس.</div>';
-    if(CUST.on){
-      h+='<input id="custSize" placeholder="المقاس — مثال: 30 × 20 × 10 سم" value="'+SM.esc(CUST.size)+'" style="width:100%;margin-top:10px;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-family:inherit;font-size:14px;color:inherit;text-align:right">';
-      h+='<div class="note-box" style="margin-top:8px"><textarea id="custSpecs" rows="4" style="min-height:96px;width:100%;box-sizing:border-box" placeholder="المواصفات — الخامة، الطباعة، أي تفاصيل محتاجها">'+SM.esc(CUST.specs)+'</textarea></div>';
-      h+='<div class="min" id="custErr" style="color:#C0390F;font-size:12px;margin-top:6px"></div>';
-    }
-    h+='</div>';
-    w.innerHTML=h;
-    var qw=document.querySelector('#pd .qty'); if(qw) qw.style.display=CUST.on?'none':'';
-    if(CUST.on){
-      pv.textContent='حسب المقاس';
-      var pu=document.getElementById('priceUnit'); if(pu) pu.style.display='none';
-      var wb=document.getElementById('waBtn'); if(wb) wb.href=SM.waHref(custWaText());
-    } else { var pu2=document.getElementById('priceUnit'); if(pu2) pu2.style.display=''; paintQty(); }
-  }
+  /* ---- مقاس مخصوص: زرار بيفتح الفورمه، والمنتج متحدد فيها ---- */
   (function(){
-    var cw=document.getElementById('custWrap'); if(!cw) return;
-    cw.addEventListener('input',function(e){
-      if(e.target&&e.target.id==='custSize') CUST.size=e.target.value;
-      if(e.target&&e.target.id==='custSpecs') CUST.specs=e.target.value;
-      var er=document.getElementById('custErr'); if(er) er.textContent=custOk()?'':'اكتب المقاس والمواصفات';
-      var wb=document.getElementById('waBtn'); if(wb&&CUST.on) wb.href=SM.waHref(custWaText());
-    });
-    cw.addEventListener('click',function(e){
-      var b=e.target.closest?e.target.closest('.pchip[data-cust]'):null; if(!b) return;
-      CUST.on=!CUST.on; renderCust();
-    });
-    setTimeout(renderCust,0);
+    var w=document.getElementById('custWrap'); if(!w) return;
+    var href='/custom.html?p='+encodeURIComponent(p.id);
+    w.innerHTML='<div class="printbox"><div class="printlab">مقاس أو شكل مخصوص</div>'
+      +'<div class="min" style="margin-top:6px;line-height:1.9">مش لاقي المقاس اللي محتاجه؟ اطلب مقاس مخصوص — بتكتب المقاس والكمية وترفع التصميم وصورة الشكل، والرد بيوصلك على بريدك.</div>'
+      +'<a class="order" href="'+href+'" style="display:block;text-align:center;text-decoration:none;margin-top:10px;background:var(--card);color:var(--or);border:1px solid var(--or);box-shadow:none">اطلب مقاس مخصوص</a></div>';
+    /* منتج من غير سعر = طلب عرض سعر: مفيش سلة ولا كمية، الطريق هو الفورمه */
+    if(!HASP){
+      var qw=document.querySelector('#pd .qty'); if(qw) qw.style.display='none';
+      var add=document.getElementById('addc'); if(add) add.style.display='none';
+    }
   })();
   qEl.addEventListener('input',paintQty);
   qEl.addEventListener('blur',paintQty);
@@ -399,14 +373,6 @@
 
   document.getElementById('addc').onclick=async function(){
     say('');
-    if(CUST.on){
-      if(!custOk()){ say('اكتب المقاس والمواصفات'); var _ce=document.getElementById('custErr'); if(_ce) _ce.textContent='اكتب المقاس والمواصفات'; return; }
-      const n2=AUTH.addCustomLine(p,CUST.size,CUST.specs);
-      this.textContent='اتضاف للسلة ('+n2+') — افتح السلة';
-      this.onclick=function(){ location.href='/cart.html'; };
-      SM.updateCartBadge();
-      return;
-    }
     /* سادة دايمًا متاح: الطباعة اختيار العميل، مش شرط */
     if(PRINT.on && NEEDS_COLOR && COLOR_NAME.trim().length<2){ say('اكتب اسم اللون الأول (حرفين على الأقل)'); var _er=document.getElementById('pcNameErr'); if(_er) _er.textContent='اكتب اسم اللون (حرفين على الأقل)'; var _in=document.getElementById('pcName'); if(_in) _in.focus(); return; }
     var extra={material_id:(MATS[MATI]?MATS[MATI].id:null),material_name:(MATS[MATI]?MATS[MATI].name:null),print_on:!!PRINT.on,print_state:(PRINT.on?'on':'none'),file_mode:(PRINT.on?FILE_MODE:null),file:null,file_url:null,print_price:0,print_color_name:(PRINT.on&&NEEDS_COLOR?COLOR_NAME.trim():null),print_note:printLabel(),print_option_id:(PRINT.on&&PRINT_OPT?PRINT_OPT:null),print_faces:(PRINT.on?PRINT_FACES:1)};
