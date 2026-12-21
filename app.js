@@ -152,9 +152,17 @@ function catbar(active){
     </div>
   </div></nav>`;
 }
+const CAT_FALLBACK_GROUPS={'دعاية':['g-sticker','g-brochure','g-cards','g-cups','g-ticket']};
+function catGroups(cat,groups,prods){
+  var own=groups.filter(function(g){ return g.cat===cat && prods.some(function(p){ return p.group_id===g.id; }); });
+  if(own.length) return own;
+  var fb=CAT_FALLBACK_GROUPS[cat]||[];
+  return fb.map(function(id){ return groups.filter(function(g){ return g.id===id; })[0]; })
+           .filter(function(g){ return g && prods.some(function(p){ return p.group_id===g.id; }); });
+}
 function panelHTML(cat,groups,prods){
-  /* الأقسام اللي ملهاش منتجات مبتظهرش خالص في التنقل */
-  const gs=groups.filter(function(g){ return g.cat===cat && prods.some(function(p){ return p.group_id===g.id; }); });
+  /* الأقسام اللي ملهاش منتجات مبتظهرش خالص في التنقل — والدعاية بتتملي من أقسامها الفرعية */
+  const gs=catGroups(cat,groups,prods);
   if(!gs.length) return '<div class="cn-hold">مفيش أقسام في القسم ده لسه.</div>';
   const secs=gs.map(function(g,i){
     const n=prods.filter(function(p){ return p.group_id===g.id; }).length;
@@ -678,8 +686,8 @@ function mountAds(el,list){
       /* أي قسم رئيسي ملهوش ولا منتج واحد ميظهرش في التنقل ولا في الفوتر */
       var catOf={}; groups.forEach(function(g){ catOf[g.id]=g.cat; });
       var liveCats={}; prods.forEach(function(p){ var c=catOf[p.group_id]; if(c) liveCats[c]=1; });
-      bar.querySelectorAll('.cn-it[data-cat]').forEach(function(it){ if(!liveCats[it.dataset.cat]) it.remove(); });
-      document.querySelectorAll('footer a[data-cat]').forEach(function(a){ if(!liveCats[a.dataset.cat]) a.remove(); });
+      bar.querySelectorAll('.cn-it[data-cat]').forEach(function(it){ if(!liveCats[it.dataset.cat] && !CAT_FALLBACK_GROUPS[it.dataset.cat]) it.remove(); });
+      document.querySelectorAll('footer a[data-cat]').forEach(function(a){ if(!liveCats[a.dataset.cat] && !CAT_FALLBACK_GROUPS[a.dataset.cat]) a.remove(); });
       bar.querySelectorAll('.cn-it[data-cat]').forEach(function(it){
         var pan=it.querySelector('.cn-pan');
         pan.innerHTML=panelHTML(it.dataset.cat,groups,prods);
