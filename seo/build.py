@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Prerender static product (/p/<id>.html) and category (/c/<g>.html) pages."""
-import io, json, os, html, re, glob, datetime, urllib.request
+import io, json, os, sys, html, re, glob, datetime, urllib.request
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SB = 'https://lxurfcqzxcszkodlatls.supabase.co'
@@ -227,6 +227,62 @@ def card_html(p, gid):
                else '<div class="pr"><b>حسب المقاس</b><span>— اطلب عرض سعر</span></div>',
                mins_line(p)))
 
+AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+
+
+def ar_date(iso):
+    """Cairo wall-clock date for a UTC ISO timestamp."""
+    try:
+        d = datetime.datetime.strptime(str(iso)[:19], '%Y-%m-%dT%H:%M:%S')
+    except Exception:
+        return ''
+    d = d + datetime.timedelta(hours=2)  # Africa/Cairo (EET, no DST in December)
+    return '%d %s %d' % (d.day, AR_MONTHS[d.month - 1], d.year)
+
+
+def sync_release():
+    """Mirror settings.release_customer into /release.json and into the static fallback on download.html."""
+    try:
+        rows = api('settings?key=eq.release_customer&select=value')
+        v = (rows[0] or {}).get('value') if rows else None
+    except Exception as e:
+        print('release: settings read failed (%s) — leaving release.json as is' % str(e)[:60], file=sys.stderr)
+        return
+    if not isinstance(v, dict) or not v.get('apkUrl'):
+        print('release: no apkUrl in settings — skipped')
+        return
+    info = {}
+    try:
+        f = str(v['apkUrl']).split('/object/public/')[1]
+        req = urllib.request.Request(SB + '/storage/v1/object/info/public/' + f,
+                                     headers={'apikey': KEY, 'Authorization': 'Bearer ' + KEY})
+        info = json.loads(urllib.request.urlopen(req, timeout=30).read().decode())
+    except Exception:
+        info = {}
+    out = {'version': v.get('version'), 'apkUrl': v.get('apkUrl'), 'apkSha256': v.get('apkSha256'),
+           'notes': v.get('notes'), 'versionCode': v.get('versionCode'),
+           'size': info.get('size'), 'lastModified': info.get('last_modified')}
+    io.open(SITE + '/release.json', 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))
+    # static fallback inside download.html (works with JS off / DB down)
+    path = SITE + '/download.html'
+    try:
+        t = io.open(path, encoding='utf-8').read()
+    except Exception:
+        return
+    size_txt = ('%.1f ميجا' % (float(out['size']) / 1048576)) if out.get('size') else ''
+    date_txt = ar_date(out.get('lastModified'))
+    inner = ('الإصدار <span id="ver">%s</span>%s%s.<br>بصمة الملف (SHA-256): '
+             '<span id="apkSha" style="font-family:ui-monospace,Menlo,monospace;direction:ltr;display:inline-block;word-break:break-all">%s</span>'
+             % (esc(out.get('version') or ''),
+                (' · نزل بتاريخ <span id="relDate">%s</span>' % date_txt) if date_txt else ' · نزل بتاريخ <span id="relDate"></span>',
+                (' · حجم الملف <span id="apkSize">%s</span>' % size_txt) if size_txt else ' · حجم الملف <span id="apkSize"></span>',
+                esc(out.get('apkSha256') or '')))
+    t2 = re.sub(r'<!--rel:start-->.*?<!--rel:end-->', '<!--rel:start-->' + inner + '<!--rel:end-->', t, count=1, flags=re.S)
+    t2 = re.sub(r'(<a id="apkBtn" href=")[^"]*(")', lambda m: m.group(1) + str(out['apkUrl']) + m.group(2), t2, count=1)
+    if t2 != t:
+        io.open(path, 'w', encoding='utf-8').write(t2)
+    print('release: %s · %s' % (out.get('version'), size_txt or 'size?'))
+
 CAT_SLUG = {'تغليف': 'packaging', 'طباعة': 'printing', 'دعاية': 'ads'}
 CAT_META = {
     'تغليف': ('التغليف — بوكسات وشنط وأكياس | شومصر',
@@ -418,6 +474,7 @@ def build():
         n_c += 1
     print('prerendered %d products, %d categories' % (n_p, n_c))
     home(groups, products)
+    sync_release()
     cats = build_cat_pages(groups)
     print('category pages: %d' % len(cats))
     n_sm = sync_sitemap(products, groups)

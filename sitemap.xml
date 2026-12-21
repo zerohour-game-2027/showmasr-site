@@ -37,10 +37,10 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://showmasr.com/app.html</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <loc>https://showmasr.com/download.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://showmasr.com/privacy.html</loc>

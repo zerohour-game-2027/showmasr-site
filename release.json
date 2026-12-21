@@ -1,0 +1,9 @@
+{
+ "version": "1.13.43",
+ "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.43.apk",
+ "apkSha256": "523aa14f94d5ee4bfbc1618b40aa8f238c66d6875b9f4b6cfb6a480c4997f1dc",
+ "notes": "أزرار أسعار الطباعة الفاضية اتشالت، ومنتج المقاس المخصوص بيدخل السلة كطلب تسعير مش بسعر 0",
+ "versionCode": 169,
+ "size": 15873648,
+ "lastModified": "2026-12-20T22:53:05.424Z"
+}
