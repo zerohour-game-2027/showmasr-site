@@ -102,17 +102,37 @@ function colorCount(p, all){
   try{ if(Array.isArray(all)&&all.length) kids=all.filter(x=>x&&x.parent_id&&x.parent_id===p.id).length; }catch(e){}
   return Math.max(mats.length, kids);
 }
-function colorBadge(n){
+function swatchOf(name){
+  const n=String(name||'');
+  if(/أبيض|ابيض|white/i.test(n)) return '#f2f2f2';
+  if(/أسود|اسود|black/i.test(n)) return '#141414';
+  if(/بني|brown|كرافت|kraft/i.test(n)) return '#b08050';
+  if(/أحمر|احمر|red/i.test(n)) return '#b3261e';
+  if(/أزرق|ازرق|blue/i.test(n)) return '#1f4e79';
+  if(/أخضر|اخضر|green/i.test(n)) return '#2e7d32';
+  if(/ذهبي|gold/i.test(n)) return '#c9a227';
+  if(/فضي|silver/i.test(n)) return '#c0c0c0';
+  if(/كوشيه|كوشي|coated/i.test(n)) return '#efe6d8';
+  return '#FF8A3D';
+}
+/* أيقونة ألوان صغيرة (دايرتين/تلاتة) — من غير أي كتابة */
+function colorBadge(n, names){
   if(!n||n<2) return '';
-  const ar=['','','لونين','٣ ألوان','٤ ألوان','٥ ألوان','٦ ألوان','٧ ألوان','٨ ألوان','٩ ألوان','١٠ ألوان'];
-  const label=n<=10?(ar[n]||n+' ألوان'):(n+' لون');
-  return `<span class="clrbadge" title="المنتج متاح بأكتر من لون">${label}</span>`;
+  const list=(names&&names.length)?names.slice(0,3):[];
+  let dots='';
+  if(list.length){ dots=list.map(x=>`<i style="background:${swatchOf(x)}"></i>`).join(''); }
+  else { dots='<i style="background:#b08050"></i><i style="background:#f2f2f2"></i>'; }
+  const more=n>list.length&&list.length?'<i class="more">+</i>':'';
+  return `<span class="clrdots">${dots}${more}</span>`;
 }
 function card(p,_i,all){
   const u=img((p.images||[])[0])||cover(p.group_id);
   const cn=colorCount(p,all);
+  const cnames=((p.product_materials)||[]).filter(m=>m&&m.active!==false&&m.name).map(m=>m.name);
+  const badge=cn>1?colorBadge(cn,cnames):'';
   return `<a class="p" href="/p/${encodeURIComponent(p.id)}.html"><div class="im">${u?`<img src="${u}" alt="${esc(p.name||"")}" width="640" height="360" loading="lazy" decoding="async">`:ICON}</div>
-   <div class="bd"><div class="nm">${bdi(p.name||'')}${colorBadge(cn)}</div>
+   ${badge?`<div class="clrrow">${badge}</div>`:''}
+   <div class="bd"><div class="nm">${bdi(p.name||'')}</div>
     ${hasPrice(p)?`<div class="pr"><b>${money(priceOf(p))} ج.م</b><span>/ ${unitLabel(p)}</span></div>`:`<div class="pr"><b>حسب المقاس</b><span>— اطلب عرض سعر</span></div>`}
     <div class="mins">${minsLine(p)}</div></div></a>`;
 }
@@ -482,7 +502,7 @@ function copyText(t){
   try{ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); return Promise.resolve(); }catch(e){ return Promise.reject(e); }
 }
 
-window.SM={colorCount,colorBadge,fixSizes,orderText,waLink,qrInto,copyText,WA_ORDER_NUM,api,img,cover,money,priceOf,hasPrice,perOf,arCount,minsLine,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
+window.SM={colorCount,colorBadge,swatchOf,fixSizes,orderText,waLink,qrInto,copyText,WA_ORDER_NUM,api,img,cover,money,priceOf,hasPrice,perOf,arCount,minsLine,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
 
 (function(){
   /* --- login dropdown --- */
