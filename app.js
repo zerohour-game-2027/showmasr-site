@@ -426,7 +426,9 @@ function waHref(extra){ return 'https://wa.me/'+WA+'?text='+encodeURIComponent(w
   },true);
 })();
 
-window.SM={api,img,cover,money,priceOf,hasPrice,perOf,arCount,minsLine,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
+/* يعزل مقاسات زي 12.5 × 12.5 × 5 ككتلة LTR عشان متتقلبش في العربي */
+function fixSizes(s){ return String(s==null?'':s).replace(/(\d+(?:\.\d+)?(?:\s*[×xX]\s*\d+(?:\.\d+)?)+)/g,'<bdi dir="ltr">$1</bdi>'); }
+window.SM={fixSizes,api,img,cover,money,priceOf,hasPrice,perOf,arCount,minsLine,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
 
 (function(){
   /* --- login dropdown --- */
