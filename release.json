@@ -1,9 +1,9 @@
 {
- "version": "1.13.73",
- "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.73.apk",
- "apkSha256": "1b2d3186559501c134fda196d515a0a333c103784d4fee610c951e17947ae40e",
- "notes": "منتجات مشابهة (4 كروت + زرار + عشوائي) + الوضع الليلي + فورم العنوان + الطباعة سادة افتراضي + مسح المنتجات التجريبية",
- "versionCode": 199,
- "size": 19134064,
- "lastModified": "2026-12-21T12:54:59.794Z"
+ "version": "1.13.75",
+ "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.75.apk",
+ "apkSha256": "762d9448830f5a05508539b6d15a1888d7aa15150c092aee50f51646146f2b16",
+ "notes": "كروت منتجات مشابهة بصور/أيقونات المنتج وألوان مقروءة في الوضع الليلي + عنوان التوصيل كراديو وزرار الإتمام مقفول لحد وجود عنوان + الإيميل في حسابي: اسم المستخدم للهاندل وإضافة بريد",
+ "versionCode": 201,
+ "size": 19138160,
+ "lastModified": "2026-12-21T13:00:19.167Z"
 }
