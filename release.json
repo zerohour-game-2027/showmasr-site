@@ -1,9 +1,9 @@
 {
- "version": "1.13.79",
- "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.79.apk",
- "apkSha256": "c6965251c26a1d6b0f77b0a6faa88bc640daf6a4924b1aa107492c043ca44f66",
- "notes": "شيل تكرار سطر تكلفة الطباعة (سطر واحد بس تحت السعر) + سعر الطباعة مش بيتحسب في التطبيق + البند المطبوع مينزلش تحت أقل كمية طباعة",
- "versionCode": 205,
+ "version": "1.13.80",
+ "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.80.apk",
+ "apkSha256": "6c80133f479dc90de8f77cc942fa91e879509e90249d5bb7e16c8292be38bc8b",
+ "notes": "شاشة تأكيد الطلب: كود الطلب + «ابعت الطلب على واتساب» + «نسخ الطلب» (اختيارية) + زرار واتساب لكل طلب في طلباتي + «رقم واتساب للتواصل»",
+ "versionCode": 206,
  "size": 19138160,
- "lastModified": "2026-12-21T15:11:35.936Z"
+ "lastModified": "2026-12-21T17:15:14.547Z"
 }
