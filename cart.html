@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><script src="/errlog.js?v=2"></script><meta name="robots" content="noindex,follow"><script src="/ga.js?v=1" async></script><script src="/fbpixel.js?v=1" async></script><meta charset="utf-8">
 
 <meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
-<title>السلة — شومصر</title><meta name="description" content="سلة شومصر — راجع طلبك وكمياته قبل ما تبعته."><link rel="stylesheet" href="styles.css?v=20261221a14"><link rel="canonical" href="https://showmasr.com/cart.html"><meta property="og:type" content="website"><meta property="og:site_name" content="شومصر"><meta property="og:locale" content="ar_EG"><meta property="og:title" content="السلة — شومصر"><meta property="og:description" content="سلة شومصر — راجع طلبك وكمياته قبل ما تبعته."><meta property="og:url" content="https://showmasr.com/cart.html"><meta property="og:image" content="https://showmasr.com/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="السلة — شومصر"><meta name="twitter:description" content="سلة شومصر — راجع طلبك وكمياته قبل ما تبعته."><meta name="twitter:image" content="https://showmasr.com/og-image.jpg"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#FF8A3D"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256"><link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"></head>
+<title>السلة — شومصر</title><meta name="description" content="سلة شومصر — راجع طلبك وكمياته قبل ما تبعته."><link rel="stylesheet" href="styles.css?v=20261221a15"><link rel="canonical" href="https://showmasr.com/cart.html"><meta property="og:type" content="website"><meta property="og:site_name" content="شومصر"><meta property="og:locale" content="ar_EG"><meta property="og:title" content="السلة — شومصر"><meta property="og:description" content="سلة شومصر — راجع طلبك وكمياته قبل ما تبعته."><meta property="og:url" content="https://showmasr.com/cart.html"><meta property="og:image" content="https://showmasr.com/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="السلة — شومصر"><meta name="twitter:description" content="سلة شومصر — راجع طلبك وكمياته قبل ما تبعته."><meta name="twitter:image" content="https://showmasr.com/og-image.jpg"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#FF8A3D"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256"><link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"></head>
 <body><div id="hd"></div>
 <main class="wrap">
  <div class="crumb"><a href="/">الرئيسية</a> / <b style="color:var(--ink)">السلة</b></div>
@@ -17,12 +17,26 @@
    <div id="waNote" class="min" style="font-size:11.5px;margin-top:8px;display:none">من غير حساب: بنبعت تفاصيل السلة على واتساب ونكمّل معاك هناك. لو المنتج مطبوع، ابعت ملف اللوجو في نفس المحادثة.</div>
    <div id="msg" class="min" role="status" style="font-size:12.5px;margin-top:10px;color:#C0390F"></div>
    <p class="min" style="font-size:11.5px;margin-top:10px">السعر المعروض للوحدة الساده. الطباعة والتصميم والتوصيل بيتأكدوا مع فريق المبيعات على واتساب قبل التنفيذ.</p>
+   <div id="loginAsk" style="display:none;margin-top:14px;border:1.5px solid var(--or);border-radius:14px;padding:12px">
+     <div style="font-weight:900;color:var(--or)">سجّل دخول عشان تكمّل طلبك</div>
+     <div class="min" style="margin-top:4px">سلتك هتفضل زي ما هي — سجّل دخول وارجع كمّل في ثانية.</div>
+     <a id="btnLogin" class="order" href="gate.html?next=cart.html" style="display:block;text-align:center;text-decoration:none;margin-top:10px">تسجيل الدخول</a>
+   </div>
+  </div>
+
+  <div id="done" style="display:none;max-width:620px;margin-top:18px;border:1.5px solid #1B7A3D;border-radius:18px;padding:22px;background:var(--card)">
+   <div style="font-weight:900;font-size:20px;color:#1B7A3D">تم ✓ استلمنا طلبك</div>
+   <div class="min" style="margin-top:10px;font-size:13px">رقم الطلب</div>
+   <div id="doneId" dir="ltr" style="font-weight:900;font-size:22px;letter-spacing:1px;margin-top:2px">—</div>
+   <div class="min" style="margin-top:12px;line-height:1.8">فريق شومصر هيبعتلك تأكيد السعر والطباعة والتوصيل على الموبايل. رقم الطلب ده اللي هتتابع بيه.</div>
+   <a id="btnTrack" class="order" href="track.html" style="display:block;text-align:center;text-decoration:none;margin-top:16px">تابع طلبك</a>
+   <a href="account.html" style="display:block;text-align:center;margin-top:10px;font-size:12.5px;font-weight:800;color:var(--or);text-decoration:none">كل طلباتي في حسابي</a>
   </div>
  </section>
  <div id="ct"></div>
 </main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="app.js?v=20261221a14"></script><script src="auth.js?v=20261221a14"></script><script src="i18n.js?v=20261221a14"></script><script>
+<script src="app.js?v=20261221a15"></script><script src="auth.js?v=20261221a15"></script><script src="i18n.js?v=20261221a15"></script><script>
 const escH=s=>String(s==null?'':s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 const msg=t=>document.getElementById('msg').textContent=t||'';
@@ -87,7 +101,7 @@ document.getElementById('btnGo').onclick=async()=>{
  const sendBtn=document.getElementById('btnGo'), waBtn=document.getElementById('btnWa');
  if(sendBtn.disabled) return;
  msg('');
- if(!AUTH.sess()){ location.href='gate.html'; return; }
+ if(!AUTH.sess()){ document.getElementById('loginAsk').style.display='block'; msg('سجّل دخول عشان تكمّل طلبك — سلتك محفوظة زي ما هي.'); document.getElementById('loginAsk').scrollIntoView({block:'center'}); return; }
  const g=id=>document.getElementById(id).value.trim();
  const name=g('cName'), phone=g('cPhone'), gov=g('cGov'), area=g('cArea'), street=g('cStreet'), bld=g('cBld');
  if(!name||phone.replace(/\D/g,'').length<8||!gov||!area||!street){ msg('كمّل الاسم والموبايل والمحافظة والمنطقة والشارع'); return; }
@@ -102,7 +116,16 @@ document.getElementById('btnGo').onclick=async()=>{
    orderAttempted=true;
    const _o=await AUTH.placeOrder({name,phone,address:addr,governorate:gov,area:area,street:street,building:bld||null});
    try{ if(window.SM_FB) SM_FB.track('Purchase',{value:Number((_o&&(_o.subtotal||_o.est_price))||0),currency:'EGP',order_id:(_o&&_o.id)||null}); }catch(e){}
-   msg(''); location.href='account.html';
+   msg('');
+   const oid=(_o&&(_o.id||_o.order_number))||'';
+   try{ localStorage.setItem('sm_last_order',JSON.stringify({id:oid,phone:phone})); }catch(e){}
+   try{ if(oid) document.getElementById('doneId').textContent=oid;
+        document.getElementById('btnTrack').href=oid?('track.html?oid='+encodeURIComponent(oid)):'track.html'; }catch(e){}
+   document.getElementById('lines').style.display='none';
+   document.getElementById('checkout').style.display='none';
+   const cntEl=document.getElementById('cnt'); if(cntEl) cntEl.textContent='';
+   const d=document.getElementById('done'); d.style.display='block'; d.scrollIntoView({block:'center'});
+   return;
  }catch(e){
    msg(orderAttempted?'مش قادرين نأكد تسجيل الطلب. راجع طلباتك قبل ما تبعته تاني.':'ما قدرناش نحفظ العنوان. راجعه وحاول تاني.');
    sendBtn.textContent=label;
