@@ -895,7 +895,7 @@ function mountAds(el,list){
   }
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('#smNotifBtn');
-    if(b){ e.preventDefault(); var w=wrap(); var on=w&&w.classList.contains('open'); if(on){ close(); } else { open(); fill(); } return; }
+    if(b){ e.preventDefault(); var w=wrap(); var on=w&&w.classList.contains('open'); if(on){ close(); } else { open(); fill(); if(window.SM&&window.SM.markNotifRead) window.SM.markNotifRead(); } return; }
     var w2=wrap(); if(w2&&!e.target.closest('#smNotif')) close();
   });
 })();
@@ -918,15 +918,31 @@ function mountAds(el,list){
   }
   function sess(){ return (window.AUTH&&AUTH.sess)?AUTH.sess():null; }
   function seen(){ try{ return localStorage.getItem(SEEN)||''; }catch(e){ return ''; } }
+  /* البادج = ردود دعم لسه مقروءة عند السيرفر (read_by_customer) + طلبات اتغيرت حالتها بعد آخر فتح للجرس */
+  function ordSeenKey(uid){ return 'sm_ord_seen_'+uid; }
   function count(cb){
     var s=sess(); if(!s||!s.access_token){ cb(0); return; }
-    var since=seen()||'1970-01-01T00:00:00Z';
-    fetch(SB_URL+'/rest/v1/support_messages?select=id&sender=neq.customer&user_id=eq.'+s.user.id+'&created_at=gt.'+encodeURIComponent(since)+'&limit=50',
-      {headers:{apikey:SB_KEY,Authorization:'Bearer '+s.access_token}})
-      .then(function(r){ return r.ok?r.json():[]; })
-      .then(function(rows){ cb(Array.isArray(rows)?rows.length:0); })
-      .catch(function(){ cb(0); });
+    var h={apikey:SB_KEY,Authorization:'Bearer '+s.access_token};
+    var ordSince=''; try{ ordSince=localStorage.getItem(ordSeenKey(s.user.id))||''; }catch(e){}
+    var p1=fetch(SB_URL+'/rest/v1/support_messages?select=id&sender=eq.admin&read_by_customer=eq.false&user_id=eq.'+s.user.id+'&limit=50',{headers:h})
+      .then(function(r){ return r.ok?r.json():[]; }).catch(function(){ return []; });
+    var p2=ordSince?fetch(SB_URL+'/rest/v1/orders?select=id&user_id=eq.'+s.user.id+'&updated_at=gt.'+encodeURIComponent(ordSince)+'&limit=50',{headers:h})
+      .then(function(r){ return r.ok?r.json():[]; }).catch(function(){ return []; }):Promise.resolve([]);
+    Promise.all([p1,p2]).then(function(res){
+      var n=(Array.isArray(res[0])?res[0].length:0)+(Array.isArray(res[1])?res[1].length:0);
+      cb(n);
+    }).catch(function(){ cb(0); });
   }
+  /* فتح الجرس = مقروء: السيرفر بيعلم الردود مقروءة، وبنحفظ وقت آخر فتح للطلبات */
+  window.SM.markNotifRead=function(){
+    var s=sess(); if(!s||!s.access_token) return;
+    try{
+      fetch(SB_URL+'/rest/v1/rpc/support_mark_read',{method:'POST',
+        headers:{apikey:SB_KEY,Authorization:'Bearer '+s.access_token,'Content-Type':'application/json'},body:'{}'}).catch(function(){});
+    }catch(e){}
+    try{ localStorage.setItem(ordSeenKey(s.user.id),new Date().toISOString()); }catch(e){}
+    badge(0);
+  };
   function boot(){
     if(chatPage()){ try{ localStorage.setItem(SEEN,new Date().toISOString()); }catch(e){} badge(0); return; }
     var s=sess(); if(!s) return;
