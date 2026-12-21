@@ -40,8 +40,8 @@ def price_of(p):
 def image_of(p):
     imgs = p.get('images') or []
     if imgs: return IMG + str(imgs[0])
-    g = p.get('group_id')
-    return (COVER_BASE + str(g) + '.jpg') if g else None
+    # غلاف القسم بس لو الصورة مرفوعة فعلاً — غير كده من غير طلب صورة
+    return cover_of(p.get('group_id'))
 
 def ld(obj, tag):
     return '<script type="application/ld+json" data-ld="%s">%s</script>' % (tag, json.dumps(obj, ensure_ascii=False))

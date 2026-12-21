@@ -160,24 +160,27 @@ async function uploadOrderFile(f){
   if(!r.ok){ let t=''; try{ t=await r.text(); }catch(e){} throw new Error('HTTP '+r.status+' '+String(t).slice(0,120)); }
   return path;
 }
-/* الطباعة ليها حد أدنى مستقل عن حد السادة: أي بند مطبوع كميته أقل من الحد بيرجع سادة */
+/* الحد الأدنى الفعلي للبند: المطبوع ليه حد الطباعة، والسادة ليه الحد العادي */
+function lineFloor(l){
+  const mn=Number(l.min||1)||1, pm=Number(l.print_min||0)||0;
+  return (l.print_on && pm>0) ? Math.max(mn,pm) : mn;
+}
+/* البند المطبوع مينفعش ينزل تحت حد الطباعة: بنرفع الكمية للحد بدل ما نحوّله سادة */
 function revalidatePrint(){
-  const c=cart(); let dropped=[];
+  const c=cart(); let fixed=[];
   c.forEach(function(l){
-    const pm=Number(l.print_min||0);
-    if(l.print_on && pm>0 && Number(l.qty||0)<pm){
-      l.print_on=false; l.print_price=0; l.print_option_id=null; l.print_color_name=null; l.print_faces=1;
-      l.print_dropped_min=pm; dropped.push(l);
-    }
+    const fl=lineFloor(l);
+    if(Number(l.qty||0) < fl){ l.qty=fl; fixed.push(l); }
   });
-  if(dropped.length) saveCart(c);
-  return dropped;
+  if(fixed.length) saveCart(c);
+  return fixed;
 }
 function setQty(id,q){ const c=cart(); const i=c.findIndex(x=>x.id===id); if(i<0) return;
   const st=Number(c[i].step||1)||1, mn=Number(c[i].min||1)||1;
-  let n=Math.round(Number(q)||mn); if(n<mn) n=mn;
-  if(st>1) n=mn+Math.round((n-mn)/st)*st;
-  c[i].qty=n; saveCart(c); revalidatePrint(); }
+  const floor=lineFloor(c[i]);
+  let n=Math.round(Number(q)||floor); if(n<floor) n=floor;
+  if(st>1){ const base=mn; n=base+Math.round((n-base)/st)*st; if(n<floor) n=floor; }
+  c[i].qty=n; saveCart(c); }
 function bumpQty(id,dir){ const c=cart(); const i=c.findIndex(x=>x.id===id); if(i<0) return;
   const st=Number(c[i].step||1)||1, mn=Number(c[i].min||1)||1;
   setQty(id, Number(c[i].qty||mn)+dir*st); }
@@ -281,7 +284,7 @@ async function refreshUser(){
   return null;
 }
 
-window.AUTH={isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,revalidatePrint,removeLine,setLineFile,uploadOrderFile,cartTotal,placeOrder,myOrders,myProfile,myAddress,saveAddress,requestEmailChange,verifyEmailChange,refreshUser};
+window.AUTH={isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,revalidatePrint,lineFloor,removeLine,setLineFile,uploadOrderFile,cartTotal,placeOrder,myOrders,myProfile,myAddress,saveAddress,requestEmailChange,verifyEmailChange,refreshUser};
 
 /* ---- stay signed in between visits ---- */
 (function(){ try{ var s=sess(); if(s&&expired(s)) refresh(); }catch(e){} })();

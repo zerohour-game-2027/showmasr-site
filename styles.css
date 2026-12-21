@@ -530,3 +530,10 @@ html[data-theme="dark"] .srch input{background:#221C18;color:#F3EDE7}
 #lines .info{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
 #lines .info>div:last-child{display:flex;align-items:center;gap:10px;justify-self:end}
 @media(max-width:520px){#lines .info{grid-template-columns:1fr}#lines .info>div:last-child{justify-self:stretch;justify-content:space-between;margin-top:8px}}
+
+/* شريط الأقسام على الشاشات الضيقة: كل اللينكات تبان من 360px */
+@media(max-width:430px){
+ .cn-a{font-size:11.5px;padding:6px 6px;gap:0}
+ .cn-a svg{display:none}
+ .cnav{gap:0}
+}
