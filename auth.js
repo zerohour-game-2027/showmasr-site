@@ -82,6 +82,29 @@ async function signInIdent(ident,pw){
 async function requestPasswordHelp(ident){
   return await call('/rest/v1/rpc/request_password_help',{auth:false,method:'POST',body:JSON.stringify({p_ident:identClean(ident).toLowerCase()})});
 }
+/* مسار الإيميل: بنطلب من Supabase يبعت كود على البريد (نفس القالب العربي بالكود) */
+async function requestResetEmail(ident){
+  var mail=String(ident||'').trim().toLowerCase();
+  if(!mail||mail.indexOf('@')<0){ var r=await call('/rest/v1/rpc/resolve_login',{auth:false,method:'POST',body:JSON.stringify({ident:identClean(ident)})}); mail=String(r||'').replace(/^"|"$/g,''); }
+  if(!mail||mail.indexOf('@')<0) return true;   /* مش بنقول إن الإيميل مش موجود */
+  await call('/auth/v1/recover',{auth:false,method:'POST',body:JSON.stringify({email:mail,redirect_to:'https://showmasr.com'})});
+  return true;
+}
+/* الكود اللي في الإيميل: بنتحقق منه ونعمل جلسة، وبعدها بنحفظ كلمة السر الجديدة */
+async function verifyRecoveryCode(mail,code){
+  const j=await call('/auth/v1/verify',{auth:false,method:'POST',body:JSON.stringify({type:'recovery',email:String(mail||'').trim().toLowerCase(),token:String(code||'').trim()})});
+  if(j&&j.access_token){ save(j); return true; }
+  throw new Error('invalid code');
+}
+async function setPasswordForSession(pw){
+  const s=await ensure(); if(!s||!s.access_token) throw new Error('سجّل دخول الأول');
+  const r=await fetch(SB_URL+'/auth/v1/user',{method:'PUT',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+s.access_token,'Content-Type':'application/json'},body:JSON.stringify({password:String(pw||'')})});
+  if(!r.ok){ let j=null; try{ j=await r.json(); }catch(e){} const m=(j&&(j.msg||j.message||j.error_description))||('HTTP '+r.status);
+    try{ if(window.SM_ERR) window.SM_ERR('account','set password from reset: '+m,null); }catch(e){}
+    if(/least|short|weak/i.test(m)) throw new Error('كلمة السر قصيرة — 6 حروف أو أكتر');
+    throw new Error('مش قادر أغيّر كلمة السر دلوقتي — جرّب تاني'); }
+  return true;
+}
 async function redeemResetCode(ident,code,newPassword){
   return await call('/rest/v1/rpc/redeem_reset_code',{auth:false,method:'POST',body:JSON.stringify({p_ident:String(ident||'').trim(),p_code:String(code||'').trim(),p_new:newPassword})});
 }
@@ -161,7 +184,7 @@ async function changePassword(pw){
   }
   return true;
 }
-window.AUTH={require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,authMsg,resolveEmail,requestPasswordHelp,redeemResetCode,changePassword,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,removeLine,setLineFile,uploadOrderFile,cartTotal,placeOrder,myOrders,myAddress,saveAddress};
+window.AUTH={require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,authMsg,resolveEmail,requestPasswordHelp,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,removeLine,setLineFile,uploadOrderFile,cartTotal,placeOrder,myOrders,myAddress,saveAddress};
 
 /* ---- stay signed in between visits ---- */
 (function(){ try{ var s=sess(); if(s&&expired(s)) refresh(); }catch(e){} })();
