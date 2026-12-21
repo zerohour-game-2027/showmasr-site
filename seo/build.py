@@ -138,18 +138,38 @@ def img_of(p):
 def cover_of(g):
     return (COVER_BASE + str(g) + '.jpg') if g in COVERS else None
 
+AR_ONE = {'group': 'قسم واحد', 'product': 'منتج واحد'}
+AR_TWO = {'group': 'قسمان', 'product': 'منتجان'}
+AR_FEW = {'group': 'أقسام', 'product': 'منتجات'}
+AR_MANY = {'group': 'قسمًا', 'product': 'منتجًا'}
+
+
+def ar_count(n, kind):
+    k = int(n or 0)
+    if k == 1:
+        return AR_ONE[kind]
+    if k == 2:
+        return AR_TWO[kind]
+    if 3 <= k <= 10:
+        return '%s %s' % (money_loc(k), AR_FEW[kind])
+    return '%s %s' % (money_loc(k), AR_MANY[kind])
+
+
 def mins_line(p):
-    """Card minimum line: print_only shows only the printed minimum, plain_only never mentions print."""
+    """Card minimum line. "سادة" only when the product really offers plain vs printed — never on print products."""
     mn = p.get('min_qty') or 1
     unit = p.get('qty_unit') or 'قطعة'
     pr = p.get('print_min')
     mode = p.get('print_mode') or ('plain_and_print' if p.get('print_enabled') else 'plain_only')
-    if mode == 'print_only' and pr:
-        return 'مطبوع من %s %s' % (money_loc(max(float(mn or 0), float(pr or 0))), unit)
-    s = 'ساده من %s %s' % (money_loc(mn), unit)
-    if mode != 'plain_only' and pr:
-        s += ' · مطبوع من ' + money_loc(pr)
-    return s
+    base = 'أقل كمية %s %s' % (money_loc(mn), unit)
+    if mode == 'print_only':
+        return ('مطبوع من %s %s' % (money_loc(max(float(mn or 0), float(pr or 0))), unit)) if pr else base
+    if mode == 'plain_and_print' and p.get('cat') != 'طباعة':
+        s = 'سادة من %s %s' % (money_loc(mn), unit)
+        if pr:
+            s += ' · مطبوع من ' + money_loc(pr)
+        return s
+    return ('مطبوع من %s %s' % (money_loc(pr), unit)) if pr else base
 
 def home_card(p):
     u = img_of((p.get('images') or [None])[0]) or cover_of(p.get('group_id'))
@@ -180,10 +200,10 @@ def sections_html(groups, products):
             pic = ('<img src="%s" alt="">' % esc(c)) if c else ('<div class="ph">%s</div>' % ICON)
             cards.append('<a class="cat" href="/c/%s.html">%s\n     <div class="ov"><b>%s</b><span>%s</span></div></a>'
                          % (esc(str(gid)), pic, esc(g.get('name') or ''),
-                            ('%d منتج' % len(gp)) if gp else 'قريباً'))
+                            ar_count(len(gp), 'product') if gp else 'قريباً'))
         out.append('<section class="sec" id="%s" data-accent="%s"><div class="hd"><h2>%s</h2>'
-                   '<span>%d أقسام</span></div><div class="grid cats">%s</div></section>'
-                   % (esc(cat), esc(cat), esc(label), len(gs), ''.join(cards)))
+                   '<span>%s</span></div><div class="grid cats">%s</div></section>'
+                   % (esc(cat), esc(cat), esc(label), ar_count(len(gs), 'group'), ''.join(cards)))
     return ''.join(out)
 
 def top_products(products):
@@ -205,7 +225,7 @@ def home(groups, products):
             print('home: marker %s missing, skipped' % a); continue
         t = t[:i + len(a)] + payload + t[j:]
     if '<span id="topCount"></span>' in t:
-        t = t.replace('<span id="topCount"></span>', '<span id="topCount">%d منتجات</span>' % len(top), 1)
+        t = t.replace('<span id="topCount"></span>', '<span id="topCount">%s</span>' % ar_count(len(top), 'product'), 1)
     io.open(path, 'w', encoding='utf-8').write(t)
     print('home prerendered: %d sections, %d top products' % (len(CATS), len(top)))
 
@@ -458,8 +478,8 @@ def build():
         if cover:
             gcount = len([x for x in products if x.get('group_id') == gid])
             banner = ('<img src="%s" alt="%s"><div class="ov"><strong class="bh1">%s</strong>'
-                      '<p>%d منتج · الأسعار بالوحدة وحدود الكمية مكتوبة على كل منتج</p></div>'
-                      % (esc(cover), esc(name), esc(name), gcount))
+                      '<p>%s · الأسعار بالوحدة وحدود الكمية مكتوبة على كل منتج</p></div>'
+                      % (esc(cover), esc(name), esc(name), ar_count(gcount, 'product')))
             t = t.replace('<div class="banner" id="banner" style="display:none"></div>',
                           '<div class="banner" id="banner">%s</div>' % banner, 1)
         gp = [x for x in products if x.get('group_id') == gid]
@@ -469,7 +489,7 @@ def build():
             cards = ''.join(card_html(x, gid) for x in gp)
             t = t.replace('<div class="grid prods" id="grid"><div class="empty" style="grid-column:1/-1">جارٍ التحميل…</div></div>',
                           '<div class="grid prods" id="grid">%s</div>' % cards, 1)
-            t = t.replace('<span id="cnt"></span>', '<span id="cnt">%d منتج</span>' % len(gp), 1)
+            t = t.replace('<span id="cnt"></span>', '<span id="cnt">%s</span>' % ar_count(len(gp), 'product'), 1)
         write(SITE + '/c/%s.html' % gid, absolutize(t))
         n_c += 1
     print('prerendered %d products, %d categories' % (n_p, n_c))

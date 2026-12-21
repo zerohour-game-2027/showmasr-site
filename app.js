@@ -74,8 +74,26 @@ function sizeSort(list){
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function minsLine(p){var unit=p.qty_unit||'قطعة';var mn=Number(p.min_qty||1);var pr=Number(p.print_min||0);
  var mode=p.print_mode||(p.print_enabled?'plain_and_print':'plain_only');
- if(mode==='print_only'&&pr) return 'مطبوع من '+money(Math.max(mn,pr))+' '+unit;
- var s='ساده من '+money(mn)+' '+unit; if(mode!=='plain_only'&&pr) s+=' · مطبوع من '+money(pr); return s;}
+ var base='أقل كمية '+money(mn)+' '+unit;
+ if(mode==='print_only') return pr?('مطبوع من '+money(Math.max(mn,pr))+' '+unit):base;
+ /* «سادة» معناها حقيقي بس لما المنتج يتقدم سادة أو مطبوع مع بعض، ومش على منتجات الطباعة */
+ if(mode==='plain_and_print' && p.cat!=='طباعة'){ var s='سادة من '+money(mn)+' '+unit; if(pr) s+=' · مطبوع من '+money(pr); return s; }
+ return pr?('مطبوع من '+money(pr)+' '+unit):base;
+}
+
+/* عدّ عربي مظبوط: 1 قسم واحد · 2 قسمان · 3-10 أقسام · 11+ قسمًا */
+function arCount(n, kind){
+ var k=Number(n)||0;
+ var one=(kind==='group')?'قسم واحد':'منتج واحد';
+ var two=(kind==='group')?'قسمان':'منتجان';
+ var few=(kind==='group')?'أقسام':'منتجات';
+ var many=(kind==='group')?'قسمًا':'منتجًا';
+ if(k===1) return one;
+ if(k===2) return two;
+ if(k>=3&&k<=10) return money(k)+' '+few;
+ return money(k)+' '+many;
+}
+
 function card(p){
   const u=img((p.images||[])[0])||cover(p.group_id);
   return `<a class="p" target="_blank" rel="noopener" href="/p/${encodeURIComponent(p.id)}.html"><div class="im">${u?`<img src="${u}" alt="${esc(p.name||"")}" width="640" height="360" loading="lazy" decoding="async">`:ICON}</div>
@@ -130,7 +148,7 @@ function panelHTML(cat,groups,prods){
   if(!gs.length) return '<div class="cn-hold">مفيش أقسام في القسم ده لسه.</div>';
   const secs=gs.map(function(g,i){
     const n=prods.filter(function(p){ return p.group_id===g.id; }).length;
-    return `<a class="cn-sec${i===0?' sel':''}" href="/c/${encodeURIComponent(g.id)}.html" data-g="${esc(g.id)}"><b>${bdi(esc(g.name))}</b><i>${n?n+' منتج':'قريباً'}</i></a>`;
+    return `<a class="cn-sec${i===0?' sel':''}" href="/c/${encodeURIComponent(g.id)}.html" data-g="${esc(g.id)}"><b>${bdi(esc(g.name))}</b><i>${n?arCount(n,'product'):'قريباً'}</i></a>`;
   }).join('');
   return `<div class="cn-cols"><div class="cn-secs">${secs}</div><div class="cn-sizes"></div></div>`;
 }
@@ -390,7 +408,7 @@ function waHref(extra){ return 'https://wa.me/'+WA+'?text='+encodeURIComponent(w
   },true);
 })();
 
-window.SM={api,img,cover,money,priceOf,hasPrice,perOf,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
+window.SM={api,img,cover,money,priceOf,hasPrice,perOf,arCount,minsLine,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
 
 (function(){
   /* --- login dropdown --- */
