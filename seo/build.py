@@ -492,7 +492,7 @@ def build():
             offer["hasMerchantReturnPolicy"] = {
                 "@type": "MerchantReturnPolicy", "applicableCountry": "EG",
                 "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
-                "description": "المنتجات المطبوعة أو المخصوصة غير متاح استرجاعها إلا لو فيها عيب من عندنا، ولو العيب من عندنا بنعيده على حسابنا."}
+                "description": "سياسة الاستبدال والعيوب: لا يوجد استرجاع أو استبدال بعد بدء التنفيذ، والاستثناء الوحيد عيب تصنيع من جانبنا أو اختلاف واضح عن المقاس أو المواصفات المعتمدة، مع الإبلاغ خلال ٤٨ ساعة من الاستلام بصور واضحة."}
             prod_ld['offers'] = offer
         items = [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": BASE + "/"}]
         if gid:

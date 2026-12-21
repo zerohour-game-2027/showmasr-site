@@ -1,9 +1,9 @@
 {
- "version": "1.13.60",
- "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.60.apk",
- "apkSha256": "da25a7bae0e8b113d2445a640d30842aedc6a32c4dd57edbac9877094fc4d92a",
- "notes": "رجوع من الفئات والأقسام: زرار رجوع ظاهر + سطر مسار + رجوع الأندرويد بيرجع خطوة جوه التطبيق + نوع الطباعة في نص واتساب + صورة افتراضية بحرف الاسم",
- "versionCode": 186,
- "size": 19129968,
- "lastModified": "2026-12-21T10:53:01.042Z"
+ "version": "1.13.62",
+ "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.62.apk",
+ "apkSha256": "9d41d8850e034945e4b7ad44f17455d88036392faf9279af6477d7fb6d4c2fcb",
+ "notes": "شروط الدفع في السلة وشاشة التأكيد ونص واتساب + رجوع الفئات والأقسام + نوع الطباعة في واتساب",
+ "versionCode": 188,
+ "size": 19134064,
+ "lastModified": "2026-12-21T11:01:56.719Z"
 }
