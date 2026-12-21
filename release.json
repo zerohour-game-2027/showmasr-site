@@ -1,9 +1,9 @@
 {
- "version": "1.13.56",
- "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.56.apk",
- "apkSha256": "b6e52a89780f7a31ac7fb78362a67e4dd87402a43337d2223e11ee3049ba9a63",
- "notes": "إصلاح تقرير الأخطاء: رقم النسخة الصح + عدم تسجيل 401 المتوقعة + إغلاق الجلسة المنتهية برسالة واضحة + sb.js جوه الملف نفسه",
- "versionCode": 182,
+ "version": "1.13.59",
+ "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.59.apk",
+ "apkSha256": "c64cfd6559ec0aab51cd1d3e6fb49022a1f1bd9246eac54f7dce25138b0aaeac",
+ "notes": "الحساب الجديد بيبدأ بحرف الاسم على خلفية شومصر بدل صورة عامة + منع تعبئة الاسم من بروفايل الجهاز + نوع الطباعة الحقيقي في نص واتساب + إصلاح تقرير الأخطاء",
+ "versionCode": 185,
  "size": 19129968,
- "lastModified": "2026-12-21T02:52:50.201Z"
+ "lastModified": "2026-12-21T10:36:59.542Z"
 }
