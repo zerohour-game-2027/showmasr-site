@@ -29,6 +29,18 @@ async function ensure(){
   return s;
 }
 function email(){ const s=sess(); return s&&s.user?s.user.email:null; }
+/* الحساب من السيرفر لو الجلسة محفوظة من غير بيانات المستخدم */
+async function me(){
+  var s=sess(); if(!s||!s.access_token) return null;
+  if(s.user&&s.user.id) return s.user;
+  try{
+    var r=await fetch(SB_URL+'/auth/v1/user',{headers:{apikey:SB_KEY,Authorization:'Bearer '+s.access_token}});
+    if(!r.ok) return null;
+    var u=await r.json();
+    if(u&&u.id){ s.user=u; localStorage.setItem(SK,JSON.stringify(s)); return u; }
+  }catch(e){}
+  return null;
+}
 async function call(path,opts){
   opts=opts||{};
   if(opts.auth!==false){ const cur=sess(); if(cur&&expired(cur)) await refresh(); }
