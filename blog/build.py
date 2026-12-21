@@ -7,7 +7,7 @@ body (HTML string), related (list of {href,label}).
 """
 import io,json,re,html,os,sys,urllib.request
 SITE=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); BLOG=SITE+'/blog'
-VER='20261220u'
+VER='20261220v'
 APP_VER='20261218p'
 BASE='https://showmasr.com'
 
