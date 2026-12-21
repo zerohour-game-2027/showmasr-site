@@ -171,7 +171,10 @@ async function openSession(){
   /* لو آخر تذكرة اتقفلت ولسه متقيّمتش: منفتحش تذكرة جديدة — نوديه صفحة الدعم يقيّم */
   try{
     const m0=await rpc('sm_support_mine',{});
-    if(m0 && m0.id && m0.closed_at && !m0.rated_at){ location.replace('/support.html'); return false; }
+    if(m0 && m0.id){
+      if(m0.closed_at && !m0.rated_at){ location.replace('/support.html'); return false; }
+      if(!m0.closed_at){ SID=pickId(m0); if(typeof m0.allow_attachments!=='undefined') setAllow(!!m0.allow_attachments); stEl.textContent='متصل'; return true; }
+    }
   }catch(e0){}
   try{
     const r=await rpc('sm_support_open_src',{p_kind:'request',p_source:'site'});
