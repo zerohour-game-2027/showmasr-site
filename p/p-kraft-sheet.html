@@ -80,8 +80,8 @@
       prod.offers.shippingDetails=[{"@type":"OfferShippingDetails",
         "shippingDestination":{"@type":"DefinedRegion","addressCountry":"EG"},
         "deliveryTime":{"@type":"ShippingDeliveryTime",
-          "handlingTime":{"@type":"QuantitativeValue","minValue":2,"maxValue":5,"unitCode":"DAY"},
-          "transitTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":5,"unitCode":"DAY"}},
+          "handlingTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":5,"unitCode":"DAY"},
+          "transitTime":{"@type":"QuantitativeValue","minValue":2,"maxValue":4,"unitCode":"DAY"}},
         "description":"الشحن داخل مصر. تكلفة الشحن بتتحسب حسب الحجم والوزن والكمية، وبتتحدد وقت تجهيز الطلب."}];
       prod.offers.hasMerchantReturnPolicy={"@type":"MerchantReturnPolicy","applicableCountry":"EG",
         "returnPolicyCategory":"https://schema.org/MerchantReturnNotPermitted",
@@ -139,6 +139,7 @@
    ${mats.length?`<div class="chips">${mats.map(m=>{const pr=m.prices||{};const k=(p.opt1||[])[0];const v=(pr[k]!=null?pr[k]:Object.values(pr)[0]);return `<i>${m.name}${(v!=null&&Number(v)>0)?' · '+SM.money(v)+' ج / '+SM.unitLabel(p):''}</i>`;}).join('')}</div>`:''}
    ${sizes.length?`<div class="chips">${sizes.map(s=>`<i>${SM.bdi(s)}</i>`).join('')}</div>`:''}
    <div class="min">${plain?`<span>${plain}</span>${printed?`<span id="printedMeta" style="display:none"><br>${printed}</span>`:''}`:(printed?`<span id="printedMeta" style="display:none">${printed}</span>`:'')}</div>
+   <div class="min" id="leadTimes" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:12.5px"><span>مدة التنفيذ: من ٣ إلى ٥ أيام عمل</span><span>مدة الشحن: من ٢ إلى ٤ أيام</span></div>
    <div class="qty"><button type="button" id="qm" aria-label="أقل">−</button><input id="qty" inputmode="numeric" value="${MIN}" aria-label="الكمية"><button type="button" id="qp" aria-label="أكتر">+</button><span class="qtyhint" id="qtyHint"></span></div>
    <div id="smPrintWrap"></div>
    <button type="button" id="upBtn" class="upbox" style="display:none">
