@@ -81,6 +81,8 @@ def set_head(t, reps, title, desc, url, image):
                   '<meta property="og:url" content="%s">' % esc(url), 1)
     t = t.replace('<meta property="og:url" content="https://showmasr.com/category.html">',
                   '<meta property="og:url" content="%s">' % esc(url), 1)
+    # صفحات المنتج/القسم المولّدة بتتفهرس — بنشيل noindex بتاع القالب
+    t = t.replace('<meta name="robots" content="noindex,follow">', '', 1)
     if image:
         t = t.replace('<meta property="og:image" content="https://showmasr.com/og-image.jpg">',
                       '<meta property="og:image" content="%s">' % esc(image), 1)
