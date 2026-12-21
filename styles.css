@@ -167,7 +167,7 @@ footer b{color:var(--ink);font-size:15px}
 .acc-btn .acc-chev{width:14px;height:14px;flex:0 0 auto;transition:transform .2s}
 .acc.open .acc-btn{background:#fff;color:var(--or);border-color:#fff}
 .acc.open .acc-chev{transform:rotate(180deg)}
-.acc-menu{position:absolute;top:calc(100% + 10px);left:auto;right:0;min-width:196px;background:#fff;border:1px solid var(--line);
+.acc-menu{position:absolute;top:calc(100% + 10px);left:0;right:auto;min-width:196px;max-width:calc(100vw - 24px);background:#fff;border:1px solid var(--line);
   border-radius:16px;box-shadow:0 18px 40px rgba(31,25,18,.18);padding:8px;display:none;z-index:60}
 .acc.open .acc-menu{display:block}
 .acc-menu a{display:block;padding:12px 14px;border-radius:11px;font-size:14px;font-weight:800;color:var(--ink2)}
