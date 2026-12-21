@@ -39,7 +39,7 @@ function socialRow(){
   }).join('')+'</div>';
 }
 async function api(path){
-  const r=await fetch(SB_URL+'/rest/v1/'+path,{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}});
+  const r=await fetch(SB_URL+'/rest/v1/'+path,{cache:'no-store',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}});
   if(!r.ok) throw new Error('HTTP '+r.status); return r.json();
 }
 const img=(p)=>p? SB_URL+'/storage/v1/object/public/product-images/'+p : null;
