@@ -429,7 +429,46 @@ function waHref(extra){ return 'https://wa.me/'+WA+'?text='+encodeURIComponent(w
 
 /* يعزل مقاسات زي 12.5 × 12.5 × 5 ككتلة LTR عشان متتقلبش في العربي */
 function fixSizes(s){ return String(s==null?'':s).replace(/(\d+(?:\.\d+)?(?:\s*[×xX]\s*\d+(?:\.\d+)?)+)/g,'<bdi dir="ltr">$1</bdi>'); }
-window.SM={fixSizes,api,img,cover,money,priceOf,hasPrice,perOf,arCount,minsLine,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
+
+/* ---- واتساب لكل طلب: النص واللينك والـQR بيتبنوا من بيانات الطلب ده بس (مفيش لينك ثابت) ---- */
+const WA_ORDER_NUM='201270203871';
+function orderText(o){
+  o=o||{};
+  const L=[];
+  L.push('طلب شومصر رقم '+(o.id||''));
+  (o.items||[]).forEach(function(it,i){
+    const q=(it.qty!=null?it.qty:it.q);
+    const u=it.unit||it.qty_unit||'';
+    const kind=(it.print_on?'مطبوع':'سادة');
+    L.push((i+1)+') '+it.name+' — '+q+' '+u+' — '+kind);
+  });
+  if(o.total!=null) L.push('الإجمالي: '+money(o.total)+' ج.م');
+  if(o.name) L.push('الاسم: '+o.name);
+  if(o.phone) L.push('واتساب: '+o.phone);
+  if(o.address) L.push('العنوان: '+o.address);
+  return L.join('\n');
+}
+function waLink(phone,text){
+  const num=String(phone||WA_ORDER_NUM).replace(/\D/g,'')||WA_ORDER_NUM;
+  return 'https://wa.me/'+num+'?text='+encodeURIComponent(String(text||''));
+}
+/* QR بيترسم في اللحظة من نفس لينك الطلب — مش بيتخزن ولا بيتعاد استخدامه */
+function qrInto(el,text){
+  if(!el) return;
+  el.innerHTML='';
+  try{
+    if(!window.qrcode){ el.textContent=''; return; }
+    const q=window.qrcode(0,'M'); q.addData(String(text)); q.make();
+    el.innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true});
+    const svg=el.querySelector('svg'); if(svg){ svg.setAttribute('width','132'); svg.setAttribute('height','132'); }
+  }catch(e){ el.textContent=''; }
+}
+function copyText(t){
+  try{ if(navigator.clipboard&&navigator.clipboard.writeText) return navigator.clipboard.writeText(t); }catch(e){}
+  try{ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); return Promise.resolve(); }catch(e){ return Promise.reject(e); }
+}
+
+window.SM={fixSizes,orderText,waLink,qrInto,copyText,WA_ORDER_NUM,api,img,cover,money,priceOf,hasPrice,perOf,arCount,minsLine,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
 
 (function(){
   /* --- login dropdown --- */
