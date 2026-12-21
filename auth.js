@@ -123,12 +123,16 @@ async function verifyRecoveryCode(mail,code){
   throw new Error('invalid code');
 }
 async function setPasswordForSession(pw){
-  const s=await ensure(); if(!s||!s.access_token) throw new Error('سجّل دخول الأول');
+  let s=null; try{ s=await ensure(); }catch(e){}
+  if(!s||!s.access_token) throw new Error('NO_SESSION');
   const r=await fetch(SB_URL+'/auth/v1/user',{method:'PUT',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+s.access_token,'Content-Type':'application/json'},body:JSON.stringify({password:String(pw||'')})});
-  if(!r.ok){ let j=null; try{ j=await r.json(); }catch(e){} const m=(j&&(j.msg||j.message||j.error_description))||('HTTP '+r.status);
-    try{ if(window.SM_ERR) window.SM_ERR('account','set password from reset: '+m,null); }catch(e){}
-    if(/least|short|weak/i.test(m)) throw new Error('كلمة السر قصيرة — 6 حروف أو أكتر');
-    throw new Error('مش قادر أغيّر كلمة السر دلوقتي — جرّب تاني'); }
+  if(!r.ok){ let j=null; try{ j=await r.json(); }catch(e){}
+    const code=(j&&(j.error_code||j.code))||''; const m=(j&&(j.msg||j.message||j.error_description))||('HTTP '+r.status);
+    try{ if(window.SM_ERR) window.SM_ERR('account','set password from reset: HTTP '+r.status+' '+code+' '+m,null); }catch(e){}
+    if(/same_password/i.test(String(code))||/different from the old/i.test(m)) throw new Error('SAME_PASSWORD');
+    if(r.status===401||r.status===403||/session|jwt|expired/i.test(m)) throw new Error('NO_SESSION');
+    if(/least|short|weak|characters/i.test(m)) throw new Error('WEAK_PASSWORD');
+    throw new Error('UNKNOWN:'+m); }
   return true;
 }
 async function redeemResetCode(ident,code,newPassword){
