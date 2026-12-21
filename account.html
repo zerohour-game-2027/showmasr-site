@@ -15,9 +15,12 @@
     <input id="inPass" name="password" type="password" autocomplete="current-password" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit;font-size:14px">
     <button id="btnIn" class="order" style="border:0;width:100%;cursor:pointer;font-family:inherit;margin-top:16px">دخول</button>
     <p class="min" style="font-size:12.5px;margin-top:12px">معندكش حساب؟ <a href="#" id="toUp" style="color:var(--or);font-weight:800">اعمل حساب جديد</a></p>
-    <p class="min" style="font-size:12.5px;margin-top:6px"><a href="#" id="forgot" style="color:var(--or);font-weight:800">نسيت كلمة السر؟</a></p>
+    <p class="min" style="font-size:12.5px;margin-top:6px"><a href="#fgBox" id="forgot" style="color:var(--or);font-weight:800">نسيت كلمة السر؟</a></p>
     <div id="fgBox" style="display:none;margin-top:8px">
-     <button id="doFg" style="border:1px solid var(--or);background:var(--card);color:var(--or);border-radius:12px;padding:11px 16px;font-family:inherit;font-weight:800;cursor:pointer;font-size:13px">اطلب كود استعادة كلمة السر</button>
+     <div class="min" style="font-size:12.5px;margin-bottom:6px">اكتب إيميل حسابك (أو رقم الموبايل) وهنبعتلك كود استعادة.</div>
+     <input id="fgIdent" type="text" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="الإيميل أو رقم الموبايل" style="width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-family:inherit;font-size:14px">
+     <button id="doFg" type="button" style="border:1px solid var(--or);background:var(--card);color:var(--or);border-radius:12px;padding:11px 16px;font-family:inherit;font-weight:800;cursor:pointer;font-size:13px;margin-top:8px">ابعتلي كود الاستعادة</button>
+     <div id="fgMsg" class="min" style="font-size:12.5px;margin-top:8px"></div>
      <a href="reset.html" style="display:block;margin-top:8px;font-size:12.5px;color:var(--or);font-weight:800">عندي كود — أحدد كلمة سر جديدة</a>
     </div>
    </div>
@@ -118,9 +121,10 @@ document.getElementById('btnOut').onclick=async()=>{ await AUTH.signOut(); paint
 document.getElementById('forgot').onclick=function(e){ e.preventDefault();
  var b=document.getElementById('fgBox'); b.style.display=b.style.display==='none'?'block':'none'; };
 document.getElementById('doFg').onclick=async function(){
- var m=document.getElementById('inMail').value.trim();
- if(!m){ msg('اكتب إيميلك فوق الأول'); return; }
- try{ await AUTH.requestPasswordHelp(m); msg('طلبك وصل للدعم — هيبعتلك كود، وبعدها تحدد كلمة السر من صفحة «كلمة سر جديدة».'); }
- catch(e){ const t=String(e.message||''); msg(/PGRST202|does not exist|schema cache/i.test(t)?'استعادة كلمة السر بتتم من صفحة «كلمة سر جديدة» — أو كلّم الدعم على واتساب.':'الطلب مش اتبعت دلوقتي — جرّب تاني بعد لحظة أو كلّمنا على واتساب.'); } };
+ const fEl=document.getElementById('fgIdent'); const ident=((fEl&&fEl.value)||document.getElementById('inMail').value||'').trim();
+ const out=document.getElementById('fgMsg')||{textContent:''};
+ if(!ident){ out.style.color='#C0390F'; out.textContent='اكتب الإيميل أو رقم الموبايل الأول'; if(fEl) fEl.focus(); return; }
+ try{ await AUTH.requestResetEmail(ident); out.style.color='#1B7A3D'; out.textContent='لو الإيميل مسجل، هيوصلك لينك خلال دقايق. راجع السبام كمان.'; }
+ catch(e){ out.style.color='#C0390F'; out.textContent='مش قادر أبعت الكود دلوقتي — جرّب تاني بعد لحظة أو كلّمنا على واتساب.'; } };
 paint();
 </script></body></html>

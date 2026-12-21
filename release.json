@@ -1,9 +1,9 @@
 {
- "version": "1.13.64",
- "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.64.apk",
- "apkSha256": "3ddd84124a2d72f5c76826d03f67ec1ed433d48faa6d96ee1dd316858cab94b3",
- "notes": "شروط الدفع + سياسة الاستبدال والعيوب في السلة وتأكيد الطلب + رجوع الفئات والأقسام + نوع الطباعة في واتساب",
- "versionCode": 190,
+ "version": "1.13.65",
+ "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.65.apk",
+ "apkSha256": "dfbcad1e7b957969f07234f457c46e34859ae654a108643405ba5c2d96c3a009",
+ "notes": "زرار رجوع واحد بشكل أيقونات الهيدر بدون نص + شيل سطر المسار + شروط الدفع وسياسة الاستبدال",
+ "versionCode": 191,
  "size": 19134064,
- "lastModified": "2026-12-21T11:04:57.366Z"
+ "lastModified": "2026-12-21T11:09:58.802Z"
 }
