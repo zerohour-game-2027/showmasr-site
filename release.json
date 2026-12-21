@@ -1,9 +1,9 @@
 {
- "version": "1.13.65",
- "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.65.apk",
- "apkSha256": "dfbcad1e7b957969f07234f457c46e34859ae654a108643405ba5c2d96c3a009",
- "notes": "زرار رجوع واحد بشكل أيقونات الهيدر بدون نص + شيل سطر المسار + شروط الدفع وسياسة الاستبدال",
- "versionCode": 191,
+ "version": "1.13.66",
+ "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/customer-1.13.66.apk",
+ "apkSha256": "7b16cf0fa0974c699ea2900ea8c3384ed80b327fe304293b4cf7a9741c69f653",
+ "notes": "نسيت كلمة السر: كود على الإيميل أو طلب للدعم بالرقم + كود الإدارة",
+ "versionCode": 192,
  "size": 19134064,
- "lastModified": "2026-12-21T11:09:58.802Z"
+ "lastModified": "2026-12-21T11:59:15.304Z"
 }

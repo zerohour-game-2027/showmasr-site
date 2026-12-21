@@ -96,7 +96,8 @@ document.getElementById('doFg').onclick=async function(){ msg('');
  var btn=this; btn.disabled=true;
  try{
    await AUTH.requestResetEmail(m);
-   msg('لو الحساب مسجل، هيوصلك كود على بريدك خلال دقايق. راجع السبام كمان.');
+   var _isMail=m.indexOf('@')>-1;
+   msg('✓ '+(_isMail?'لو البريد مسجل، هيوصلك كود على بريدك خلال دقايق. راجع السبام كمان.':'لو الرقم مسجل عندنا، هيتفتح طلب استعادة ونتواصل معك على واتساب بكود خلال دقايق.'));
  }catch(e){
    try{ await AUTH.requestPasswordHelp(m); msg('طلبك وصل للدعم — هيبعتلك كود على '+m+'، وبعدها تحدد كلمة السر من صفحة «كلمة سر جديدة».'); }
    catch(e2){ const t=String(e2.message||e.message||''); msg(/PGRST202|does not exist|schema cache/i.test(t)?'خدمة استعادة كلمة السر لسه بتتفعّل — كلّم الدعم على واتساب.':('مش قادر أطلب الكود دلوقتي: '+t)); }
