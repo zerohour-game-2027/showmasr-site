@@ -70,7 +70,7 @@ function paint(){
  const askLines=c.some(function(l){return !(Number(l.price)>0);});
  const totNum=Number(AUTH.cartTotal())||0;
  const totHtml=askLines ? (totNum>0 ? SM.money(totNum)+' ج.م <span style="font-size:12.5px;font-weight:700;color:var(--mut)">+ بنود حسب المقاس</span>' : 'حسب المقاس — اطلب عرض سعر') : SM.money(totNum)+' ج.م';
- if(c.length) el.insertAdjacentHTML('beforeend',`<div class="info" style="display:flex;justify-content:space-between"><b>إجمالي البنود</b><b style="color:var(--or);font-size:18px">${totHtml}</b></div>`);
+ if(c.length) el.insertAdjacentHTML('beforeend',`<div class="info" style="display:flex;justify-content:space-between"><b>إجمالي البنود</b><b style="color:var(--or);font-size:18px">${totHtml}</b></div><div class="min" style="margin-top:8px;font-size:12px">الدفع عن طريق المبيعات وأرقامنا الرسمية فقط: إنستاباي، فودافون كاش، أو كاش في المكتب — عربون ٥٠٪ قبل التنفيذ. <a href="/terms.html" style="color:var(--or);font-weight:700">التفاصيل</a></div>`);
 }
 /* رفع ملف اللوجو لبند مطبوع بعد الدخول */
 const upOne=document.createElement('input'); upOne.type='file'; upOne.hidden=true;
