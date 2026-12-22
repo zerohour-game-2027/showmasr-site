@@ -105,7 +105,7 @@
   }catch(e){ PRINT_OPTS=[]; }
   var PRINT_OPT=PRINT_OPTS.length?PRINT_OPTS[0].id:'';
   function printOpt(){ for(var _i=0;_i<PRINT_OPTS.length;_i++){ if(PRINT_OPTS[_i].id===PRINT_OPT) return PRINT_OPTS[_i]; } return null; }
-  function printName(){ var _o=printOpt(); return _o?String(_o.name||'').trim():''; }
+  function printName(){ var _o=printOpt(); return _o?String(pickT(_o,'name')||'').trim():''; }
   /* نص الطباعة من القايمة، ولو مفيش ربط: من حقل المنتج (print_note) أو نوعه (print_type)، ولو فاضي: ديجيتال للطباعة ولوجو لون واحد للتغليف */
   const PRINT_NOTE=(function(){
     var n=String(p.print_note||'').trim(); if(n) return n;
@@ -132,6 +132,9 @@
   const baseLine=`أقل كمية ${SM.money(MIN0)} ${unit}${STEP>1?' — بتزيد بـ '+SM.money(STEP):''}`;
   const plain=(MODE==='print_only')?'':(MODE==='plain_and_print'&&!IS_PRINT_CAT)?`سادة: ${baseLine}`:baseLine;
   const printed=(MODE!=='plain_only'&&PMIN)?`مطبوع: أقل كمية ${SM.money(PMIN)} ${unit}، <span id="printedTxt">${SM.esc(printLabel())}</span>`:'';
+  /* اللغة: أسماء وأوصاف المنتجات بتتقرا من أعمدة الترجمة (name_en/fr/de …) لو موجودة */
+  const PLANG=(function(){ try{ return String(localStorage.getItem('sm_lang')||'ar').slice(0,2); }catch(e){ return 'ar'; } })();
+  function pickT(o,base){ if(!o) return ''; if(PLANG==='ar') return o[base]||''; var v=o[base+'_'+PLANG]; return (v&&String(v).trim())?String(v):(o[base]||''); }
   const HASP=SM.hasPrice(p); /* سعر صفر = مقاس مخصوص */
 
   /* مقاس مخصوص: بقى فورمه لوحدها (custom.html) — مفيش خانات جوه صفحة المنتج */
@@ -146,7 +149,7 @@
     if(MODE!=='plain_only'&&PMIN) SPECS.push(['حد الطباعة', SM.money(PMIN)+' '+SM.esc(unit)]);
   })();
   document.getElementById('pd').innerHTML=`<div class="gal" id="galWrap"><div class="gal-main" id="galMain">${u?`<img src="${u}" alt="${p.name||''}">`:`<div class="ph">${SM.ICON}</div>`}</div>${imgs.length>1?`<div class="gal-th">${imgs.map((src,i)=>`<button type="button" data-src="${src}" class="${i===0?'on':''}" aria-label="صورة ${i+1}"><img src="${src}" alt=""></button>`).join('')}</div>`:''}</div>
-   <div class="info"><h1 id="pName">${SM.bdi(String(p.name||'').replace(/ × /g,'\u00a0×\u00a0'))}</h1><div class="price">${HASP?`<b id="priceVal">${money(tierPrice(MIN))} ج.م</b><span id="priceUnit">/ ${SM.unitLabel(p)}</span>`:`<b id="priceVal">حسب المقاس</b><span id="priceUnit">— اطلب عرض سعر</span>`}</div>
+   <div class="info"><h1 id="pName">${SM.bdi(String(pickT(p,'name')||'').replace(/ × /g,'\u00a0×\u00a0'))}</h1><div class="price">${HASP?`<b id="priceVal">${money(tierPrice(MIN))} ج.م</b><span id="priceUnit">/ ${SM.unitLabel(p)}</span>`:`<b id="priceVal">حسب المقاس</b><span id="priceUnit">— اطلب عرض سعر</span>`}</div>
    ${MATS.length?`<div class="chips" id="matChips">${MATS.map((m,i)=>{const pr=m.prices||{};const k=(p.opt1||[])[0];const v=(pr[k]!=null?pr[k]:Object.values(pr)[0]);return `<button type="button" class="mchip${i===0?' on':''}" data-mi="${i}"><i class="chipdot" style="background:${swatch(m.name)}"></i>${SM.esc(m.name)}${(v!=null&&Number(v)>0)?' · '+SM.money(v)+' ج / '+SM.unitLabel(p):''}</button>`;}).join('')}</div>`:''}
    ${SPECS.length?`<div class="specs" id="pSpecs">${SPECS.map(r=>`<div class="srow"><span class="sk">${r[0]}</span><span class="sv">${r[1]}</span></div>`).join('')}</div>`:''}
    ${MATS.length>1?`<div style="margin-top:10px;display:flex;align-items:center;gap:9px;flex-wrap:wrap"><span class="clrdots lg" id="clrDots">${MATS.map((m,i)=>`<button type="button" class="dot${i===0?' on':''}" data-mi="${i}" aria-label="${SM.esc(m.name)}" title="${SM.esc(m.name)}" style="background:${swatch(m.name)}"></button>`).join('')}</span></div>`:''}
@@ -324,7 +327,7 @@
         /* أكتر من نوع طباعة على نفس المنتج: العميل يختار */
         if(PRINT_OPTS.length>1){
           h+='<div class="min" style="margin-top:10px;font-weight:800">نوع الطباعة</div>'
-           + '<div class="chips" style="margin-top:6px">'+PRINT_OPTS.map(function(o){ return '<button type="button" class="pchip'+(PRINT_OPT===o.id?' on':'')+'" data-po="'+SM.esc(o.id)+'">'+SM.esc(o.name)+'</button>'; }).join('')+'</div>'
+           + '<div class="chips" style="margin-top:6px">'+PRINT_OPTS.map(function(o){ return '<button type="button" class="pchip'+(PRINT_OPT===o.id?' on':'')+'" data-po="'+SM.esc(o.id)+'">'+SM.esc(pickT(o,'name'))+'</button>'; }).join('')+'</div>'
            + (printOpt()&&printOpt().note?'<div class="min" style="margin-top:6px">'+SM.esc(printOpt().note)+'</div>':'');
         }
         h+='<div class="min" style="margin-top:8px">'+'تكلفة الطباعة والتصميم بيحددها فريق المبيعات وتتضاف على الفاتورة.'+'</div>';
@@ -522,7 +525,7 @@
     }catch(e){}
   })();
 
-  if(p.description){const d=document.getElementById('desc');d.style.display='';d.textContent=p.description;}
+  var _desc=pickT(p,'description'); if(_desc){const d=document.getElementById('desc');d.style.display='';d.textContent=_desc;}
   const ths=document.querySelectorAll('.gal-th button');
   ths.forEach(function(b){ b.onclick=function(){
    const main=document.querySelector('#galMain img'); if(main) main.src=b.dataset.src;
