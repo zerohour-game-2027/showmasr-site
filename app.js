@@ -90,7 +90,7 @@ function minsLine(p){var unit=p.qty_unit||'قطعة';var mn=Number(p.min_qty||1)
 function arCount(n, kind){
  var k=Number(n)||0;
  var one=(kind==='group')?'قسم واحد':'منتج واحد';
- var two=(kind==='group')?'قسمان':'منتجان';
+ var two=(kind==='group')?'قسمان':'منتجين';
  var few=(kind==='group')?'أقسام':'منتجات';
  var many=(kind==='group')?'قسمًا':'منتجًا';
  if(k===1) return one;
@@ -512,34 +512,61 @@ function printLine(l){
   return t;
 }
 /* نص طلب السلة: بلوك منفصل لكل بند + فاصل سطر فاضي + مقاس كامل + إجمالي محسوب من البنود */
-/* نص الطلب بالشكل اللي محمود وافق عليه (٢٢ ديسمبر ٥:٥٧ م):
-   الاسم/التليفون/العنوان/كود الطلب، سطر «الطلب»، بنود مرقّمة «1- »، تحت كل بند سطر الكمية ثم سطر الطباعة
-   (وتنبيه السعر للبنود المطبوعة)، وفاصل ١٨ شرطة بعد كل بند، وآخر سطر الإجمالي. نفس المولد في السلة والتتبع وطلباتي. */
-function sepLine(){ return '------------------'; } /* ١٨ شرطة بالظبط */
+/* نص الطلب بالفورمة القديمة اللي محمود رجّع لها (٢٢ ديسمبر ٦:٣٦ م):
+   رقم الطلب فوق، بيانات العميل، عدد البنود، فاصل، وكل بند بأسطره (المقاس/الكمية/الطباعة/التصميم/الملف/سعر البند)،
+   ثم المنتجات والإجمالي المبدئي والسطرين الختاميين. البند السادة مالوش أي سطر طباعة/تصميم/ملف. */
+function sepLine(){ return '------------------'; } /* ١٨ شرطة في سطر لوحدها */
+function sizeOf(l){
+  if(l.size) return String(l.size).trim();
+  var m=String(l.name||'').match(/(\d+(?:[.,]\d+)?(?:\s*[×xX*]\s*\d+(?:[.,]\d+)?)+)/);
+  return m?m[1].replace(/\s*[×xX*]\s*/g,' × '):'';
+}
+function designLine(l){
+  if(l.design_service==='ready'||l.design==='ready') return 'جاهز عندي';
+  if(l.design_service||l.design) return 'مطلوب تصميم من شومصر';
+  return 'جاهز عندي';
+}
 function cartWaText(o){
   o=o||{}; const its=o.items||[]; const L=[];
+  L.push('طلب جديد من شومصر'+(o.id?(' — '+ltrRun(o.id)):''));
   if(o.name) L.push('الاسم: '+o.name);
-  if(o.phone) L.push('التليفون: '+ltrRun(o.phone));
-  if(o.address) L.push('العنوان: '+o.address);
-  if(o.id) L.push('كود الطلب: '+ltrRun(o.id));
-  L.push('الطلب');
+  if(o.phone) L.push('الموبايل: '+ltrRun(o.phone));
+  if(o.address) L.push('التوصيل: '+o.address);
+  L.push('عدد البنود: '+ltrRun(its.length));
+  L.push(sepLine());
+  var sum=0, ask=false, anyPrint=false;
   its.forEach(function(l,i){
-    L.push((i+1)+'- '+sizeSafe(l.custom?l.name:(l.name+(l.material_name?(' — '+l.material_name):''))));
+    var qty=Number(l.qty)||0, price=Number(l.price)||0, per=Number(l.per)>0?Number(l.per):1;
+    var lineTotal=price>0?lotTotal(price,per,qty):(Number(l.line_total||l.total)||0);
+    L.push((i+1)+') '+sizeSafe(l.custom?l.name:(l.name+(l.material_name?(' — '+l.material_name):''))));
     if(l.custom){
-      L.push('مقاس مخصوص — المقاس: '+ltrRun(l.custom_size||''));
+      L.push('مقاس مخصوص: '+ltrRun(l.custom_size||''));
       if(l.custom_specs) L.push('المواصفات: '+l.custom_specs);
-      L.push('السعر: المبيعات هتبلغك بيه على حسب المقاس');
+      L.push('الكمية: '+ltrRun(qty)+' '+String(l.unit||'قطعة').trim());
+      L.push('سعر البند: المبيعات هتبلغك بيه على حسب المقاس');
+      ask=true;
     } else {
-      L.push(priceLine(l));
-      var pl=printLine(l);
-      if(pl){ L.push(pl); L.push('تنبيه: السعر بيتغير على حسب الطباعة'); }
+      var sz=sizeOf(l);
+      if(sz) L.push('المقاس: '+ltrRun(sz));
+      L.push('الكمية: '+ltrRun(qty)+' '+String(l.unit||'قطعة').trim());
+      if(l.print_on){
+        anyPrint=true;
+        L.push('الطباعة: '+(l.print_note||'لوجو لون واحد وجه واحد'));
+        L.push('التصميم: '+designLine(l));
+        L.push('الملف: '+(l.file?String(l.file):'لسه ما اتبعتش'));
+      }
+      if(price>0||lineTotal>0) L.push('سعر البند: '+money(lineTotal)+' ج.م');
+      else { L.push('سعر البند: السعر مش متسجل على البند ده، المبيعات هتأكده'); ask=true; }
+      if(price>0) sum+=lineTotal;
     }
     L.push(sepLine());
   });
-  var sum=0, ask=false;
-  its.forEach(function(l){ if(l.custom||!(Number(l.price)>0)) ask=true; else sum+=lotTotal(Number(l.price),Number(l.per)>0?Number(l.per):1,Number(l.qty)||0); });
-  var total=(o.total!=null&&Number(o.total)>0)?Number(o.total):sum;
-  L.push('الإجمالي: '+money(total)+' ج.م'+(ask?' (من غير البنود اللي سعرها لسه متسجلش)':''));
+  /* مجموع البنود هو الأصل — بنستخدم إجمالي السيرفر بس لو البنود مش مسعّرة */
+  var total=sum>0?sum:((o.total!=null&&Number(o.total)>0)?Number(o.total):0);
+  L.push('المنتجات: '+money(total)+' ج.م');
+  L.push('الإجمالي المبدئي: '+money(total)+' ج.م');
+  L.push('السعر النهائي بيتأكد مع فريق شومصر قبل التنفيذ.');
+  if(anyPrint) L.push('السعر ده سادة. تكلفة الطباعة والتصميم بتتحسب من فريق المبيعات وبتتضاف على فاتورتك حسب الشكل المطلوب.');
   return L.join('\n');
 }
 function orderText(o){
