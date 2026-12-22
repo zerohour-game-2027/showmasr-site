@@ -1,9 +1,9 @@
 {
- "version": "1.13.93",
- "apkUrl": "https://raw.githubusercontent.com/zerohour-game-2027/showmasr-releases/main/apk/customer-1.13.93.apk",
- "apkSha256": "c70fd7f2f04073b9cb39216fdf92c6ba6472d4773c812d53fee280aec000c028",
- "notes": "صور المنتجات بقت من showmasr.com/img - وشرايط المقاسات بتتلف على أكتر من سطر",
- "versionCode": 219,
- "size": 20534896,
+ "version": "1.13.94",
+ "apkUrl": "https://raw.githubusercontent.com/zerohour-game-2027/showmasr-releases/main/apk/customer-1.13.94.apk",
+ "apkSha256": "7b1554a415096996705e788a9f6a0f71e27bf4c30ba107baff301269faeb7c22",
+ "notes": "بديل محايد لأي صورة مش بتتحمّل، وحجم التطبيق أصغر (اتشالت ملفات تطوير كانت جوه الحزمة)",
+ "versionCode": 220,
+ "size": 5587461,
  "lastModified": null
 }
