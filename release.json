@@ -1,9 +1,9 @@
 {
- "version": "1.13.98",
- "apkUrl": "https://raw.githubusercontent.com/zerohour-game-2027/showmasr-releases/main/apk/customer-1.13.98.apk",
- "apkSha256": "3d49aa75fce0b4042634bd396f856da95b4918f53457a5af04a4ac9d8dfb30da",
- "notes": "شكل رسالة الطلب المعتمد: طلب جديد من شومصر، الاسم والموبايل والتوصيل وعدد البنود واللوجو، وكل بند بمقاسه وكميته وسعر بنده، والمنتجات والإجمالي المبدئي. وإصلاح ظهور سعر البند بدل «السعر مش متسجل».",
- "versionCode": 224,
- "size": 5612037,
+ "version": "1.14.11",
+ "apkUrl": "https://raw.githubusercontent.com/zerohour-game-2027/showmasr-releases/main/apk/customer-1.14.11-signed.apk",
+ "apkSha256": "94d4849ca286489a7fffbba200a3fe60667a020a3a9b73c0a6ebfcb7d5a6f73d",
+ "notes": "بلوك وصف المنتج في الوضع الليلي بقى مقروء",
+ "versionCode": 227,
+ "size": 5620229,
  "lastModified": null
 }
