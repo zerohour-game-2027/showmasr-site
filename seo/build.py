@@ -135,7 +135,9 @@ def bdi(s):
     return _re.sub(r'(\d+(?:\.\d+)?(?:\s*×\s*\d+(?:\.\d+)?)+)', r'<bdi dir="ltr">\1</bdi>', str(s if s is not None else ''))
 
 def img_of(p):
-    return (IMG + str(p)) if p else None
+    if not p: return None
+    p=str(p)
+    return p if p.startswith('http') else (IMG + p)
 
 def cover_of(g):
     return (COVER_BASE + str(g) + '.jpg') if g in COVERS else None

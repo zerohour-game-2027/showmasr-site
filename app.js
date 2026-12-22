@@ -6,6 +6,9 @@ const CATS=[['تغليف','التغليف'],['طباعة','الطباعة'],['د
 const CAT_SLUG={'تغليف':'packaging','طباعة':'printing','دعاية':'ads'};
 function catHref(cat){ var sl=CAT_SLUG[cat]; return sl?('/cat/'+sl+'.html'):'/groups.html'; }
 const IMG_BASE='https://showmasr.com/img/';
+/* لو صورة في /img/ مش موجودة (منتج جديد اترفع على سوبابيز) نرجع نجيبها من سوبابيز مرة واحدة */
+try{window.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.src&&t.src.indexOf('https://showmasr.com/img/')===0&&!t.dataset.sbfb){t.dataset.sbfb='1';t.src=SB_URL+'/storage/v1/object/public/product-images/'+t.src.split('/img/')[1];}},true);}catch(e){}
+
 const COVER_BASE=IMG_BASE;
 /* الأقسام اللي ليها صورة مرفوعة فعلاً على التخزين (الباقي بياخد التدرج والأيقونة من غير request) */
 const COVERS={'g-box':1,'g-bags':1,'g-couche':1,'g-cards':1,'g-sticker':1,'g-zipper':1,'g-brochure':1};
@@ -44,7 +47,7 @@ async function api(path){
   const r=await fetch(SB_URL+'/rest/v1/'+path,{cache:'no-store',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}});
   if(!r.ok) throw new Error('HTTP '+r.status); return r.json();
 }
-const img=(p)=>p? IMG_BASE+p : null;
+const img=(p)=>{ if(!p) return null; p=String(p); return p.indexOf('http')===0? p : IMG_BASE+p; };
 const cover=(g)=>COVERS[g]? (COVER_BASE+g+'.jpg') : null;
 const money=(n)=>(Math.round(Number(n||0)*100)/100).toLocaleString('en-US');
 function priceOf(p){
