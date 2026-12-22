@@ -29,6 +29,12 @@
    <div class="min" style="margin-top:10px;font-size:13px">رقم الطلب</div>
    <div id="doneId" dir="ltr" style="font-weight:900;font-size:30px;letter-spacing:1.5px;margin-top:4px;color:var(--ink)">—</div>
    <div id="donePhone" class="min" style="margin-top:10px;font-size:13px;line-height:1.9"></div>
+   <!-- العربون وباقي الخطوات: باين من الأول جنب زرار واتساب، مش سطر مدفون -->
+   <div id="deposit" style="margin-top:14px;border:2px solid var(--or);background:rgba(255,102,0,.09);border-radius:16px;padding:14px 16px;text-align:start">
+     <div style="font-weight:900;font-size:15px;color:var(--or)">عربون ٥٠٪ من قيمة الطلب</div>
+     <div id="depositAmt" dir="ltr" style="font-weight:900;font-size:24px;margin-top:4px;color:var(--ink)">—</div>
+     <div style="margin-top:8px;font-size:13.5px;line-height:1.9;color:var(--ink)">باقي الإجراءات بتتم على واتساب: تأكيد السعر النهائي، الطباعة/التصميم، والشحن.</div>
+   </div>
    <div style="margin-top:14px;border:1.5px solid #25D366;background:rgba(37,211,102,.10);border-radius:14px;padding:14px">
      <div style="font-weight:900;font-size:15px;color:#1B7A3D">الطلب مش مؤكد غير لما تبعته على واتساب</div>
      <div class="min" style="margin-top:6px;line-height:1.9;font-size:13px">دوس الزرار الأخضر تحت — هيتبعت لفريق المبيعات نص الطلب كامل على واتساب، ويردوا عليك بتأكيد السعر والعربون وموعد التسليم.</div>
@@ -193,6 +199,9 @@ document.getElementById('btnGo').onclick=async()=>{
          .catch(function(){ document.getElementById('copyMsg').textContent='مش قادر أنسخ تلقائي — علّم على النص وانسخه'; });
      };
    }catch(e){}
+   try{ const _tot=Number((_o&&(_o.subtotal||_o.est_price))||0);
+        const _dep=document.getElementById('depositAmt');
+        if(_dep) _dep.textContent = _tot>0 ? (Math.round(_tot*0.5).toLocaleString('en-US')+' ج.م') : '٥٠٪ من إجمالي الطلب'; }catch(e){}
    try{ if(oid) document.getElementById('doneId').textContent=oid;
         document.getElementById('btnTrack').href=oid?('track.html?oid='+encodeURIComponent(oid)):'track.html'; }catch(e){}
    document.getElementById('lines').style.display='none';
