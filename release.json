@@ -1,9 +1,9 @@
 {
- "version": "1.14.19",
- "apkUrl": "https://raw.githubusercontent.com/zerohour-game-2027/showmasr-releases/main/apk/customer-1.14.19-signed.apk",
- "apkSha256": "204cbcce699b25af2f6f6835a17cf00029aae6be452ee2ae12f3ac852c528555",
- "notes": "إصلاح اللغة في شاشة الدعم وبانر التحديث + سطر المصدر على تحويل واتساب",
- "versionCode": 235,
- "size": 5624325,
+ "version": "1.14.20",
+ "apkUrl": "https://raw.githubusercontent.com/zerohour-game-2027/showmasr-releases/main/apk/customer-1.14.20-signed.apk",
+ "apkSha256": "73e55faf4545c45a919f5a45ab74dd24a5daeebe37abccc7b4fae7df6536b6ed",
+ "notes": "سياسة الخصوصية والشروط والأحكام جوه التطبيق + قسم قانوني في الإعدادات + سطر موافقة عند الدخول + رقم النسخة الحقيقي تحت التحقق من التحديث",
+ "versionCode": 236,
+ "size": 5628421,
  "lastModified": null
 }
