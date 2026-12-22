@@ -205,9 +205,8 @@
   /* ---- مقاس مخصوص: زرار بيفتح الفورمه، والمنتج متحدد فيها ---- */
   (function(){
     var w=document.getElementById('custWrap'); if(!w) return;
-    /* منتج بمقاسات محددة (sizes) = المقاس ثابت — مفيش زرار مقاس مخصوص */
-    var _sz=p.sizes; var _hasSz=Array.isArray(_sz)?_sz.filter(function(x){return x&&String(x).trim()!=='';}).length>0:(typeof _sz==='string'&&_sz.trim()!=='');
-    if(_hasSz){ w.innerHTML=''; w.style.display='none'; return; }
+    /* المقاس المخصوص متاح افتراضيًا — الإدارة تقفله من مفتاح المنتج (custom_size_enabled) */
+    if(p.custom_size_enabled===false){ w.innerHTML=''; w.style.display='none'; return; }
     var href='/custom.html?p='+encodeURIComponent(p.id);
     w.innerHTML='<div class="printbox"><div class="printlab">مقاس أو شكل مخصوص</div>'
       +'<div class="min" style="margin-top:6px;line-height:1.9">مش لاقي المقاس اللي محتاجه؟ اطلب مقاس مخصوص — بتكتب المقاس والكمية وترفع التصميم وصورة الشكل، والرد بيوصلك على بريدك.</div>'
