@@ -64,6 +64,9 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
     <input id="upPhone" name="tel" inputmode="tel" autocomplete="tel">
     <label for="upMail">الإيميل (إجباري)</label>
     <input id="upMail" name="email" type="email" autocomplete="email">
+    <label for="upUser">اسم المستخدم (اختياري)</label>
+    <input id="upUser" dir="ltr" autocapitalize="none" spellcheck="false" placeholder="ahmed.ali">
+    <p class="min" style="margin:-4px 0 10px">حروف إنجليزي وأرقام، من ٣ لـ٢٠، يبدأ بحرف. بيشتغل في الموقع والتطبيق. لو سيبته فاضي هنعملك واحد تلقائي.</p>
     <label for="upPass">كلمة السر (6 حروف أو أكتر)</label>
     <input id="upPass" name="new-password" type="password" autocomplete="new-password">
     <button id="btnUp" class="order">إنشاء الحساب</button>
@@ -210,14 +213,26 @@ document.getElementById('btnIn').onclick=async()=>{ msg('');
  const m=((iEl&&iEl.value)||'').trim(), p=document.getElementById('inPass').value;
  if(!m||!p){ msg('اكتب الإيميل أو الموبايل أو اسم المستخدم، وكلمة السر'); return; }
  try{ await AUTH.signInIdent(m,p); paint(); }catch(e){ msg(e.message); } };
+function autoUsername(name,phone){
+ var base=String(name||'').toLowerCase().replace(/[^a-z0-9]+/g,'.').replace(/^\.+|\.+$/g,'');
+ if(!/^[a-z]/.test(base)) base='user';
+ base=base.slice(0,15).replace(/\.+$/,'');
+ var tail=String(phone||'').replace(/\D/g,'').slice(-4);
+ return (base+(tail?('.'+tail):'')).slice(0,20);
+}
 document.getElementById('btnUp').onclick=async()=>{ msg('');
  const name=document.getElementById('upName').value.trim(), phone=document.getElementById('upPhone').value.trim(),
        mail=document.getElementById('upMail').value.trim(), pw=document.getElementById('upPass').value;
+ let un=((document.getElementById('upUser')||{}).value||'').trim().toLowerCase();
  if(!name||phone.replace(/\D/g,'').length<8||pw.length<6){ msg('كمّل الاسم والموبايل، وكلمة السر 6 حروف أو أكتر'); return; }
  if(!mail){ msg('لازم بريد إلكتروني حقيقي — الحساب مش بيتعمل من غير بريد.'); return; }
  if(!AUTH.isRealMail(mail)){ msg('لازم بريد إلكتروني حقيقي — الحساب مش بيتعمل من غير بريد.'); return; }
- try{ const j=await AUTH.signUp(mail,pw,name,phone); if(!AUTH.sess()){ msg('الحساب اتعمل — راجع إيميلك لتأكيد الحساب بعدين سجّل دخول.'); return; } paint(); }
- catch(e){ msg('الحساب مش اتسجل دلوقتي — جرّب تاني بعد لحظة.'); } };
+ if(un && !/^[a-z][a-z0-9._-]{2,19}$/.test(un)){ msg('اسم المستخدم لازم يبدأ بحرف إنجليزي، من ٣ لـ٢٠، حروف وأرقام ونقطة أو شرطة بس.'); return; }
+ if(!un) un=autoUsername(name,phone);
+ try{ const j=await AUTH.signUp(mail,pw,name,phone,un); if(!AUTH.sess()){ msg('الحساب اتعمل — راجع إيميلك لتأكيد الحساب بعدين سجّل دخول. اسم المستخدم بتاعك: '+un); return; } paint(); }
+ catch(e){ const t=String((e&&e.message)||'');
+   if(/duplicate|already|unique|username_uq/i.test(t)) msg('اسم المستخدم ده محجوز — جرّب غيره.');
+   else msg('الحساب مش اتسجل دلوقتي — جرّب تاني بعد لحظة.'); } };
 document.getElementById('btnAd').onclick=async function(){
   var m=document.getElementById('adMsg'); m.style.color='#C0390F'; m.textContent='';
   var ad={governorate:document.getElementById('adGov').value.trim(),area:document.getElementById('adArea').value.trim(),

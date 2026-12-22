@@ -61,9 +61,13 @@ function isRealMail(m){
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)) return false;
   return !isSyntheticMail(v);
 }
-async function signUp(mail,pw,name,phone){
+async function signUp(mail,pw,name,phone,username){
   if(!isRealMail(mail)) throw new Error('EMAIL_REQUIRED');
-  const j=await call('/auth/v1/signup',{auth:false,method:'POST',body:JSON.stringify({email:mail,password:pw,data:{name:name,phone:phone}})});
+  /* username بيتبعت في الميتاداتا وtrigger sm_new_user بيكتبه في sm_profiles — نفس شكل حساب التطبيق */
+  const un=String(username||'').trim().toLowerCase();
+  const data={name:name,phone:phone};
+  if(un) data.username=un;
+  const j=await call('/auth/v1/signup',{auth:false,method:'POST',body:JSON.stringify({email:mail,password:pw,data:data})});
   if(j&&j.access_token) save(j); return j;
 }
 async function signIn(mail,pw){
