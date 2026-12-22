@@ -153,7 +153,6 @@ document.getElementById('btnGo').onclick=async()=>{
  const sendBtn=document.getElementById('btnGo'), waBtn=document.getElementById('btnWa');
  if(sendBtn.disabled) return;
  msg('');
- if(!AUTH.sess()){ document.getElementById('loginAsk').style.display='block'; msg('سجّل دخول عشان تكمّل طلبك — سلتك محفوظة زي ما هي.'); document.getElementById('loginAsk').scrollIntoView({block:'center'}); return; }
  const g=id=>document.getElementById(id).value.trim();
  const name=g('cName'), phone=g('cPhone'), gov=g('cGov'), area=g('cArea'), street=g('cStreet'), bld=g('cBld');
  const _ph=phone.replace(/\D/g,'');
@@ -166,14 +165,17 @@ document.getElementById('btnGo').onclick=async()=>{
  waBtn.disabled=true;
  sendBtn.textContent='جاري تسجيل الطلب…';
  try{
-   await AUTH.saveAddress({governorate:gov,area:area,street:street,building:bld||null});
+   const _signed=!!AUTH.sess();
+   if(_signed){ try{ await AUTH.saveAddress({governorate:gov,area:area,street:street,building:bld||null}); }catch(e){} }
    orderAttempted=true;
    /* نسخة كاملة من السلة قبل ما تتفضّى — لازم تشيل السعر وطريقة الحساب وسطور الطباعة،
       وإلا رسالة الطلب بتطبع «السعر مش متسجل» في كل بند (عطل ٢٢ ديسمبر) */
    const _snap=AUTH.cart().map(function(l){ return Object.assign({},l,{name:l.name,qty:l.qty,unit:l.unit,
      price:Number(l.price)||0,per:Number(l.per)>0?Number(l.per):1,
      print_on:!!l.print_on,custom:!!l.custom,custom_size:l.custom_size||null,custom_specs:l.custom_specs||null,custom_qty:l.custom_qty||null}); });
-   const _o=await AUTH.placeOrder({name,phone,address:addr,governorate:gov,area:area,street:street,building:bld||null});
+   const _o=_signed
+     ? await AUTH.placeOrder({name,phone,address:addr,governorate:gov,area:area,street:street,building:bld||null})
+     : await AUTH.guestOrder({name,phone,address:addr});
    try{ if(window.SM_FB) SM_FB.track('Purchase',{value:Number((_o&&(_o.subtotal||_o.est_price))||0),currency:'EGP',order_id:(_o&&_o.id)||null}); }catch(e){}
    msg('');
    const oid=(_o&&(_o.id||_o.order_number))||'';
