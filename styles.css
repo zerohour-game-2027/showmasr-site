@@ -574,3 +574,6 @@ html[data-theme="dark"] .srch input{background:#221C18;color:#F3EDE7}
 #smNotifPanel{position:fixed;z-index:220;background:#fff;border:1px solid var(--line);border-radius:16px;
   box-shadow:0 18px 40px rgba(31,25,18,.22);overflow-x:hidden;overscroll-behavior:contain}
 html[data-theme="dark"] #smNotifPanel{background:var(--card);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+
+/* anchors for policy deep links (terms.html) — Dec 22 2026 */
+h2[id],h3[id]{scroll-margin-top:96px}
