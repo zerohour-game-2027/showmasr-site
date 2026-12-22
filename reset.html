@@ -24,7 +24,7 @@ html[data-theme="dark"] .rzcard{background:var(--card)}
    <h1>استعادة كلمة السر</h1>
    <p class="min">اكتب بريد حسابك، وهنبعتلك كود عليه. الكود صالح 30 دقيقة وبيتستخدم مرة واحدة.</p>
    <label for="ident">البريد الإلكتروني</label>
-   <input id="ident" type="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="name@example.com">
+   <input id="ident" type="text" inputmode="text" autocapitalize="none" spellcheck="false" placeholder="إيميل أو موبايل أو اسم مستخدم">
    <button id="b1" class="order">التالي</button>
   </div>
 
@@ -66,9 +66,11 @@ document.getElementById('hd').innerHTML=SM.header('');document.getElementById('f
 const q=id=>document.getElementById(id);
 const AR=['١','٢','٣'];
 let EMAIL='';
+let IDENT='';
+let SUPPORT=false;
 function msg(t,ok){ const e=q('msg'); e.textContent=t||''; e.style.color=ok?'#1E7A46':'#C0390F'; }
 function step(n){
- if(n===3){ try{ if(!AUTH.sess()){ msg('مفيش جلسة استعادة صالحة — ابدأ من صفحة الدخول واطلب كود جديد.'); n=1; } }catch(e){} }
+ if(n===3 && !SUPPORT){ try{ if(!AUTH.sess()){ msg('مفيش جلسة استعادة صالحة — ابدأ من صفحة الدخول واطلب كود جديد.'); n=1; } }catch(e){} }
  q('rzStep').textContent='الخطوة '+AR[n-1]+' من ٣';
  q('s1').style.display=(n===1)?'':'none';
  q('s2').style.display=(n===2)?'':'none';
@@ -106,9 +108,12 @@ function errCode(e){
 
 q('b1').onclick=async()=>{
  msg('');
- const mail=q('ident').value.trim().toLowerCase();
- if(!mail){ msg('اكتب بريد حسابك'); return; }
- if(mail.indexOf('@')<0){ msg('الاستعادة بالبريد بس — اكتب بريد حسابك.'); return; }
+ const raw=q('ident').value.trim(), mail=raw.toLowerCase();
+ if(!raw){ msg('اكتب الإيميل أو الموبايل أو اسم المستخدم'); return; }
+ /* موبايل أو اسم مستخدم (أو إيميل شكلي): كود الدعم من الإدارة — بنروح على طول لخطوة الكود */
+ if(mail.indexOf('@')<0 || /@showmasr\.(app|test)$/.test(mail)){
+  IDENT=raw; SUPPORT=true; q('code').value=''; step(2);
+  msg('اكتب الكود اللي جالك من الدعم، وبعدها هتحدد كلمة سر جديدة.',true); return; }
  const b=q('b1'); b.disabled=true; b.textContent='بيبعت…';
  try{
   await AUTH.requestResetEmail(mail);
@@ -127,7 +132,8 @@ q('b1').onclick=async()=>{
 q('b2').onclick=async()=>{
  msg('');
  const code=q('code').value.replace(/[^0-9]/g,'');
- if(code.length<6){ msg('اكتب الكود اللي وصلك على البريد'); return; }
+ if(code.length<6){ msg(SUPPORT?'اكتب الكود اللي جالك من الدعم (٦ أرقام)':'اكتب الكود اللي وصلك على البريد'); return; }
+ if(SUPPORT){ step(3); msg('اكتب كلمة السر الجديدة.',true); return; }
  const b=q('b2'); b.disabled=true; b.textContent='بيتأكد…';
  try{
   await AUTH.verifyRecoveryCode(EMAIL,code);
@@ -138,6 +144,7 @@ q('b2').onclick=async()=>{
 
 q('resend').onclick=async()=>{
  msg('');
+ if(SUPPORT){ msg('الكود ده من الدعم — كلّم الدعم على 01270203871 لو محتاج كود جديد.',true); return; }
  const b=q('resend'); b.disabled=true; b.textContent='بيبعت…';
  try{
   await AUTH.requestResetEmail(EMAIL);
@@ -155,6 +162,13 @@ q('go').onclick=async()=>{
  if(a!==b2){ msg('كلمتين السر مش زي بعض'); return; }
  const b=q('go'); b.disabled=true; b.textContent='بيتحفظ…';
  try{
+  if(SUPPORT){
+   await AUTH.redeemResetCode(IDENT, q('code').value.replace(/[^0-9]/g,''), a);
+   try{ await AUTH.signInIdent(IDENT, a); }catch(e2){}
+   step(4); msg('');
+   try{ q('toGate').href='gate.html#login'; }catch(e){}
+   return;
+  }
   await AUTH.setPasswordForSession(a);
   step(4); msg('');
   try{ q('toGate').href='gate.html?e='+encodeURIComponent(EMAIL)+'#login'; }catch(e){}
