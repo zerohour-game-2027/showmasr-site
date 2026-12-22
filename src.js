@@ -68,6 +68,24 @@
   }
   /* المصدر على الحساب/الطلب: بيتبعت مع أي RPC بياخد payload */
   function payload(){ var s=get()||{}; return {src_line:line({}),src_campaign:(clean(s.campaign)||'مباشر')}; }
+
+  /* تثبيت المصدر على الطلب وعلى الحساب (بيتنده بعد نجاح الطلب / أول زيارة بحملة) */
+  function saveOrder(orderId){
+    try{
+      if(!orderId||!window.SM) return;
+      var s=get()||{}; var line=line({});
+      SM.api('/rest/v1/rpc/sm_order_src_set',{method:'POST',body:JSON.stringify({p_order:String(orderId),p_line:line,p_campaign:clean(s.campaign)||'مباشر'})}).catch(function(){});
+    }catch(e){}
+  }
+  function saveProfile(){
+    try{
+      if(!window.AUTH||!AUTH.sess||!AUTH.sess()) return;
+      var k='sm_src_sent'; try{ if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); }catch(e){}
+      var s=get()||{}; if(!s.source&&!s.campaign) return;
+      SM.api('/rest/v1/rpc/sm_profile_src_set',{method:'POST',body:JSON.stringify({p_line:line({}),p_campaign:clean(s.campaign)||'مباشر'})}).catch(function(){});
+    }catch(e){}
+  }
   capture();
-  window.SM_SRC={capture:capture,line:line,wrap:wrap,get:get,payload:payload};
+  try{ setTimeout(saveProfile,1500); }catch(e){}
+  window.SM_SRC={capture:capture,line:line,wrap:wrap,get:get,payload:payload,saveOrder:saveOrder,saveProfile:saveProfile};
 })();

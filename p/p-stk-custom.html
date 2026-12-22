@@ -268,6 +268,7 @@
       try{
         var o = AUTH.sess() ? await AUTH.placeOrder({name:name,phone:phone,address:addr},[line])
                             : await AUTH.guestOrder({name:name,phone:phone,address:addr},[line]);
+        try{ var _oid=(o&&(o.id||o.order_number))||''; if(_oid&&window.SM_SRC) SM_SRC.saveOrder(_oid); }catch(e){}
         var oid=(o&&(o.id||o.order_number))||'';
         if(!oid) throw new Error('مفيش رقم طلب');
         var txt=SM.cartWaText({id:oid,name:name,phone:phone,address:addr,total:(o&&(o.subtotal||o.est_price))||null,items:[line]});

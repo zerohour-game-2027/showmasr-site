@@ -185,6 +185,7 @@ document.getElementById('btnGo').onclick=async()=>{
    try{ if(window.SM_FB) SM_FB.track('Purchase',{value:Number((_o&&(_o.subtotal||_o.est_price))||0),currency:'EGP',order_id:(_o&&_o.id)||null}); }catch(e){}
    msg('');
    const oid=(_o&&(_o.id||_o.order_number))||'';
+   try{ if(oid&&window.SM_SRC) SM_SRC.saveOrder(oid); }catch(e){}
    try{ localStorage.setItem('sm_last_order',JSON.stringify({id:oid,phone:phone})); }catch(e){}
    try{
      const _txt=SM.orderText({id:oid,items:_snap,total:(_o&&(_o.subtotal||_o.est_price))||null,name:name,phone:phone,address:addr});
