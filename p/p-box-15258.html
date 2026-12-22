@@ -498,6 +498,7 @@
                'g-brochure':['g-cards','g-sticker','g-ticket'],'g-ticket':['g-cards','g-sticker','g-brochure']};
       var MAXSIM=10;
       var wrap=document.getElementById('simWrap'); if(!wrap) return;
+      function locName(x){ var L='ar'; try{ L=(window.SM_I18N&&SM_I18N.lang&&SM_I18N.lang())||localStorage.getItem('sm_lang')||'ar'; }catch(e){} L=String(L).slice(0,2); return L==='ar'?(x.name||''):(x['name_'+L]||x.name_en||x.name||''); }
       var SEL='products?select=id,name,group_id,cat,base,min_qty,step,qty_unit,images,opt1,tiers,qty_discounts,print_mode,print_enabled,print_min,print_note,product_materials(name,prices,active)&active=eq.true&parent_id=is.null';
       /* مجموعة واسعة: نفس القسم + أقسام قريبة + عيّنة عشوائية من كل المنتجات، وبعدين نختار ٤ عشوائي */
       function ok(x){ return x && x.id!==p.id && (x.group_id||'')!=='g-rollup' && !/رول\s*اب/.test(x.name||''); }
@@ -528,9 +529,9 @@
           var u=SM.img((x.images||[])[0])||SM.cover(x.group_id);
           var hp=SM.hasPrice(x);
           return '<div class="simcard">'
-           + '<a class="simim" href="/p/'+encodeURIComponent(x.id)+'.html">'+(u?'<img src="'+u+'" alt="'+SM.esc(x.name||'')+'" loading="lazy" decoding="async">':SM.ICON)+'</a>'
+           + '<a class="simim" href="/p/'+encodeURIComponent(x.id)+'.html">'+(u?'<img src="'+u+'" alt="'+SM.esc(locName(x))+'" loading="lazy" decoding="async">':SM.ICON)+'</a>'
            + '<button type="button" class="simadd" data-add="'+SM.esc(x.id)+'" aria-label="أضف للسلة">+</button>'
-           + '<a class="simnm" href="/p/'+encodeURIComponent(x.id)+'.html" style="text-decoration:none;color:inherit">'+SM.bdi(x.name||'')+'</a>'
+           + '<a class="simnm" href="/p/'+encodeURIComponent(x.id)+'.html" style="text-decoration:none;color:inherit">'+'<span data-notr="1">'+SM.bdi(locName(x))+'</span></a>'
            + '<span class="simpr">'+(hp?SM.money(SM.priceOf(x))+' ج.م':'حسب المقاس')+'</span></div>';
         }).join('')+'</div></div>';
       wrap.querySelectorAll('[data-add]').forEach(function(b){
