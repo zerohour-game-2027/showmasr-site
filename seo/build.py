@@ -228,6 +228,12 @@ def home(groups, products):
         if i < 0 or j < 0 or j < i:
             print('home: marker %s missing, skipped' % a); continue
         t = t[:i + len(a)] + payload + t[j:]
+    GVER = '<meta name="google-site-verification" content="eNrQta-QoYV68qA6fi6_qzZ_gyCwQEkSQqf7grGUAsM" />'
+    if 'google-site-verification' not in t:
+        if '<meta charset="utf-8">' in t:
+            t = t.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + GVER, 1)
+        elif '</title>' in t:
+            t = t.replace('</title>', '</title>' + GVER, 1)
     if '<span id="topCount"></span>' in t:
         t = t.replace('<span id="topCount"></span>', '<span id="topCount">%s</span>' % ar_count(len(top), 'product'), 1)
     io.open(path, 'w', encoding='utf-8').write(t)
