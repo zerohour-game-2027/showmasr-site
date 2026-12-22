@@ -283,6 +283,20 @@ def sync_release():
         info = json.loads(urllib.request.urlopen(req, timeout=30).read().decode())
     except Exception:
         info = {}
+    if not info:
+        # مش على Supabase storage (مثلاً GitHub releases): نجيب الحجم والتاريخ من الهيدر
+        try:
+            h = urllib.request.urlopen(urllib.request.Request(str(v['apkUrl']), method='HEAD'), timeout=30)
+            cl = h.headers.get('Content-Length')
+            if cl: info['size'] = int(cl)
+            lm = h.headers.get('Last-Modified')
+            if lm:
+                try:
+                    info['last_modified'] = datetime.datetime.strptime(lm, '%a, %d %b %Y %H:%M:%S %Z').isoformat()
+                except Exception:
+                    pass
+        except Exception:
+            pass
     out = {'version': v.get('version'), 'apkUrl': v.get('apkUrl'), 'apkSha256': v.get('apkSha256'),
            'notes': v.get('notes'), 'versionCode': v.get('versionCode'),
            'size': info.get('size'), 'lastModified': info.get('last_modified')}
