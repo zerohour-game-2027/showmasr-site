@@ -228,6 +228,11 @@ def home(groups, products):
         if i < 0 or j < 0 or j < i:
             print('home: marker %s missing, skipped' % a); continue
         t = t[:i + len(a)] + payload + t[j:]
+    # ملفات لازم تفضل في جذر الموقع مهما حصل build (تحقق جوجل + مفتاح IndexNow + .nojekyll)
+    KEEP_ROOT = ['google8789fbd4d80d2390.html', 'c51ab9cbd4a4e2bd5172c02a49207c0f.txt', '.nojekyll']
+    missing = [f for f in KEEP_ROOT if not os.path.exists(SITE + '/' + f)]
+    if missing:
+        print('WARNING keep-root missing:', ', '.join(missing))
     GVER = '<meta name="google-site-verification" content="eNrQta-QoYV68qA6fi6_qzZ_gyCwQEkSQqf7grGUAsM" />'
     if 'google-site-verification' not in t:
         if '<meta charset="utf-8">' in t:
