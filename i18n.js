@@ -31,7 +31,7 @@ function patGet(src,L){
   const en=L==='en', de=L==='de';
   let m;
   if((m=src.match(/^\/\s*(\d+)\s+([^\s\/]+)$/))) return '/ '+m[1]+' '+unitU(m[2],m[1],L);
-  if((m=src.match(/^\/\s*([^\s\/]+)$/))) return '/ '+unitU(m[1],2,L);
+  if((m=src.match(/^\/\s*([^\s\/]+)$/))) return '/ '+unitU(m[1],1,L);
   if((m=src.match(/^(\d+)\s*بند$/))) { const n=Number(m[1]); return m[1]+(en?(n===1?' item':' items'):de?(n===1?' Position':' Positionen'):(n===1?' article':' articles')); }
   if((m=src.match(/^(\d+)\s*منتجات?$/))) { const n=Number(m[1]); return m[1]+(en?(n===1?' product':' products'):de?(n===1?' Produkt':' Produkte'):(n===1?' produit':' produits')); }
   if((m=src.match(/^أقل كمية\s+(\d+)\s+([^\s،,.]+)/))) return (en?'Min order ':de?'Mindestmenge ':L==='fr'?'Quantité min. ':'')+m[1]+' '+unitU(m[2],m[1],L);
