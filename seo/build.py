@@ -618,7 +618,7 @@ def build():
         if cover:
             gcount = len([x for x in products if x.get('group_id') == gid])
             banner = ('<img src="%s" alt="%s"><div class="ov"><strong class="bh1" data-notr="1" %s>%s</strong>'
-                      '<p><span data-cnt="%d">%s</span> · <span>الأسعار بالوحدة وحدود الكمية مكتوبة على كل منتج</span></p></div>'
+                      '<p><span data-cnt="%d">%s</span> · <span data-t="الأسعار بالوحدة وحدود الكمية مكتوبة على كل منتج">الأسعار بالوحدة وحدود الكمية مكتوبة على كل منتج</span></p></div>'
                       % (esc(cover), esc(name), n_attrs(g), esc(name), gcount, ar_count(gcount, 'product')))
             t = t.replace('<div class="banner" id="banner" style="display:none"></div>',
                           '<div class="banner" id="banner">%s</div>' % banner, 1)

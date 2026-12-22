@@ -22,6 +22,8 @@ Object.assign(DICT,{
 "الأعلى سعرًا": {"en": "Highest price", "de": "Höchster Preis", "fr": "Prix décroissant"},
 "الأكثر صلة": {"en": "Most relevant", "de": "Relevanteste", "fr": "Plus pertinents"},
 "كل المقاسات": {"en": "All sizes", "de": "Alle Größen", "fr": "Toutes les tailles"},
+"منتج": {"en": "product", "de": "Produkt", "fr": "produit"},
+"منتجات": {"en": "products", "de": "Produkte", "fr": "produits"},
 "— اطلب عرض سعر": {"en": "— request a quote", "de": "— Angebot anfragen", "fr": "— demander un devis"}
 });
 function dictGet(src,L){ const e=DICT[src]; return e&&e[L]?e[L]:''; }
@@ -305,6 +307,11 @@ function applyLangData(root){
   for(let j=0;j<ms.length;j++){ const t2=minsText(ms[j],L); if(ms[j].textContent!==t2) ms[j].textContent=t2; }
   const cs=sc.querySelectorAll('[data-cnt]');
   for(let k=0;k<cs.length;k++){ const t3=cntText(cs[k].getAttribute('data-cnt'),L); if(cs[k].textContent!==t3) cs[k].textContent=t3; }
+  const ds=sc.querySelectorAll('[data-t]');
+  for(let q=0;q<ds.length;q++){
+    const src=ds[q].getAttribute('data-t')||''; const tr2=L==='ar'?src:(dictGet(src,L)||src);
+    if(tr2&&ds[q].textContent!==tr2) ds[q].textContent=tr2;
+  }
 }
 function applyDir(){
   const L=getLang();
