@@ -195,6 +195,8 @@
     if(STEP>1) n=MIN+Math.round((n-MIN)/STEP)*STEP;
     return n;
   }
+  /* المحتوى اللي بيترسم بعد الترجمة (المواصفات/الطباعة) لازم يترجم كمان */
+  try{ if(window.SM_I18N&&SM_I18N.refresh) setTimeout(function(){ SM_I18N.refresh(); },400); }catch(_e){}
   function paintQty(){
     var q=normQ(qEl.value);
     qEl.value=q;
