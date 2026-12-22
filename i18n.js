@@ -35,7 +35,7 @@ function patGet(src,L){
   if((m=src.match(/^(\d+)\s*بند$/))) { const n=Number(m[1]); return m[1]+(en?(n===1?' item':' items'):de?(n===1?' Position':' Positionen'):(n===1?' article':' articles')); }
   if((m=src.match(/^(\d+)\s*منتجات?$/))) { const n=Number(m[1]); return m[1]+(en?(n===1?' product':' products'):de?(n===1?' Produkt':' Produkte'):(n===1?' produit':' produits')); }
   if((m=src.match(/^أقل كمية\s+(\d+)\s+([^\s،,.]+)/))) return (en?'Min order ':de?'Mindestmenge ':L==='fr'?'Quantité min. ':'')+m[1]+' '+unitU(m[2],m[1],L);
-  if((m=src.match(/^مطبوع:\s*أقل كمية\s+(\d+)\s+([^\s،,.]+)/))) return (en?'Printed: min order ':de?'Gedruckt: Mindestmenge ':L==='fr'?'Imprimé : Qté min. ':'')+m[1]+' '+unitU(m[2],m[1],L);
+  if((m=src.match(/^مطبوع:\s*أقل كمية\s+(\d+)\s+([^\s،,.]+)\s*(.*)$/))) return (en?'Printed: min order ':de?'Gedruckt: Mindestmenge ':L==='fr'?'Imprimé : Qté min. ':'')+m[1]+' '+unitU(m[2],m[1],L)+((m[3]&&m[3].trim())?(' '+m[3].trim()):'');
   if((m=src.match(/^مدة التنفيذ:\s*من\s*(\S+)\s*إلى\s*(\S+)\s*أيام?\s*عمل$/))) return en?'Lead time: '+m[1]+' to '+m[2]+' business days':de?'Bearbeitungszeit: '+m[1]+' bis '+m[2]+' Werktage':L==='fr'?'Délai : '+m[1]+' à '+m[2]+' jours ouvrés':'';
   if((m=src.match(/^مدة الشحن:\s*من\s*(\S+)\s*إلى\s*(\S+)\s*أيام$/))) return en?'Shipping: '+m[1]+' to '+m[2]+' days':de?'Versand: '+m[1]+' bis '+m[2]+' Tage':L==='fr'?'Livraison : '+m[1]+' à '+m[2]+' jours':'';
   if((m=src.match(/^الإجمالي التقديري:\s*([\d.,]+\s*[A-Z]{2,4})\s+لـ\s*(\d+)\s+(\S+)$/))) return (en?'Estimated total: ':de?'Geschätzte Summe: ':L==='fr'?'Total estimé : ':'')+m[1]+(en?' for ':de?' für ':L==='fr'?' pour ':'')+m[2]+' '+unitU(m[3],m[2],L);
