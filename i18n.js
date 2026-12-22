@@ -16,18 +16,28 @@ function dictGet(src,L){ const e=DICT[src]; return e&&e[L]?e[L]:''; }
 const UNITS={'بوكس':['box','boxes'],'شنطة':['bag','bags'],'كارت':['card','cards'],'ورقة':['sheet','sheets'],'كيس':['bag','bags'],'قطعة':['piece','pieces'],'استيكر':['sticker','stickers'],'فلاير':['flyer','flyers'],'تيكت':['ticket','tickets'],'علبة':['box','boxes'],'رول':['roll','rolls'],'كوب':['cup','cups'],'متر':['m','m'],'فرخ':['sheet','sheets'],'بروشور':['brochure','brochures'],'كتالوج':['catalogue','catalogues'],'رزمة':['ream','reams']};
 function unitEn(u,n){ const e=UNITS[String(u||'').trim()]; if(!e) return String(u||'').trim(); return Number(n)===1?e[0]:e[1]; }
 /* جمل فيها أرقام بتتولد في الكود (كميات وأقل كمية) — الترجمة الآلية بترفضها، فبنبنيها بقاعدة */
+const UNITS_DF={
+'بوكس':['Box','Boxen','boîte','boîtes'],'شنطة':['Tasche','Taschen','sac','sacs'],'كارت':['Karte','Karten','carte','cartes'],
+'ورقة':['Blatt','Blätter','feuille','feuilles'],'كيس':['Beutel','Beutel','sachet','sachets'],'قطعة':['Stück','Stück','pièce','pièces'],
+'استيكر':['Aufkleber','Aufkleber','autocollant','autocollants'],'فلاير':['Flyer','Flyer','flyer','flyers'],'تيكت':['Ticket','Tickets','ticket','tickets'],
+'علبة':['Schachtel','Schachteln','boîte','boîtes'],'رول':['Rolle','Rollen','rouleau','rouleaux'],'كوب':['Becher','Becher','gobelet','gobelets'],
+'متر':['Meter','Meter','mètre','mètres'],'فرخ':['Bogen','Bogen','feuille','feuilles'],'بروشور':['Broschüre','Broschüren','brochure','brochures'],
+'كتالوج':['Katalog','Kataloge','catalogue','catalogues'],'رزمة':['Ries','Ries','rame','rames']};
+function unitDF(u,n,L){ const e=UNITS_DF[String(u||'').trim()]; if(!e) return String(u||'').trim(); const one=Number(n)===1; return L==='de'?(one?e[0]:e[1]):(one?e[2]:e[3]); }
+function unitU(u,n,L){ return L==='en'?unitEn(u,n):unitDF(u,n,L); }
 function patGet(src,L){
-  if(L!=='en') return '';
+  if(L!=='en'&&L!=='de'&&L!=='fr') return '';
+  const en=L==='en', de=L==='de';
   let m;
-  if((m=src.match(/^(\d+)\s*بند$/))) return m[1]+(Number(m[1])===1?' item':' items');
-  if((m=src.match(/^(\d+)\s*منتجات?$/))) return m[1]+(Number(m[1])===1?' product':' products');
-  if((m=src.match(/^أقل كمية\s+(\d+)\s+([^\s،,.]+)/))) return 'Min order '+m[1]+' '+unitEn(m[2],m[1]);
-  if((m=src.match(/^مطبوع:\s*أقل كمية\s+(\d+)\s+([^\s،,.]+)/))) return 'Printed: min order '+m[1]+' '+unitEn(m[2],m[1]);
-  if((m=src.match(/^بتشوف\s+(\d+)\s+من\s+منتجي?ن$/))) return 'Showing '+m[1]+' of 2 products';
-  if((m=src.match(/^(\d+)\s+([^\s،,.]+)$/)) && UNITS[m[2]]) return m[1]+' '+unitEn(m[2],m[1]);
-  if((m=src.match(/^(\d+)\s+(\S+)\s*—\s*وبتزيد بـ\s*(\d+)\s+(\S+)$/))) return m[1]+' '+unitEn(m[2],m[1])+' — in steps of '+m[3]+' '+unitEn(m[4],m[3]);
-  if((m=src.match(/^لـ\s*(\d+)\s+(\S+)$/))) return 'for '+m[1]+' '+unitEn(m[2],m[1]);
-  if((m=src.match(/^بتشوف\s+(\d+)\s+من\s+(\d+)$/))) return 'Showing '+m[1]+' of '+m[2];
+  if((m=src.match(/^(\d+)\s*بند$/))) { const n=Number(m[1]); return m[1]+(en?(n===1?' item':' items'):de?(n===1?' Position':' Positionen'):(n===1?' article':' articles')); }
+  if((m=src.match(/^(\d+)\s*منتجات?$/))) { const n=Number(m[1]); return m[1]+(en?(n===1?' product':' products'):de?(n===1?' Produkt':' Produkte'):(n===1?' produit':' produits')); }
+  if((m=src.match(/^أقل كمية\s+(\d+)\s+([^\s،,.]+)/))) return (en?'Min order ':de?'Mindestmenge ':L==='fr'?'Quantité min. ':'')+m[1]+' '+unitU(m[2],m[1],L);
+  if((m=src.match(/^مطبوع:\s*أقل كمية\s+(\d+)\s+([^\s،,.]+)/))) return (en?'Printed: min order ':de?'Gedruckt: Mindestmenge ':L==='fr'?'Imprimé : Qté min. ':'')+m[1]+' '+unitU(m[2],m[1],L);
+  if((m=src.match(/^بتشوف\s+(\d+)\s+من\s+منتجي?ن$/))) return en?'Showing '+m[1]+' of 2 products':de?m[1]+' von 2 Produkten':m[1]+' sur 2 produits';
+  if((m=src.match(/^(\d+)\s+([^\s،,.]+)$/)) && UNITS[m[2]]) return m[1]+' '+unitU(m[2],m[1],L);
+  if((m=src.match(/^(\d+)\s+(\S+)\s*—\s*وبتزيد بـ\s*(\d+)\s+(\S+)$/))) return m[1]+' '+unitU(m[2],m[1],L)+(en?' — in steps of ':de?' — in Schritten von ':L==='fr'?' — par paliers de ':'')+m[3]+' '+unitU(m[4],m[3],L);
+  if((m=src.match(/^لـ\s*(\d+)\s+(\S+)$/))) return (en?'for ':de?'für ':L==='fr'?'pour ':'')+m[1]+' '+unitU(m[2],m[1],L);
+  if((m=src.match(/^بتشوف\s+(\d+)\s+من\s+(\d+)$/))) return en?'Showing '+m[1]+' of '+m[2]:de?m[1]+' von '+m[2]:m[1]+' sur '+m[2];
   return '';
 }
 const SK='sm_lang', CACHE='sm_tr_v5_';
