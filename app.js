@@ -77,13 +77,21 @@ function sizeSort(list){
   return arr;
 }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function minsLine(p){var unit=p.qty_unit||'قطعة';var mn=Number(p.min_qty||1);var pr=Number(p.print_min||0);
+function minsLine(p){
+ var unit=p.qty_unit||'قطعة';var mn=Number(p.min_qty||1);var pr=Number(p.print_min||0);
  var mode=p.print_mode||(p.print_enabled?'plain_and_print':'plain_only');
+ /* نفس القاعدة في كل اللغات: مين بيبدأ من كام، ومين مطبوع من كام */
+ var kind,mv,pv;
+ if(mode==='print_only'&&pr){ kind='print'; mv=Math.max(mn,pr); pv=''; }
+ else if(mode==='plain_and_print'&&p.cat!=='طباعة'){ kind='plain'; mv=mn; pv=pr?String(pr):''; }
+ else if(pr){ kind='print'; mv=pr; pv=''; }
+ else { kind='base'; mv=mn; pv=''; }
+ var L=langCode();
+ if(L!=='ar'&&window.SM_I18N&&SM_I18N.minsTextParts){ try{ return SM_I18N.minsTextParts(kind,String(mv),pv,unit,L); }catch(e){} }
  var base='أقل كمية '+money(mn)+' '+unit;
- if(mode==='print_only') return pr?('مطبوع من '+money(Math.max(mn,pr))+' '+unit):base;
- /* «سادة» معناها حقيقي بس لما المنتج يتقدم سادة أو مطبوع مع بعض، ومش على منتجات الطباعة */
- if(mode==='plain_and_print' && p.cat!=='طباعة'){ var s='سادة من '+money(mn)+' '+unit; if(pr) s+=' · مطبوع من '+money(pr); return s; }
- return pr?('مطبوع من '+money(pr)+' '+unit):base;
+ if(kind==='print') return 'مطبوع من '+money(mv)+' '+unit;
+ if(kind==='plain'){ var t='سادة من '+money(mn)+' '+unit; if(pr) t+=' · مطبوع من '+money(pr); return t; }
+ return base;
 }
 
 /* عدّ عربي مظبوط: 1 قسم واحد · 2 قسمان · 3-10 أقسام · 11+ قسمًا */

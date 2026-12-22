@@ -16,6 +16,12 @@ Object.assign(DICT,{
 "جارٍ التحميل": {"en": "Loading", "de": "Wird geladen", "fr": "Chargement"},
 "جارٍ التحميل…": {"en": "Loading…", "de": "Wird geladen…", "fr": "Chargement…"},
 "حسب المقاس": {"en": "By size", "de": "Nach Maß", "fr": "Selon la taille"},
+"ترتيب المتجر": {"en": "Store order", "de": "Shop-Reihenfolge", "fr": "Ordre de la boutique"},
+"الأحدث": {"en": "Newest", "de": "Neueste", "fr": "Plus récents"},
+"الأقل سعرًا": {"en": "Lowest price", "de": "Niedrigster Preis", "fr": "Prix croissant"},
+"الأعلى سعرًا": {"en": "Highest price", "de": "Höchster Preis", "fr": "Prix décroissant"},
+"الأكثر صلة": {"en": "Most relevant", "de": "Relevanteste", "fr": "Plus pertinents"},
+"كل المقاسات": {"en": "All sizes", "de": "Alle Größen", "fr": "Toutes les tailles"},
 "— اطلب عرض سعر": {"en": "— request a quote", "de": "— Angebot anfragen", "fr": "— demander un devis"}
 });
 function dictGet(src,L){ const e=DICT[src]; return e&&e[L]?e[L]:''; }
@@ -255,10 +261,8 @@ async function pass(){
 
 /* ---------- أسماء المنتجات والأقسام والأرقام: من الداتا بلغة الصفحة، مش ترجمة آلية ---------- */
 function _num(v){ return String(v==null?'':v).replace(/[^0-9.]/g,''); }
-function minsText(el,L){
-  const mode=el.getAttribute('data-mins')||'base';
-  const mn=_num(el.getAttribute('data-mn')), pr=_num(el.getAttribute('data-pr'));
-  const u=el.getAttribute('data-u')||'';
+function minsTextParts(mode,mn,pr,u,L){
+  mn=_num(mn); pr=_num(pr); u=u||'';
   function U(n){ return unitU(u,Number(n)||1,L); }
   if(L==='ar'){
     if(mode==='print') return 'مطبوع من '+mn+' '+U(mn);
@@ -278,6 +282,9 @@ function minsText(el,L){
   if(mode==='print') return 'Imprimé à partir de '+mn+' '+U(mn);
   if(mode==='plain') return 'Uni à partir de '+mn+' '+U(mn)+(pr?(' · Imprimé à partir de '+pr+' '+U(pr)):'');
   return 'Quantité min. '+mn+' '+U(mn);
+}
+function minsText(el,L){
+  return minsTextParts(el.getAttribute('data-mins')||'base', el.getAttribute('data-mn'), el.getAttribute('data-pr'), el.getAttribute('data-u')||'', L);
 }
 function cntText(v,L){
   const n=Number(_num(v))||0;
@@ -317,7 +324,7 @@ function applyDir(){
 })();
 
 let tmr=null;
-function kick(){ if(getLang()==='ar') return; clearTimeout(tmr); tmr=setTimeout(pass,320); }
+function kick(){ try{ applyLangData(document); }catch(e){} if(getLang()==='ar') return; clearTimeout(tmr); tmr=setTimeout(pass,320); }
 document.addEventListener('DOMContentLoaded',function(){ applyDir(); kick(); });
 window.addEventListener('load',kick);
 try{
@@ -327,5 +334,5 @@ try{
   }).observe(document.documentElement,{childList:true,subtree:true});
 }catch(e){}
 
-window.SM_I18N={lang:getLang,setLang:setLang,remember:rememberLang,LANGS:LANGS,translate:tr,translateOne:trOne,detect:detect,refresh:kick};
+window.SM_I18N={lang:getLang,setLang:setLang,remember:rememberLang,LANGS:LANGS,translate:tr,translateOne:trOne,detect:detect,refresh:kick,applyLangData:applyLangData,minsTextParts:minsTextParts,unitName:unitU};
 })();
