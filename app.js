@@ -488,7 +488,7 @@ function money2(n){ return money(n); }
 function priceLine(l){
   const qty=Number(l.qty)||0, price=Number(l.price)||0, per=Number(l.per)>0?Number(l.per):1;
   const unit=String(l.unit||'قطعة').trim();
-  if(!(price>0)) return 'الكمية: '+ltrRun(qty)+' '+unit+' — السعر بيتحدد بعرض سعر';
+  if(!(price>0)) return 'الكمية: '+ltrRun(qty)+' '+unit+' — السعر مش متسجل على البند ده، المبيعات هتأكده';
   const tot=lotTotal(price,per,qty);
   if(per>1) return 'الكمية: '+ltrRun(qty)+' '+unit+' — '+money(price)+' ج.م لكل '+ltrRun(per)+' '+unit+' = '+money(tot)+' ج.م';
   return 'الكمية: '+ltrRun(qty)+' '+unit+' × '+money(price)+' ج.م = '+money(tot)+' ج.م';
@@ -536,7 +536,12 @@ function cartWaText(o){
 function orderText(o){
   o=o||{};
   return cartWaText({id:o.id,name:o.name,phone:o.phone,address:o.address,total:(o.total!=null?o.total:null),items:(o.items||[]).map(function(it){
-    return {name:it.name||it.product_name,qty:it.qty,unit:it.unit||it.qty_unit,price:it.price,per:it.per,print_on:!!it.print_on,print_note:it.print_note,print_faces:it.print_faces,print_color_name:it.print_color_name,file:it.file,file_mode:it.file_mode,material_name:it.material_name,custom:!!it.custom,custom_size:it.custom_size,custom_specs:it.custom_specs};
+    var _q=Number(it.qty)||0;
+    var _p=(it.price!=null&&Number(it.price)>0)?Number(it.price)
+          :(it.unit_price!=null&&Number(it.unit_price)>0)?Number(it.unit_price)
+          :(it.tier_price!=null&&_q>0?Number(it.tier_price)/_q:null)
+          :(it.total!=null&&_q>0?Number(it.total)/_q:null);
+    return {name:it.name||it.product_name,qty:it.qty,unit:it.unit||it.qty_unit,price:_p,per:(it.per!=null?it.per:1),print_on:!!it.print_on,print_note:it.print_note,print_faces:it.print_faces,print_color_name:it.print_color_name,file:it.file,file_mode:it.file_mode,material_name:it.material_name,custom:!!it.custom,custom_size:it.custom_size,custom_specs:it.custom_specs};
   })});
 }
 function waLink(phone,text){
