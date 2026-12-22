@@ -128,6 +128,7 @@ msgsEl.addEventListener('click',function(e){
 });
 async function load(force){
   if(!SID) return;
+  syncLang();
   try{
     /* newest 200 only: descending read with a stable tiebreak, then reversed for painting, so a long
        thread opens on the last message instead of stopping 200 messages short of it */
@@ -186,7 +187,17 @@ async function openSession(){
   }
   if(!SID){ stEl.textContent='مش قادر أفتح المحادثة'; return false; }
   stEl.textContent='متصل';
+  syncLang();
   return true;
+}
+/* لغة القارئ على التذكرة — بيها الدعم يعرف يترجم ردوده للعميل (شغالة للزائر كمان) */
+let _langSynced='';
+async function syncLang(){
+  if(!SID) return;
+  var k=SID+'|'+T();
+  if(k===_langSynced) return;
+  _langSynced=k;
+  try{ await rpc('sm_support_set_lang',{p_session:SID,p_lang:T()}); }catch(e){ _langSynced=''; }
 }
 /* زرار رفع الصور بيظهر بس لما الإدارة تسمح بيه في المحادثة دي */
 function setAllow(v){
