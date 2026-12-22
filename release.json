@@ -1,9 +1,9 @@
 {
- "version": "1.14.12",
- "apkUrl": "https://raw.githubusercontent.com/zerohour-game-2027/showmasr-releases/main/apk/customer-1.14.12-signed.apk",
- "apkSha256": "6b4026415ed96f4c2c6702807ccc08daaa375bd8e91422b3eb4efc3a08274005",
- "notes": "نص الطلب الموحّد، طلب الزائر، عربون ٥٠٪، وصف المنتج والبحث والشارات في الوضع الليلي، تقييم لحظة القفل",
- "versionCode": 228,
+ "version": "1.14.14",
+ "apkUrl": "https://raw.githubusercontent.com/zerohour-game-2027/showmasr-releases/main/apk/customer-1.14.14-signed.apk",
+ "apkSha256": "16f77833d61d40729a4dd2cf06054ac79dc257e5802fb968d0439c08287aeb49",
+ "notes": "سطر المصدر على كل واتساب، اسم المستخدم بدون ليبل، البريد الشكلي ميتعرضش، تقرير أخطاء من غير user_id ونسخة حقيقية",
+ "versionCode": 230,
  "size": 5620229,
  "lastModified": null
 }

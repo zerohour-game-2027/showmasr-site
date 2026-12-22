@@ -598,7 +598,13 @@ function orderText(o){
 }
 function waLink(phone,text){
   const num=String(phone||WA_ORDER_NUM).replace(/\D/g,'')||WA_ORDER_NUM;
-  return 'https://wa.me/'+num+'?text='+encodeURIComponent(String(text||''));
+  /* سطر المصدر فوق الرسالة (src.js) — النص الأصلي بيتحط زي ما هو بعده بسطر فاضي.
+     الرسائل القصيرة (زي كود QR «طلب SM-1234») مابيتحطهاش عشان الكود يفضل قصير. */
+  let t=String(text||'');
+  try{
+    if(window.SM_SRC&&t&&t.length>40&&t.indexOf('المصدر: ')!==0) t=window.SM_SRC.wrap(t);
+  }catch(e){}
+  return 'https://wa.me/'+num+'?text='+encodeURIComponent(t);
 }
 /* QR بيترسم في اللحظة من نفس لينك الطلب — مش بيتخزن ولا بيتعاد استخدامه */
 function qrInto(el,text){
