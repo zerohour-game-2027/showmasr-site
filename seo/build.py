@@ -6,8 +6,8 @@ SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SB = 'https://lxurfcqzxcszkodlatls.supabase.co'
 KEY = os.environ.get('SUPABASE_KEY') or 'sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6'
 BASE = 'https://showmasr.com'
-IMG = SB + '/storage/v1/object/public/product-images/'
-COVER_BASE = SB + '/storage/v1/object/public/site/v1/cat/'
+IMG = BASE + '/img/'
+COVER_BASE = BASE + '/img/'
 COVERS = {'g-box','g-bags','g-couche','g-cards','g-sticker','g-zipper','g-brochure'}
 
 def api(path):
@@ -135,7 +135,7 @@ def bdi(s):
     return _re.sub(r'(\d+(?:\.\d+)?(?:\s*×\s*\d+(?:\.\d+)?)+)', r'<bdi dir="ltr">\1</bdi>', str(s if s is not None else ''))
 
 def img_of(p):
-    return (SB + '/storage/v1/object/public/product-images/' + str(p)) if p else None
+    return (IMG + str(p)) if p else None
 
 def cover_of(g):
     return (COVER_BASE + str(g) + '.jpg') if g in COVERS else None
