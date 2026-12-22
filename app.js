@@ -467,8 +467,9 @@ function waHref(extra){ return 'https://wa.me/'+WA+'?text='+encodeURIComponent(w
     var own='';
     try{ var q=new URL(a.href).searchParams.get('text'); own=q?decodeURIComponent(q):''; }catch(e){}
     ev.preventDefault();
-    /* لو النص جاي جاهز من waHref (بيبدأ بالتحية) منضيفهوش تاني — كان بيطلع مكرر مرتين */
-    var url=/^مرحب/.test(own)?('https://wa.me/'+WA+'?text='+encodeURIComponent(own)):waHref(own);
+    /* نص الطلب الجاهز بيتفتح زي ما هو — ممنوع نلزق مقدمة («مرحبًا شومصر / جاي من الموقع / الصفحة») قبل طلب */
+    var url=/^طلب شومصر/.test(own)?('https://wa.me/'+WA+'?text='+encodeURIComponent(own))
+           :(/^مرحب/.test(own)?('https://wa.me/'+WA+'?text='+encodeURIComponent(own)):waHref(own));
     window.open(url,'_blank','noopener');
   },true);
 })();
