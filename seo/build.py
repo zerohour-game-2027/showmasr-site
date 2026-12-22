@@ -172,6 +172,34 @@ def ar_count(n, kind):
     return '%s %s' % (money_loc(k), AR_MANY[kind])
 
 
+def n_attrs(p, key='name'):
+    """اسم المنتج/القسم بأربع لغات في داتا أتريبيوتس — الواجهة بتختار اللغة من غير ترجمة آلية."""
+    def g(k):
+        v = p.get(k)
+        return esc(str(v if v is not None else ''))
+    return 'data-nar="%s" data-nen="%s" data-nfr="%s" data-nde="%s"' % (
+        g(key), g(key + '_en'), g(key + '_fr'), g(key + '_de'))
+
+def _n(v):
+    try:
+        f = float(v)
+    except Exception:
+        return ''
+    return str(int(f)) if f == int(f) else str(f)
+
+def mins_attrs(p):
+    mn = p.get('min_qty') or 1
+    pr = p.get('print_min')
+    unit = p.get('qty_unit') or 'قطعة'
+    mode = p.get('print_mode') or ('plain_and_print' if p.get('print_enabled') else 'plain_only')
+    if mode == 'print_only' and pr:
+        return 'data-mins="print" data-mn="%s" data-pr="" data-u="%s"' % (_n(max(float(mn or 0), float(pr or 0))), esc(unit))
+    if mode == 'plain_and_print' and p.get('cat') != 'طباعة':
+        return 'data-mins="plain" data-mn="%s" data-pr="%s" data-u="%s"' % (_n(mn), _n(pr) if pr else '', esc(unit))
+    if pr:
+        return 'data-mins="print" data-mn="%s" data-pr="" data-u="%s"' % (_n(pr), esc(unit))
+    return 'data-mins="base" data-mn="%s" data-pr="" data-u="%s"' % (_n(mn), esc(unit))
+
 def mins_line(p):
     """Card minimum line. "سادة" only when the product really offers plain vs printed — never on print products."""
     mn = p.get('min_qty') or 1
@@ -194,11 +222,11 @@ def home_card(p):
     pr = p.get('print_min')
     im = ('<img src="%s" alt="%s" width="640" height="360" loading="lazy" decoding="async">' % (esc(u), esc(p.get('name') or ''))) if u else ICON
     return ('<a class="p" href="/p/%s.html"><div class="im">%s</div>\n'
-            '   <div class="bd"><div class="nm">%s</div>\n'
+            '   <div class="bd"><div class="nm" data-notr="1" %s>%s</div>\n'
             '    <div class="pr"><b>%s ج.م</b><span>/ %s</span></div>\n'
-            '    <div class="mins">%s</div></div></a>'
-            % (esc(str(p.get('id') or '')), im, bdi(p.get('name') or ''), money_loc(price_of(p)), unit_label(p),
-               mins_line(p)) )
+            '    <div class="mins" data-notr="1" %s>%s</div></div></a>'
+            % (esc(str(p.get('id') or '')), im, n_attrs(p), bdi(p.get('name') or ''), money_loc(price_of(p)), unit_label(p),
+               mins_attrs(p), mins_line(p)) )
 
 def sections_html(groups, products):
     by_group = {}
@@ -215,9 +243,9 @@ def sections_html(groups, products):
             gp = by_group.get(gid) or []
             c = cover_of(gid) or img_of((gp[0].get('images') or [None])[0]) if gp else cover_of(gid)
             pic = ('<img src="%s" alt="">' % esc(c)) if c else ('<div class="ph">%s</div>' % ICON)
-            cards.append('<a class="cat" href="/c/%s.html">%s\n     <div class="ov"><b>%s</b><span>%s</span></div></a>'
-                         % (esc(str(gid)), pic, esc(g.get('name') or ''),
-                            ar_count(len(gp), 'product')))
+            cards.append('<a class="cat" href="/c/%s.html">%s\n     <div class="ov"><b data-notr="1" %s>%s</b><span data-cnt="%d">%s</span></div></a>'
+                         % (esc(str(gid)), pic, n_attrs(g), esc(g.get('name') or ''),
+                            len(gp), ar_count(len(gp), 'product')))
         out.append('<section class="sec" id="%s" data-accent="%s"><div class="hd"><h2>%s</h2>'
                    '<span>%s</span></div><div class="grid cats">%s</div></section>'
                    % (esc(cat), esc(cat), esc(label), ar_count(len(gs), 'group'), ''.join(cards)))
@@ -267,13 +295,13 @@ def card_html(p, gid):
     printed = (' · مطبوع من ' + money(p.get('print_min'))) if p.get('print_min') else ''
     im = ('<img src="%s" alt="%s" width="640" height="360" loading="lazy" decoding="async">' % (esc(img), esc(name))) if img else ''
     return ('<a class="p" href="/p/%s.html"><div class="im">%s</div>'
-            '<div class="bd"><div class="nm">%s</div>'
+            '<div class="bd"><div class="nm" data-notr="1" %s>%s</div>'
             '%s'
-            '<div class="mins">%s</div></div></a>'
-            % (esc(pid), im, esc(name),
+            '<div class="mins" data-notr="1" %s>%s</div></div></a>'
+            % (esc(pid), im, n_attrs(p), esc(name),
                ('<div class="pr"><b>%s ج.م</b><span>/ %s</span></div>' % (money(price), unit_label(p))) if price > 0
                else '<div class="pr"><b>حسب المقاس</b><span>— اطلب عرض سعر</span></div>',
-               mins_line(p)))
+               mins_attrs(p), mins_line(p)))
 
 AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 
@@ -586,12 +614,12 @@ def build():
         crumb = ('<a href="/">الرئيسية</a> / <a href="/#%s">%s</a> / <b style="color:var(--ink)">%s</b>'
                  % (esc(cat), esc(cat), esc(name)))
         t = t.replace('<div class="crumb" id="crumb"></div>', '<div class="crumb" id="crumb">%s</div>' % crumb, 1)
-        t = t.replace('<h1 id="ttl">القسم</h1>', '<h1 id="ttl">%s</h1>' % esc(name), 1)
+        t = t.replace('<h1 id="ttl">القسم</h1>', '<h1 id="ttl" data-notr="1" %s>%s</h1>' % (n_attrs(g), esc(name)), 1)
         if cover:
             gcount = len([x for x in products if x.get('group_id') == gid])
-            banner = ('<img src="%s" alt="%s"><div class="ov"><strong class="bh1">%s</strong>'
-                      '<p>%s · الأسعار بالوحدة وحدود الكمية مكتوبة على كل منتج</p></div>'
-                      % (esc(cover), esc(name), esc(name), ar_count(gcount, 'product')))
+            banner = ('<img src="%s" alt="%s"><div class="ov"><strong class="bh1" data-notr="1" %s>%s</strong>'
+                      '<p><span data-cnt="%d">%s</span> · الأسعار بالوحدة وحدود الكمية مكتوبة على كل منتج</p></div>'
+                      % (esc(cover), esc(name), n_attrs(g), esc(name), gcount, ar_count(gcount, 'product')))
             t = t.replace('<div class="banner" id="banner" style="display:none"></div>',
                           '<div class="banner" id="banner">%s</div>' % banner, 1)
         gp = [x for x in products if x.get('group_id') == gid]
@@ -601,7 +629,7 @@ def build():
             cards = ''.join(card_html(x, gid) for x in gp)
             t = t.replace('<div class="grid prods" id="grid"><div class="empty" style="grid-column:1/-1">جارٍ التحميل…</div></div>',
                           '<div class="grid prods" id="grid">%s</div>' % cards, 1)
-            t = t.replace('<span id="cnt"></span>', '<span id="cnt">%s</span>' % ar_count(len(gp), 'product'), 1)
+            t = t.replace('<span id="cnt"></span>', '<span id="cnt" data-cnt="%d">%s</span>' % (len(gp), ar_count(len(gp), 'product')), 1)
         write(SITE + '/c/%s.html' % gid, absolutize(t))
         n_c += 1
     print('prerendered %d products, %d categories' % (n_p, n_c))

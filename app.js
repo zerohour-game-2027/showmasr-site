@@ -129,6 +129,21 @@ function colorBadge(n, names){
   const more=n>list.length&&list.length?'<i class="more">+</i>':'';
   return `<span class="clrdots">${dots}${more}</span>`;
 }
+function langCode(){ try{ return (window.SM_I18N&&SM_I18N.lang())||'ar'; }catch(e){ return 'ar'; } }
+function pName(p){ const L=langCode(); if(L==='ar') return p.name||''; return p['name_'+L]||p.name||''; }
+function nAttrs(p){
+  const f=(k)=>esc(String(p[k]==null?'':p[k]));
+  return `data-nar="${f('name')}" data-nen="${f('name_en')}" data-nfr="${f('name_fr')}" data-nde="${f('name_de')}"`;
+}
+function minsAttrs(p){
+  const n=(v)=>{ const x=Number(v); return isFinite(x)?(String(x).replace(/\.0$/,'')):''; };
+  const mn=p.min_qty||1, pr=p.print_min, u=esc(String(p.qty_unit||'قطعة'));
+  const mode=p.print_mode||(p.print_enabled?'plain_and_print':'plain_only');
+  if(mode==='print_only'&&pr) return `data-mins="print" data-mn="${n(Math.max(Number(mn)||0,Number(pr)||0))}" data-pr="" data-u="${u}"`;
+  if(mode==='plain_and_print'&&p.cat!=='طباعة') return `data-mins="plain" data-mn="${n(mn)}" data-pr="${pr?n(pr):''}" data-u="${u}"`;
+  if(pr) return `data-mins="print" data-mn="${n(pr)}" data-pr="" data-u="${u}"`;
+  return `data-mins="base" data-mn="${n(mn)}" data-pr="" data-u="${u}"`;
+}
 function card(p,_i,all){
   const u=img((p.images||[])[0])||cover(p.group_id);
   const cn=colorCount(p,all);
@@ -136,9 +151,9 @@ function card(p,_i,all){
   const badge=cn>1?colorBadge(cn,cnames):'';
   return `<a class="p" href="/p/${encodeURIComponent(p.id)}.html"><div class="im">${u?`<img src="${u}" alt="${esc(p.name||"")}" width="640" height="360" loading="lazy" decoding="async">`:ICON}</div>
    ${badge?`<div class="clrrow">${badge}</div>`:''}
-   <div class="bd"><div class="nm">${bdi(p.name||'')}</div>
+   <div class="bd"><div class="nm" data-notr="1" ${nAttrs(p)}>${bdi(pName(p))}</div>
     ${hasPrice(p)?`<div class="pr"><b>${money(priceOf(p))} ج.م</b><span>/ ${unitLabel(p)}</span></div>`:`<div class="pr"><b>حسب المقاس</b><span>— اطلب عرض سعر</span></div>`}
-    <div class="mins">${minsLine(p)}</div></div></a>`;
+    <div class="mins" data-notr="1" ${minsAttrs(p)}>${minsLine(p)}</div></div></a>`;
 }
 /* ---- browsing bar under the main header ---- */
 /* ---- category bar: dropdown menus, app icon, help + cart (Dec 15 2026) ---- */
@@ -439,7 +454,7 @@ function resultHTML(res){
     const u=img((it.p.images||[])[0])||cover(it.p.group_id);
     return `<a class="srow" role="option" href="/p/${encodeURIComponent(it.p.id)}.html">
       <span class="sim">${u?`<img src="${u}" alt="" loading="lazy">`:ICON}</span>
-      <span class="stx"><b>${bdi(esc(it.p.name))}</b><i>${esc((it.g&&it.g.name)||it.p.cat||'')}</i></span>
+      <span class="stx"><b>${bdi(esc(pName(it.p)))}</b><i>${esc((it.g&&it.g.name)||it.p.cat||'')}</i></span>
       ${hasPrice(it.p)?`<span class="spr">${money(priceOf(it.p))} ج.م<span style="font-size:11px;color:var(--mut)"> / ${unitLabel(it.p)}</span></span>`:`<span class="spr">حسب المقاس</span>`}</a>`;
   }).join('');
   return rows+`<a class="sall" href="/search.html?q=${encodeURIComponent(res.q)}">شوف كل النتايج (${res.total})</a>`;
