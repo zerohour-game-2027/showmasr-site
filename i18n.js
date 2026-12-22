@@ -30,6 +30,8 @@ function patGet(src,L){
   src=String(src||'').replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-0x0660);}).replace(/[\u06f0-\u06f9]/g,function(d){return String(d.charCodeAt(0)-0x06f0);}).trim();
   const en=L==='en', de=L==='de';
   let m;
+  if((m=src.match(/^\/\s*(\d+)\s+([^\s\/]+)$/))) return '/ '+m[1]+' '+unitU(m[2],m[1],L);
+  if((m=src.match(/^\/\s*([^\s\/]+)$/))) return '/ '+unitU(m[1],2,L);
   if((m=src.match(/^(\d+)\s*بند$/))) { const n=Number(m[1]); return m[1]+(en?(n===1?' item':' items'):de?(n===1?' Position':' Positionen'):(n===1?' article':' articles')); }
   if((m=src.match(/^(\d+)\s*منتجات?$/))) { const n=Number(m[1]); return m[1]+(en?(n===1?' product':' products'):de?(n===1?' Produkt':' Produkte'):(n===1?' produit':' produits')); }
   if((m=src.match(/^أقل كمية\s+(\d+)\s+([^\s،,.]+)/))) return (en?'Min order ':de?'Mindestmenge ':L==='fr'?'Quantité min. ':'')+m[1]+' '+unitU(m[2],m[1],L);
