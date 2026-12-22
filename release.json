@@ -1,9 +1,9 @@
 {
- "version": "1.13.97",
- "apkUrl": "https://raw.githubusercontent.com/zerohour-game-2027/showmasr-releases/main/apk/customer-1.13.97.apk",
- "apkSha256": "d765692fe6c8bdb87097fda98d06fdeff9143ff4e556a4f82bd5f6ff8dbf36a3",
- "notes": "شكل رسالة الواتساب بقى زي ما حددته: الاسم والتليفون والعنوان وكود الطلب، وبعد كل بند خط فاصل، وتنبيه سعر الطباعة تحت البند المطبوع",
- "versionCode": 223,
- "size": 5591557,
+ "version": "1.13.98",
+ "apkUrl": "https://raw.githubusercontent.com/zerohour-game-2027/showmasr-releases/main/apk/customer-1.13.98.apk",
+ "apkSha256": "3d49aa75fce0b4042634bd396f856da95b4918f53457a5af04a4ac9d8dfb30da",
+ "notes": "شكل رسالة الطلب المعتمد: طلب جديد من شومصر، الاسم والموبايل والتوصيل وعدد البنود واللوجو، وكل بند بمقاسه وكميته وسعر بنده، والمنتجات والإجمالي المبدئي. وإصلاح ظهور سعر البند بدل «السعر مش متسجل».",
+ "versionCode": 224,
+ "size": 5612037,
  "lastModified": null
 }
