@@ -563,7 +563,23 @@ window.SM={colorCount,colorBadge,swatchOf,fixSizes,orderText,waLink,qrInto,copyT
 /* ---- home ads card: the same ads the customer app shows (Supabase `ads` + public `ads` bucket) ---- */
 var ARROW_NEXT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg>';
 var ARROW_PREV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg>';
-function adMedia(p){ return p? SB_URL+'/storage/v1/object/public/ads/'+p : null; }
+/* 22/12/2026: الإعلانات بقت بتتحمّل من نسخة الموبايل الخفيفة على GitHub (jsDelivr الأول، وبعده
+   raw.githubusercontent، وأخيرًا الأصل على سوبابيز). الأصل الكبير فضل مكانه ما اتشالش. */
+var ADS_CDN='https://cdn.jsdelivr.net/gh/zerohour-game-2027/showmasr-ads@main/ads/';
+var ADS_RAW='https://raw.githubusercontent.com/zerohour-game-2027/showmasr-ads/main/ads/';
+function adIsVid(p){ return /\.(mp4|webm|mov|m4v|ogv)(\?|$)/i.test(String(p||'')); }
+function adLightName(p){ var s=String(p||'').trim(); return s? s.replace(/\.[^.\/]+$/,'')+(adIsVid(s)?'.mp4':'.webp') : ''; }
+function adMedia(p){ var n=adLightName(p); return n? ADS_CDN+'light/'+n : null; }
+function adMediaChain(p){
+  var n=adLightName(p); if(!n) return '';
+  return [ADS_CDN+'light/'+n, ADS_RAW+'light/'+n, SB_URL+'/storage/v1/object/public/ads/'+String(p||'').trim()].join('|');
+}
+window.smAdErr=function(el){
+  var s=el.getAttribute('src')||'';
+  var c=String(el.getAttribute('data-chain')||'').split('|').filter(Boolean);
+  var i=c.indexOf(s), next=(i>=0?c[i+1]:'')||'';
+  if(next){ el.setAttribute('src',next); if(el.tagName==='VIDEO'){ try{ el.load(); }catch(e){} } }
+};
 function adLink(a){
   var kind=String(a.click_kind||'').trim(), val=String(a.click_value||'').trim();
   if(!val||kind==='none') return '';
@@ -609,11 +625,12 @@ function loadAds(){
 function mountAds(el,list){
   var slides=list.map(function(a,i){
     var u=adMedia(adArt(a)), href=adLink(a);
+    var chain=esc(adMediaChain(adArt(a)));
     var poster=String(a.poster_path||'').trim();
-    var pAttr=poster? ' poster="'+esc(adMedia(poster))+'"' : '';
+    var pAttr=poster? ' poster="'+esc(adMedia(poster))+'" data-chain="'+esc(adMediaChain(poster))+'" onerror="smAdErr(this)"' : '';
     var media = adKind(a)==='video'
-      ? '<video src="'+esc(u)+'"'+pAttr+' muted autoplay loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>'
-      : '<img src="'+esc(u)+'" alt="'+esc(a.title||'إعلان')+'" loading="eager" decoding="async">';
+      ? '<video src="'+esc(u)+'" data-chain="'+chain+'" onerror="smAdErr(this)"'+pAttr+' muted autoplay loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>'
+      : '<img src="'+esc(u)+'" data-chain="'+chain+'" onerror="smAdErr(this)" alt="'+esc(a.title||'إعلان')+'" loading="eager" decoding="async">';
     var inner = media + (href?'<span class="adcta">اعرف أكثر</span>':'');
     var cls='ads'+(i===0?' on':'');
     return href
