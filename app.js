@@ -534,6 +534,8 @@ function designLine(l){
   return 'جاهز عندي';
 }
 function cartWaText(o){
+  /* المصدر الموحّد للنص المعتمد: ordertext.js (نفس الملف بيستخدمه الموقع واللوحة) */
+  if(window.SM_ORDER_TEXT&&window.SM_ORDER_TEXT!==cartWaText) return window.SM_ORDER_TEXT(o);
   o=o||{}; const its=o.items||[]; const L=[];
   L.push('طلب جديد من شومصر'+(o.id?(' — '+ltrRun(o.id)):''));
   if(o.name) L.push('الاسم: '+o.name);
