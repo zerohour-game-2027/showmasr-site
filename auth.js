@@ -187,25 +187,37 @@ function bumpQty(id,dir){ const c=cart(); const i=c.findIndex(x=>(x.lid||x.id)==
   setQty(id, Number(c[i].qty||mn)+dir*st); }
 function removeLine(id){ saveCart(cart().filter(x=>(x.lid||x.id)!==id)); }
 function cartTotal(){ return cart().reduce((s,l)=>s+window.SM.lotTotal(l.price,l.per,l.qty),0); }
+/* بنود السلة بالشكل اللي الـRPC بيستقبله — الأسعار بتتحسب على السيرفر */
+function cartItemsPayload(){
+  const c=cart();
+  return c.map(l=>({product_id:(l.pid||l.id),product_name:l.name,qty:Number(l.qty)||1,qty_unit:l.unit||null,
+    custom_size:l.custom_size||null,custom_specs:l.custom_specs||null,quote_needed:!!l.quote_needed,
+    notes:(l.custom?('مقاس مخصوص بكميات فقط — المقاس: '+l.custom_size+' — المواصفات: '+l.custom_specs+' — الكمية المطلوبة: '+l.qty+' — السعر تحدده المبيعات حسب المقاس'):null),
+    size:l.size||null,material_id:l.material_id||null,material_name:l.material_name||null,
+    print_on:!!l.print_on,print_state:(l.print_on?'on':'none'),file_mode:(l.print_on?(l.file_mode||(l.file?'upload':'whatsapp')):null),file:l.file||null,file_url:l.file_url||null,
+    print_variant:(l.print_on?'normal':null),
+    print_colors:(l.print_on?(Number(l.print_colors)||1):null),
+    print_faces:(l.print_on?(Number(l.print_faces)||1):null),
+    print_color_names:(l.print_on&&l.print_color_name?[String(l.print_color_name).trim()]:null),
+    print_option_id:(l.print_on?(l.print_option_id||null):null),
+    print_note:(l.print_on?(l.print_note||null):null)}));
+}
 async function placeOrder(customer){
   const s=sess(); if(!s) throw new Error('سجّل دخول الأول');
   const c=cart(); if(!c.length) throw new Error('السلة فاضية');
   /* server prices the order from the catalogue: no prices, no customer data in the payload */
-  const payload={
-    notes:(customer&&customer.notes)||null,
-    items:c.map(l=>({product_id:(l.pid||l.id),product_name:l.name,qty:Number(l.qty)||1,qty_unit:l.unit||null,
-      custom_size:l.custom_size||null,custom_specs:l.custom_specs||null,quote_needed:!!l.quote_needed,
-      notes:(l.custom?('مقاس مخصوص بكميات فقط — المقاس: '+l.custom_size+' — المواصفات: '+l.custom_specs+' — الكمية المطلوبة: '+l.qty+' — السعر تحدده المبيعات حسب المقاس'):null),
-      size:l.size||null,material_id:l.material_id||null,material_name:l.material_name||null,
-      print_on:!!l.print_on,print_state:(l.print_on?'on':'none'),file_mode:(l.print_on?(l.file_mode||(l.file?'upload':'whatsapp')):null),file:l.file||null,file_url:l.file_url||null,
-      print_variant:(l.print_on?'normal':null),
-      print_colors:(l.print_on?(Number(l.print_colors)||1):null),
-      print_faces:(l.print_on?(Number(l.print_faces)||1):null),
-      print_color_names:(l.print_on&&l.print_color_name?[String(l.print_color_name).trim()]:null),
-      print_option_id:(l.print_on?(l.print_option_id||null):null),
-      notes:null}))
-  };
+  const payload={notes:(customer&&customer.notes)||null,items:cartItemsPayload()};
   const r=await call('/rest/v1/rpc/sm_site_order_create',{method:'POST',body:JSON.stringify({payload:payload})});
+  const o=Array.isArray(r)?r[0]:r;
+  saveCart([]);
+  return o;
+}
+/* طلب زائر بدون حساب: بيتسجل في نفس جدول الطلبات وبياخد رقم SM- قبل أي تحويل على واتساب */
+async function guestOrder(customer){
+  const c=cart(); if(!c.length) throw new Error('السلة فاضية');
+  const payload={customer_name:(customer&&customer.name)||null,customer_phone:(customer&&customer.phone)||null,
+    address:(customer&&customer.address)||null,notes:(customer&&customer.notes)||null,items:cartItemsPayload()};
+  const r=await call('/rest/v1/rpc/sm_guest_order_create',{auth:false,method:'POST',body:JSON.stringify({payload:payload})});
   const o=Array.isArray(r)?r[0]:r;
   saveCart([]);
   return o;

@@ -476,21 +476,64 @@ function fixSizes(s){ return String(s==null?'':s).replace(/(\d+(?:\.\d+)?(?:\s*[
 
 /* ---- واتساب لكل طلب: النص واللينك والـQR بيتبنوا من بيانات الطلب ده بس (مفيش لينك ثابت) ---- */
 const WA_ORDER_NUM='201270203871';
+/* عزل أي مقاس فيه × جوه كتلة LTR — عشان واتساب ما يقلبش «15 × 20 × 8» */
+function ltrRun(v){ return '\u2066'+String(v==null?'':v).trim()+'\u2069'; }
+function sizeSafe(name){
+  return String(name==null?'':name).replace(/(\d+(?:[.,]\d+)?(?:\s*[×xX*]\s*\d+(?:[.,]\d+)?)+)/g,function(m){ return ltrRun(m); });
+}
+function money2(n){ return money(n); }
+/* سطر سعر البند: الكمية × سعر الوحدة = الإجمالي، مرة واحدة، وبوضوح لو السعر لكل كذا وحدة */
+function priceLine(l){
+  const qty=Number(l.qty)||0, price=Number(l.price)||0, per=Number(l.per)>0?Number(l.per):1;
+  const unit=String(l.unit||'قطعة').trim();
+  if(!(price>0)) return 'الكمية: '+ltrRun(qty)+' '+unit+' — السعر بيتحدد بعرض سعر';
+  const tot=lotTotal(price,per,qty);
+  if(per>1) return 'الكمية: '+ltrRun(qty)+' '+unit+' — '+money(price)+' ج.م لكل '+ltrRun(per)+' '+unit+' = '+money(tot)+' ج.م';
+  return 'الكمية: '+ltrRun(qty)+' '+unit+' × '+money(price)+' ج.م = '+money(tot)+' ج.م';
+}
+function printLine(l){
+  if(l.custom) return null;
+  if(!l.print_on) return 'الطباعة: غير مطبوع';
+  var t='الطباعة: مطبوع — '+(l.print_note||'لوجو لون واحد وجه واحد');
+  if(Number(l.print_faces)===2 && !/وجه/.test(String(l.print_note||''))) t+=' — وجهين';
+  if(l.print_color_name) t+=' — لون اللوجو: '+l.print_color_name;
+  if(l.file) t+=' — الملف: '+l.file;
+  else t+=' — '+(l.file_mode==='whatsapp'?'التصميم هيتبعت على واتساب':'هبعت ملف اللوجو في نفس المحادثة');
+  return t;
+}
+/* نص طلب السلة: بلوك منفصل لكل بند + فاصل سطر فاضي + مقاس كامل + إجمالي محسوب من البنود */
+function cartWaText(o){
+  o=o||{}; const its=o.items||[]; const L=[];
+  L.push('طلب شومصر'+(o.id?(' رقم '+o.id):''));
+  if(o.name) L.push('الاسم: '+o.name);
+  if(o.phone) L.push('واتساب: '+ltrRun(o.phone));
+  if(o.address) L.push('العنوان: '+o.address);
+  L.push('');
+  its.forEach(function(l,i){
+    L.push((i+1)+') '+sizeSafe(l.custom?l.name:(l.name+(l.material_name?(' — '+l.material_name):''))));
+    if(l.custom){
+      L.push('   مقاس مخصوص — المقاس: '+ltrRun(l.custom_size||''));
+      if(l.custom_specs) L.push('   المواصفات: '+l.custom_specs);
+      L.push('   الكمية المطلوبة: '+ltrRun(l.qty));
+      L.push('   السعر: المبيعات هتبلغك بيه على حسب المقاس');
+    } else {
+      L.push('   '+priceLine(l));
+      var pl=printLine(l); if(pl) L.push('   '+pl);
+    }
+    if(i<its.length-1) L.push('');
+  });
+  L.push('');
+  var sum=0, ask=false;
+  its.forEach(function(l){ if(l.custom||!(Number(l.price)>0)) ask=true; else sum+=lotTotal(Number(l.price),Number(l.per)>0?Number(l.per):1,Number(l.qty)||0); });
+  var total=(o.total!=null&&Number(o.total)>0)?Number(o.total):sum;
+  L.push('الإجمالي: '+money(total)+' ج.م'+(ask?' (+ بنود بالسعر بتتحدد بعرض سعر)':''));
+  return L.join('\n');
+}
 function orderText(o){
   o=o||{};
-  const L=[];
-  L.push('طلب شومصر رقم '+(o.id||''));
-  (o.items||[]).forEach(function(it,i){
-    const q=(it.qty!=null?it.qty:it.q);
-    const u=it.unit||it.qty_unit||'';
-    const kind=(it.print_on?'مطبوع':'سادة');
-    L.push((i+1)+') '+it.name+' — '+q+' '+u+' — '+kind);
-  });
-  if(o.total!=null) L.push('الإجمالي: '+money(o.total)+' ج.م');
-  if(o.name) L.push('الاسم: '+o.name);
-  if(o.phone) L.push('واتساب: '+o.phone);
-  if(o.address) L.push('العنوان: '+o.address);
-  return L.join('\n');
+  return cartWaText({id:o.id,name:o.name,phone:o.phone,address:o.address,total:(o.total!=null?o.total:null),items:(o.items||[]).map(function(it){
+    return {name:it.name||it.product_name,qty:it.qty,unit:it.unit||it.qty_unit,price:it.price,per:it.per,print_on:!!it.print_on,print_note:it.print_note,print_faces:it.print_faces,print_color_name:it.print_color_name,file:it.file,file_mode:it.file_mode,material_name:it.material_name,custom:!!it.custom,custom_size:it.custom_size,custom_specs:it.custom_specs};
+  })});
 }
 function waLink(phone,text){
   const num=String(phone||WA_ORDER_NUM).replace(/\D/g,'')||WA_ORDER_NUM;
@@ -512,7 +555,7 @@ function copyText(t){
   try{ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); return Promise.resolve(); }catch(e){ return Promise.reject(e); }
 }
 
-window.SM={colorCount,colorBadge,swatchOf,fixSizes,orderText,waLink,qrInto,copyText,WA_ORDER_NUM,api,img,cover,money,priceOf,hasPrice,perOf,arCount,minsLine,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
+window.SM={cartWaText,sizeSafe,priceLine,printLine,ltrRun,colorCount,colorBadge,swatchOf,fixSizes,orderText,waLink,qrInto,copyText,WA_ORDER_NUM,api,img,cover,money,priceOf,hasPrice,perOf,arCount,minsLine,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
 
 (function(){
   /* --- login dropdown --- */
