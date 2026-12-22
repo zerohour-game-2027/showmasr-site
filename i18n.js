@@ -21,7 +21,7 @@ function patGet(src,L){
   if((m=src.match(/^(\d+)\s*منتجات?$/))) return m[1]+(Number(m[1])===1?' product':' products');
   if((m=src.match(/^أقل كمية\s+(\d+)\s+([^\s،,.]+)/))) return 'Min order '+m[1]+' '+unitEn(m[2],m[1]);
   if((m=src.match(/^مطبوع:\s*أقل كمية\s+(\d+)\s+([^\s،,.]+)/))) return 'Printed: min order '+m[1]+' '+unitEn(m[2],m[1]);
-  if((m=src.match(/^بتشوف\s+(\d+)\s+من\s+منتجان?$/))) return 'Showing '+m[1]+' of 2 products';
+  if((m=src.match(/^بتشوف\s+(\d+)\s+من\s+منتجي?ن$/))) return 'Showing '+m[1]+' of 2 products';
   if((m=src.match(/^(\d+)\s+([^\s،,.]+)$/)) && UNITS[m[2]]) return m[1]+' '+unitEn(m[2],m[1]);
   if((m=src.match(/^(\d+)\s+(\S+)\s*—\s*وبتزيد بـ\s*(\d+)\s+(\S+)$/))) return m[1]+' '+unitEn(m[2],m[1])+' — in steps of '+m[3]+' '+unitEn(m[4],m[3]);
   if((m=src.match(/^لـ\s*(\d+)\s+(\S+)$/))) return 'for '+m[1]+' '+unitEn(m[2],m[1]);

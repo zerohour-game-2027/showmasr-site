@@ -143,7 +143,7 @@ def cover_of(g):
     return (COVER_BASE + str(g) + '.jpg') if g in COVERS else None
 
 AR_ONE = {'group': 'قسم واحد', 'product': 'منتج واحد'}
-AR_TWO = {'group': 'قسمان', 'product': 'منتجان'}
+AR_TWO = {'group': 'قسمان', 'product': 'منتجين'}
 AR_FEW = {'group': 'أقسام', 'product': 'منتجات'}
 AR_MANY = {'group': 'قسمًا', 'product': 'منتجًا'}
 
