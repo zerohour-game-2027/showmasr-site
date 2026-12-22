@@ -56,11 +56,42 @@
   </url>
 
   <url>
-    <loc>https://showmasr.com/c/g-cards.html</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://showmasr.com/blog/</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
+  <url>
+    <loc>https://showmasr.com/blog/printed-box-vs-plain-sticker.html</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://showmasr.com/blog/design-file-for-print-cmyk-bleed-dpi.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://showmasr.com/blog/paper-vs-plastic-bags-egypt.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://showmasr.com/blog/flyers-starting-quantity.html</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://showmasr.com/blog/gift-wrapping-box-vs-bag.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://showmasr.com/blog/kraft-box-sizes.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://showmasr.com/blog/card-weight-300-vs-350.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://showmasr.com/blog/logo-sticker-mistakes.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+
   <url>
     <loc>https://showmasr.com/c/g-box.html</loc>
     <lastmod>2026-12-17</lastmod>
@@ -68,13 +99,19 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://showmasr.com/c/g-bags.html</loc>
+    <loc>https://showmasr.com/c/g-cards.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://showmasr.com/c/g-sticker.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://showmasr.com/c/g-bags.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -123,19 +160,19 @@
   </url>
   <url>
     <loc>https://showmasr.com/cat/packaging.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://showmasr.com/cat/printing.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://showmasr.com/cat/ads.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -432,42 +469,5 @@
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://showmasr.com/blog/</loc>
-    <lastmod>2026-12-22</lastmod>
-  </url>
-  <url>
-    <loc>https://showmasr.com/blog/printed-box-vs-plain-sticker.html</loc>
-    <lastmod>2026-12-22</lastmod>
-  </url>
-  <url>
-    <loc>https://showmasr.com/blog/design-file-for-print-cmyk-bleed-dpi.html</loc>
-    <lastmod>2026-12-21</lastmod>
-  </url>
-  <url>
-    <loc>https://showmasr.com/blog/paper-vs-plastic-bags-egypt.html</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://showmasr.com/blog/flyers-starting-quantity.html</loc>
-    <lastmod>2026-12-19</lastmod>
-  </url>
-  <url>
-    <loc>https://showmasr.com/blog/gift-wrapping-box-vs-bag.html</loc>
-    <lastmod>2026-12-18</lastmod>
-  </url>
-  <url>
-    <loc>https://showmasr.com/blog/kraft-box-sizes.html</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://showmasr.com/blog/card-weight-300-vs-350.html</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
-    <loc>https://showmasr.com/blog/logo-sticker-mistakes.html</loc>
-    <lastmod>2026-12-17</lastmod>
   </url>
 </urlset>
