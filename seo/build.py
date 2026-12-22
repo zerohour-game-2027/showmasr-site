@@ -90,7 +90,7 @@ def set_head(t, reps, title, desc, url, image):
                       '<meta name="twitter:image" content="%s">' % esc(image), 1)
     return t
 
-REL_FIX = [('src="app.js?', 'src="/app.js?'), ('src="auth.js?', 'src="/auth.js?'),
+REL_FIX = [('src="src.js?', 'src="/src.js?'), ('src="app.js?', 'src="/app.js?'), ('src="auth.js?', 'src="/auth.js?'),
            ('src="i18n.js?', 'src="/i18n.js?'), ('href="styles.css?', 'href="/styles.css?')]
 
 def absolutize(t):
