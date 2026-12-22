@@ -133,8 +133,14 @@
   const plain=(MODE==='print_only')?'':(MODE==='plain_and_print'&&!IS_PRINT_CAT)?`سادة: ${baseLine}`:baseLine;
   const printed=(MODE!=='plain_only'&&PMIN)?`مطبوع: أقل كمية ${SM.money(PMIN)} ${unit}، <span id="printedTxt">${SM.esc(printLabel())}</span>`:'';
   /* اللغة: أسماء وأوصاف المنتجات بتتقرا من أعمدة الترجمة (name_en/fr/de …) لو موجودة */
-  const PLANG=(function(){ try{ return String(localStorage.getItem('sm_lang')||'ar').slice(0,2); }catch(e){ return 'ar'; } })();
-  function pickT(o,base){ if(!o) return ''; if(PLANG==='ar') return o[base]||''; var v=o[base+'_'+PLANG]; return (v&&String(v).trim())?String(v):(o[base]||''); }
+  /* ملاحظة: بنقرا اللغة جوه الدالة نفسها (مش const فوق) عشان printLabel بينادى قبل تعريفها */
+  function pickT(o,base){
+    if(!o) return '';
+    var lg='ar'; try{ lg=String(localStorage.getItem('sm_lang')||'ar').slice(0,2); }catch(e){}
+    if(lg==='ar') return o[base]||'';
+    var v=o[base+'_'+lg];
+    return (v&&String(v).trim())?String(v):(o[base]||'');
+  }
   const HASP=SM.hasPrice(p); /* سعر صفر = مقاس مخصوص */
 
   /* مقاس مخصوص: بقى فورمه لوحدها (custom.html) — مفيش خانات جوه صفحة المنتج */
