@@ -39,7 +39,9 @@ def price_of(p):
 
 def image_of(p):
     imgs = p.get('images') or []
-    if imgs: return IMG + str(imgs[0])
+    if imgs:
+        v = str(imgs[0])
+        return v if v.startswith('http') else (IMG + v)
     # غلاف القسم بس لو الصورة مرفوعة فعلاً — غير كده من غير طلب صورة
     return cover_of(p.get('group_id'))
 
@@ -622,11 +624,11 @@ def build_feed(products):
         if not body:
             body = name + ' — متوفر من شومصر بمقاسات وأسعار وحد أدنى واضح للكمية.'
         body = body[:4500] + ' أقل كمية للطلب %d %s.' % (int(mn), unit)
-        imgs = p.get('images') or []
-        if not imgs:
+        clean = (p.get('images_clean') or p.get('images') or [None])[0]
+        if not clean:
             noimg.append(pid)
             continue
-        img = IMG + str(imgs[0])
+        img = str(clean) if str(clean).startswith('http') else (IMG + str(clean))
         items.append(
             '  <item>\n'
             '    <g:id>%s</g:id>\n'
