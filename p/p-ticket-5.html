@@ -142,7 +142,7 @@
   const NEEDS_COLOR=(p.print_color_names===true)?true:((p.print_color_names===false)?false:NEEDS_COLOR_DEFAULT);
   const baseLine=`أقل كمية ${SM.money(MIN0)} ${unit}${STEP>1?' — بتزيد بـ '+SM.money(STEP):''}`;
   const plain=(MODE==='print_only')?'':(MODE==='plain_and_print'&&!IS_PRINT_CAT)?`سادة: ${baseLine}`:baseLine;
-  const printed=(MODE!=='plain_only'&&PMIN)?`مطبوع: أقل كمية ${SM.money(PMIN)} ${unit}، <span id="printedTxt">${SM.esc(printLabel())}</span>`:'';
+  const printed=(MODE!=='plain_only'&&PMIN)?`مطبوع: أقل كمية ${SM.money(PMIN)} ${unit} — <span id="printedTxt">${SM.esc(printLabel())}</span>`:'';
   /* اللغة: أسماء وأوصاف المنتجات بتتقرا من أعمدة الترجمة (name_en/fr/de …) لو موجودة */
   /* ملاحظة: بنقرا اللغة جوه الدالة نفسها (مش const فوق) عشان printLabel بينادى قبل تعريفها */
   function pickT(o,base){
