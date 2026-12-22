@@ -464,6 +464,7 @@ def prune(active_products, active_groups):
     """Products/groups that went inactive or were deleted: turn their page into a redirect to the group (no 404s)."""
     keep_p = {str(p.get('id') or '').strip() for p in active_products}
     keep_c = {str(g.get('id') or '').strip() for g in active_groups}
+    live_ids = {str(p.get('group_id') or '') for p in active_products if not p.get('parent_id')}
     gone = []
     for f in glob.glob(SITE + '/p/*.html'):
         pid = os.path.basename(f)[:-5]
@@ -473,8 +474,10 @@ def prune(active_products, active_groups):
             t = io.open(f, encoding='utf-8').read()
         except Exception:
             continue
-        m = re.search(r'href="/c/([A-Za-z0-9_-]+\.html)"', t)
-        target = ('/c/' + m.group(1)) if m else '/groups.html'
+        m = re.search(r'href="/c/([A-Za-z0-9_-]+)\.html"', t)
+        tgt = m.group(1) if m else ''
+        # القسم اللي الصفحة بتشاور عليه لازم يكون لسه موجود وفيه منتجات، وإلا نروح لصفحة كل الأقسام
+        target = ('/c/' + tgt + '.html') if (tgt and tgt in keep_c and tgt in live_ids) else '/groups.html'
         stub = ('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
                 '<meta name="viewport" content="width=device-width,initial-scale=1">'
                 '<title>المنتج ده اتغيّر — شومصر</title>'
@@ -487,7 +490,6 @@ def prune(active_products, active_groups):
                 '</body></html>' % (BASE, target, target, json.dumps(target), target))
         io.open(f, 'w', encoding='utf-8').write(stub)
         gone.append('p/' + pid + ' -> ' + target)
-    live_ids = {str(p.get('group_id') or '') for p in active_products if not p.get('parent_id')}
     for f in glob.glob(SITE + '/c/*.html'):
         gid = os.path.basename(f)[:-5]
         if gid in keep_c and gid in live_ids:
@@ -640,6 +642,10 @@ def build():
     n_sm = sync_sitemap(products, groups, cats)
     print('sitemap: %d product/category urls' % n_sm)
     build_feed(products)
+    # صفحات منتجات/أقسام اتشالت أو اتقفلت: تتحوّل لصفحة القسم بدل ما تفضل شغالة بمنتج مش موجود
+    gone = prune(products, groups)
+    if gone:
+        print('pruned %d pages: %s' % (len(gone), ' | '.join(gone[:6])))
 
 def build_feed(products):
     """Google Merchant Center RSS 2.0 feed — unit price, one image per product, no shipping block."""
