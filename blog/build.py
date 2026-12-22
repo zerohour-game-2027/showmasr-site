@@ -7,8 +7,10 @@ body (HTML string), related (list of {href,label}).
 """
 import io,json,re,html,os,sys,urllib.request
 SITE=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); BLOG=SITE+'/blog'
-VER='20261223b'
-APP_VER='20261223b'
+VER='20261222z'          # auth.js
+APP_VER='20261223c'      # app.js
+I18N_VER='20261223f'     # i18n.js
+CSS_VER='20261223c'      # styles.css
 BASE='https://showmasr.com'
 
 def esc(s): return html.escape(s or '', quote=True)
@@ -46,7 +48,7 @@ def page_head(title,desc,canon,og_img,extra='',ogtype='article'):
       '<meta name="viewport" content="width=device-width,initial-scale=1">'
       '<script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>'
       f'<title>{title}</title><meta name="description" content="{ed}">'
-      f'<link rel="stylesheet" href="../styles.css?v=20261223c{VER}"><link rel="canonical" href="{canon}">'
+      f'<link rel="stylesheet" href="../styles.css?v={CSS_VER}"><link rel="canonical" href="{canon}">'
       f'<meta property="og:type" content="{ogtype}"><meta property="og:site_name" content="شومصر">'
       f'<meta property="og:locale" content="ar_EG"><meta property="og:title" content="{et}">'
       f'<meta property="og:description" content="{ed}"><meta property="og:url" content="{canon}">'
@@ -65,8 +67,8 @@ def page_head(title,desc,canon,og_img,extra='',ogtype='article'):
 
 def shell_open(): return '<body><div id="hd"></div><main class="wrap">'
 def shell_js():
-    return (f'<script src="../app.js?v=20261223c{APP_VER}"></script><script src="../auth.js?v={VER}"></script>'
-            f'<script src="../i18n.js?v={APP_VER}"></script><script>'
+    return (f'<script src="../app.js?v={APP_VER}"></script><script src="../auth.js?v={VER}"></script>'
+            f'<script src="../i18n.js?v={I18N_VER}"></script><script>'
             "document.getElementById('hd').innerHTML=SM.header('');"
             "document.getElementById('ft').innerHTML=SM.footer();"
             "document.getElementById('ct').innerHTML=SM.contact();</script></body></html>")
