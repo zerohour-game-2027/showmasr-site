@@ -27,6 +27,21 @@
      <button id="send" class="order" style="border:0;cursor:pointer;font-family:inherit;white-space:nowrap">إرسال</button>
     </div>
    </div>
+   <!-- تقييم فوري لحظة ما الإدارة تقفل التذكرة (بدون رفرش) -->
+   <div id="rateBox" style="display:none;max-width:760px;margin-top:12px;border:1.5px solid var(--or);border-radius:18px;padding:18px;background:var(--card)">
+     <b style="font-size:15.5px;color:var(--ink)">قيّم المحادثة</b>
+     <div class="min" id="rateHint" style="font-size:12.5px;margin:6px 0 10px;line-height:1.9">المحادثة اتقفلت من ناحية فريق شومصر. اختار عدد النجوم وابعت رأيك.</div>
+     <div id="stars" style="display:flex;gap:8px;justify-content:center;margin:8px 0 12px" role="group" aria-label="التقييم بالنجوم">
+       <button type="button" class="rst" data-s="1" aria-label="نجمة">★</button>
+       <button type="button" class="rst" data-s="2" aria-label="نجمتان">★</button>
+       <button type="button" class="rst" data-s="3" aria-label="٣ نجوم">★</button>
+       <button type="button" class="rst" data-s="4" aria-label="٤ نجوم">★</button>
+       <button type="button" class="rst" data-s="5" aria-label="٥ نجوم">★</button>
+     </div>
+     <textarea id="rateNote" rows="2" placeholder="تعليق (اختياري)" style="width:100%;resize:vertical;padding:11px 13px;border-radius:12px;border:1px solid var(--line);font-family:inherit;font-size:13.5px;background:var(--card);color:var(--ink)"></textarea>
+     <button type="button" id="rateSend" class="order" style="border:0;width:100%;margin-top:10px;cursor:pointer;font-family:inherit">إرسال التقييم</button>
+     <div class="min" id="rateMsg" style="font-size:12.5px;margin-top:8px"></div>
+   </div>
    <p class="min" style="font-size:12px;margin-top:10px">فريق الدعم بيرد من صندوق الإدارة في التطبيق — نفس المحادثة بتظهر لك في التطبيق وعلى الموقع.</p>
   </div>
  </section>
@@ -35,10 +50,13 @@
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="app.js?v=20261222w"></script><script src="auth.js?v=20261222z"></script><script src="i18n.js?v=20261222v"></script><script>
+(function(){var st=document.createElement('style');st.textContent='.rst{font-size:26px;line-height:1;background:none;border:0;cursor:pointer;color:var(--line);padding:2px 4px;font-family:inherit}.rst.on{color:#F0A024}';document.head.appendChild(st);})();
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 const SB='https://lxurfcqzxcszkodlatls.supabase.co', KEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
 const stEl=document.getElementById('st'), msgsEl=document.getElementById('msgs');
 let SID=null, UID=null, lastCount=-1, lastTs=null, timer=null, tokTimer=null;
+/* التقييم: الحالة بتتقرا من sm_support_mine، وبتتحدث realtime على sm_support_sessions + polling 15ث */
+let RSTARS=0, RSHOWN=false, RPOLL=null;
 let rt=null, rtCh=null, rtRetry=0, rtTimer=null, stick=true;
 const escH=s=>String(s==null?'':s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
 function tok(){ const s=AUTH.sess(); return s&&s.access_token?s.access_token:KEY; }
@@ -126,6 +144,56 @@ msgsEl.addEventListener('click',function(e){
   a.textContent=show==='tr'?L().translated:L().original;
   stick=atBottom();
 });
+/* ---- التقييم لحظة القفل (realtime + polling) ---- */
+function paintStars(){
+  document.querySelectorAll('#stars .rst').forEach(function(b){ b.classList.toggle('on', Number(b.getAttribute('data-s'))<=RSTARS); });
+}
+function showRate(m){
+  if(RSHOWN) return;
+  RSHOWN=true;
+  var box=document.getElementById('rateBox'); if(!box) return;
+  var cmp=document.querySelector('#chatBox > .info'); /* خانة الكتابة */
+  if(cmp) cmp.style.display='none';
+  var att=document.getElementById('attNote'); if(att) att.style.display='none';
+  if(m&&m.rated_at){
+    box.style.display='block';
+    document.getElementById('stars').style.display='none';
+    var nt=document.getElementById('rateNote'); if(nt) nt.style.display='none';
+    document.getElementById('rateSend').style.display='none';
+    document.getElementById('rateHint').textContent='شكرًا — تقييمك اتسجل والمحادثة اتقفلت.';
+    return;
+  }
+  box.style.display='block';
+  box.scrollIntoView({block:'center'});
+  if(stEl) stEl.textContent='المحادثة اتقفلت';
+}
+async function checkClosed(){
+  try{
+    var m=await rpc('sm_support_mine',{});
+    if(m&&m.closed_at) showRate(m);
+  }catch(e){}
+}
+function wireRating(){
+  document.querySelectorAll('#stars .rst').forEach(function(b){
+    b.onclick=function(){ RSTARS=Number(b.getAttribute('data-s')); paintStars(); };
+  });
+  var send=document.getElementById('rateSend');
+  if(!send) return;
+  send.onclick=async function(){
+    var msg=document.getElementById('rateMsg');
+    if(!RSTARS){ if(msg) msg.textContent='اختار عدد النجوم الأول'; return; }
+    send.disabled=true; send.textContent='بيتبعت…';
+    try{
+      await rpc('sm_support_rate',{p_session:SID,p_stars:RSTARS,p_solved:true,p_note:(document.getElementById('rateNote').value||'').trim()||null});
+      if(msg) msg.textContent='شكرًا — تقييمك اتسجل.';
+      document.getElementById('stars').style.display='none';
+      document.getElementById('rateNote').style.display='none';
+      send.style.display='none';
+      document.getElementById('rateHint').textContent='شكرًا — تقييمك اتسجل والمحادثة اتقفلت.';
+      if(RPOLL){ clearInterval(RPOLL); RPOLL=null; }
+    }catch(e){ if(msg) msg.textContent='مش قادر أسجل التقييم: '+e.message; send.disabled=false; send.textContent='إرسال التقييم'; }
+  };
+}
 async function load(force){
   if(!SID) return;
   syncLang();
@@ -174,7 +242,9 @@ async function openSession(){
   try{
     const m0=await rpc('sm_support_mine',{});
     if(m0 && m0.id){
-      if(m0.closed_at && !m0.rated_at){ location.replace('/support.html'); return false; }
+      if(m0.closed_at){ /* مقفولة: شاشة التقييم جوه الشات نفسه، مش تحويل ولا رسالة «انتهت المحادثة» */
+        SID=pickId(m0); document.getElementById('chatBox').style.display='block';
+        wireRating(); showRate(m0); return false; }
       if(!m0.closed_at){ SID=pickId(m0); if(typeof m0.allow_attachments!=='undefined') setAllow(!!m0.allow_attachments); stEl.textContent='متصل'; return true; }
     }
   }catch(e0){}
@@ -276,6 +346,13 @@ function realtime(){
         lastCount=-1; load();
         try{ rpc('support_mark_read',{p_session:SID}); }catch(e){}
       });
+      /* قفل التذكرة بيوصل من اللوحة → نفس اللحظة عند العميل بدون رفرش */
+      rtCh.on('postgres_changes',{event:'UPDATE',schema:'public',table:'sm_support_sessions'},function(p){
+        var n=p&&(p.new||p.record)?(p.new||p.record):null;
+        if(!n) return;
+        if(SID && String(n.id)!==String(SID)) return;
+        if(n.closed_at){ RSHOWN=false; showRate(n); }
+      });
       rtCh.subscribe(function(status){
         if(status==='SUBSCRIBED'){ rtRetry=0; clearTimeout(guard); done(true); return; }
         if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){ clearTimeout(guard); done(false); scheduleRT(); }
@@ -373,9 +450,12 @@ document.getElementById('txt').addEventListener('input',function(){ this.style.h
   const ok=await openSession();
   if(!ok) return;
   /* socket first, then the full read: a message that lands during page load cannot slip through */
+  wireRating();
+  RPOLL=setInterval(checkClosed,15000);
   await realtime();
   lastCount=-1;
   await load(true);
+  checkClosed();
   stick=true; bottomSoon();
   try{ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(bottomSoon); }catch(e){}
   window.addEventListener('load',bottomSoon);
