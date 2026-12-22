@@ -39,6 +39,14 @@
     var v=document.documentElement.getAttribute('data-ver');
     if(v) return String(v);
     try{ if(window.SM&&SM.VER) return String(SM.VER); }catch(e){}
+    /* نسخة الصفحة: من وسم app.js?v=… (نفس بصمة الكاش) */
+    try{
+      var ss=document.getElementsByTagName('script');
+      for(var i=0;i<ss.length;i++){
+        var m=(ss[i].src||'').match(/app\.js\?v=([0-9a-z]+)/i);
+        if(m) return m[1];
+      }
+    }catch(e){}
     return '';
   }
   function line(opts){
