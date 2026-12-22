@@ -10,7 +10,7 @@ SITE=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); BLOG=SITE+'/bl
 VER='20261222z'          # auth.js
 APP_VER='20261223c'      # app.js
 I18N_VER='20261223f'     # i18n.js
-CSS_VER='20261223d'      # styles.css
+CSS_VER='20261223e'      # styles.css
 BASE='https://showmasr.com'
 
 def esc(s): return html.escape(s or '', quote=True)

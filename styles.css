@@ -57,7 +57,7 @@ background:linear-gradient(96deg,#BC3B11 0%,#B32C3A 42%,#A60E4B 78%,#A00052 100%
 .prods{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .p{border-radius:18px;background:var(--card);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 22px rgba(31,25,18,.06);transition:transform .25s,box-shadow .25s}
 .p:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(31,25,18,.12)}
-.p .im{aspect-ratio:16/9;background:linear-gradient(135deg,#FFE2CE,#FFD1E4);display:flex;align-items:center;justify-content:center;color:var(--or);font-size:30px;overflow:hidden}
+.p .im{aspect-ratio:1/1;background:linear-gradient(135deg,#FFE2CE,#FFD1E4);display:flex;align-items:center;justify-content:center;color:var(--or);font-size:30px;overflow:hidden}
 .p .im img{width:100%;height:100%;object-fit:cover;display:block}
 .p .bd{padding:15px 16px 17px;display:flex;flex-direction:column;gap:7px;flex:1}
 .p .nm{font-size:15.5px;font-weight:800;line-height:1.55;min-height:44px}
@@ -509,7 +509,8 @@ html[data-theme="dark"] .ftags{background:#12100e}
  .grid.cats{grid-template-columns:repeat(2,1fr)}
  .grid.cats .cat{max-height:none}
 }
-.p .im img,.cat img{aspect-ratio:16/9;object-fit:cover}
+.p .im img{aspect-ratio:1/1;object-fit:cover}
+.cat img{aspect-ratio:16/9;object-fit:cover}
 @media(max-width:640px){.tools{gap:8px}.tools .prog{width:100%;margin:0 0 2px}.sel{flex:1 1 auto}.more{width:100%;min-width:0}}
 
 /* ---- منتجات مشابهة: شريط أفقي جوه فريم، كروت صغيرة ---- */
