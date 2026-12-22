@@ -467,7 +467,9 @@ function waHref(extra){ return 'https://wa.me/'+WA+'?text='+encodeURIComponent(w
     var own='';
     try{ var q=new URL(a.href).searchParams.get('text'); own=q?decodeURIComponent(q):''; }catch(e){}
     ev.preventDefault();
-    window.open(waHref(own),'_blank','noopener');
+    /* لو النص جاي جاهز من waHref (بيبدأ بالتحية) منضيفهوش تاني — كان بيطلع مكرر مرتين */
+    var url=/^مرحب/.test(own)?('https://wa.me/'+WA+'?text='+encodeURIComponent(own)):waHref(own);
+    window.open(url,'_blank','noopener');
   },true);
 })();
 

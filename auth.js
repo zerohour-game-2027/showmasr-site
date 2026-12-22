@@ -192,8 +192,8 @@ function bumpQty(id,dir){ const c=cart(); const i=c.findIndex(x=>(x.lid||x.id)==
 function removeLine(id){ saveCart(cart().filter(x=>(x.lid||x.id)!==id)); }
 function cartTotal(){ return cart().reduce((s,l)=>s+window.SM.lotTotal(l.price,l.per,l.qty),0); }
 /* بنود السلة بالشكل اللي الـRPC بيستقبله — الأسعار بتتحسب على السيرفر */
-function cartItemsPayload(){
-  const c=cart();
+function cartItemsPayload(list){
+  const c=(list&&list.length)?list:cart();
   return c.map(l=>({product_id:(l.pid||l.id),product_name:l.name,qty:Number(l.qty)||1,qty_unit:l.unit||null,
     custom_size:l.custom_size||null,custom_specs:l.custom_specs||null,quote_needed:!!l.quote_needed,
     notes:(l.custom?('مقاس مخصوص بكميات فقط — المقاس: '+l.custom_size+' — المواصفات: '+l.custom_specs+' — الكمية المطلوبة: '+l.qty+' — السعر تحدده المبيعات حسب المقاس'):null),
@@ -206,26 +206,26 @@ function cartItemsPayload(){
     print_option_id:(l.print_on?(l.print_option_id||null):null),
     print_note:(l.print_on?(l.print_note||null):null)}));
 }
-async function placeOrder(customer){
+async function placeOrder(customer, items){
   const s=sess(); if(!s) throw new Error('سجّل دخول الأول');
-  const c=cart(); if(!c.length) throw new Error('السلة فاضية');
+  const c=(items&&items.length)?items:cart(); if(!c.length) throw new Error('السلة فاضية');
   /* server prices the order from the catalogue: no prices, no customer data in the payload */
   /* بيانات العميل اللي كتبها في الشيك أوت هي اللي تتسجل (مش البروفايل) — لازم تطابق رسالة واتساب */
   const payload={customer_name:(customer&&customer.name)||null,customer_phone:(customer&&customer.phone)||null,
-    address:(customer&&customer.address)||null,notes:(customer&&customer.notes)||null,items:cartItemsPayload()};
+    address:(customer&&customer.address)||null,notes:(customer&&customer.notes)||null,items:cartItemsPayload(c)};
   const r=await call('/rest/v1/rpc/sm_site_order_create',{method:'POST',body:JSON.stringify({payload:payload})});
   const o=Array.isArray(r)?r[0]:r;
-  saveCart([]);
+  if(!(items&&items.length)) saveCart([]);
   return o;
 }
 /* طلب زائر بدون حساب: بيتسجل في نفس جدول الطلبات وبياخد رقم SM- قبل أي تحويل على واتساب */
-async function guestOrder(customer){
-  const c=cart(); if(!c.length) throw new Error('السلة فاضية');
+async function guestOrder(customer, items){
+  const c=(items&&items.length)?items:cart(); if(!c.length) throw new Error('السلة فاضية');
   const payload={customer_name:(customer&&customer.name)||null,customer_phone:(customer&&customer.phone)||null,
-    address:(customer&&customer.address)||null,notes:(customer&&customer.notes)||null,items:cartItemsPayload()};
+    address:(customer&&customer.address)||null,notes:(customer&&customer.notes)||null,items:cartItemsPayload(c)};
   const r=await call('/rest/v1/rpc/sm_guest_order_create',{auth:false,method:'POST',body:JSON.stringify({payload:payload})});
   const o=Array.isArray(r)?r[0]:r;
-  saveCart([]);
+  if(!(items&&items.length)) saveCart([]);
   return o;
 }
 async function myProfile(){
