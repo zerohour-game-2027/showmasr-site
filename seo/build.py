@@ -9,6 +9,18 @@ BASE = 'https://showmasr.com'
 IMG = BASE + '/img/'
 COVER_BASE = BASE + '/img/'
 COVERS = {'g-box','g-bags','g-couche','g-cards','g-sticker','g-zipper','g-brochure'}
+STORAGE = SB + '/storage/v1/object/public/product-images/'
+
+def storage_url(v):
+    """صورة المنتج: رابط كامل زي ما هو، أو ملف موجود في img/، وإلا نجيبها من bucket المنتجات."""
+    v = str(v or '').strip().lstrip('/')
+    if not v:
+        return ''
+    if v.startswith('http'):
+        return v
+    if os.path.exists(os.path.join(SITE, 'img', v)):
+        return IMG + v
+    return STORAGE + v
 
 def api(path):
     req = urllib.request.Request(SB + '/rest/v1/' + path,
@@ -40,8 +52,7 @@ def price_of(p):
 def image_of(p):
     imgs = p.get('images') or []
     if imgs:
-        v = str(imgs[0])
-        return v if v.startswith('http') else (IMG + v)
+        return storage_url(imgs[0])
     # غلاف القسم بس لو الصورة مرفوعة فعلاً — غير كده من غير طلب صورة
     return cover_of(p.get('group_id'))
 
@@ -628,7 +639,7 @@ def build_feed(products):
         if not clean:
             noimg.append(pid)
             continue
-        img = str(clean) if str(clean).startswith('http') else (IMG + str(clean))
+        img = storage_url(clean)
         items.append(
             '  <item>\n'
             '    <g:id>%s</g:id>\n'
