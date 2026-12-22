@@ -249,7 +249,7 @@ async function saveAddress(ad){
 }
 async function myOrders(){
   const s=sess(); if(!s) return [];
-  return await call('/rest/v1/orders?select=*,order_items(*)&user_id=eq.'+s.user.id+'&order=created_at.desc&limit=50');
+  return await call('/rest/v1/orders?select=*,order_items(*),sm_order_contact(phone,address)&user_id=eq.'+s.user.id+'&order=created_at.desc&limit=50');
 }
 function require_(){ if(!sess()){ location.replace('gate.html'); return false; } return true; }
 /* جلسة محفوظة بس الحساب اتمسح أو التوكن بقى مش صالح: بنتأكد من السيرفر ونمسح الجلسة */
