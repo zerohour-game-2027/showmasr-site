@@ -46,7 +46,7 @@ def page_head(title,desc,canon,og_img,extra='',ogtype='article'):
       '<meta name="viewport" content="width=device-width,initial-scale=1">'
       '<script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>'
       f'<title>{title}</title><meta name="description" content="{ed}">'
-      f'<link rel="stylesheet" href="../styles.css?v={VER}"><link rel="canonical" href="{canon}">'
+      f'<link rel="stylesheet" href="../styles.css?v=20261223b{VER}"><link rel="canonical" href="{canon}">'
       f'<meta property="og:type" content="{ogtype}"><meta property="og:site_name" content="شومصر">'
       f'<meta property="og:locale" content="ar_EG"><meta property="og:title" content="{et}">'
       f'<meta property="og:description" content="{ed}"><meta property="og:url" content="{canon}">'
