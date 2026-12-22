@@ -152,7 +152,8 @@ function showRate(m){
   if(RSHOWN) return;
   RSHOWN=true;
   var box=document.getElementById('rateBox'); if(!box) return;
-  var cmp=document.querySelector('#chatBox > .info'); /* خانة الكتابة */
+  /* نخفي خانة الكتابة بس — سجل المحادثة يفضل ظاهر */
+  var cmp=document.querySelector('#chatBox .info > div[style*="border-top"]');
   if(cmp) cmp.style.display='none';
   var att=document.getElementById('attNote'); if(att) att.style.display='none';
   if(m&&m.rated_at){
