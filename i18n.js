@@ -59,7 +59,7 @@ function patGet(src,L){
   if((m=src.match(/^(\d+)\s+(\S+)\s*—\s*وبتزيد بـ\s*(\d+)\s+(\S+)$/))) return m[1]+' '+unitU(m[2],m[1],L)+(en?' — in steps of ':de?' — in Schritten von ':L==='fr'?' — par paliers de ':'')+m[3]+' '+unitU(m[4],m[3],L);
   if((m=src.match(/^لـ\s*(\d+)\s+(\S+)$/))) return (en?'for ':de?'für ':L==='fr'?'pour ':'')+m[1]+' '+unitU(m[2],m[1],L);
   if((m=src.match(/^نتايج البحث عن\s*[«"”]?(.*?)[»"“]?$/))) return (en?'Search results for "':de?'Suchergebnisse für "':L==='fr'?'Résultats de recherche pour "':'')+m[1].trim()+'"';
-  if((m=src.match(/^بتشوف\s+(\d+)\s+من\s+(\d+)$/))) return en?'Showing '+m[1]+' of '+m[2]:de?m[1]+' von '+m[2]:m[1]+' sur '+m[2];
+  if((m=src.match(/^بتشوف\s+(\d+)\s+من\s+(\d+)\s*\S*$/))) return en?'Showing '+m[1]+' of '+m[2]:de?m[1]+' von '+m[2]:m[1]+' sur '+m[2];
   return '';
 }
 const SK='sm_lang', CACHE='sm_tr_v5_';
