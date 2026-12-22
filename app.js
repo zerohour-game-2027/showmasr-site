@@ -235,7 +235,7 @@ function updateCartBadge(){
 }
 function header(active){
   return `<header class="top"><div class="wrap bar">
-   <a class="logo" href="/"><span class="mk"><img src="${SB_URL}/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr"></span><span>ShowMasr</span></a>
+   <a class="logo" href="/"><span class="mk"><img src="${IMG_BASE}logo.png" alt="ShowMasr"></span><span>ShowMasr</span></a>
    <div class="srch" id="smSearch">
     <svg class="srch-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.7-3.7"/></svg>
     <input id="smQ" type="search" placeholder="ابحث عن منتج… علبة، شنطة، كارت" autocomplete="off" enterkeyhint="search" aria-label="ابحث في منتجات شومصر" aria-controls="smRes" aria-expanded="false">
@@ -251,7 +251,7 @@ function header(active){
 }
 function contact(){
   return `<div class="contact" id="contact">
-    <div class="cbrand"><img class="clogo" src="${SB_URL}/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr">
+    <div class="cbrand"><img class="clogo" src="${IMG_BASE}logo.png" alt="ShowMasr">
       <div><b>تواصل مع شومصر</b><div class="row">خط ساخن: <a href="${HOT_TEL_HREF}">${HOT_TEL}</a></div>
       <div class="row">واتساب: <a href="${WA_LINK}">${WA_DISP}</a></div>
       <div class="row">إيميل: <a href="mailto:${MAIL}">${MAIL}</a></div></div></div>
@@ -319,7 +319,7 @@ else document.addEventListener('DOMContentLoaded',smLoadSettings);
 
 function footer(){
   return `<footer><div class="wrap fg">
-   <div class="fbrand"><div class="fb-name"><img src="${SB_URL}/storage/v1/object/public/site/v1/logo.png" alt="ShowMasr"><b>ShowMasr</b></div>
+   <div class="fbrand"><div class="fb-name"><img src="${IMG_BASE}logo.png" alt="ShowMasr"><b>ShowMasr</b></div>
      <div style="margin-top:8px">تغليف وطباعة ودعاية</div>${socialRow()}</div>
    <div><b>الأقسام</b><div style="margin-top:6px">${CATS.map(([c,l])=>`<a data-cat="${esc(c)}" href="${catHref(c)}" style="display:block;margin-top:4px">${l}</a>`).join('')}</div></div>
    <div><b>تواصل</b><div style="margin-top:6px">
