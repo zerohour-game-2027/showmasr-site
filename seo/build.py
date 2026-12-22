@@ -594,7 +594,7 @@ def build_feed(products):
     import html as _html
     def x(v):
         return _html.escape(str(v or ''), quote=True)
-    items, skipped = [], 0
+    items, skipped, noimg = [], 0, []
     for p in products:
         pid = str(p.get('id') or '').strip()
         if not pid:
@@ -611,7 +611,11 @@ def build_feed(products):
         if not body:
             body = name + ' — متوفر من شومصر بمقاسات وأسعار وحد أدنى واضح للكمية.'
         body = body[:4500] + ' أقل كمية للطلب %d %s.' % (int(mn), unit)
-        img = image_of(p)
+        imgs = p.get('images') or []
+        if not imgs:
+            noimg.append(pid)
+            continue
+        img = IMG + str(imgs[0])
         items.append(
             '  <item>\n'
             '    <g:id>%s</g:id>\n'
@@ -636,7 +640,7 @@ def build_feed(products):
            '  <description>مطابع وتغليف — بوكسات وشنط واستيكرات وكروت وطباعة</description>\n'
            '%s </channel>\n</rss>\n' % (BASE, ''.join(items)))
     io.open(SITE + '/feed.xml', 'w', encoding='utf-8').write(out)
-    print('feed: %d items (%d skipped, no price)' % (len(items), skipped))
+    print('feed: %d items (%d no price, %d no image: %s)' % (len(items), skipped, len(noimg), ', '.join(noimg)))
     return len(items)
 
 
