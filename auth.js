@@ -206,7 +206,9 @@ async function placeOrder(customer){
   const s=sess(); if(!s) throw new Error('سجّل دخول الأول');
   const c=cart(); if(!c.length) throw new Error('السلة فاضية');
   /* server prices the order from the catalogue: no prices, no customer data in the payload */
-  const payload={notes:(customer&&customer.notes)||null,items:cartItemsPayload()};
+  /* بيانات العميل اللي كتبها في الشيك أوت هي اللي تتسجل (مش البروفايل) — لازم تطابق رسالة واتساب */
+  const payload={customer_name:(customer&&customer.name)||null,customer_phone:(customer&&customer.phone)||null,
+    address:(customer&&customer.address)||null,notes:(customer&&customer.notes)||null,items:cartItemsPayload()};
   const r=await call('/rest/v1/rpc/sm_site_order_create',{method:'POST',body:JSON.stringify({payload:payload})});
   const o=Array.isArray(r)?r[0]:r;
   saveCart([]);
