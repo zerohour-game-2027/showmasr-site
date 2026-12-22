@@ -468,8 +468,9 @@ function waHref(extra){ return 'https://wa.me/'+WA+'?text='+encodeURIComponent(w
     try{ var q=new URL(a.href).searchParams.get('text'); own=q?decodeURIComponent(q):''; }catch(e){}
     ev.preventDefault();
     /* نص الطلب الجاهز بيتفتح زي ما هو — ممنوع نلزق مقدمة («مرحبًا شومصر / جاي من الموقع / الصفحة») قبل طلب */
-    var url=/^طلب شومصر/.test(own)?('https://wa.me/'+WA+'?text='+encodeURIComponent(own))
-           :(/^مرحب/.test(own)?('https://wa.me/'+WA+'?text='+encodeURIComponent(own)):waHref(own));
+    /* نص الطلب الجاهز (بيبدأ بـ«الاسم:» أو فيه «كود الطلب:») بيتفتح زي ما هو — ممنوع نلزق مقدمة قبله */
+    var isOrder=/^الاسم:/.test(own)||/^طلب شومصر/.test(own)||/كود الطلب:/.test(own);
+    var url=(isOrder||/^مرحب/.test(own))?('https://wa.me/'+WA+'?text='+encodeURIComponent(own)):waHref(own);
     window.open(url,'_blank','noopener');
   },true);
 })();
@@ -482,17 +483,21 @@ const WA_ORDER_NUM='201270203871';
 /* عزل أي مقاس فيه × جوه كتلة LTR — عشان واتساب ما يقلبش «15 × 20 × 8» */
 function ltrRun(v){ return '\u2066'+String(v==null?'':v).trim()+'\u2069'; }
 function sizeSafe(name){
-  return String(name==null?'':name).replace(/(\d+(?:[.,]\d+)?(?:\s*[×xX*]\s*\d+(?:[.,]\d+)?)+)/g,function(m){ return ltrRun(m); });
+  /* المقاس بيتقفل بترتيب LTR ومضغوط زي الشكل المعتمد: 14×14×14 */
+  return String(name==null?'':name).replace(/(\d+(?:[.,]\d+)?(?:\s*[×xX*]\s*\d+(?:[.,]\d+)?)+)/g,function(m){
+    return ltrRun(m.replace(/\s*[×xX*]\s*/g,'×'));
+  });
 }
 function money2(n){ return money(n); }
 /* سطر سعر البند: الكمية × سعر الوحدة = الإجمالي، مرة واحدة، وبوضوح لو السعر لكل كذا وحدة */
 function priceLine(l){
   const qty=Number(l.qty)||0, price=Number(l.price)||0, per=Number(l.per)>0?Number(l.per):1;
   const unit=String(l.unit||'قطعة').trim();
-  if(!(price>0)) return 'الكمية: '+ltrRun(qty)+' '+unit+' — السعر مش متسجل على البند ده، المبيعات هتأكده';
+  const head=ltrRun(qty)+' '+unit;
+  if(!(price>0)) return head+' — السعر مش متسجل على البند ده، المبيعات هتأكده';
   const tot=lotTotal(price,per,qty);
-  if(per>1) return 'الكمية: '+ltrRun(qty)+' '+unit+' — '+money(price)+' ج.م لكل '+ltrRun(per)+' '+unit+' = '+money(tot)+' ج.م';
-  return 'الكمية: '+ltrRun(qty)+' '+unit+' × '+money(price)+' ج.م = '+money(tot)+' ج.م';
+  if(per>1) return head+' — '+money(price)+' ج.م لكل '+ltrRun(per)+' '+unit+' = '+money(tot)+' ج.م';
+  return head+' × '+money(price)+' = '+money(tot)+' ج.م';
 }
 function printLine(l){
   if(l.custom) return null;
@@ -507,31 +512,34 @@ function printLine(l){
   return t;
 }
 /* نص طلب السلة: بلوك منفصل لكل بند + فاصل سطر فاضي + مقاس كامل + إجمالي محسوب من البنود */
+/* نص الطلب بالشكل اللي محمود وافق عليه (٢٢ ديسمبر ٥:٥٧ م):
+   الاسم/التليفون/العنوان/كود الطلب، سطر «الطلب»، بنود مرقّمة «1- »، تحت كل بند سطر الكمية ثم سطر الطباعة
+   (وتنبيه السعر للبنود المطبوعة)، وفاصل ١٨ شرطة بعد كل بند، وآخر سطر الإجمالي. نفس المولد في السلة والتتبع وطلباتي. */
+function sepLine(){ return '------------------'; } /* ١٨ شرطة بالظبط */
 function cartWaText(o){
   o=o||{}; const its=o.items||[]; const L=[];
-  L.push('طلب شومصر'+(o.id?(' رقم '+o.id):''));
   if(o.name) L.push('الاسم: '+o.name);
-  if(o.phone) L.push('واتساب: '+ltrRun(o.phone));
+  if(o.phone) L.push('التليفون: '+ltrRun(o.phone));
   if(o.address) L.push('العنوان: '+o.address);
-  L.push('');
+  if(o.id) L.push('كود الطلب: '+ltrRun(o.id));
+  L.push('الطلب');
   its.forEach(function(l,i){
-    L.push((i+1)+') '+sizeSafe(l.custom?l.name:(l.name+(l.material_name?(' — '+l.material_name):''))));
+    L.push((i+1)+'- '+sizeSafe(l.custom?l.name:(l.name+(l.material_name?(' — '+l.material_name):''))));
     if(l.custom){
-      L.push('   مقاس مخصوص — المقاس: '+ltrRun(l.custom_size||''));
-      if(l.custom_specs) L.push('   المواصفات: '+l.custom_specs);
-      L.push('   الكمية المطلوبة: '+ltrRun(l.qty));
-      L.push('   السعر: المبيعات هتبلغك بيه على حسب المقاس');
+      L.push('مقاس مخصوص — المقاس: '+ltrRun(l.custom_size||''));
+      if(l.custom_specs) L.push('المواصفات: '+l.custom_specs);
+      L.push('السعر: المبيعات هتبلغك بيه على حسب المقاس');
     } else {
-      L.push('   '+priceLine(l));
-      var pl=printLine(l); if(pl) L.push('   '+pl);
+      L.push(priceLine(l));
+      var pl=printLine(l);
+      if(pl){ L.push(pl); L.push('تنبيه: السعر بيتغير على حسب الطباعة'); }
     }
-    if(i<its.length-1) L.push('');
+    L.push(sepLine());
   });
-  L.push('');
   var sum=0, ask=false;
   its.forEach(function(l){ if(l.custom||!(Number(l.price)>0)) ask=true; else sum+=lotTotal(Number(l.price),Number(l.per)>0?Number(l.per):1,Number(l.qty)||0); });
   var total=(o.total!=null&&Number(o.total)>0)?Number(o.total):sum;
-  L.push('الإجمالي: '+money(total)+' ج.م'+(ask?' (+ بنود بالسعر بتتحدد بعرض سعر)':''));
+  L.push('الإجمالي: '+money(total)+' ج.م'+(ask?' (من غير البنود اللي سعرها لسه متسجلش)':''));
   return L.join('\n');
 }
 function orderText(o){
