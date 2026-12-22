@@ -308,12 +308,12 @@ function smApplySettings(v){
   var s=document.getElementById('smSeo'); if(s) s.textContent=smSeoText(v);
 }
 function smLoadSettings(){
-  var c=null; try{ c=JSON.parse(sessionStorage.getItem('sm_set')||'null'); }catch(e){}
-  if(c && (Date.now()-c.t)<300000){ SITE_SET={v:c.v||{},t:c.t}; smApplySettings(c.v); return; }
-  api('settings?select=value&key=eq.store').then(function(rows){
+  var c=null; try{ c=JSON.parse(localStorage.getItem('sm_set')||sessionStorage.getItem('sm_set')||'null'); }catch(e){}
+  if(c && (Date.now()-c.t)<1800000){ SITE_SET={v:c.v||{},t:c.t}; smApplySettings(c.v); return; }
+  apiCached('settings?select=value&key=eq.store',1800000).then(function(rows){
     var v=(rows&&rows[0]&&rows[0].value)||{};
     SITE_SET={v:v,t:Date.now()};
-    try{ sessionStorage.setItem('sm_set',JSON.stringify({v:v,t:SITE_SET.t})); }catch(e){}
+    try{ localStorage.setItem('sm_set',JSON.stringify({v:v,t:SITE_SET.t})); }catch(e){}
     smApplySettings(v);
   }).catch(function(){});
 }
@@ -622,7 +622,17 @@ function copyText(t){
   try{ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); return Promise.resolve(); }catch(e){ return Promise.reject(e); }
 }
 
-window.SM={cartWaText,sizeSafe,priceLine,printLine,ltrRun,colorCount,colorBadge,swatchOf,fixSizes,orderText,waLink,qrInto,copyText,WA_ORDER_NUM,api,img,cover,money,priceOf,hasPrice,perOf,arCount,minsLine,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
+/* كاش على العميل للطلبات اللي بتتكرر مع كل صفحة (إعدادات/أقسام) — بيقلل الـegress والـAPI */
+function apiCached(url,ttl){
+  ttl=ttl||1800000;
+  var k='sm_ac_'+url;
+  try{ var c=JSON.parse(localStorage.getItem(k)||'null'); if(c&&c.t&&(Date.now()-c.t)<ttl) return Promise.resolve(c.v); }catch(e){}
+  return api(url).then(function(v){
+    try{ localStorage.setItem(k,JSON.stringify({t:Date.now(),v:v})); }catch(e){}
+    return v;
+  });
+}
+window.SM={apiCached,cartWaText,sizeSafe,priceLine,printLine,ltrRun,colorCount,colorBadge,swatchOf,fixSizes,orderText,waLink,qrInto,copyText,WA_ORDER_NUM,api,img,cover,money,priceOf,hasPrice,perOf,arCount,minsLine,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
 
 (function(){
   /* --- login dropdown --- */

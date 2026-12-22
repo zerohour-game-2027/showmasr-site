@@ -8,7 +8,7 @@
  <section class="sec" style="margin-top:10px"><div class="hd"><h1 id="ttl"></h1><span id="cnt"></span></div><div class="grid cats" id="grid"><div class="empty" style="grid-column:1/-1">جارٍ التحميل…</div></div></section>
  <div id="ct"></div></main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="/src.js?v=1"></script><script src="app.js?v=20261222y"></script><script src="auth.js?v=20261222z"></script><script src="i18n.js?v=20261223a"></script><script>
+<script src="/src.js?v=1"></script><script src="app.js?v=20261223c"></script><script src="auth.js?v=20261222z"></script><script src="i18n.js?v=20261223a"></script><script>
 (async function(){
  const cat=window.__CAT||new URLSearchParams(location.search).get('c')||'تغليف';
  document.getElementById('hd').innerHTML=SM.header(cat);document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
@@ -17,7 +17,7 @@
  SM.setMeta(CATTITLE[cat]||(cat+' — شومصر'), CATDESC[cat]||'أقسام شومصر للتغليف والطباعة والدعاية — أسعار وحدود كمية مكتوبة.');
  document.getElementById('catname').textContent=cat;document.getElementById('ttl').textContent=cat;
  try{
-  const [groups,products]=await Promise.all([SM.api('product_groups?select=*&active=eq.true&order=sort.asc'),SM.api('products?select=*,product_materials(name,prices,active)&active=eq.true')]);
+  const [groups,products]=await Promise.all([SM.apiCached('product_groups?select=*&active=eq.true&order=sort.asc'),SM.api('products?select=*,product_materials(name,prices,active)&active=eq.true')]);
   let gs=groups.filter(g=>g.cat===cat).filter(g=>products.some(p=>p.group_id===g.id&&!p.parent_id)); /* الأقسام الفاضية متظهرش */
   if(!gs.length&&Array.isArray(window.__CAT_GROUPS)&&window.__CAT_GROUPS.length){
    const order=window.__CAT_GROUPS;
