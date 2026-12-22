@@ -55,7 +55,8 @@
     var parts=['المصدر: '+(opts.platform||PLATFORM)];
     var pg=clean(opts.page)||pageLabel(); if(pg) parts.push(pg);
     var item=clean(opts.item); if(item) parts.push(item);
-    var v=clean(opts.version)||ver(); if(v) parts.push('v'+v.replace(/^v/,''));
+    /* الموقع ملهوش رقم نسخة (بيتحدّث لحظيًا) — النسخة تظهر في التطبيق بس لما تتبعت صريحة */
+    var v=clean(opts.version); if(v) parts.push('v'+v.replace(/^v/,''));
     parts.push('حملة: '+(clean(opts.campaign)||clean(s.campaign)||'مباشر'));
     return parts.join(' · ');
   }
