@@ -73,10 +73,10 @@ background:linear-gradient(96deg,#BC3B11 0%,#B32C3A 42%,#A60E4B 78%,#A00052 100%
 .banner h1{font-size:32px;font-weight:900}
 .banner p{color:#F1DED0;font-size:13.5px;margin-top:6px}
 .pd{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;margin-top:22px;align-items:start}
-.gal{border-radius:22px;overflow:hidden;background:#1F1F1D;aspect-ratio:16/9}
-.gal img{width:100%;height:100%;object-fit:cover;display:block}
-.gal .gal-main{width:100%;height:100%}
-.gal .ph{height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:46px;background:linear-gradient(135deg,#FF8A3D,#E5187A)}
+.gal{border-radius:22px;overflow:hidden;background:#1F1F1D}
+.gal img{width:100%;height:auto;object-fit:contain;display:block}
+.gal .gal-main{width:100%;height:auto}
+.gal .ph{min-height:320px;height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:46px;background:linear-gradient(135deg,#FF8A3D,#E5187A)}
 .info{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 10px 26px rgba(31,25,18,.06)}
 .info h1{font-size:25px;font-weight:900;line-height:1.5}
 .price{display:flex;align-items:baseline;gap:8px;margin:14px 0 4px}
