@@ -587,9 +587,58 @@ def build():
     print('category pages: %d' % len(cats))
     n_sm = sync_sitemap(products, groups, cats)
     print('sitemap: %d product/category urls' % n_sm)
-    gone = prune(products, groups)
-    if gone:
-        print('pruned stale pages:', ', '.join(gone))
+    build_feed(products)
+
+def build_feed(products):
+    """Google Merchant Center RSS 2.0 feed — unit price, one image per product, no shipping block."""
+    import html as _html
+    def x(v):
+        return _html.escape(str(v or ''), quote=True)
+    items, skipped = [], 0
+    for p in products:
+        pid = str(p.get('id') or '').strip()
+        if not pid:
+            continue
+        price = price_of(p)
+        if not price or price <= 0:
+            skipped += 1
+            continue
+        name = str(p.get('name') or '').strip() or pid
+        unit = p.get('qty_unit') or 'قطعة'
+        mn = p.get('min_qty') or 1
+        body = re.sub(r'<[^>]+>', ' ', str(p.get('description') or ''))
+        body = re.sub(r'\s+', ' ', body).strip()
+        if not body:
+            body = name + ' — متوفر من شومصر بمقاسات وأسعار وحد أدنى واضح للكمية.'
+        body = body[:4500] + ' أقل كمية للطلب %d %s.' % (int(mn), unit)
+        img = image_of(p)
+        items.append(
+            '  <item>\n'
+            '    <g:id>%s</g:id>\n'
+            '    <title>%s</title>\n'
+            '    <description>%s</description>\n'
+            '    <link>%s/p/%s.html</link>\n'
+            '    <g:image_link>%s</g:image_link>\n'
+            '    <g:price>%.2f EGP</g:price>\n'
+            '    <g:availability>in_stock</g:availability>\n'
+            '    <g:condition>new</g:condition>\n'
+            '    <g:brand>ShowMasr</g:brand>\n'
+            '    <g:identifier_exists>no</g:identifier_exists>\n'
+            '    <g:google_product_category>Business &amp; Industrial &gt; Packaging &amp; Shipping Supplies</g:google_product_category>\n'
+            '    <g:min_handling_time>2</g:min_handling_time>\n'
+            '    <g:max_handling_time>5</g:max_handling_time>\n'
+            '  </item>\n' % (x(pid), x(name), x(body), BASE, x(pid), x(img), float(price)))
+    out = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n'
+           ' <channel>\n'
+           '  <title>ShowMasr — شومصر</title>\n'
+           '  <link>%s/</link>\n'
+           '  <description>مطابع وتغليف — بوكسات وشنط واستيكرات وكروت وطباعة</description>\n'
+           '%s </channel>\n</rss>\n' % (BASE, ''.join(items)))
+    io.open(SITE + '/feed.xml', 'w', encoding='utf-8').write(out)
+    print('feed: %d items (%d skipped, no price)' % (len(items), skipped))
+    return len(items)
+
 
 if __name__ == '__main__':
     build()
