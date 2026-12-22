@@ -7,8 +7,8 @@ body (HTML string), related (list of {href,label}).
 """
 import io,json,re,html,os,sys,urllib.request
 SITE=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); BLOG=SITE+'/blog'
-VER='20261222z'
-APP_VER='20261222z'
+VER='20261223a'
+APP_VER='20261223a'
 BASE='https://showmasr.com'
 
 def esc(s): return html.escape(s or '', quote=True)
