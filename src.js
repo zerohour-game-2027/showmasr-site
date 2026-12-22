@@ -70,19 +70,27 @@
   function payload(){ var s=get()||{}; return {src_line:line({}),src_campaign:(clean(s.campaign)||'مباشر')}; }
 
   /* تثبيت المصدر على الطلب وعلى الحساب (بيتنده بعد نجاح الطلب / أول زيارة بحملة) */
+  var SB_URL='https://lxurfcqzxcszkodlatls.supabase.co';
+  var SB_KEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
+  function postRpc(fn,body){
+    var s=null; try{ s=(window.AUTH&&AUTH.sess)?AUTH.sess():null; }catch(e){}
+    var tok=(s&&s.access_token)||SB_KEY;
+    return fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',cache:'no-store',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  }
   function saveOrder(orderId){
     try{
-      if(!orderId||!window.SM) return;
-      var s=get()||{}; var line=line({});
-      SM.api('/rest/v1/rpc/sm_order_src_set',{method:'POST',body:JSON.stringify({p_order:String(orderId),p_line:line,p_campaign:clean(s.campaign)||'مباشر'})}).catch(function(){});
+      if(!orderId) return;
+      var s=get()||{}; var ln=line({});
+      postRpc('sm_order_src_set',{p_order:String(orderId),p_line:ln,p_campaign:clean(s.campaign)||'مباشر'}).catch(function(){});
     }catch(e){}
   }
   function saveProfile(){
     try{
-      if(!window.AUTH||!AUTH.sess||!AUTH.sess()) return;
+      var sess=null; try{ sess=(window.AUTH&&AUTH.sess)?AUTH.sess():null; }catch(e){}
+      if(!sess) return;
       var k='sm_src_sent'; try{ if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); }catch(e){}
       var s=get()||{}; if(!s.source&&!s.campaign) return;
-      SM.api('/rest/v1/rpc/sm_profile_src_set',{method:'POST',body:JSON.stringify({p_line:line({}),p_campaign:clean(s.campaign)||'مباشر'})}).catch(function(){});
+      postRpc('sm_profile_src_set',{p_line:line({}),p_campaign:clean(s.campaign)||'مباشر'}).catch(function(){});
     }catch(e){}
   }
   capture();
