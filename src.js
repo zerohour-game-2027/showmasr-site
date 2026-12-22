@@ -93,7 +93,39 @@
       postRpc('sm_profile_src_set',{p_line:line({}),p_campaign:clean(s.campaign)||'مباشر'}).catch(function(){});
     }catch(e){}
   }
+  /* نقاط الدخول: فتح الموقع/منتج/قسم/سلة/دعم/اتصال/تحميل التطبيق/تسجيل */
+  function fire(kind){
+    try{
+      var st=get()||{};
+      postRpc('sm_src_event',{p_kind:kind,p_line:line({}),p_campaign:clean(st.campaign)||'مباشر',p_page:location.pathname}).catch(function(){});
+    }catch(e){}
+  }
+  function autoKind(){
+    var p=(location.pathname||'/');
+    if(p==='/'||p==='/index.html') return 'site_open';
+    if(p.indexOf('/p/')===0) return 'product_view';
+    if(p.indexOf('/c/')===0||p.indexOf('/cat/')===0||p.indexOf('groups')>=0) return 'category_view';
+    if(p.indexOf('cart')>=0) return 'cart_view';
+    if(p.indexOf('chat')>=0||p.indexOf('help')>=0||p.indexOf('support')>=0) return 'support_open';
+    if(p.indexOf('contact')>=0) return 'contact_view';
+    return '';
+  }
+  function wireClicks(){
+    try{
+      document.addEventListener('click',function(e){
+        var a=e.target&&e.target.closest?e.target.closest('a'):null;
+        if(!a) return;
+        var h=(a.getAttribute('href')||'');
+        if(/^tel:|^mailto:|\/contact/i.test(h)) fire('contact_click');
+        else if(/\.apk|play\.google\.com|apps\.apple\.com|download/i.test(h)) fire('app_download');
+        else if(/gate\.html#signup|signup/i.test(h)) fire('signup_click');
+        else if(/wa\.me/i.test(h)) fire('whatsapp_click');
+      },true);
+    }catch(e){}
+  }
   capture();
+  try{ var k=autoKind(); if(k) fire(k); }catch(e){}
+  try{ wireClicks(); }catch(e){}
   try{ setTimeout(saveProfile,1500); }catch(e){}
   window.SM_SRC={capture:capture,line:line,wrap:wrap,get:get,payload:payload,saveOrder:saveOrder,saveProfile:saveProfile};
 })();
