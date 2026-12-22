@@ -521,6 +521,13 @@ function sizeOf(l){
   var m=String(l.name||'').match(/(\d+(?:[.,]\d+)?(?:\s*[×xX*]\s*\d+(?:[.,]\d+)?)+)/);
   return m?m[1].replace(/\s*[×xX*]\s*/g,' × '):'';
 }
+/* منتج مالوش طباعة أصلاً (ركن سادة) مايظهرش عليه أي سطر طباعة/تصميم/ملف حتى لو البند اتسجل مطبوع */
+function canPrint(l){
+  if(!l) return false;
+  if(l.print_enabled===false) return false;
+  if(String(l.print_mode||'')==='plain_only') return false;
+  return !!l.print_on;
+}
 function designLine(l){
   if(l.design_service==='ready'||l.design==='ready') return 'جاهز عندي';
   if(l.design_service||l.design) return 'مطلوب تصميم من شومصر';
@@ -533,6 +540,10 @@ function cartWaText(o){
   if(o.phone) L.push('الموبايل: '+ltrRun(o.phone));
   if(o.address) L.push('التوصيل: '+o.address);
   L.push('عدد البنود: '+ltrRun(its.length));
+  /* اللوجو: من البنود اللي منتجها بيقبل طباعة فعلاً */
+  var anyPrintPre=its.some(function(l){ return canPrint(l); });
+  var anyFile=its.some(function(l){ return canPrint(l)&&l.file; });
+  L.push('اللوجو: '+(anyPrintPre?(anyFile?'مع الطلب':'لسه ما اتبعتش'):'مش مطلوب'));
   L.push(sepLine());
   var sum=0, ask=false, anyPrint=false;
   its.forEach(function(l,i){
@@ -549,7 +560,7 @@ function cartWaText(o){
       var sz=sizeOf(l);
       if(sz) L.push('المقاس: '+ltrRun(sz));
       L.push('الكمية: '+ltrRun(qty)+' '+String(l.unit||'قطعة').trim());
-      if(l.print_on){
+      if(l.print_on&&canPrint(l)){
         anyPrint=true;
         L.push('الطباعة: '+(l.print_note||'لوجو لون واحد وجه واحد'));
         L.push('التصميم: '+designLine(l));

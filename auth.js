@@ -149,7 +149,9 @@ function lineKeyOf(p,extra){ return String(p.id)+'|'+String((extra&&extra.materi
 function addToCart(p,qty,extra){ const c=cart(); const key=lineKeyOf(p,extra); const i=c.findIndex(x=>((x.lid||('')+x.id)===key)||((!x.lid)&&x.id===p.id&&(!!x.print_on===(!!(extra&&extra.print_on)))));
   const line={lid:key,id:p.id,name:p.name,unit:p.qty_unit||'قطعة',per:window.SM.perOf(p),price:window.SM.priceOf(p),qty:Number(qty)||Number(p.min_qty)||1,
     step:Number(p.step||1)||1,min:Number(p.min_qty||1)||1,
-    print_min:Number(p.print_min||0)||0};
+    print_min:Number(p.print_min||0)||0,
+    /* قدرة المنتج نفسه على الطباعة — بتتحكم في سطور الطباعة في رسالة الطلب */
+    print_enabled:(p.print_enabled!==false),print_mode:p.print_mode||null};
   if(extra){ line.material_id=extra.material_id||null; line.material_name=extra.material_name||null; line.print_on=!!extra.print_on; line.file=extra.file||null; line.file_url=extra.file_url||null; line.print_price=0; line.file_mode=extra.file_mode||null; line.print_color_name=extra.print_color_name||null; line.print_note=extra.print_note||null; line.print_faces=Number(extra.print_faces||1)||1; line.print_option_id=extra.print_option_id||null; }
   if(i>=0){ c[i].qty=line.qty; c[i].step=line.step; c[i].min=line.min; c[i].per=line.per; c[i].price=line.price; if(extra){ c[i].material_id=line.material_id; c[i].material_name=line.material_name; c[i].print_on=line.print_on; c[i].file=line.file; c[i].file_url=line.file_url; c[i].print_price=line.print_price; c[i].file_mode=line.file_mode; c[i].print_color_name=line.print_color_name; c[i].print_note=line.print_note; c[i].print_faces=line.print_faces; c[i].print_option_id=line.print_option_id; } } else c.push(line);
   saveCart(c); return c.length; }
@@ -249,7 +251,17 @@ async function saveAddress(ad){
 }
 async function myOrders(){
   const s=sess(); if(!s) return [];
-  return await call('/rest/v1/orders?select=*,order_items(*),sm_order_contact(phone,address)&user_id=eq.'+s.user.id+'&order=created_at.desc&limit=50');
+  const rows=await call('/rest/v1/orders?select=*,order_items(*),sm_order_contact(phone,address)&user_id=eq.'+s.user.id+'&order=created_at.desc&limit=50');
+  /* قدرة المنتج على الطباعة بتحكم سطور الطباعة في نص الطلب — بنجيبها مرة واحدة لكل المنتجات في الطلبات */
+  try{
+    const ids=[]; (rows||[]).forEach(o=>(o.order_items||[]).forEach(i=>{ if(i.product_id&&ids.indexOf(i.product_id)<0) ids.push(i.product_id); }));
+    if(ids.length){
+      const ps=await call('/rest/v1/products?select=id,print_enabled,print_mode&id=in.('+ids.map(encodeURIComponent).join(',')+')');
+      const map={}; (ps||[]).forEach(p=>{ map[p.id]=p; });
+      (rows||[]).forEach(o=>(o.order_items||[]).forEach(i=>{ const p=map[i.product_id]; if(p){ i.print_enabled=(p.print_enabled!==false); i.print_mode=p.print_mode||null; } }));
+    }
+  }catch(e){}
+  return rows;
 }
 function require_(){ if(!sess()){ location.replace('gate.html'); return false; } return true; }
 /* جلسة محفوظة بس الحساب اتمسح أو التوكن بقى مش صالح: بنتأكد من السيرفر ونمسح الجلسة */
