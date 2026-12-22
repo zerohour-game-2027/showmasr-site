@@ -495,7 +495,7 @@ function priceLine(l){
 }
 function printLine(l){
   if(l.custom) return null;
-  if(!l.print_on) return 'الطباعة: غير مطبوع';
+  if(!l.print_on) return null; /* البند السادة مالوش أي سطر طباعة */
   var t='الطباعة: مطبوع — '+(l.print_note||'لوجو لون واحد وجه واحد');
   if(Number(l.print_faces)===2 && !/وجه/.test(String(l.print_note||''))) t+=' — وجهين';
   if(l.print_color_name) t+=' — لون اللوجو: '+l.print_color_name;
