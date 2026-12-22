@@ -203,7 +203,7 @@ function cartItemsPayload(list){
     print_colors:(l.print_on?(Number(l.print_colors)||1):null),
     print_faces:(l.print_on?(Number(l.print_faces)||1):null),
     print_color_names:(l.print_on&&l.print_color_name?[String(l.print_color_name).trim()]:null),
-    print_option_id:(l.print_on?(l.print_option_id||null):null),
+    print_option_id:(l.print_on?(l.print_option_id||null):null),print_mode:(l.print_mode||null),
     print_note:(l.print_on?(l.print_note||null):null)}));
 }
 async function placeOrder(customer, items){
