@@ -536,7 +536,7 @@ def build():
         block = ('<div class="info"><h1>%s</h1><div class="price">%s</div>'
                  '<div class="min">أقل كمية %s %s</div><p style="margin-top:10px">%s</p></div>'
                  % (esc(name), price_html, money(mn), esc(unit), esc(desc)))
-        crumb = ('<a href="/">الرئيسية</a> / <a href="/c/%s.html">%s</a> / <b style="color:var(--ink)">%s</b>'
+        crumb = ('<a href="/">الرئيسية</a> / <a href="/c/%s.html">%s</a> / <b data-notr="1" style="color:var(--ink)">%s</b>'
                  % (esc(str(gid or '')), esc(gname_s), esc(name)))
         t = t.replace('<div class="crumb" id="crumb"></div>', '<div class="crumb" id="crumb">%s</div>' % crumb, 1)
         t = t.replace('<div class="pd" id="pd"><div class="empty">جارٍ التحميل…</div></div>', '<div class="pd" id="pd">%s</div>' % block, 1)

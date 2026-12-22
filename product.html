@@ -59,6 +59,17 @@
   try{ if(p.group_id && !document.querySelector('script[data-ld="static"]')){ var _gr=await SM.api('product_groups?select=name&id=eq.'+encodeURIComponent(p.group_id)); if(_gr&&_gr[0]&&_gr[0].name) _gname=_gr[0].name; } }catch(_e){}
   if(!_gname) _gname=(p.cat||'القسم');
   var _cr=document.getElementById('crumb'); if(!_cr.innerHTML.trim()) _cr.innerHTML=`<a href="/">الرئيسية</a> / <a href="/c/${encodeURIComponent(p.group_id||'')}.html">${_gname}</a> / <b style="color:var(--ink)">${p.name}</b>`;
+  /* اسم المنتج في الـbreadcrumb بلغة الصفحة (النسخة المترندرة عربي دايمًا) */
+  (function(){
+    function nameFor(L){ return L==='ar' ? p.name : (p['name_'+L]||p.name_en||p.name); }
+    function paint(){
+      var L='ar'; try{ L=(window.SM_I18N&&SM_I18N.lang&&SM_I18N.lang())||localStorage.getItem('sm_lang')||'ar'; }catch(e){}
+      var b=document.querySelector('#crumb b'); if(!b) return;
+      b.setAttribute('data-notr','1');
+      var nm=nameFor(String(L).slice(0,2)); if(nm) b.textContent=nm;
+    }
+    paint(); setTimeout(paint,1200); setTimeout(paint,3000); setTimeout(paint,6000);
+  })();
   /* ---- بيانات منظمة: Product + Offer + BreadcrumbList (من بيانات المنتج نفسه، مفيش تقييمات مختلقة) ---- */
   try{ if(!document.querySelector('script[data-ld="static"]')) (function(){
     var origin='https://showmasr.com';
