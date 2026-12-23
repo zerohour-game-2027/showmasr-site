@@ -38,7 +38,7 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
  </section>
  <div id="ct"></div>
 </main><div id="ft"></div><div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="ordertext.js?v=2"></script><script src="/src.js?v=1"></script><script src="app.js?v=20261223S"></script><script src="auth.js?v=20261223T"></script><script src="i18n.js?v=20261223T"></script><script>(async function(){ if(!(await AUTH.ensure())){ location.replace('gate.html'); return; } window.__ready=1; })();</script><script>
+<script src="ordertext.js?v=2"></script><script src="/src.js?v=1"></script><script src="app.js?v=20261223T"></script><script src="auth.js?v=20261223T"></script><script src="i18n.js?v=20261223T"></script><script>(async function(){ if(!(await AUTH.ensure())){ location.replace('gate.html'); return; } window.__ready=1; })();</script><script>
 const LAB={sent:'اتسجل ووصل لفريق شومصر',confirmed:'تم تأكيد السعر',progress:'تحت التنفيذ',ready:'جاهز للتسليم',done:'تم التسليم',canceled:'ملغي',cancelled:'ملغي',in_production:'تحت التنفيذ',shipped:'اتشحن',delivered:'اتسلّم'};
 const SHIP={pickup:'استلام من المكتب',carrier:'شركة الشحن',transport:'عربية نقل'};
 const statusLab=s=>LAB[s]||'قيد المتابعة';
@@ -61,7 +61,7 @@ function orderCard(o){
    <div class="oh"><b>${escH(o.id)}</b><span class="st">${escH(statusLab(o.status))}</span></div>
    <a class="waord" href="${SM.waLink(null,SM.orderText({id:o.id,items:(o.order_items||[]),total:o.subtotal,name:(o.customer_name||''),phone:((Array.isArray(o.sm_order_contact)?o.sm_order_contact[0]:o.sm_order_contact)||{}).phone||'',address:((Array.isArray(o.sm_order_contact)?o.sm_order_contact[0]:o.sm_order_contact)||{}).address||''}))}" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;background:#25D366;color:#fff;border-radius:11px;padding:8px 12px;font-size:12.5px;font-weight:900;text-decoration:none">ابعت الطلب على واتساب</a>
    <div class="min" style="display:flex;justify-content:space-between;gap:10px;margin-top:6px">
-     <span>${escH(new Date(o.created_at).toLocaleString('ar-EG'))}</span>
+     <span>${escH(dtFull(o.created_at))}</span>
      <span style="font-weight:900;color:var(--ink)">${SM.money(totalOf(o))} ج.م</span>
    </div>
   </summary>

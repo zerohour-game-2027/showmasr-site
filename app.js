@@ -50,6 +50,11 @@ async function api(path){
 const img=(p)=>{ if(!p) return null; p=String(p); return p.indexOf('http')===0? p : IMG_BASE+p; };
 const cover=(g)=>COVERS[g]? (COVER_BASE+g+'.jpg') : null;
 const money=(n)=>(Math.round(Number(n||0)*100)/100).toLocaleString('en-US');
+/* اللغة الحالية + تنسيق تواريخ/أرقام بأرقام لاتينية دايمًا (مش عربية-هندية) */
+const curLang=()=>{ try{ return localStorage.getItem('sm_lang')||'ar'; }catch(e){ return 'ar'; } };
+const dtLocale=()=>{ const l=curLang(); return l==='ar'?'ar-EG-u-nu-latn':(l==='fr'?'fr-FR':(l==='de'?'de-DE':'en-GB')); };
+const dtFull=(ts)=>{ try{ return new Date(ts).toLocaleString(dtLocale(),{hour12:false}); }catch(e){ return ''; } };
+const dtDate=(ts)=>{ try{ return new Date(ts).toLocaleDateString(dtLocale(),{day:'2-digit',month:'2-digit',year:'numeric'}); }catch(e){ return ''; } };
 function priceOf(p){
   let v=null;
   (p.product_materials||[]).filter(m=>m.active!==false).forEach(m=>{
@@ -1036,7 +1041,7 @@ function mountAds(el,list){
 (function(){
   var LAB={sent:'اتسجل ووصل لفريق شومصر',confirmed:'اتأكد',in_production:'تحت التنفيذ',ready:'جاهز',shipped:'اتشحن',delivered:'اتسلّم',cancelled:'ملغي'};
   function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  function when(ts){ try{ return new Date(ts).toLocaleString('ar-EG',{hour12:true}); }catch(e){ return ''; } }
+  function when(ts){ return dtFull(ts); }
   function sess(){ try{ var x=(window.AUTH&&AUTH.sess)?AUTH.sess():null; if(x&&x.expires_at&&(Number(x.expires_at)*1000-Date.now()<60000)) return null; return x; }catch(e){ return null; } }
   function wrap(){ return document.getElementById('smNotif'); }
   function close(){ var w=wrap(); if(w) w.classList.remove('open'); var b=document.getElementById('smNotifBtn'); if(b) b.setAttribute('aria-expanded','false'); }
