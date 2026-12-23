@@ -588,7 +588,7 @@ h2[id],h3[id]{scroll-margin-top:96px}
 
 /* كارت «اطلب إعلان» في الرئيسية */
 .adcta{padding-top:6px}
-.adcta-in{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;text-decoration:none;
+.adcta-in{display:flex;width:100%;box-sizing:border-box;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;text-decoration:none;
   background:linear-gradient(120deg,#ff6a1a,#e8325b 60%,#b5179e);color:#fff;
   box-shadow:0 12px 30px rgba(232,50,91,.22)}
 .adcta-ic{flex:0 0 auto;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center}
