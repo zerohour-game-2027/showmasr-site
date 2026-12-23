@@ -1,5 +1,15 @@
 const SB_URL='https://lxurfcqzxcszkodlatls.supabase.co';
 const SB_KEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
+/* عميل Supabase واحد للصفحة كلها — أكتر من عميل بيدّي تحذير
+   Multiple GoTrueClient instances وسلوك جلسة مش متسق.
+   لازم يتعرّف في السكوب العام: window.SM بيتكتب تحت وبيشاور عليه. */
+var _sbClient=null;
+function sbClient(){
+  if(_sbClient) return _sbClient;
+  if(!window.supabase) return null;
+  _sbClient=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+  return _sbClient;
+}
 const WA='201270203871';
 const CATS=[['تغليف','التغليف'],['طباعة','الطباعة'],['دعاية','الدعاية']];
 /* كل قسم ليه صفحة ثابتة /cat/<slug>.html — مفيش روابط بباراميتر عشان الـcanonical */
@@ -1118,15 +1128,6 @@ function mountAds(el,list){
   }
   window.SM.setHelpBadge=badge;
   var sbLoading=false;
-  /* عميل Supabase واحد للصفحة كلها — أكتر من عميل بيدّي تحذير
-     Multiple GoTrueClient instances وسلوك جلسة مش متسق */
-  var _sbClient=null;
-  function sbClient(){
-    if(_sbClient) return _sbClient;
-    if(!window.supabase) return null;
-    _sbClient=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
-    return _sbClient;
-  }
   function withSb(cb){
     if(window.supabase) return cb();
     if(sbLoading) return; sbLoading=true;
