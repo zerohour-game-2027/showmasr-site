@@ -36,7 +36,7 @@
 ## الطلبات والمساعدة
 - [تتبع الطلب](https://showmasr.com/track.html): تتبع حالة الطلب برقم الطلب.
 - [طلباتي](https://showmasr.com/orders.html): كل طلباتك وتفاصيلها.
-- [المساعدة والأسئلة](https://showmasr.com/help.html): أسئلة شائعة وطلب دعم.
+- [المساعدة والأسئلة](https://showmasr.com/support.html): أسئلة شائعة وطلب دعم وشات مع الفريق.
 - [تواصل معنا](https://showmasr.com/contact.html): أرقام التواصل والواتساب.
 
 ## قانوني
