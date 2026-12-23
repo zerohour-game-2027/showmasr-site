@@ -1,9 +1,9 @@
 {
- "version": "2.0.27",
- "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/store-2.0.27/store-2.0.27.apk",
- "apkSha256": "0b4783f884ee6d1eef4f452e27ecfe5f2156b0a67c80188d0a4a98f0a6a0d94b",
- "notes": "إصلاح تسجيل الدخول بالرقم أو الاسم، الوضع الليلي، شريط التنقل السفلي، كارت التحديث، ودخلة التطبيق المتحركة.",
- "versionCode": 274,
- "size": 3353064,
- "lastModified": "2026-12-23T20:26:55"
+ "version": "2.0.28",
+ "versionCode": 275,
+ "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/store-2.0.28/store-2.0.28.apk",
+ "apkSha256": "58f17fbe28c78ebf66be0443ff9feaa89271f8a41dee4e6dc5f32da12ba009d5",
+ "notes": "تحسينات في الأداء والاستقرار",
+ "size": 7857262,
+ "lastModified": "2026-12-24T00:18:00"
 }
