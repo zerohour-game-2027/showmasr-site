@@ -1,9 +1,9 @@
 {
- "version": "2.0.4",
- "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.4/customer-2.0.4.apk",
- "apkSha256": "18e023fae4b9098de42713387405eb97cc151b5b4cdcfa3fd460e62b8d4fe913",
- "notes": "التطبيق بقى أندرويد أصلي — أسرع وأخف. نفس المتجر ونفس حسابك، مفيش حاجة اتغيرت في بياناتك.",
- "versionCode": 250,
- "size": 2764672,
- "lastModified": "2026-12-23T06:11:24"
+ "version": "1.14.29",
+ "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-1.14.29/customer-1.14.29-signed.apk",
+ "apkSha256": "013da77dc123973cf4e6747f19fd7162a1bacad57fad3142641124a0727cab86",
+ "notes": "تنسيق كروت المنتجات: سطر السعر بقى كامل ومفيش قص، واسم المنتج بيتقطع عند × من غير ما الرقم الأخير ينزل لوحده، والستيبر والتقييم اتظبطوا، و«مقاس مخصص» باين صح، وتكرار «6 منتج» اتصلح.\nالإعدادات: صفوف الإعدادات كلها بنفس التنسيق، مفيش صف عربي وصف إنجليزي.",
+ "versionCode": 245,
+ "size": 5661189,
+ "lastModified": "2026-12-23T02:22:41"
 }
