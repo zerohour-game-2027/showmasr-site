@@ -21,7 +21,7 @@
 
   <div id="chatBox" style="display:none">
    <div class="info" style="max-width:760px;padding:0;overflow:hidden">
-    <div id="msgs" data-notr style="padding:18px;max-height:56vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px;min-height:220px"></div>
+    <div id="msgs" data-notr style="padding:18px;max-height:56vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px;min-height:220px"><div class="min" style="padding:6px 0;font-size:13px">جارٍ التحميل…</div></div>
     <div style="border-top:1px solid var(--line);padding:12px;display:flex;gap:8px;align-items:flex-end">
      <button type="button" id="attach" aria-label="إرفاق صورة أو ملف" title="إرفاق صورة أو ملف" style="border:1px solid var(--line);background:var(--card);color:var(--or);width:44px;height:44px;border-radius:14px;cursor:pointer;display:none;align-items:center;justify-content:center;flex:0 0 auto"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.1l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9"/></svg></button>
      <input type="file" id="file" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.zip" hidden>
@@ -526,9 +526,10 @@ document.getElementById('txt').addEventListener('input',function(){ this.style.h
   /* socket first, then the full read: a message that lands during page load cannot slip through */
   wireRating();
   RPOLL=setInterval(checkClosed,15000);
-  await realtime();
+  /* الرسائل بتترسم الأول — السوكيت بيفتح في الخلفية بدل ما يحبس الصفحة على "بيتصل…" */
   lastCount=-1;
   await load(true);
+  realtime().catch(function(){});
   checkClosed();
   stick=true; bottomSoon();
   try{ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(bottomSoon); }catch(e){}
