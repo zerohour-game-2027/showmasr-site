@@ -214,8 +214,8 @@ function catbar(active){
       <div class="cn-it" id="smHelp">
         <button type="button" class="cn-ic" aria-haspopup="true" aria-expanded="false" aria-label="المساعدة والدعم">${HELPI}<span class="cn-t">المساعدة</span></button>
         <div class="cn-pan cn-help" role="menu">
-          <a role="menuitem" href="/help.html"><b>مركز المساعدة</b><i>أسئلة عن الطلبات والطباعة والتطبيق والخصوصية</i></a>
-          <a role="menuitem" href="/help.html#talk"><b>تحدث مع الدعم</b><i>مشكلة، اقتراح، أو طلب</i></a>
+          <a role="menuitem" href="/support.html#faq"><b>أسئلة شائعة</b><i>أسئلة عن الطلبات والطباعة والتطبيق والخصوصية</i></a>
+          <a role="menuitem" href="/support.html#chat"><b>تحدث مع الدعم</b><i>مشكلة، اقتراح، أو طلب</i></a>
         </div>
       </div>
       <div class="acc" id="smNotif" style="position:relative">
@@ -1002,10 +1002,20 @@ function mountAds(el,list){
 (function(){
   var KEY='smTheme';
   function rootEl(){ return document.documentElement; }
+  /* عنوان أيقونة الوضع الليلي كان عربي في كل اللغات — بقى لكل لغة نصها، والنص الظاهر بيتقلب مع الوضع */
+  var TTL={ar:['الوضع الليلي','الوضع النهاري','ليلي','نهاري'],
+           en:['Dark mode','Light mode','Dark','Light'],
+           fr:['Mode sombre','Mode clair','Sombre','Clair'],
+           de:['Dunkelmodus','Hellmodus','Dunkel','Hell']};
+  function uiLang(){ try{ var l=(window.SM_I18N&&SM_I18N.lang)?SM_I18N.lang():'ar'; return TTL[l]?l:'ar'; }catch(e){ return 'ar'; } }
   function sync(){
-    var dark=rootEl().getAttribute('data-theme')==='dark';
+    var dark=rootEl().getAttribute('data-theme')==='dark', t=TTL[uiLang()];
     var b=document.getElementById('smTheme');
-    if(b){ b.setAttribute('aria-pressed',dark?'true':'false'); b.setAttribute('title',dark?'الوضع النهاري':'الوضع الليلي'); b.setAttribute('aria-label',dark?'الوضع النهاري':'الوضع الليلي'); }
+    if(!b) return;
+    var full=dark?t[1]:t[0], cap=dark?t[3]:t[2];
+    b.setAttribute('aria-pressed',dark?'true':'false');
+    b.setAttribute('title',full); b.setAttribute('aria-label',full);
+    var c=b.querySelector('.cn-t'); if(c&&c.textContent!==cap) c.textContent=cap;
   }
   function apply(t){
     if(t==='dark') rootEl().setAttribute('data-theme','dark'); else rootEl().removeAttribute('data-theme');
@@ -1033,6 +1043,7 @@ function mountAds(el,list){
       return;
     }
     if(!t.closest('#smLangWrap')){ var w2=document.getElementById('smLangWrap'); if(w2&&w2.classList.contains('open')) w2.classList.remove('open'); }
+    if(t.closest('.langit')){ setTimeout(sync,500); setTimeout(sync,1500); }
   });
   try{ new MutationObserver(sync).observe(document.body,{childList:true,subtree:true}); }catch(e){}
 })();
@@ -1085,7 +1096,7 @@ function mountAds(el,list){
     try{ var r1=await fetch(SB_URL+'/rest/v1/support_messages?select=body,created_at&sender=neq.customer&user_id=eq.'+s.user.id+'&order=created_at.desc&limit=5',{headers:h}); if(r1.ok) rep=await r1.json(); }catch(e){}
     try{ var r2=await fetch(SB_URL+'/rest/v1/orders?select=id,status,created_at&user_id=eq.'+s.user.id+'&order=created_at.desc&limit=5',{headers:h}); if(r2.ok) ord=await r2.json(); }catch(e){}
     var h1='<div style="font-size:12px;font-weight:900;color:var(--mut);margin:2px 0 8px">ردود الدعم</div>';
-    var b1=rep.length?rep.map(function(m){ return '<a href="/chat.html" style="display:block;padding:9px 10px;border-radius:11px;border:1px solid var(--line);margin-bottom:7px;text-decoration:none;color:inherit"><div style="font-size:13px;line-height:1.8">'+esc(String(m.body||'').slice(0,120))+'</div><div style="font-size:11px;color:var(--mut);margin-top:3px">'+when(m.created_at)+'</div></a>'; }).join(''):'<div style="font-size:12.5px;color:var(--mut);margin-bottom:10px">مفيش ردود جديدة.</div>';
+    var b1=rep.length?rep.map(function(m){ return '<a href="/support.html#chat" style="display:block;padding:9px 10px;border-radius:11px;border:1px solid var(--line);margin-bottom:7px;text-decoration:none;color:inherit"><div style="font-size:13px;line-height:1.8">'+esc(String(m.body||'').slice(0,120))+'</div><div style="font-size:11px;color:var(--mut);margin-top:3px">'+when(m.created_at)+'</div></a>'; }).join(''):'<div style="font-size:12.5px;color:var(--mut);margin-bottom:10px">مفيش ردود جديدة.</div>';
     var h2='<div style="font-size:12px;font-weight:900;color:var(--mut);margin:12px 0 8px">طلباتك</div>';
     var b2=ord.length?ord.map(function(d){ return '<a href="/track.html" style="display:flex;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:11px;border:1px solid var(--line);margin-bottom:7px;text-decoration:none;color:inherit"><b style="font-size:13px">'+esc(d.id)+'</b><span style="font-size:12.5px;color:var(--or);font-weight:800">'+esc(LAB[d.status]||d.status||'—')+'</span></a>'; }).join(''):'<div style="font-size:12.5px;color:var(--mut)">مفيش طلبات لسه.</div>';
     p.innerHTML=h1+b1+h2+b2;

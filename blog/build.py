@@ -7,9 +7,22 @@ body (HTML string), related (list of {href,label}).
 """
 import io,json,re,html,os,sys,urllib.request
 SITE=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); BLOG=SITE+'/blog'
-VER='20261223T'          # auth.js
-APP_VER='20261223T'      # app.js
-I18N_VER='20261223T'     # i18n.js
+def article_count(n):
+    """Arabic plural: 0 / 1 / 2 / 3-10 / 11+ — الأرقام لاتينية زي باقي الموقع"""
+    if n == 0:
+        return 'مفيش مقالات'
+    if n == 1:
+        return 'مقال واحد'
+    if n == 2:
+        return 'مقالين'
+    if 3 <= n <= 10:
+        return '%d مقالات' % n
+    return '%d مقال' % n
+
+
+VER='20261223K'          # auth.js
+APP_VER='20261223K'      # app.js
+I18N_VER='20261223K'     # i18n.js
 CSS_VER='20261223j'      # styles.css
 BASE='https://showmasr.com'
 
@@ -89,7 +102,7 @@ def build_index(posts):
     body=(shell_open()
       +'<div class="crumb"><a href="/">الرئيسية</a> / <b style="color:var(--ink)">المدونة</b></div>'
       +'<section class="sec" style="margin-top:14px"><div class="hd"><h1>المدونة</h1>'
-      +f'<span>{len(posts)} مقال</span></div>'
+      +f'<span>{article_count(len(posts))}</span></div>'
       +'<p style="color:var(--mut);font-size:14px;line-height:1.9;margin:-6px 0 18px">مقالات عن التغليف والطباعة: مقاسات، خامات، وأفكار تخلي شغلك يبان أحسن.</p>'
       +(f'<div class="bgrid">{cards}</div>' if posts else empty)
       +'</section>'+shell_close())

@@ -26,6 +26,103 @@ Object.assign(DICT,{
 "منتجات": {"en": "products", "de": "Produkte", "fr": "produits"},
 "— اطلب عرض سعر": {"en": "— request a quote", "de": "— Angebot anfragen", "fr": "— demander un devis"}
 });
+Object.assign(DICT,{
+"الدعم والمساعدة": {
+"en": "Support & help",
+"fr": "Assistance",
+"de": "Support & Hilfe"
+},
+"أسئلة شائعة": {
+"en": "FAQ",
+"fr": "FAQ",
+"de": "FAQ"
+},
+"أسئلة وأجوبة عن الطلبات والطباعة والتطبيق والخصوصية": {
+"en": "Questions and answers about orders, printing, the app and privacy",
+"fr": "Questions et réponses sur les commandes, l'impression, l'app et la confidentialité",
+"de": "Fragen und Antworten zu Bestellungen, Druck, App und Datenschutz"
+},
+"أسئلة عن الطلبات والطباعة والتطبيق والخصوصية": {
+"en": "Questions about orders, printing, the app and privacy",
+"fr": "Questions sur les commandes, l'impression, l'app et la confidentialité",
+"de": "Fragen zu Bestellungen, Druck, App und Datenschutz"
+},
+"تحدث مع الدعم": {
+"en": "Talk to support",
+"fr": "Parler au support",
+"de": "Support kontaktieren"
+},
+"مشكلة، اقتراح، أو طلب": {
+"en": "A problem, a suggestion or a request",
+"fr": "Un problème, une suggestion ou une demande",
+"de": "Ein Problem, ein Vorschlag oder eine Anfrage"
+},
+"سجّل دخول الأول": {
+"en": "Sign in first",
+"fr": "Connectez-vous d'abord",
+"de": "Zuerst anmelden"
+},
+"بيتصل…": {
+"en": "Connecting…",
+"fr": "Connexion…",
+"de": "Verbinden…"
+},
+"قيّم المحادثة": {
+"en": "Rate the conversation",
+"fr": "Évaluer la conversation",
+"de": "Gespräch bewerten"
+},
+"إرسال التقييم": {
+"en": "Send rating",
+"fr": "Envoyer l'évaluation",
+"de": "Bewertung senden"
+},
+"اكتب رسالتك…": {
+"en": "Write your message…",
+"fr": "Écrivez votre message…",
+"de": "Nachricht schreiben…"
+},
+"تعليق (اختياري)": {
+"en": "Comment (optional)",
+"fr": "Commentaire (facultatif)",
+"de": "Kommentar (optional)"
+},
+"إرفاق صورة أو ملف": {
+"en": "Attach an image or file",
+"fr": "Joindre une image ou un fichier",
+"de": "Bild oder Datei anhängen"
+},
+"المحادثة اتقفلت من ناحية فريق شومصر. اختار عدد النجوم وابعت رأيك.": {
+"en": "The conversation was closed by the ShowMasr team. Pick a star rating and send your feedback.",
+"fr": "La conversation a été fermée par l'équipe ShowMasr. Choisissez une note et envoyez votre avis.",
+"de": "Das Gespräch wurde vom ShowMasr-Team geschlossen. Wählen Sie eine Bewertung und senden Sie Ihre Meinung."
+},
+"فريق الدعم بيرد من صندوق الإدارة في التطبيق — نفس المحادثة بتظهر لك في التطبيق وعلى الموقع.": {
+"en": "The support team replies from the admin inbox in the app — the same conversation shows up in the app and on the site.",
+"fr": "L'équipe d'assistance répond depuis la boîte d'administration de l'app — la même conversation apparaît dans l'app et sur le site.",
+"de": "Das Support-Team antwortet aus dem Admin-Postfach der App — dasselbe Gespräch erscheint in der App und auf der Website."
+},
+"إزاي تطلب، أقل كمية، الأسعار، التوصيل، وتتبع الطلب.": {
+"en": "How to order, minimum quantity, prices, delivery and order tracking.",
+"fr": "Comment commander, quantité minimum, prix, livraison et suivi de commande.",
+"de": "Bestellen, Mindestmenge, Preise, Lieferung und Bestellverfolgung."
+},
+"مواصفات الملف، المقاسات، الطباعة، ومدة التنفيذ.": {
+"en": "File specs, sizes, printing and lead time.",
+"fr": "Spécifications du fichier, tailles, impression et délai.",
+"de": "Dateivorgaben, Größen, Druck und Bearbeitungszeit."
+},
+"تحميل التطبيق، الحساب، والتحديثات.": {
+"en": "App download, your account and updates.",
+"fr": "Téléchargement de l'app, compte et mises à jour.",
+"de": "App-Download, Konto und Updates."
+},
+"بناخد منك إيه، وبياناتك بتستخدم في إيه.": {
+"en": "What we collect from you and what your data is used for.",
+"fr": "Ce que nous collectons et à quoi servent vos données.",
+"de": "Was wir von Ihnen erfassen und wofür Ihre Daten genutzt werden."
+}
+});
 function dictGet(src,L){ const e=DICT[src]; return e&&e[L]?e[L]:''; }
 /* وحدات البيع في نص الطلب: مقابل إنجليزي بالمفرد والجمع */
 const UNITS={'بوكس':['box','boxes'],'شنطة':['bag','bags'],'كارت':['card','cards'],'ورقة':['sheet','sheets'],'كيس':['bag','bags'],'قطعة':['piece','pieces'],'استيكر':['sticker','stickers'],'فلاير':['flyer','flyers'],'تيكت':['ticket','tickets'],'علبة':['box','boxes'],'رول':['roll','rolls'],'كوب':['cup','cups'],'متر':['m','m'],'فرخ':['sheet','sheets'],'بروشور':['brochure','brochures'],'كتالوج':['catalogue','catalogues'],'رزمة':['ream','reams']};
@@ -52,6 +149,7 @@ function patGet(src,L){
   if((m=src.match(/^\/\s*([^\s\/]+)$/))) return '/ '+unitU(m[1],1,L);
   if((m=src.match(/^(\d+)\s*بند$/))) { const n=Number(m[1]); return m[1]+(en?(n===1?' item':' items'):de?(n===1?' Position':' Positionen'):(n===1?' article':' articles')); }
   if((m=src.match(/^(\d+)\s*منتجات?$/))) { const n=Number(m[1]); return m[1]+(en?(n===1?' product':' products'):de?(n===1?' Produkt':' Produkte'):(n===1?' produit':' produits')); }
+  if((m=src.match(/^(\d+)\s*مقالات?$/))) { const n=Number(m[1]); return m[1]+(en?(n===1?' article':' articles'):de?' Artikel':(n===1?' article':' articles')); }
   if((m=src.match(/^أقل كمية\s+(\d+)\s+([^\s،,.]+)/))) return (en?'Min order ':de?'Mindestmenge ':L==='fr'?'Quantité min. ':'')+m[1]+' '+unitU(m[2],m[1],L);
   if((m=src.match(/^مطبوع:\s*أقل كمية\s+(\d+)\s+([^\s،,.]+)\s*(.*)$/))) return (en?'Printed: min order ':de?'Gedruckt: Mindestmenge ':L==='fr'?'Imprimé : Qté min. ':'')+m[1]+' '+unitU(m[2],m[1],L)+((m[3]&&m[3].trim())?(' '+m[3].trim()):'');
   if((m=src.match(/^مدة التنفيذ:\s*من\s*(\S+)\s*إلى\s*(\S+)\s*أيام?\s*عمل$/))) return en?'Lead time: '+m[1]+' to '+m[2]+' business days':de?'Bearbeitungszeit: '+m[1]+' bis '+m[2]+' Werktage':L==='fr'?'Délai : '+m[1]+' à '+m[2]+' jours ouvrés':'';
