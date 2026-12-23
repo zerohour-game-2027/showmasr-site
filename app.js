@@ -203,6 +203,7 @@ function catbar(active){
       <a class="cn-a${active==='home'?' on':''}" href="/">الرئيسية</a>${dd}
       <a class="cn-a" href="/track.html">تتبع الطلب</a>
       <a class="cn-a" href="/blog/">المدونة</a>
+      <a class="cn-a" href="/ad-request.html" id="smAdNav">اطلب إعلان</a>
     </div>
     <div class="cend">
       <div class="cn-it" id="smHelp">
