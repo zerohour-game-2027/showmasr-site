@@ -384,9 +384,7 @@ CAT_META = {
 }
 
 
-CAT_FALLBACK = {
-    'دعاية': ['g-sticker', 'g-brochure', 'g-cards', 'g-cups', 'g-ticket'],
-}
+CAT_FALLBACK = {}
 
 
 def build_cat_pages(groups, products):
@@ -398,6 +396,26 @@ def build_cat_pages(groups, products):
         url = '%s/cat/%s.html' % (BASE, slug)
         has_own = any(str(g.get('id') or '') in live_ids for g in groups if g.get('cat') == cat)
         fb = [gid for gid in CAT_FALLBACK.get(cat, []) if gid in live_ids]
+        if not has_own and not fb and cat == 'دعاية':
+            t = tpl
+            t = re.sub(r'<link rel="canonical" href="[^"]*"', '<link rel="canonical" href="%s"' % url, t, count=1)
+            t = re.sub(r'<meta property="og:url" content="[^"]*"', '<meta property="og:url" content="%s"' % url, t, count=1)
+            t = re.sub(r'<title>[^<]*</title>', '<title>%s</title>' % esc(CAT_META[cat][0]), t, count=1)
+            t = re.sub(r'<meta name="description" content="[^"]*"',
+                       '<meta name="description" content="%s"' % esc(CAT_META[cat][1]), t, count=1)
+            inject = '<script>window.__CAT=%s;window.__CAT_ADS=1;</script>' % json.dumps(cat, ensure_ascii=False)
+            t = t.replace('<body>', '<body>' + inject, 1)
+            cta = ('<section class="sec"><div class="info" style="display:flex;gap:12px;align-items:center;'
+                   'justify-content:space-between;flex-wrap:wrap">\n'
+                   '  <div><b style="font-size:16px">محتاج دعاية على مقاسك؟</b><p class="min" style="font-size:12.5px;margin:4px 0 0">'
+                   'رول أب، بنر، لوحة إعلانية، ستاند، أو حملة كاملة — ابعت طلب إعلانات وفريق الدعاية يرد عليك على بريدك.</p></div>\n'
+                   '  <a class="order" href="/ad-request.html" style="text-decoration:none;text-align:center">طلب إعلانات</a>\n'
+                   ' </div></section>\n ')
+            t = t.replace(' <div id="ct"></div></main>', cta + '<div id="ct"></div></main>', 1)
+            os.makedirs(SITE + '/cat', exist_ok=True)
+            io.open(SITE + '/cat/%s.html' % slug, 'w', encoding='utf-8').write(absolutize(t))
+            made.append(url)
+            continue
         if not has_own and not fb:
             stub = ('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
                     '<meta name="viewport" content="width=device-width,initial-scale=1">'

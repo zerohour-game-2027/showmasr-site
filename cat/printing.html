@@ -19,9 +19,18 @@
  try{
   const [groups,products]=await Promise.all([SM.apiCached('product_groups?select=*&active=eq.true&order=sort.asc'),SM.api('products?select=*,product_materials(name,prices,active)&active=eq.true')]);
   let gs=groups.filter(g=>g.cat===cat).filter(g=>products.some(p=>p.group_id===g.id&&!p.parent_id)); /* الأقسام الفاضية متظهرش */
-  if(!gs.length&&Array.isArray(window.__CAT_GROUPS)&&window.__CAT_GROUPS.length){
+  if(false&&!gs.length&&Array.isArray(window.__CAT_GROUPS)&&window.__CAT_GROUPS.length){
    const order=window.__CAT_GROUPS;
    gs=order.map(id=>groups.filter(g=>g.id===id)[0]).filter(g=>g&&products.some(p=>p.group_id===g.id&&!p.parent_id));
+  }
+  const gridEl=document.getElementById('grid');
+  if(!gs.length&&window.__CAT_ADS){
+   document.getElementById('cnt').textContent='';
+   gridEl.innerHTML='<div class="info" style="grid-column:1/-1;text-align:center;padding:26px 18px">'
+    +'<b style="font-size:17px">منتجات الدعاية لسه بتتجهز</b>'
+    +'<p class="min" style="font-size:13px;line-height:1.95;margin:8px 0 14px">محتاج رول أب أو بنر أو لوحة إعلانية أو حملة كاملة؟ ابعت طلب إعلان وفريق الدعاية يسعّرهولك ويرد عليك على بريدك.</p>'
+    +'<a class="order" href="/ad-request.html" style="text-decoration:none;display:inline-block">اطلب إعلان</a></div>';
+   return;
   }
   document.getElementById('cnt').textContent=SM.arCount(gs.length,'group');
   document.getElementById('grid').innerHTML=gs.map(g=>{const n=products.filter(p=>p.group_id===g.id&&!p.parent_id).length;const c=SM.cover(g.id);
