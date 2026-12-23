@@ -9,7 +9,7 @@ import io,json,re,html,os,sys,urllib.request
 SITE=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); BLOG=SITE+'/blog'
 VER='20261223T'          # auth.js
 APP_VER='20261223S'      # app.js
-I18N_VER='20261223S'     # i18n.js
+I18N_VER='20261223T'     # i18n.js
 CSS_VER='20261223j'      # styles.css
 BASE='https://showmasr.com'
 
