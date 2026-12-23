@@ -1,13 +1,13 @@
 {
- "version": "2.0.18",
- "versionCode": 265,
- "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.18/customer-2.0.18.apk",
- "apkSha256": "a2e0d15cd38a1ddf8cae031d44f63ad3ccaa3b89493a3756b1804133e53cae7c",
- "notes": "أيقونات الإعدادات وحسابي من SVG النسخة القديمة + عنوان الإعدادات في النص",
- "size": 3076789,
- "lastModified": "2026-12-23T12:11:52",
- "vc": 265,
- "versionName": "2.0.18",
- "apk": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.18/customer-2.0.18.apk",
- "sha256": "a2e0d15cd38a1ddf8cae031d44f63ad3ccaa3b89493a3756b1804133e53cae7c"
+ "version": "2.0.19",
+ "versionCode": 266,
+ "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.19/customer-2.0.19.apk",
+ "apkSha256": "9a2b5f430440c98e9bdcc63487a34df8adcde442185447be06f63277474d945c",
+ "notes": "فحص تحديث حقيقي من settings.release_customer + صف تابعنا من جدول platforms",
+ "size": 3078681,
+ "lastModified": "2026-12-23T12:24:02",
+ "vc": 266,
+ "versionName": "2.0.19",
+ "apk": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.19/customer-2.0.19.apk",
+ "sha256": "9a2b5f430440c98e9bdcc63487a34df8adcde442185447be06f63277474d945c"
 }
