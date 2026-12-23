@@ -619,3 +619,9 @@ h2[id],h3[id]{scroll-margin-top:96px}
   #lines .lnside>span{white-space:nowrap;flex:0 0 auto;font-size:15px}
   #lines .lnside>button{padding:6px 10px;font-size:13px}
 }
+
+/* السعر في صفحة المنتج والسلة: ممنوع يتكسر على أكتر من سطر — بيلف الجزء اللي جنبه بدل ما يتقطع */
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
+.price b,.price span{white-space:nowrap}
+#lines .info>div:first-child{min-width:0}
+#lines .lnside>span{white-space:nowrap;flex:0 0 auto}
