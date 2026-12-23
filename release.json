@@ -1,9 +1,9 @@
 {
- "version": "1.14.26",
- "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-1.14.26/customer-1.14.26-signed.apk",
- "apkSha256": "87ffedba79a8ba130e4711e71379e40472716909c4ee8a5ed799ed990c6c1d0d",
- "notes": "اطلب اعلان ايقونة اساسية في حسابي + انواع الاعلانات بقت من الادارة",
- "versionCode": 242,
- "size": 5640709,
- "lastModified": "2026-12-23T01:29:32"
+ "version": "1.14.27",
+ "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-1.14.27/customer-1.14.27-signed.apk",
+ "apkSha256": "be57070acc37d36f8fed9647763901d4459d0702393e8425f17a63f2881f9101",
+ "notes": "قاموس الترجمة كامل للتلات لغات + اسماء الاقسام من اعمدة الداتابيز + ايقاف الترجمة الالية الغلط + حالات الطلب ورسايل الاخطاء في القاموس",
+ "versionCode": 243,
+ "size": 5661189,
+ "lastModified": "2026-12-23T01:37:10"
 }
