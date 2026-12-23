@@ -1,13 +1,13 @@
 {
- "vc": 259,
- "versionCode": 259,
- "versionName": "2.0.12",
- "version": "2.0.12",
- "apk": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.12/customer-2.0.12.apk",
- "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.12/customer-2.0.12.apk",
- "sha256": "d370a922009f800cc09b95df0ef17b3c91582726b1bbeb486d5744e31171bd07",
- "apkSha256": "d370a922009f800cc09b95df0ef17b3c91582726b1bbeb486d5744e31171bd07",
- "notes": "حسابي بقى زي القديم: هيدر متدرّج بالصورة الشخصية والاسم واليوزر والموبايل، وشبكة مربعات (الإعدادات، اطلب إعلان، عنوان التوصيل، دعوة صديق، الإشعارات، طلباتي، الدعم، اتصل بينا، واتساب المبيعات، تابعنا).",
- "size": 2875449,
- "lastModified": "2026-12-23T10:06:45"
+ "vc": 260,
+ "versionCode": 260,
+ "versionName": "2.0.13",
+ "version": "2.0.13",
+ "apk": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.13/customer-2.0.13.apk",
+ "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.13/customer-2.0.13.apk",
+ "sha256": "c7396fe6e7aaf7a1eebabeaf7e78e7c1522ad798281c33fa8d4b3dbd834928d2",
+ "apkSha256": "c7396fe6e7aaf7a1eebabeaf7e78e7c1522ad798281c33fa8d4b3dbd834928d2",
+ "notes": "الإعدادات زي القديم: أقسام الحساب والتطبيق وقانوني بنفس الصفوف والألوان، والسمة بتغيّر الوضع فعليًا (فاتح/غامق) ولغة التطبيق بتغيّر لغة الواجهة.",
+ "size": 2871270,
+ "lastModified": "2026-12-23T10:12:00"
 }
