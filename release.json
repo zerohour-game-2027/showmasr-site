@@ -1,9 +1,9 @@
 {
- "version": "1.14.25",
- "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-1.14.25/customer-1.14.25-signed.apk",
- "apkSha256": "298efb090c9a63518f7c15aa68b2246a2e5815f5a5db8dde0472b15f106187d1",
- "notes": "اصلاح ترجمة واجهة التطبيق: مفاتيح النصوص الناقصة + شاشة لغة التطبيق (عربي/انجليزي/فرنساوي/الماني) منفصلة عن لغة الرد + اختصار اللغة في حسابي",
- "versionCode": 241,
+ "version": "1.14.26",
+ "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-1.14.26/customer-1.14.26-signed.apk",
+ "apkSha256": "87ffedba79a8ba130e4711e71379e40472716909c4ee8a5ed799ed990c6c1d0d",
+ "notes": "اطلب اعلان ايقونة اساسية في حسابي + انواع الاعلانات بقت من الادارة",
+ "versionCode": 242,
  "size": 5640709,
- "lastModified": "2026-12-23T01:25:43"
+ "lastModified": "2026-12-23T01:29:32"
 }
