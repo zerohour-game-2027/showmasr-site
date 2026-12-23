@@ -1,13 +1,13 @@
 {
- "vc": 258,
- "versionCode": 258,
- "versionName": "2.0.11",
- "version": "2.0.11",
- "apk": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.11/customer-2.0.11.apk",
- "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.11/customer-2.0.11.apk",
- "sha256": "5f32cc944f65b5f6db5185c47d0c2b5e9fdbff733ccb9d71ab3c363ea9acb9b9",
- "apkSha256": "5f32cc944f65b5f6db5185c47d0c2b5e9fdbff733ccb9d71ab3c363ea9acb9b9",
- "notes": "طلباتي وتفاصيل الطلب: كارت لكل طلب بحالته وتاريخه وزرار واتساب الطلب، وتفاصيل الطلب فيها حالة الطلب بخط زمني ٥ مراحل، المنتجات، ملخص الطلب، وأزرار واتساب والدعم وإعادة الشراء.",
- "size": 2872544,
- "lastModified": "2026-12-23T10:01:30"
+ "vc": 259,
+ "versionCode": 259,
+ "versionName": "2.0.12",
+ "version": "2.0.12",
+ "apk": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.12/customer-2.0.12.apk",
+ "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.12/customer-2.0.12.apk",
+ "sha256": "d370a922009f800cc09b95df0ef17b3c91582726b1bbeb486d5744e31171bd07",
+ "apkSha256": "d370a922009f800cc09b95df0ef17b3c91582726b1bbeb486d5744e31171bd07",
+ "notes": "حسابي بقى زي القديم: هيدر متدرّج بالصورة الشخصية والاسم واليوزر والموبايل، وشبكة مربعات (الإعدادات، اطلب إعلان، عنوان التوصيل، دعوة صديق، الإشعارات، طلباتي، الدعم، اتصل بينا، واتساب المبيعات، تابعنا).",
+ "size": 2875449,
+ "lastModified": "2026-12-23T10:06:45"
 }
