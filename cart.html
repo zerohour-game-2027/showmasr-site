@@ -55,7 +55,7 @@
  <div id="ct"></div>
 </main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="qrlib.js?v=1"></script><script src="ordertext.js?v=2"></script><script src="/src.js?v=1"></script><script src="app.js?v=20261223K"></script><script src="auth.js?v=20261223T"></script><script src="i18n.js?v=20261223M"></script><script>
+<script src="qrlib.js?v=1"></script><script src="ordertext.js?v=2"></script><script src="/src.js?v=1"></script><script src="app.js?v=20261223K"></script><script src="auth.js?v=20261223T"></script><script src="i18n.js?v=20261223N"></script><script>
 const escH=s=>String(s==null?'':s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 const msg=t=>document.getElementById('msg').textContent=t||'';
@@ -119,7 +119,7 @@ function customCard(l){
      <div class="min" style="font-size:12.5px;margin-top:3px">المواصفات: ${esc(l.custom_specs)}</div>
      <div class="min" style="font-size:12.5px;margin-top:3px">الكمية المطلوبة: <bdi dir="ltr">${esc(String(l.qty))}</bdi></div>
      <div class="min" style="font-size:12px;margin-top:6px">بكميات فقط — السعر بتحدده المبيعات على حسب المقاس.</div></div>
-    <div style="display:flex;align-items:center;gap:10px">
+    <div class="lnside" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;row-gap:8px;justify-content:flex-end;margin-inline-start:auto">
      <span style="color:var(--or);font-weight:900">حسب المقاس</span>
      <button onclick="AUTH.removeLine('${l.lid||l.id}');paint()" style="border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-family:inherit;cursor:pointer">إلغاء</button></div>
    </div></div>`;
@@ -130,9 +130,9 @@ function paint(){
  const el=document.getElementById('lines');
  el.innerHTML=c.length?c.map(l=>l.custom?customCard(l):`<div class="info" style="margin-bottom:10px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center">
    <div><div style="font-weight:800">${SM.bdi(esc(l.name))}${l.material_name?`<span style="font-weight:800;color:var(--or)"> — ${esc(l.material_name)}</span>`:""}</div><div class="min" style="font-size:12.5px">${Number(l.price)>0?`${SM.money(l.price)} ج.م / ${esc(Number(l.per)>1?(SM.money(l.per)+' '+l.unit):l.unit)}`:'حسب المقاس — اطلب عرض سعر'}</div>${l.print_on?'<div class="min" style="font-size:12px;margin-top:4px">مطبوع · '+esc(l.print_note||'لوجو لون واحد وجه واحد')+((Number(l.print_faces)===2&&!/وجه/.test(String(l.print_note||'')))?' — وجهين':'')+(l.print_color_name?' — لون: '+esc(l.print_color_name):'')+(l.file?' — '+esc(l.file):(l.file_mode==='whatsapp'?' — التصميم هيتبعت على واتساب':''))+'</div>'+logoBtn(l):'<div class="min" style="font-size:12px;margin-top:4px">من غير طباعة ومن غير ملف</div>'}</div>
-   <div style="display:flex;align-items:center;gap:10px">
+   <div class="lnside" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;row-gap:8px;justify-content:flex-end;margin-inline-start:auto">
     <div class="qty" style="margin:0;gap:6px"><button type="button" aria-label="أقل" onclick="try{AUTH.bumpQty('${l.lid||l.id}',-1);}catch(e){};paint();if(AUTH.cart().filter(x=>(x.lid||x.id)==='${l.lid||l.id}')[0].qty<=AUTH.lineFloor(AUTH.cart().filter(x=>(x.lid||x.id)==='${l.lid||l.id}')[0]))msg('${Number(l.print_min)>0&&l.print_on?'الطباعة بتبدأ من '+l.print_min+' — لو عايز كمية أقل اختار سادة الأول':'أقل كمية للبند ده '+l.min}')">−</button><input value="${l.qty}" readonly aria-label="الكمية" style="width:78px"><button type="button" aria-label="أكتر" onclick="AUTH.bumpQty('${l.lid||l.id}',1);paint()">+</button></div>
-    <span style="color:var(--or);font-weight:900">${Number(l.price)>0?SM.money(SM.lotTotal(l.price,l.per,l.qty))+' ج.م':'حسب المقاس'}</span>
+    <span style="color:var(--or);font-weight:900;white-space:nowrap">${Number(l.price)>0?SM.money(SM.lotTotal(l.price,l.per,l.qty))+' ج.م':'حسب المقاس'}</span>
     <button onclick="AUTH.removeLine('${l.lid||l.id}');paint()" style="border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-family:inherit;cursor:pointer">إلغاء</button></div></div>`).join('')
   :'<div class="empty">السلة فاضية. <a href="/" style="color:var(--or);font-weight:800">اتفرج على المنتجات</a></div>';
  document.getElementById('checkout').style.display=c.length?'':'none';

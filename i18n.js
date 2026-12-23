@@ -202,12 +202,20 @@ function rememberLang(l){
 function setLang(l){ rememberLang(l); location.reload(); }
 /* الكاش مربوط باللغة اللي اترجم لها فعلًا — مش باللغة الحالية وقت الكتابة
    (كان بيخلط ترجمة ألماني في كاش en لما العميل يغيّر اللغة والطلب لسه شغال) */
-function cacheGet(lang){ try{ return JSON.parse(localStorage.getItem(CACHE+(lang||getLang()))||'{}'); }catch(e){ return {}; } }
+function cacheGet(lang){
+  const lg=lang||getLang();
+  try{
+    const c=JSON.parse(localStorage.getItem(CACHE+lg)||'{}');
+    /* ختم اللغة: أي كاش قديم مكتوب بلغة تانية بيترمي بدل ما يتعرض */
+    if(c&&c.__lang&&c.__lang!==lg) return {};
+    return c||{};
+  }catch(e){ return {}; }
+}
 function cachePut(m,lang){
   const lg=lang||getLang();
   try{
-    const c=cacheGet(lg); Object.assign(c,m);
-    const k=Object.keys(c); if(k.length>1500){ k.slice(0,300).forEach(function(x){ delete c[x]; }); }
+    const c=cacheGet(lg); Object.assign(c,m); c.__lang=lg;
+    const k=Object.keys(c).filter(function(x){ return x!=='__lang'; }); if(k.length>1500){ k.slice(0,300).forEach(function(x){ delete c[x]; }); }
     localStorage.setItem(CACHE+lg,JSON.stringify(c));
   }catch(e){}
 }
