@@ -599,3 +599,13 @@ h2[id],h3[id]{scroll-margin-top:96px}
   .adpromo-tx{flex:1 1 60%}
   .adpromo-btn{width:100%;text-align:center;margin-top:2px}
 }
+
+/* ≥1280px: شريط الأقسام كله في سطر واحد — Help/الجرس/السلة مش بينزلوا سطر لوحدهم */
+@media (min-width:1280px){
+  .catbar .cati{gap:5px;flex-wrap:nowrap}
+  .catbar .cnav{gap:0;flex-wrap:nowrap;min-width:0}
+  .catbar .cn-a{padding:7px 9px}
+  .catbar .cn-ic{padding:0 8px}
+  .catbar .cn-app{padding:0 9px}
+  .catbar .cend{gap:5px}
+}
