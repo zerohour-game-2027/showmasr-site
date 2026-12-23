@@ -89,7 +89,7 @@
     <b style="font-size:17px">تم إرسال طلبك</b>
    </div>
    <p style="font-size:13.5px;line-height:1.95;margin-top:10px">الرد هيجيلك على بريدك حسب حالة الطلب، برجاء متابعة البريد.</p>
-   <p class="min" style="font-size:12px;line-height:1.9" id="csDoneMeta"></p>
+   <p class="min" style="font-size:12px;line-height:1.9" id="csDoneMeta"><span>رقم الطلب:</span> <b id="csDoneCode" dir="ltr"></b></p>
    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
     <a class="order" href="/" style="text-decoration:none;text-align:center">رجوع للمتجر</a>
     <button type="button" class="order" id="csAgain" style="background:var(--card);color:var(--or);border:1px solid var(--or);box-shadow:none;cursor:pointer;font-family:inherit">طلب تاني</button>
@@ -107,7 +107,7 @@
 .cup .csub{display:block;font-size:11.5px;opacity:.72;line-height:1.7;margin-top:2px}
 .cerr{color:#C0390F;font-size:11.5px;line-height:1.7;margin-top:5px;min-height:0}
 </style>
-<script src="/src.js?v=1"></script><script src="app.js?v=20261223e"></script><script src="auth.js?v=20261222z"></script><script src="i18n.js?v=20261223j"></script>
+<script src="/src.js?v=1"></script><script src="app.js?v=20261223e"></script><script src="auth.js?v=20261222z"></script><script src="i18n.js?v=20261223L"></script>
 <script>
 (function(){
  const SB=SM.SB_URL, KEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
@@ -157,7 +157,7 @@
    if(kind==='design'){ designFile=f; err('eDesign',''); }
    else { mockFile=f; err('eMock',''); }
    nm.textContent=f.name;
-   sub.textContent=(Math.round(f.size/1024/1024*10)/10)+' ميجا — دوس تغيير لو عايز ملف تاني';
+   sub.textContent='دوس تغيير لو عايز ملف تاني';
    btn.classList.add('on');
   });
  }
@@ -245,7 +245,7 @@
    }catch(e){ try{ if(window.SM_ERR) window.SM_ERR('custom-notify','notify failed',''); }catch(e2){} }
    try{ if(window.SM_FB) SM_FB.track('Lead',{content_type:'product',content_ids:[pid],content_name:pname,value:0,currency:'EGP'}); }catch(e){}
    $('formSec').querySelector('#csForm').style.display='none';
-   $('csDoneMeta').textContent=code?('رقم الطلب: '+code):(id?('رقم الطلب: '+id):'');
+   $('csDoneCode').textContent=code||id||'';
    $('csDone').style.display='';
    window.scrollTo(0,0);
   }catch(e){
