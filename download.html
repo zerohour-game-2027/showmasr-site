@@ -81,11 +81,12 @@ document.getElementById('hd').innerHTML=SM.header('');document.getElementById('f
        dateEl=document.getElementById('relDate'), sizeEl=document.getElementById('apkSize'),
        shaEl=document.getElementById('apkSha');
  const AR_MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+ function lang(){ try{ return (window.SM_I18N&&SM_I18N.lang)?SM_I18N.lang():(localStorage.getItem('sm_lang')||'ar'); }catch(e){ return 'ar'; } }
  function arDate(iso){ var d=new Date(iso); if(isNaN(d)) return '';
-  var LG=(window.SM_I18N&&SM_I18N.lang)?SM_I18N.lang():'ar';
+  var LG=lang();
   if(LG!=='ar'){ try{ return d.toLocaleDateString(LG==='de'?'de-DE':(LG==='fr'?'fr-FR':'en-GB'),{day:'numeric',month:'long',year:'numeric'}); }catch(e){} }
   return d.getDate()+' '+AR_MONTHS[d.getMonth()]+' '+d.getFullYear(); }
- function mb(n){ var LG=(window.SM_I18N&&SM_I18N.lang)?SM_I18N.lang():'ar'; var u=LG==='ar'?'ميجا':(LG==='fr'?'Mo':'MB'); return (Number(n)/1048576).toFixed(1)+' '+u; }
+ function mb(n){ var LG=lang(); var u=LG==='ar'?'ميجا':(LG==='fr'?'Mo':'MB'); return (Number(n)/1048576).toFixed(1)+' '+u; }
  function paint(v,info){
   if(!v) return;
   if(v.version&&verEl) verEl.textContent=v.version;
@@ -106,7 +107,10 @@ document.getElementById('hd').innerHTML=SM.header('');document.getElementById('f
   const j=await r.json();
   const v=(j&&j[0]&&j[0].value)||null;
   if(!v) throw new Error('empty');
-  paint(v, await infoOf(v.apkUrl));
+  var info=await infoOf(v.apkUrl);
+  if(!info || !info.size){ try{ var rj=await fetch('/release.json?t='+Date.now()); var jj=await rj.json();
+      info=Object.assign({}, info||{}, {size: jj.size || null, last_modified: jj.lastModified || null}); }catch(e){} }
+  paint(v, info);
  }catch(e){
   /* الداتابيز مش متاحة → النسخة العامة المخصصة للقراءة فقط */
   try{
