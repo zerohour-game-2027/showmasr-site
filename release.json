@@ -1,9 +1,9 @@
 {
- "version": "2.0.24",
- "versionCode": 271,
- "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/store-2.0.24/store-2.0.24.apk",
- "apkSha256": "e192eca6f2e0c4cb81b9ebde4d829b9837091764c41a5febb95501c318db4c58",
- "notes": "شاشة الدخول مطابقة للقديم + حفظ تسجيل الدخول",
- "size": 3214859,
- "lastModified": "2026-12-23T13:59:00"
+ "version": "2.0.25",
+ "versionCode": 272,
+ "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/store-2.0.25/store-2.0.25.apk",
+ "apkSha256": "e22b4242359d1c7010399863ec5e6fac891210f656f159c2de5b4da575b6443b",
+ "notes": "التحديث بقى بيظهر جواك ويوصلك لوحده",
+ "size": 3222987,
+ "lastModified": "2026-12-23T14:19:52"
 }
