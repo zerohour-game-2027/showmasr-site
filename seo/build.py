@@ -424,6 +424,14 @@ def build_cat_pages(groups, products):
             inject += 'window.__CAT_GROUPS=%s;' % json.dumps(fb)
         inject += '</script>'
         t = t.replace('<body>', '<body>' + inject, 1)
+        if cat == 'دعاية':
+            cta = ('<section class="sec"><div class="info" style="display:flex;gap:12px;align-items:center;'
+                   'justify-content:space-between;flex-wrap:wrap">\n'
+                   '  <div><b style="font-size:16px">محتاج دعاية على مقاسك؟</b><p class="min" style="font-size:12.5px;margin:4px 0 0">'
+                   'رول أب، بنر، لوحة إعلانية، ستاند، أو حملة كاملة — ابعت طلب إعلانات وفريق الدعاية يرد عليك على بريدك.</p></div>\n'
+                   '  <a class="order" href="/ad-request.html" style="text-decoration:none;text-align:center">طلب إعلانات</a>\n'
+                   ' </div></section>\n ')
+            t = t.replace(' <div id="ct"></div></main>', cta + '<div id="ct"></div></main>', 1)
         os.makedirs(SITE + '/cat', exist_ok=True)
         io.open(SITE + '/cat/%s.html' % slug, 'w', encoding='utf-8').write(absolutize(t))
         made.append(url)
