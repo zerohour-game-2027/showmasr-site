@@ -1,13 +1,13 @@
 {
- "vc": 264,
- "versionCode": 264,
- "versionName": "2.0.17",
- "version": "2.0.17",
- "apk": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.17/customer-2.0.17.apk",
- "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.17/customer-2.0.17.apk",
- "sha256": "7ab185f66ba47a0acbd7b1f5d86075d076fef1abfb68c296d359b2c683bc9e98",
- "apkSha256": "7ab185f66ba47a0acbd7b1f5d86075d076fef1abfb68c296d359b2c683bc9e98",
- "notes": "خط شومصر الأصلي بقى جوه التطبيق (نفس خط النسخة القديمة، محوّل من الملف الأصلي، مش Noto)، وتدرّج الهيدر بقى أزرق على الشمال زي القديم، ودايرة كارت الخطوات اترجعت شمال.",
- "size": 3063762,
- "lastModified": "2026-12-23T11:56:59"
+ "version": "2.0.18",
+ "versionCode": 265,
+ "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.18/customer-2.0.18.apk",
+ "apkSha256": "a2e0d15cd38a1ddf8cae031d44f63ad3ccaa3b89493a3756b1804133e53cae7c",
+ "notes": "أيقونات الإعدادات وحسابي من SVG النسخة القديمة + عنوان الإعدادات في النص",
+ "size": 3076789,
+ "lastModified": "2026-12-23T12:11:52",
+ "vc": 265,
+ "versionName": "2.0.18",
+ "apk": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.18/customer-2.0.18.apk",
+ "sha256": "a2e0d15cd38a1ddf8cae031d44f63ad3ccaa3b89493a3756b1804133e53cae7c"
 }
