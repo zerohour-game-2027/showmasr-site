@@ -1,13 +1,13 @@
 {
- "vc": 255,
- "versionCode": 255,
- "versionName": "2.0.8",
- "version": "2.0.8",
- "apk": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.8/customer-2.0.8.apk",
- "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.8/customer-2.0.8.apk",
- "sha256": "ea33ed308769be15f856b1bd06f953b7ebde11956855d8b0c440bd7d2774b7fb",
- "apkSha256": "ea33ed308769be15f856b1bd06f953b7ebde11956855d8b0c440bd7d2774b7fb",
- "notes": "صفحة المنتج بقت كاملة: خامات وطباعة (ألوان وعدد أوجه) ومقاسات ومقاس مخصوص وشرائح كمية ومعرض صور وفيديو وتقييمات ورفع ملف التصميم، والكمية بتبدأ من أقل كمية للمنتج، وبشكل جديد أنضف.",
- "size": 2836376,
- "lastModified": "2026-12-23T07:41:35"
+ "vc": 256,
+ "versionCode": 256,
+ "versionName": "2.0.9",
+ "version": "2.0.9",
+ "apk": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.9/customer-2.0.9.apk",
+ "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.9/customer-2.0.9.apk",
+ "sha256": "6e5f41f15cb2255c808a1c003c1731e9c84dcbf05190895d70adc6531e280a66",
+ "apkSha256": "6e5f41f15cb2255c808a1c003c1731e9c84dcbf05190895d70adc6531e280a66",
+ "notes": "الأقسام بقت جوه الرئيسية زي القديم: تختار قسم من الشريط أو القايمة فتتفرج على منتجاته في نفس الشاشة، ومعاك زرار رجوع لكل التصنيفات.",
+ "size": 2837858,
+ "lastModified": "2026-12-23T07:51:30"
 }
