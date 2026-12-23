@@ -279,7 +279,8 @@ footer b{color:var(--ink);font-size:15px}
  .cnav{order:3;flex:1 0 100%;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:0;padding:2px 0}
  .cn-app{order:1}
  .cn-ic{order:1}
- .cend{order:2;margin-inline-start:auto}
+ .cend{order:2;margin-inline-start:0}
+ .catbar .cati{justify-content:space-between}
  .cnav::-webkit-scrollbar{display:none}
  .cn-a{font-size:12.5px;padding:6px 9px}
  .cn-ic{padding:0 8px}
@@ -469,12 +470,8 @@ html[data-theme="dark"] .ftags{background:#12100e}
   .fmarq-track span{font-size:11.5px}
 }
 
-/* مساحة محجوزة للبلوكات اللي بتترندر بالجافاسكريبت — بتقلل القفزة (CLS) */
-#smAds{min-height:120px}
-#sections{min-height:900px}
-#top{min-height:1200px}
-@media(min-width:861px){#sections{min-height:520px}#top{min-height:700px}}
-@media(max-width:520px){#sections{min-height:1100px}#top{min-height:1400px}}
+/* البلوكات دي متولّدة مسبقًا في الـHTML، فمفيش داعي لحجز مساحة فاضية */
+#smAds{min-height:0}
 
 /* ---- contact page: tighter cards and buttons (Dec 19 2026) ---- */
 .cpage .contact{padding:20px 22px;border-radius:18px;gap:18px}
