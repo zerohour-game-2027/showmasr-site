@@ -38,7 +38,10 @@ const UNITS_DF={
 'علبة':['Schachtel','Schachteln','boîte','boîtes'],'رول':['Rolle','Rollen','rouleau','rouleaux'],'كوب':['Becher','Becher','gobelet','gobelets'],
 'متر':['Meter','Meter','mètre','mètres'],'فرخ':['Bogen','Bogen','feuille','feuilles'],'بروشور':['Broschüre','Broschüren','brochure','brochures'],
 'كتالوج':['Katalog','Kataloge','catalogue','catalogues'],'رزمة':['Ries','Ries','rame','rames']};
-function unitDF(u,n,L){ const e=UNITS_DF[String(u||'').trim()]; if(!e) return String(u||'').trim(); const one=Number(n)===1; return L==='de'?(one?e[0]:e[1]):(one?e[2]:e[3]); }
+function unitDF(u,n,L){ const src=String(u||'').trim(); const e=UNITS_DF[src]; if(!e) return src; const one=Number(n)===1;
+  if(L==='de') return one?e[0]:e[1];
+  if(L==='fr') return one?e[2]:e[3];
+  return src; }
 function unitU(u,n,L){ return L==='en'?unitEn(u,n):unitDF(u,n,L); }
 function patGet(src,L){
   if(L!=='en'&&L!=='de'&&L!=='fr') return '';
