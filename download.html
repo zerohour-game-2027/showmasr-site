@@ -82,7 +82,7 @@ document.getElementById('hd').innerHTML=SM.header('');document.getElementById('f
        shaEl=document.getElementById('apkSha');
  const AR_MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
  function arDate(iso){ var d=new Date(iso); if(isNaN(d)) return ''; return d.getDate()+' '+AR_MONTHS[d.getMonth()]+' '+d.getFullYear(); }
- function mb(n){ return (Number(n)/1048576).toFixed(1)+' ميجا'; }
+ function mb(n){ var LG=(window.SM_I18N&&SM_I18N.lang)?SM_I18N.lang():'ar'; var u=LG==='ar'?'ميجا':(LG==='fr'?'Mo':'MB'); return (Number(n)/1048576).toFixed(1)+' '+u; }
  function paint(v,info){
   if(!v) return;
   if(v.version&&verEl) verEl.textContent=v.version;
