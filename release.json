@@ -1,13 +1,13 @@
 {
- "vc": 263,
- "versionCode": 263,
- "versionName": "2.0.16",
- "version": "2.0.16",
- "apk": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.16/customer-2.0.16.apk",
- "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.16/customer-2.0.16.apk",
- "sha256": "00a8f80e12d4b18d45ee9423b4811d1f22e81ee62c4bd0340e726fe36ab89d7a",
- "apkSha256": "00a8f80e12d4b18d45ee9423b4811d1f22e81ee62c4bd0340e726fe36ab89d7a",
- "notes": "ظبط الرئيسية: تدرّج الهيدر بيبدأ أزرق، نقط البانر في النص، دايرة كارت الخطوات على الشمال. وظبط صفحة المنتج: المقاس مش مقلوب، سطر «السعر التقديري — يتأكد نهائي على واتساب»، ملاحظة الطباعة، «خطوة 1 من 2»، ولون السعر وردي.",
- "size": 2895249,
- "lastModified": "2026-12-23T11:40:22"
+ "vc": 264,
+ "versionCode": 264,
+ "versionName": "2.0.17",
+ "version": "2.0.17",
+ "apk": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.17/customer-2.0.17.apk",
+ "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.17/customer-2.0.17.apk",
+ "sha256": "7ab185f66ba47a0acbd7b1f5d86075d076fef1abfb68c296d359b2c683bc9e98",
+ "apkSha256": "7ab185f66ba47a0acbd7b1f5d86075d076fef1abfb68c296d359b2c683bc9e98",
+ "notes": "خط شومصر الأصلي بقى جوه التطبيق (نفس خط النسخة القديمة، محوّل من الملف الأصلي، مش Noto)، وتدرّج الهيدر بقى أزرق على الشمال زي القديم، ودايرة كارت الخطوات اترجعت شمال.",
+ "size": 3063762,
+ "lastModified": "2026-12-23T11:56:59"
 }
