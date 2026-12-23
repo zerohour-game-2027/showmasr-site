@@ -1,13 +1,13 @@
 {
- "vc": 254,
- "versionCode": 254,
- "versionName": "2.0.7",
- "version": "2.0.7",
- "apk": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.7/customer-2.0.7.apk",
- "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.7/customer-2.0.7.apk",
- "sha256": "1b316ea9f84ebb5e5b16d27b51f43514d492ce86b123cb51eb281155aaafbe3f",
- "apkSha256": "1b316ea9f84ebb5e5b16d27b51f43514d492ce86b123cb51eb281155aaafbe3f",
- "notes": "الرئيسية بقت زي التطبيق القديم: نفس التدرّج والبانر وشريط الأقسام وكارت الخطوات والناف بار، والوضع الليلي شغال.",
- "size": 2831041,
- "lastModified": "2026-12-23T07:22:40"
+ "vc": 255,
+ "versionCode": 255,
+ "versionName": "2.0.8",
+ "version": "2.0.8",
+ "apk": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.8/customer-2.0.8.apk",
+ "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.8/customer-2.0.8.apk",
+ "sha256": "ea33ed308769be15f856b1bd06f953b7ebde11956855d8b0c440bd7d2774b7fb",
+ "apkSha256": "ea33ed308769be15f856b1bd06f953b7ebde11956855d8b0c440bd7d2774b7fb",
+ "notes": "صفحة المنتج بقت كاملة: خامات وطباعة (ألوان وعدد أوجه) ومقاسات ومقاس مخصوص وشرائح كمية ومعرض صور وفيديو وتقييمات ورفع ملف التصميم، والكمية بتبدأ من أقل كمية للمنتج، وبشكل جديد أنضف.",
+ "size": 2836376,
+ "lastModified": "2026-12-23T07:41:35"
 }
