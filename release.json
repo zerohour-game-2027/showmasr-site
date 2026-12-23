@@ -1,9 +1,9 @@
 {
- "version": "2.0.20",
- "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.20/customer-2.0.20.apk",
- "apkSha256": "573ebd69b5bbe4f932e34bbdff8523c5231607c617cc4f8d0261185b1e9ed804",
- "notes": "ارتفاع بلاطة التحقق من التحديث بقى min-height زي القديم فظهر رقم النسخة تحتها",
- "versionCode": 267,
- "size": 3078556,
- "lastModified": "2026-12-23T10:35:47"
+ "version": "2.0.22",
+ "versionCode": 269,
+ "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/store-2.0.22/store-2.0.22.apk",
+ "apkSha256": "fb8623dfe5d0b982c03a8c5d15bf451186347c6e44fef5ed5b0f0f45c12a8e79",
+ "notes": "إصلاح نص خانات الفورم في الوضع الليلي (كان غامق على غامق) + بادج «مطلوبة» لمنتجات print_only وبادج «غير متاحة» لـplain_only بدل السويتش + منتجات مشابهة + العنوان المحفوظ والزرار المقفول",
+ "size": 3092413,
+ "lastModified": "2026-12-23T13:16:41"
 }
