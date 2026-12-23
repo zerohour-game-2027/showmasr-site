@@ -139,6 +139,7 @@ function colorBadge(n, names){
 }
 function langCode(){ try{ return (window.SM_I18N&&SM_I18N.lang())||'ar'; }catch(e){ return 'ar'; } }
 function pName(p){ const L=langCode(); if(L==='ar') return p.name||''; return p['name_'+L]||p.name||''; }
+function gName(g){ if(!g) return ''; const L=langCode(); if(L==='ar') return g.name||''; return g['name_'+L]||g.name||''; }
 function nAttrs(p){
   const f=(k)=>esc(String(p[k]==null?'':p[k]));
   return `data-nar="${f('name')}" data-nen="${f('name_en')}" data-nfr="${f('name_fr')}" data-nde="${f('name_de')}"`;
@@ -233,7 +234,7 @@ function panelHTML(cat,groups,prods){
   if(!gs.length) return '<div class="cn-hold">مفيش أقسام في القسم ده لسه.</div>';
   const secs=gs.map(function(g,i){
     const n=prods.filter(function(p){ return p.group_id===g.id; }).length;
-    return `<a class="cn-sec${i===0?' sel':''}" href="/c/${encodeURIComponent(g.id)}.html" data-g="${esc(g.id)}"><b>${bdi(esc(g.name))}</b><i>${arCount(n,'product')}</i></a>`;
+    return `<a class="cn-sec${i===0?' sel':''}" href="/c/${encodeURIComponent(g.id)}.html" data-g="${esc(g.id)}"><b data-notr>${bdi(esc(gName(g)))}</b><i>${arCount(n,'product')}</i></a>`;
   }).join('');
   return `<div class="cn-cols"><div class="cn-secs">${secs}</div><div class="cn-sizes"></div></div>`;
 }
@@ -247,7 +248,7 @@ function sizesHTML(gid,groups,prods){
   const chips=sizes.map(function(s){ return `<a class="cn-chip" href="/c/${encodeURIComponent(gid)}.html?size=${encodeURIComponent(s)}">${bdi(esc(s))}</a>`; }).join('');
   return `<div class="cn-ttl">${sizes.length?label:'المقاسات'}</div>
     ${sizes.length?`<div class="cn-chips">${chips}</div>`:'<div class="cn-none">مفيش مقاسات متسجلة في القسم ده لسه.</div>'}
-    <a class="cn-all" href="/c/${encodeURIComponent(gid)}.html">شوف كل اللي في ${esc((g&&g.name)||'القسم')} — بالأسعار</a>`;
+    <a class="cn-all" href="/c/${encodeURIComponent(gid)}.html">شوف كل اللي في ${esc(gName(g)||'القسم')} — بالأسعار</a>`;
 }
 function cartCount(){
   try{
@@ -462,7 +463,7 @@ function resultHTML(res){
     const u=img((it.p.images||[])[0])||cover(it.p.group_id);
     return `<a class="srow" role="option" href="/p/${encodeURIComponent(it.p.id)}.html">
       <span class="sim">${u?`<img src="${u}" alt="" loading="lazy">`:ICON}</span>
-      <span class="stx"><b>${bdi(esc(pName(it.p)))}</b><i>${esc((it.g&&it.g.name)||it.p.cat||'')}</i></span>
+      <span class="stx"><b>${bdi(esc(pName(it.p)))}</b><i data-notr>${esc(gName(it.g)||it.p.cat||'')}</i></span>
       ${hasPrice(it.p)?`<span class="spr">${money(priceOf(it.p))} ج.م<span style="font-size:11px;color:var(--mut)"> / ${unitLabel(it.p)}</span></span>`:`<span class="spr">حسب المقاس</span>`}</a>`;
   }).join('');
   return rows+`<a class="sall" href="/search.html?q=${encodeURIComponent(res.q)}">شوف كل النتايج (${res.total})</a>`;
@@ -655,7 +656,7 @@ function apiCached(url,ttl){
     return v;
   });
 }
-window.SM={apiCached,cartWaText,sizeSafe,priceLine,printLine,ltrRun,colorCount,colorBadge,swatchOf,fixSizes,orderText,waLink,qrInto,copyText,WA_ORDER_NUM,api,img,cover,money,priceOf,hasPrice,perOf,arCount,minsLine,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
+window.SM={gName,apiCached,cartWaText,sizeSafe,priceLine,printLine,ltrRun,colorCount,colorBadge,swatchOf,fixSizes,orderText,waLink,qrInto,copyText,WA_ORDER_NUM,api,img,cover,money,priceOf,hasPrice,perOf,arCount,minsLine,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
 
 (function(){
   /* --- login dropdown --- */
