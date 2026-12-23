@@ -1,13 +1,13 @@
 {
- "vc": 260,
- "versionCode": 260,
- "versionName": "2.0.13",
- "version": "2.0.13",
- "apk": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.13/customer-2.0.13.apk",
- "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.13/customer-2.0.13.apk",
- "sha256": "c7396fe6e7aaf7a1eebabeaf7e78e7c1522ad798281c33fa8d4b3dbd834928d2",
- "apkSha256": "c7396fe6e7aaf7a1eebabeaf7e78e7c1522ad798281c33fa8d4b3dbd834928d2",
- "notes": "الإعدادات زي القديم: أقسام الحساب والتطبيق وقانوني بنفس الصفوف والألوان، والسمة بتغيّر الوضع فعليًا (فاتح/غامق) ولغة التطبيق بتغيّر لغة الواجهة.",
- "size": 2871270,
- "lastModified": "2026-12-23T10:12:00"
+ "vc": 261,
+ "versionCode": 261,
+ "versionName": "2.0.14",
+ "version": "2.0.14",
+ "apk": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.14/customer-2.0.14.apk",
+ "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.14/customer-2.0.14.apk",
+ "sha256": "2be0e6d15bfc530cefeb3b7edb6c50c3c65827da92df670258a93b5d8aa58373",
+ "apkSha256": "2be0e6d15bfc530cefeb3b7edb6c50c3c65827da92df670258a93b5d8aa58373",
+ "notes": "الدخول والتسجيل ونسيت كلمة السر زي القديم: شاشة واحدة بدخول/حساب جديد بنفس الحقول (الاسم، اسم المستخدم، الإيميل، الموبايل، النوع، الميلاد، جبت التطبيق منين، كود الدعوة)، واسترجاع كلمة السر بخطوتين (ابعت الكود ثم غيّر كلمة السر).",
+ "size": 2881750,
+ "lastModified": "2026-12-23T11:16:50"
 }
