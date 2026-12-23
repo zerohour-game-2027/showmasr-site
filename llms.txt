@@ -4,35 +4,41 @@
 
 ## الرئيسية
 - [الرئيسية](https://showmasr.com/): نظرة سريعة على خدمات شومصر والأقسام والمنتجات.
+- [تحميل تطبيق الأندرويد](https://showmasr.com/download.html): أحدث نسخة من تطبيق شومصر للأندرويد.
+- [اطلب إعلان](https://showmasr.com/ad-request.html): فورم طلب إعلان أو حملة دعائية.
 
-## الأقسام
-- [تغليف](https://showmasr.com/cat/packaging.html): شنط ورقية وعلب وأكياس تغليف بمقاسات مختلفة.
-- [طباعة](https://showmasr.com/cat/printing.html): كروت شخصية وفلايرات وبروشورات وطباعة أوفست.
-- [دعاية](https://showmasr.com/cat/ads.html): رول أب وأكواب مطبوعة وعلب هدايا للدعاية والإعلان.
+## التغليف
+- [بوكسات](https://showmasr.com/c/g-box.html): 6 منتج.
+- [شنط كرافت](https://showmasr.com/c/g-bags.html): 8 منتج.
+- [أكياس جرار](https://showmasr.com/c/g-zipper.html): 2 منتج.
+- [ورق زبدة](https://showmasr.com/c/g-butter.html): 4 منتج.
+- [أكياس قش](https://showmasr.com/c/g-straw.html): 3 منتج.
+- [أفرخ كرافت](https://showmasr.com/c/g-kraft.html): 2 منتج.
+- [بكر خيش](https://showmasr.com/c/g-hessian.html): 1 منتج.
 
-## المنتجات المهمة
-- [بوكسات كرافت](https://showmasr.com/c/g-box.html): بوكسات كرافت بمقاسات مختلفة للتغليف.
-- [استيكرات](https://showmasr.com/c/g-sticker.html): استيكرات لوجو وملصقات للبراند.
-- [شنط كرافت](https://showmasr.com/c/g-bags.html): شنط ورق كرافت بمقاسات مختلفة.
-- [شنط كوشيه](https://showmasr.com/c/g-couche.html): شنط كوشيه للتغليف.
-- [أكياس جرار](https://showmasr.com/c/g-zipper.html): أكياس جرار شفافة بمقاسات مختلفة.
-- [كروت شخصية](https://showmasr.com/p/p3.html): كروت شخصية مطبوعة.
-- [استيكر لوجو](https://showmasr.com/p/p6.html): استيكر لوجو بلاصق.
-- [أكواب مطبوعة](https://showmasr.com/p/p7.html): أكواب مطبوعة بالشعار.
-- [رول أب 80×200](https://showmasr.com/p/p5.html): رول أب للعرض في المعارض والفرعين.
-- [علب هدايا](https://showmasr.com/p/p8.html): علب هدايا مطبوعة.
+## الطباعة
+- [كروت ديجيتال](https://showmasr.com/c/g-cards.html): 6 منتج.
+- [استيكرات](https://showmasr.com/c/g-sticker.html): 4 منتج.
+- [فلايرات](https://showmasr.com/c/g-brochure.html): 3 منتج.
+- [تيكت](https://showmasr.com/c/g-ticket.html): 9 منتج.
 
 ## المدونة
 - [المدونة](https://showmasr.com/blog/): مقالات عن الورق والمقاسات والطباعة.
-- [إزاي تختار مقاس البوكس المناسب لمنتجك](https://showmasr.com/blog/kraft-box-sizes.html): طريقة عملية تحدد بيها مقاس علبة الكرتون من المنتج نفسه.
-- [الكرت ٣٠٠ جرام ولا ٣٥٠ — امتى تحتاج أنهي](https://showmasr.com/blog/card-weight-300-vs-350.html): الفرق بين ٣٠٠ و٣٥٠ جرام في الإحساس والاستخدام.
-- [استيكر اللوجو: ٥ أخطاء بتخلي الاستيكر يطلع وحش](https://showmasr.com/blog/logo-sticker-mistakes.html): خمس أخطاء بتتكرر في ملف أو مقاس الاستيكر، وحل كل واحدة.
+- [البوكس المطبوع ولا البوكس السادة + استيكر](https://showmasr.com/blog/printed-box-vs-plain-sticker.html): قرار التغليف بيتحسم بالكمية قبل الشكل: أقل من ١٠٠ بوكس الطباعة مش متاحة، وفوق كده المطبوع بيوفر وقت. الفروق والأرقام هنا.
+- [إزاي تجهّز ملف التصميم للمطبعة صح (CMYK والهوامش والدقة)](https://showmasr.com/blog/design-file-for-print-cmyk-bleed-dpi.html): أغلب مشاكل الطباعة بتبدأ من الملف مش من الماكينة: خمس خطوات بتخلي ملفك يطلع زي ما شفته على الشاشة.
+- [أكياس الورق ولا البلاستيك في السوق المصري](https://showmasr.com/blog/paper-vs-plastic-bags-egypt.html): كيس الورق بيكسب في صورة المحل، والبلاستيك بيكسب في الرطوبة والوزن. القرار بيتاخد على أربع أسئلة.
+- [طباعة الفلايرز: تبدأ بكمية قد إيه](https://showmasr.com/blog/flyers-starting-quantity.html): ابدأ من التوزيع مش من السعر: احسب النسخ اللي هتتوزع فعلاً، وبعدين اختار الكمية.
+- [تغليف الهدايا: امتى البوكس أحسن من الشنطة](https://showmasr.com/blog/gift-wrapping-box-vs-bag.html): البوكس بيفتح على مساحة، والشنطة بتتسلم وتمشي. أربع أسئلة تحدد بيها اختيارك.
+- [إزاي تختار مقاس البوكس المناسب لمنتجك](https://showmasr.com/blog/kraft-box-sizes.html)
+- [الكرت ٣٠٠ جرام ولا ٣٥٠ — امتى تحتاج أنهي](https://showmasr.com/blog/card-weight-300-vs-350.html)
+- [استيكر اللوجو: ٥ أخطاء بتخلي الاستيكر يطلع وحش](https://showmasr.com/blog/logo-sticker-mistakes.html)
 
-## تتبع الطلب
+## الطلبات والمساعدة
 - [تتبع الطلب](https://showmasr.com/track.html): تتبع حالة الطلب برقم الطلب.
-
-## التواصل
+- [طلباتي](https://showmasr.com/orders.html): كل طلباتك وتفاصيلها.
+- [المساعدة والأسئلة](https://showmasr.com/help.html): أسئلة شائعة وطلب دعم.
 - [تواصل معنا](https://showmasr.com/contact.html): أرقام التواصل والواتساب.
-- [الدعم](https://showmasr.com/support.html): طلبات الدعم والأسئلة.
-- [شات الدعم](https://showmasr.com/chat.html): محادثة مباشرة مع فريق الدعم.
-- [المساعدة](https://showmasr.com/help.html): أسئلة شائعة عن الطلب والدفع والشحن.
+
+## قانوني
+- [سياسة الخصوصية](https://showmasr.com/privacy.html)
+- [الشروط والأحكام](https://showmasr.com/terms.html)
