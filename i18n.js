@@ -166,7 +166,7 @@ function patGet(src,L){
   if((m=src.match(/^بتشوف\s+(\d+)\s+من\s+(\d+)\s*\S*$/))) return en?'Showing '+m[1]+' of '+m[2]:de?m[1]+' von '+m[2]:m[1]+' sur '+m[2];
   return '';
 }
-const SK='sm_lang', CACHE='sm_tr_v5_';
+const SK='sm_lang', CACHE='sm_tr_v6_';
 const AR=/[\u0600-\u06FF]/;
 const SKIP='script,style,noscript,textarea,svg,canvas,video,iframe,audio,[data-notr],.ad,.ads,.banner,.pvid';
 const ATTRS=['placeholder','title','aria-label'];
@@ -200,12 +200,15 @@ function rememberLang(l){
   }catch(e){}
 }
 function setLang(l){ rememberLang(l); location.reload(); }
-function cacheGet(){ try{ return JSON.parse(localStorage.getItem(CACHE+getLang())||'{}'); }catch(e){ return {}; } }
-function cachePut(m){
+/* الكاش مربوط باللغة اللي اترجم لها فعلًا — مش باللغة الحالية وقت الكتابة
+   (كان بيخلط ترجمة ألماني في كاش en لما العميل يغيّر اللغة والطلب لسه شغال) */
+function cacheGet(lang){ try{ return JSON.parse(localStorage.getItem(CACHE+(lang||getLang()))||'{}'); }catch(e){ return {}; } }
+function cachePut(m,lang){
+  const lg=lang||getLang();
   try{
-    const c=cacheGet(); Object.assign(c,m);
+    const c=cacheGet(lg); Object.assign(c,m);
     const k=Object.keys(c); if(k.length>1500){ k.slice(0,300).forEach(function(x){ delete c[x]; }); }
-    localStorage.setItem(CACHE+getLang(),JSON.stringify(c));
+    localStorage.setItem(CACHE+lg,JSON.stringify(c));
   }catch(e){}
 }
 function fnText(){
@@ -326,7 +329,7 @@ async function pass(){
       const out={}; walk(document.body,out);
       const keys=Object.keys(out).filter(function(k){ return k.charAt(0)!=='@'; });
       const akeys=Object.keys(out).filter(function(k){ return k.charAt(0)==='@'; });
-      const c=cacheGet();
+      const c=cacheGet(L);
       const need=[];
       keys.forEach(function(k){
         const dict=dictGet(k,L)||patGet(k,L);
@@ -342,7 +345,9 @@ async function pass(){
         let m={};
         try{ m=await pageTr(chunk,L); }catch(e){ m={}; }
         chunk.forEach(function(t){ m[t]=pageTranslation(t,m[t]); if(!m[t]) delete m[t]; });
-        cachePut(m);
+        cachePut(m,L);
+        /* لو العميل غيّر اللغة والطلب لسه شغال: منكتبش ترجمة لغة تحت لغة تانية */
+        if(getLang()!==L) return;
         chunk.forEach(function(t){
           if(!m[t]) return;
           if(out[t]) applyText(out[t],m[t]);

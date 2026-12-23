@@ -55,7 +55,7 @@
  <div id="ct"></div>
 </main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="qrlib.js?v=1"></script><script src="ordertext.js?v=2"></script><script src="/src.js?v=1"></script><script src="app.js?v=20261223K"></script><script src="auth.js?v=20261223T"></script><script src="i18n.js?v=20261223L"></script><script>
+<script src="qrlib.js?v=1"></script><script src="ordertext.js?v=2"></script><script src="/src.js?v=1"></script><script src="app.js?v=20261223K"></script><script src="auth.js?v=20261223T"></script><script src="i18n.js?v=20261223M"></script><script>
 const escH=s=>String(s==null?'':s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 const msg=t=>document.getElementById('msg').textContent=t||'';
@@ -163,8 +163,11 @@ document.getElementById('btnGo').onclick=async()=>{
  const name=g('cName'), phone=g('cPhone'), gov=g('cGov'), area=g('cArea'), street=g('cStreet'), bld=g('cBld');
  const _ph=phone.replace(/\D/g,'');
  if(!name||!gov||!area||!street){ msg('كمّل الاسم والمحافظة والمنطقة والشارع'); return; }
+ /* نفس قواعد السيرفر بالحرف — عشان العميل ميبعتش طلب مرفوض من الأساس */
+ if(name.length<3){ msg('الاسم لازم 3 حروف على الأقل — اكتب اسمك بالكامل'); return; }
  if(!/^01\d{9}$/.test(_ph)){ msg('رقم الواتساب لازم 11 رقم ويبدأ بـ01 — زي 01012345678'); return; }
  const addr=[gov,area,street,bld].filter(Boolean).join(' — ');
+ if(addr.length<8){ msg('العنوان مش كامل — اكتب المحافظة والمنطقة والشارع (8 حروف على الأقل)'); return; }
  const label=sendBtn.textContent;
  let orderAttempted=false;
  sendBtn.disabled=true;
@@ -211,7 +214,17 @@ document.getElementById('btnGo').onclick=async()=>{
    const d=document.getElementById('done'); d.style.display='block'; d.scrollIntoView({block:'center'});
    return;
  }catch(e){
-   msg(orderAttempted?'مش قادرين نأكد تسجيل الطلب. راجع طلباتك قبل ما تبعته تاني.':'ما قدرناش نحفظ العنوان. راجعه وحاول تاني.');
+   /* كل سبب رفض بيظهر بنصه — ممنوع نقول للعميل «ممكن يكون اتسجل» وهو مرفوض */
+   const _E=String((e&&e.message)||'');
+   const _MAP={CUSTOMER_NAME_REQUIRED:'الاسم لازم 3 حروف على الأقل — اكتب اسمك بالكامل.',
+     CUSTOMER_ADDRESS_REQUIRED:'العنوان مش كامل — اكتب المحافظة والمنطقة والشارع (8 حروف على الأقل).',
+     CUSTOMER_PHONE_INVALID:'رقم الموبايل لازم 11 رقم ويبدأ بـ01 — زي 01012345678.',
+     EMPTY_CART:'السلة فاضية — ضيف منتج الأول.',
+     NOT_SIGNED_IN:'سجّل دخول الأول، أو كمّل كزائر.',
+     ADDRESS_REQUIRED:'كمّل عنوانك في حسابك الأول (المحافظة والمنطقة والشارع).',
+     BANNED:'الحساب موقوف — كلّم الدعم.',
+     TOO_MANY_ORDERS:'في 3 طلبات من نفس الرقم في آخر 10 دقايق — استنى شوية أو كلّمنا على واتساب.'};
+   msg(_MAP[_E]||('الطلب ما اتسجلش'+(/^[A-Z_]{4,}$/.test(_E)?(' — '+_E):'')+'. جرّب تاني، أو ابعت الطلب على واتساب من الزرار.'));
    sendBtn.textContent=label;
    sendBtn.disabled=false;
    waBtn.disabled=false;

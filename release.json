@@ -1,13 +1,9 @@
 {
  "version": "2.0.20",
- "versionCode": 267,
  "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.20/customer-2.0.20.apk",
  "apkSha256": "573ebd69b5bbe4f932e34bbdff8523c5231607c617cc4f8d0261185b1e9ed804",
  "notes": "ارتفاع بلاطة التحقق من التحديث بقى min-height زي القديم فظهر رقم النسخة تحتها",
+ "versionCode": 267,
  "size": 3078556,
- "lastModified": "2026-12-23T12:35:45",
- "vc": 267,
- "versionName": "2.0.20",
- "apk": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.20/customer-2.0.20.apk",
- "sha256": "573ebd69b5bbe4f932e34bbdff8523c5231607c617cc4f8d0261185b1e9ed804"
+ "lastModified": "2026-12-23T10:35:47"
 }
