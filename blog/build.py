@@ -55,6 +55,14 @@ HEAD_CSS = """<style>
 @media(max-width:640px){.art h1{font-size:24px}.art .abody{font-size:15px}}
 </style>"""
 
+
+def lang_attrs(ar,en='',fr='',de=''):
+    """data-nar/nen/nfr/nde — i18n.js بيبدل النص حسب اللغة، والعربي هو الاحتياطي"""
+    a=' data-notr data-nar="%s"' % esc(ar)
+    for suf,val in (('en',en),('fr',fr),('de',de)):
+        if val: a+=' data-n%s="%s"' % (suf,esc(val))
+    return a
+
 def page_head(title,desc,canon,og_img,extra='',ogtype='article'):
     et,ed=esc(title),esc(desc)
     return ('<!doctype html><html lang="ar" dir="rtl"><head><script src="/errlog.js?v=3"></script><script src="/ga.js?v=1" async></script><script src="/fbpixel.js?v=1" async></script><meta charset="utf-8">'
@@ -95,8 +103,8 @@ def build_index(posts):
     cards=''.join(
       f'<a class="bcard" href="{p["slug"]}.html"><div class="im">'
       f'<img src="{p.get("image") or "/og-image.jpg"}" alt=""></div>'
-      f'<div class="bd"><b>{esc(p["title"])}</b><div class="d">{fmt_date(p["date"])}</div>'
-      f'<p>{esc(p.get("excerpt") or p.get("desc",""))}</p></div></a>' for p in posts)
+      f'<div class="bd"><b{lang_attrs(p["title"],p.get("t_en",""),p.get("t_fr",""),p.get("t_de",""))}>{esc(p["title"])}</b><div class="d">{fmt_date(p["date"])}</div>'
+      f'<p{lang_attrs(p.get("excerpt") or p.get("desc",""),p.get("d_en",""),p.get("d_fr",""),p.get("d_de",""))}>{esc(p.get("excerpt") or p.get("desc",""))}</p></div></a>' for p in posts)
     empty=('<div class="empty" style="padding:34px 0;text-align:center;color:var(--mut);line-height:2">'
            'لسه مفيش مقالات منشورة.<br>أول مقال هيظهر هنا أول ما ينشر.</div>')
     body=(shell_open()
@@ -137,7 +145,7 @@ def build_post(p):
       +'<div class="crumb"><a href="/">الرئيسية</a> / <a href="index.html">المدونة</a> / '
       +f'<b style="color:var(--ink)">{esc(p["title"])}</b></div>'
       +'<article class="art">'
-      +f'<h1>{esc(p["title"])}</h1>'
+      +f'<h1{lang_attrs(p["title"],p.get("t_en",""),p.get("t_fr",""),p.get("t_de",""))}>{esc(p["title"])}</h1>'
       +f'<div class="ameta">{fmt_date(p["date"])} · شومصر</div>'
       +(f'<img class="ahero" src="{img}" alt="">' if img else '')
       +f'<div class="abody">{fix_links(p.get("body",""))}</div>'
@@ -177,8 +185,8 @@ SB='https://lxurfcqzxcszkodlatls.supabase.co'
 KEY=os.environ.get('SUPABASE_KEY') or 'sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6'
 
 def fetch_posts():
-    url=(SB+'/rest/v1/posts?select=slug,title,description,body_html,cover_image_url,published_at'
-         '&status=eq.published&order=published_at.desc')
+    url=(SB+'/rest/v1/posts?select=slug,title,title_en,title_fr,title_de,description,description_en,description_fr,description_de,'
+         'body_html,cover_image_url,published_at&status=eq.published&order=published_at.desc')
     req=urllib.request.Request(url,headers={'apikey':KEY,'Authorization':'Bearer '+KEY})
     rows=json.loads(urllib.request.urlopen(req,timeout=60).read().decode())
     try:
@@ -191,6 +199,8 @@ def fetch_posts():
     for r in rows:
         if not r.get('slug') or not r.get('title'): continue
         out.append({'slug':r['slug'],'title':r['title'],'desc':r.get('description') or '',
+                    't_en':r.get('title_en') or '','t_fr':r.get('title_fr') or '','t_de':r.get('title_de') or '',
+                    'd_en':r.get('description_en') or '','d_fr':r.get('description_fr') or '','d_de':r.get('description_de') or '',
                     'excerpt':r.get('excerpt') or _exc.get(r['slug']) or (r.get('description') or ''),'date':(r.get('published_at') or '')[:10],
                     'image':r.get('cover_image_url') or '/og-image.jpg',
                     'body':r.get('body_html') or '','related':r.get('related') or _rel.get(r['slug'],[])})
