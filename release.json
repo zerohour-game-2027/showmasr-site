@@ -1,9 +1,9 @@
 {
- "version": "1.14.23",
- "apkUrl": "https://raw.githubusercontent.com/zerohour-game-2027/showmasr-releases/main/apk/customer-1.14.23-signed.apk",
- "apkSha256": "41f507309ef0cbf5aa70d3c17da6fc0fa36b03e7130f857afc09f8897b22ead8",
- "notes": "طلب إعلانات من التطبيق + إصلاح إشعار المقاس المخصوص + سياسة الخصوصية والشروط نسخة ٣",
- "versionCode": 239,
- "size": 5640709,
- "lastModified": null
+ "version": "1.14.24",
+ "apkUrl": "https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/ShowMasr-Customer-1.14.24-vc240.apk",
+ "apkSha256": "3410e1af34ca4d76f03cc8617903a8f168443f0039c7ce20b29098895d53dbaf",
+ "notes": "النص القانوني نسخة ٥ بقى من الداتابيز: سياسة الخصوصية والشروط بتتحدث من لوحة الادارة، ولو النت وقع التطبيق بيعرض نسخة مدمجة",
+ "versionCode": 240,
+ "size": 5710405,
+ "lastModified": "2026-12-23T01:16:43.220Z"
 }

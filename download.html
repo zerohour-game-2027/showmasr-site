@@ -8,9 +8,9 @@
 
   <div class="dl" id="dlAndroid">
    <div><b>أندرويد — أحدث نسخة</b>
-    <p><!--rel:start-->الإصدار <span id="ver">1.14.23</span> · نزل بتاريخ <span id="relDate"></span> · حجم الملف <span id="apkSize">5.4 ميجا</span>.<br>بصمة الملف (SHA-256): <span id="apkSha" style="font-family:ui-monospace,Menlo,monospace;direction:ltr;display:inline-block;word-break:break-all">41f507309ef0cbf5aa70d3c17da6fc0fa36b03e7130f857afc09f8897b22ead8</span><!--rel:end--></p>
+    <p><!--rel:start-->الإصدار <span id="ver">1.14.24</span> · نزل بتاريخ <span id="relDate">23 ديسمبر 2026</span> · حجم الملف <span id="apkSize">5.4 ميجا</span>.<br>بصمة الملف (SHA-256): <span id="apkSha" style="font-family:ui-monospace,Menlo,monospace;direction:ltr;display:inline-block;word-break:break-all">3410e1af34ca4d76f03cc8617903a8f168443f0039c7ce20b29098895d53dbaf</span><!--rel:end--></p>
     </div>
-   <a id="apkBtn" href="https://raw.githubusercontent.com/zerohour-game-2027/showmasr-releases/main/apk/customer-1.14.23-signed.apk" rel="noopener">حمّل للأندرويد (APK)</a>
+   <a id="apkBtn" href="https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/releases/ShowMasr-Customer-1.14.24-vc240.apk" rel="noopener">حمّل للأندرويد (APK)</a>
   </div>
 
   <div class="info" id="installSteps" style="margin-top:14px">
@@ -60,7 +60,7 @@
   </div>
  </section><div id="ct"></div></main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="/src.js?v=1"></script><script src="app.js?v=20261223e"></script><script src="auth.js?v=20261222z"></script><script src="i18n.js?v=20261223N"></script><script>
+<script src="/src.js?v=1"></script><script src="app.js?v=20261223e"></script><script src="auth.js?v=20261222z"></script><script src="i18n.js?v=20261223P"></script><script>
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 /* iPhone visitors get no APK button: the site is the iPhone route */
 (function(){
@@ -81,7 +81,10 @@ document.getElementById('hd').innerHTML=SM.header('');document.getElementById('f
        dateEl=document.getElementById('relDate'), sizeEl=document.getElementById('apkSize'),
        shaEl=document.getElementById('apkSha');
  const AR_MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
- function arDate(iso){ var d=new Date(iso); if(isNaN(d)) return ''; return d.getDate()+' '+AR_MONTHS[d.getMonth()]+' '+d.getFullYear(); }
+ function arDate(iso){ var d=new Date(iso); if(isNaN(d)) return '';
+  var LG=(window.SM_I18N&&SM_I18N.lang)?SM_I18N.lang():'ar';
+  if(LG!=='ar'){ try{ return d.toLocaleDateString(LG==='de'?'de-DE':(LG==='fr'?'fr-FR':'en-GB'),{day:'numeric',month:'long',year:'numeric'}); }catch(e){} }
+  return d.getDate()+' '+AR_MONTHS[d.getMonth()]+' '+d.getFullYear(); }
  function mb(n){ var LG=(window.SM_I18N&&SM_I18N.lang)?SM_I18N.lang():'ar'; var u=LG==='ar'?'ميجا':(LG==='fr'?'Mo':'MB'); return (Number(n)/1048576).toFixed(1)+' '+u; }
  function paint(v,info){
   if(!v) return;
@@ -92,7 +95,7 @@ document.getElementById('hd').innerHTML=SM.header('');document.getElementById('f
   if(info&&info.size&&sizeEl) sizeEl.textContent=mb(info.size);
   if(v.notes&&btn){ var host=btn.closest('.dl').querySelector('div'); if(host&&!host.querySelector('.relnotes')){
     var p=document.createElement('p'); p.className='min relnotes'; p.style.cssText='font-size:12.5px;margin-top:8px;opacity:.9';
-    p.textContent='الجديد: '+v.notes; host.appendChild(p); } }
+    var lb=document.createElement('b'); lb.textContent='الجديد: '; p.appendChild(lb); p.appendChild(document.createTextNode(v.notes)); host.appendChild(p); } }
  }
  async function infoOf(url){
   try{ var f=String(url||'').split('/object/public/')[1]; if(!f) return null;
