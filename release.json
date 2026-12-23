@@ -1,13 +1,13 @@
 {
- "vc": 257,
- "versionCode": 257,
- "versionName": "2.0.10",
- "version": "2.0.10",
- "apk": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.10/customer-2.0.10.apk",
- "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.10/customer-2.0.10.apk",
- "sha256": "51fe00a347a8899bf75aa6d912ae70cbed52db857ffd4e6bc183e8df68f3777a",
- "apkSha256": "51fe00a347a8899bf75aa6d912ae70cbed52db857ffd4e6bc183e8df68f3777a",
- "notes": "السلة وإتمام الطلب: بنود بملفها وخامتها وطباعتها، كارت اللوجو بثلاث اختيارات، عنوان التوصيل، ملاحظات الدفع والاستبدال بنصها القديم، وإتمام الطلب بسبع خانات (محافظة/منطقة/شارع/عمارة/دور/شقة/علامة) وطريقة تسليم وملاحظات.",
- "size": 2857842,
- "lastModified": "2026-12-23T09:55:50"
+ "vc": 258,
+ "versionCode": 258,
+ "versionName": "2.0.11",
+ "version": "2.0.11",
+ "apk": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.11/customer-2.0.11.apk",
+ "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.11/customer-2.0.11.apk",
+ "sha256": "5f32cc944f65b5f6db5185c47d0c2b5e9fdbff733ccb9d71ab3c363ea9acb9b9",
+ "apkSha256": "5f32cc944f65b5f6db5185c47d0c2b5e9fdbff733ccb9d71ab3c363ea9acb9b9",
+ "notes": "طلباتي وتفاصيل الطلب: كارت لكل طلب بحالته وتاريخه وزرار واتساب الطلب، وتفاصيل الطلب فيها حالة الطلب بخط زمني ٥ مراحل، المنتجات، ملخص الطلب، وأزرار واتساب والدعم وإعادة الشراء.",
+ "size": 2872544,
+ "lastModified": "2026-12-23T10:01:30"
 }
