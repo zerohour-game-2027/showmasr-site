@@ -1,13 +1,13 @@
 {
- "vc": 256,
- "versionCode": 256,
- "versionName": "2.0.9",
- "version": "2.0.9",
- "apk": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.9/customer-2.0.9.apk",
- "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.9/customer-2.0.9.apk",
- "sha256": "6e5f41f15cb2255c808a1c003c1731e9c84dcbf05190895d70adc6531e280a66",
- "apkSha256": "6e5f41f15cb2255c808a1c003c1731e9c84dcbf05190895d70adc6531e280a66",
- "notes": "الأقسام بقت جوه الرئيسية زي القديم: تختار قسم من الشريط أو القايمة فتتفرج على منتجاته في نفس الشاشة، ومعاك زرار رجوع لكل التصنيفات.",
- "size": 2837858,
- "lastModified": "2026-12-23T07:51:30"
+ "vc": 257,
+ "versionCode": 257,
+ "versionName": "2.0.10",
+ "version": "2.0.10",
+ "apk": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.10/customer-2.0.10.apk",
+ "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.10/customer-2.0.10.apk",
+ "sha256": "51fe00a347a8899bf75aa6d912ae70cbed52db857ffd4e6bc183e8df68f3777a",
+ "apkSha256": "51fe00a347a8899bf75aa6d912ae70cbed52db857ffd4e6bc183e8df68f3777a",
+ "notes": "السلة وإتمام الطلب: بنود بملفها وخامتها وطباعتها، كارت اللوجو بثلاث اختيارات، عنوان التوصيل، ملاحظات الدفع والاستبدال بنصها القديم، وإتمام الطلب بسبع خانات (محافظة/منطقة/شارع/عمارة/دور/شقة/علامة) وطريقة تسليم وملاحظات.",
+ "size": 2857842,
+ "lastModified": "2026-12-23T09:55:50"
 }
