@@ -22,7 +22,7 @@ def article_count(n):
 
 VER='20261223K'          # auth.js
 APP_VER='20261223Q'      # app.js
-I18N_VER='20261223P'     # i18n.js
+I18N_VER='20261223Q'     # i18n.js
 CSS_VER='20261223n'      # styles.css
 BASE='https://showmasr.com'
 
