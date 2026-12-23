@@ -15,7 +15,7 @@
 .gbtn.s{background:var(--card);color:var(--or);border:1.5px solid var(--or);margin-top:10px}
 .gform{display:none;margin-top:18px}
 .gform label{display:block;font-size:12px;color:var(--mut);margin-top:10px}
-.gform input{width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit;font-size:14px}
+.gform input,.gform select{width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit;font-size:14px}
 .gmsg{font-size:12.5px;color:#C0390F;margin-top:10px;min-height:16px}
 /* --- site header pinned on this page too --- */
 body.sm-bars-fixed #hd{position:sticky;top:0;left:0;right:0;z-index:40;background:#fff}
@@ -46,15 +46,26 @@ body.sm-bars-fixed .gate{min-height:calc(100vh - var(--smbars,152px))}
  <div class="gform" id="fUp">
   <form id="upFormG" autocomplete="on" novalidate onsubmit="return false">
   <label for="upName">الاسم</label><input id="upName" name="name" autocomplete="name">
+  <label for="upUser">اسم المستخدم</label><input id="upUser" name="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="حروف إنجليزية وأرقام، من غير مسافات">
   <label for="upPhone">الموبايل</label><input id="upPhone" name="tel" inputmode="tel" autocomplete="tel">
   <label for="upMail">الإيميل (إجباري)</label><input id="upMail" name="email" type="email" autocomplete="email">
   <label for="upPass">كلمة السر (6 حروف أو أكتر)</label><input id="upPass" name="new-password" type="password" autocomplete="new-password">
+  <label for="upGender">النوع</label>
+  <select id="upGender" name="gender"><option value="">اختار</option><option value="male">ذكر</option><option value="female">أنثى</option></select>
+  <label for="upDob">تاريخ الميلاد</label><input id="upDob" name="dob" type="date" max="2013-12-31">
+  <label for="upSrc">جبت التطبيق منين؟</label>
+  <select id="upSrc" name="source"><option value="">اختار</option><option>تيك توك</option><option>فيسبوك</option><option>إنستجرام</option><option>جوجل</option><option>واتساب</option><option>صاحب أو معارف</option><option>تاني</option></select>
+  <label for="upInv">كود الدعوة (اختياري)</label><input id="upInv" name="invite" autocapitalize="characters" autocorrect="off" spellcheck="false">
+  <label style="display:flex;gap:9px;align-items:flex-start;margin-top:14px;font-size:12px;line-height:1.8;color:var(--ink)">
+   <input type="checkbox" id="upTerms" style="width:auto;margin-top:3px">
+   <span>أوافق على <a href="/terms.html" target="_blank" style="color:var(--or);font-weight:800;text-decoration:none">الشروط والأحكام</a> و<a href="/privacy.html" target="_blank" style="color:var(--or);font-weight:800;text-decoration:none">سياسة الخصوصية</a>.</span>
+  </label>
   <button class="gbtn p" id="doUp" type="submit" style="margin-top:16px">إنشاء الحساب</button>
   </form>
  </div>
  <div class="gmsg" id="msg"></div>
 </div></div>
-<script src="/src.js?v=1"></script><script src="app.js?v=20261223R"></script><script src="auth.js?v=20261222z"></script><script src="i18n.js?v=20261223Q"></script><script>
+<script src="/src.js?v=1"></script><script src="app.js?v=20261223R"></script><script src="auth.js?v=20261223T"></script><script src="i18n.js?v=20261223Q"></script><script>
 const msg=t=>document.getElementById('msg').textContent=t||'';
 document.getElementById('bIn').onclick=()=>{document.getElementById('fIn').style.display='block';document.getElementById('fUp').style.display='none';};
 document.getElementById('bUp').onclick=()=>{document.getElementById('fUp').style.display='block';document.getElementById('fIn').style.display='none';};
@@ -75,11 +86,27 @@ document.getElementById('doIn').onclick=async()=>{msg('');
  try{ await AUTH.signInIdent(m,p); location.replace('/'); }catch(e){ msg(e.message); } };
 document.getElementById('doUp').onclick=async()=>{msg('');
  const name=document.getElementById('upName').value.trim(), phone=document.getElementById('upPhone').value.trim(),
-       mail=document.getElementById('upMail').value.trim(), pw=document.getElementById('upPass').value;
+       mail=document.getElementById('upMail').value.trim(), pw=document.getElementById('upPass').value,
+       un=document.getElementById('upUser').value.trim().toLowerCase(),
+       gd=document.getElementById('upGender').value, dob=document.getElementById('upDob').value,
+       src=document.getElementById('upSrc').value, inv=document.getElementById('upInv').value.trim().toUpperCase(),
+       terms=document.getElementById('upTerms').checked;
  if(!name||phone.replace(/\D/g,'').length<8||pw.length<6){msg('كمّل الاسم والموبايل، وكلمة السر 6 حروف أو أكتر');return;}
+ if(!un||!/^[a-z0-9._]{3,20}$/.test(un)){msg('اسم المستخدم 3–20 حرف إنجليزي/أرقام/نقطة/شرطة سفلية، من غير مسافات');return;}
+ if(!gd){msg('اختار النوع');return;}
+ if(!dob){msg('اكتب تاريخ الميلاد');return;}
+ if(dob>'2013-12-31'){msg('لازم يكون السن 13 سنة على الأقل');return;}
+ if(!src){msg('قولنا جبت التطبيق منين');return;}
+ if(!terms){msg('لازم توافق على الشروط والأحكام وسياسة الخصوصية');return;}
  if(!mail){msg('لازم بريد إلكتروني حقيقي — الحساب مش بيتعمل من غير بريد.');return;}
  if(!AUTH.isRealMail(mail)){msg('لازم بريد إلكتروني حقيقي — الحساب مش بيتعمل من غير بريد.');return;}
- try{ await AUTH.signUp(mail,pw,name,phone); if(AUTH.sess()){ location.replace('/'); } else { msg('الحساب اتعمل — أكّد الإيميل بعدين سجّل دخول.'); } }
+ try{
+   await AUTH.signUp(mail,pw,name,phone,un,{gender:gd,dob:dob,source:src,invite_code:inv});
+   if(AUTH.sess()){
+     try{ await AUTH.rpc('sm_complete_signup',{p_gender:gd,p_dob:dob}); }catch(e){ try{ console.warn('complete_signup',e&&e.message); }catch(_e){} }
+     location.replace('/');
+   } else { msg('الحساب اتعمل — أكّد الإيميل بعدين سجّل دخول.'); }
+ }
  catch(e){ const m=String(e.message||'');
    if(/duplicate|profiles_phone_key|already registered|already exists/i.test(m)){ msg('الرقم أو الإيميل ده مسجل قبل كده — سجّل دخول من ناحية «تسجيل الدخول».'); }
    else { msg(arSignup(m)); } } };

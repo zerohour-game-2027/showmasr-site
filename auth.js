@@ -61,14 +61,24 @@ function isRealMail(m){
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)) return false;
   return !isSyntheticMail(v);
 }
-async function signUp(mail,pw,name,phone,username){
+async function signUp(mail,pw,name,phone,username,extra){
   if(!isRealMail(mail)) throw new Error('EMAIL_REQUIRED');
   /* username بيتبعت في الميتاداتا وtrigger sm_new_user بيكتبه في sm_profiles — نفس شكل حساب التطبيق */
   const un=String(username||'').trim().toLowerCase();
   const data={name:name,phone:phone};
   if(un) data.username=un;
+  if(extra&&typeof extra==='object'){ Object.keys(extra).forEach(function(k){ if(extra[k]!=='' && extra[k]!=null) data[k]=extra[k]; }); }
   const j=await call('/auth/v1/signup',{auth:false,method:'POST',body:JSON.stringify({email:mail,password:pw,data:data})});
   if(j&&j.access_token) save(j); return j;
+}
+async function rpc(name,body){
+  const s=sess();
+  const r=await fetch(SB_URL+'/rest/v1/rpc/'+name,{method:'POST',
+    headers:{'apikey':SB_KEY,'Authorization':'Bearer '+(s&&s.access_token||SB_KEY),'Content-Type':'application/json'},
+    body:JSON.stringify(body||{})});
+  const t=await r.text(); let j=null; try{ j=t?JSON.parse(t):null; }catch(e){ j=t; }
+  if(!r.ok) throw new Error((j&&(j.message||j.hint||j.error))||('HTTP '+r.status));
+  return j;
 }
 async function signIn(mail,pw){
   const j=await call('/auth/v1/token?grant_type=password',{auth:false,method:'POST',body:JSON.stringify({email:mail,password:pw})});
@@ -317,7 +327,7 @@ async function refreshUser(){
   return null;
 }
 
-window.AUTH={isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,revalidatePrint,lineFloor,removeLine,setLineFile,uploadOrderFile,cartTotal,placeOrder,guestOrder,myOrders,myProfile,myAddress,saveAddress,requestEmailChange,verifyEmailChange,refreshUser};
+window.AUTH={rpc,isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,revalidatePrint,lineFloor,removeLine,setLineFile,uploadOrderFile,cartTotal,placeOrder,guestOrder,myOrders,myProfile,myAddress,saveAddress,requestEmailChange,verifyEmailChange,refreshUser};
 
 /* ---- stay signed in between visits ---- */
 (function(){ try{ var s=sess(); if(s&&expired(s)) refresh(); }catch(e){} })();

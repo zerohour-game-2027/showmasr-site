@@ -610,7 +610,7 @@ def build():
         items.append({"@type": "ListItem", "position": len(items) + 1, "name": name, "item": url})
         bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
         static_ld = ld(prod_ld, 'static') + ld(bc, 'static')
-        t = t.replace('<script src="app.js?v=20261223c', static_ld + '<script src="app.js?v=20261223c', 1)
+        t = t.replace('<script src="app.js?v=20261223R', static_ld + '<script src="app.js?v=20261223R', 1)
         price_html = ('<b>%s ج.م</b><span>/ %s</span>' % (money(price), unit_label(p))) if price > 0 \
                      else '<b>حسب المقاس</b><span>— اطلب عرض سعر</span>'
         block = ('<div class="info"><h1>%s</h1><div class="price">%s</div>'
@@ -638,7 +638,7 @@ def build():
         items = [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": BASE + "/"},
                  {"@type": "ListItem", "position": 2, "name": name, "item": url}]
         bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
-        t = t.replace('<script src="app.js?v=20261223c', ld(bc, 'static') + '<script src="app.js?v=20261223c', 1)
+        t = t.replace('<script src="app.js?v=20261223R', ld(bc, 'static') + '<script src="app.js?v=20261223R', 1)
         crumb = ('<a href="/">الرئيسية</a> / <a href="/#%s">%s</a> / <b style="color:var(--ink)">%s</b>'
                  % (esc(cat), esc(cat), esc(name)))
         t = t.replace('<div class="crumb" id="crumb"></div>', '<div class="crumb" id="crumb">%s</div>' % crumb, 1)
