@@ -119,7 +119,7 @@
 </main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="/src.js?v=1"></script><script src="app.js?v=20261223K"></script><script src="auth.js?v=20261223T"></script><script src="i18n.js?v=20261223N"></script>
+<script src="/src.js?v=1"></script><script src="app.js?v=20261223P"></script><script src="auth.js?v=20261223T"></script><script src="i18n.js?v=20261223N"></script>
 <script>
 (function(){var st=document.createElement('style');st.textContent='.rst{font-size:26px;line-height:1;background:none;border:0;cursor:pointer;color:var(--line);padding:2px 4px;font-family:inherit}.rst.on{color:#F0A024}';document.head.appendChild(st);})();
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
@@ -409,7 +409,8 @@ function realtime(){
     function done(v){ if(!settled){ settled=true; resolve(v); } }
     var guard=setTimeout(function(){ done(false); scheduleRT(); },9000);
     try{
-      rt=supabase.createClient(SB,KEY,{auth:{persistSession:false}});
+      /* نفس عميل الصفحة الواحد (SM.sb) — ممنوع نعمل عميل تاني في نفس التاب */
+      rt=(window.SM&&SM.sb)?SM.sb():supabase.createClient(SB,KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
       /* the socket carries the user's token so RLS decides what reaches the page */
       try{ if(rt.realtime&&rt.realtime.setAuth) rt.realtime.setAuth(rtToken()); }catch(e){}
       rtCh=rt.channel('sm-chat-'+SID+'-'+Date.now());

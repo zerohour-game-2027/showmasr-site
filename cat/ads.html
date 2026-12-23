@@ -12,10 +12,16 @@
  </div></section>
  <div id="ct"></div></main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="/src.js?v=1"></script><script src="/app.js?v=20261223K"></script><script src="/auth.js?v=20261223T"></script><script src="/i18n.js?v=20261223N"></script><script>
+<script src="/src.js?v=1"></script><script src="/app.js?v=20261223P"></script><script src="/auth.js?v=20261223T"></script><script src="/i18n.js?v=20261223N"></script><script>
 (async function(){
  const cat=window.__CAT||new URLSearchParams(location.search).get('c')||'تغليف';
  document.getElementById('hd').innerHTML=SM.header(cat);document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
+ /* قسم الدعاية فاضي فعلاً — الحالة الفاضية تظهر على طول بدل سبينر «جارٍ التحميل…» */
+ function adsEmptyHtml(){ return '<div class="info" style="grid-column:1/-1;text-align:center;padding:26px 18px">'
+    +'<b style="font-size:17px">منتجات الدعاية لسه بتتجهز</b>'
+    +'<p class="min" style="font-size:13px;line-height:1.95;margin:8px 0 14px">محتاج رول أب أو بنر أو لوحة إعلانية أو حملة كاملة؟ ابعت طلب إعلان وفريق الدعاية يسعّرهولك ويرد عليك على بريدك.</p>'
+    +'<a class="order" href="/ad-request.html" style="text-decoration:none;display:inline-block">اطلب إعلان</a></div>'; }
+ if(window.__CAT_ADS){ try{ document.getElementById('grid').innerHTML=adsEmptyHtml(); }catch(e){} }
  const CATDESC={'تغليف':'بوكسات وشنط كرافت وكوشيه وأكياس جرار وعلب هدايا، بمقاسات وأسعار الوحدة وحد أدنى واضح للكمية. من شومصر.','الطباعة':'كروت شخصية واستيكرات وفلايرات وبروشورات وأكواب ورول أب، بأسعار وحدود كمية مكتوبة. طباعة من شومصر.','الدعاية':'رول أب وستاندات ومواد دعائية لمحلك أو شركتك، بمقاسات وأسعار واضحة. شومصر — دعاية وإعلان.'};
  const CATTITLE={'تغليف':'التغليف — بوكسات وشنط وأكياس | شومصر','طباعة':'الطباعة — كروت واستيكرات وفلايرات | شومصر','دعاية':'الدعاية — استيكرات وفلايرات وكروت وأكواب | شومصر'};
  SM.setMeta(CATTITLE[cat]||(cat+' — شومصر'), CATDESC[cat]||'أقسام شومصر للتغليف والطباعة والدعاية — أسعار وحدود كمية مكتوبة.');
@@ -30,10 +36,7 @@
   const gridEl=document.getElementById('grid');
   if(!gs.length&&window.__CAT_ADS){
    document.getElementById('cnt').textContent='';
-   gridEl.innerHTML='<div class="info" style="grid-column:1/-1;text-align:center;padding:26px 18px">'
-    +'<b style="font-size:17px">منتجات الدعاية لسه بتتجهز</b>'
-    +'<p class="min" style="font-size:13px;line-height:1.95;margin:8px 0 14px">محتاج رول أب أو بنر أو لوحة إعلانية أو حملة كاملة؟ ابعت طلب إعلان وفريق الدعاية يسعّرهولك ويرد عليك على بريدك.</p>'
-    +'<a class="order" href="/ad-request.html" style="text-decoration:none;display:inline-block">اطلب إعلان</a></div>';
+   gridEl.innerHTML=adsEmptyHtml();
    return;
   }
   document.getElementById('cnt').textContent=SM.arCount(gs.length,'group');

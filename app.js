@@ -662,7 +662,7 @@ function apiCached(url,ttl){
     return v;
   });
 }
-window.SM={gName,apiCached,cartWaText,sizeSafe,priceLine,printLine,ltrRun,colorCount,colorBadge,swatchOf,fixSizes,orderText,waLink,qrInto,copyText,WA_ORDER_NUM,api,img,cover,money,priceOf,hasPrice,perOf,arCount,minsLine,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
+window.SM={sb:sbClient,gName,apiCached,cartWaText,sizeSafe,priceLine,printLine,ltrRun,colorCount,colorBadge,swatchOf,fixSizes,orderText,waLink,qrInto,copyText,WA_ORDER_NUM,api,img,cover,money,priceOf,hasPrice,perOf,arCount,minsLine,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
 
 (function(){
   /* --- login dropdown --- */
@@ -1118,6 +1118,15 @@ function mountAds(el,list){
   }
   window.SM.setHelpBadge=badge;
   var sbLoading=false;
+  /* عميل Supabase واحد للصفحة كلها — أكتر من عميل بيدّي تحذير
+     Multiple GoTrueClient instances وسلوك جلسة مش متسق */
+  var _sbClient=null;
+  function sbClient(){
+    if(_sbClient) return _sbClient;
+    if(!window.supabase) return null;
+    _sbClient=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+    return _sbClient;
+  }
   function withSb(cb){
     if(window.supabase) return cb();
     if(sbLoading) return; sbLoading=true;
@@ -1164,7 +1173,7 @@ function mountAds(el,list){
       function connect(){
         try{
           var tk=auth(); if(!tk) return;
-          if(!c) c=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}});
+          if(!c) c=sbClient();
           try{ if(c.realtime&&c.realtime.setAuth) c.realtime.setAuth(tk); }catch(e){}
           if(ch){ try{ c.removeChannel(ch); }catch(e){} ch=null; }
           ch=c.channel('sm-help-'+s.user.id+'-'+Date.now()).on('postgres_changes',{event:'INSERT',schema:'public',table:'support_messages',filter:'sender=neq.customer'},function(p){
