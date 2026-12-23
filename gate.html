@@ -54,7 +54,7 @@ body.sm-bars-fixed .gate{min-height:calc(100vh - var(--smbars,152px))}
   <select id="upGender" name="gender"><option value="">اختار</option><option value="male">ذكر</option><option value="female">أنثى</option></select>
   <label for="upDob">تاريخ الميلاد</label><input id="upDob" name="dob" type="date" max="2013-12-31">
   <label for="upSrc">جبت التطبيق منين؟</label>
-  <select id="upSrc" name="source"><option value="">اختار</option><option>تيك توك</option><option>فيسبوك</option><option>إنستجرام</option><option>جوجل</option><option>واتساب</option><option>صاحب أو معارف</option><option>تاني</option></select>
+  <select id="upSrc" name="source" data-notr><option value="">اختار</option><option value="صديق">صاحب أو معارف</option><option value="دعوة">كود دعوة</option><option value="فيسبوك">فيسبوك</option><option value="انستجرام">إنستجرام</option><option value="جوجل">جوجل</option><option value="تاني">تاني</option></select>
   <label for="upInv">كود الدعوة (اختياري)</label><input id="upInv" name="invite" autocapitalize="characters" autocorrect="off" spellcheck="false">
   <label style="display:flex;gap:9px;align-items:flex-start;margin-top:14px;font-size:12px;line-height:1.8;color:var(--ink)">
    <input type="checkbox" id="upTerms" style="width:auto;margin-top:3px">
@@ -104,6 +104,9 @@ document.getElementById('doUp').onclick=async()=>{msg('');
    await AUTH.signUp(mail,pw,name,phone,un,{gender:gd,dob:dob,source:src,invite_code:inv});
    if(AUTH.sess()){
      try{ await AUTH.rpc('sm_complete_signup',{p_gender:gd,p_dob:dob}); }catch(e){ try{ console.warn('complete_signup',e&&e.message); }catch(_e){} }
+     if(src||inv){
+       try{ await AUTH.rpc('sm_set_source',{p_source:src||'دعوة',p_code:inv||null}); }catch(e){ try{ console.warn('set_source',e&&e.message); }catch(_e){} }
+     }
      location.replace('/');
    } else { msg('الحساب اتعمل — أكّد الإيميل بعدين سجّل دخول.'); }
  }
