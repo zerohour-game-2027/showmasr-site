@@ -113,6 +113,17 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
         <div id="mailMsg" class="min" style="margin-top:8px"></div>
       </div>
     </div>
+    <div id="pwBox" style="margin-top:14px;border-top:1px solid var(--line,#e8e8e8);padding-top:12px">
+      <button id="btnPw" class="mailbtn" type="button">تغيير كلمة السر</button>
+      <div id="pwFlow" style="display:none">
+        <div class="min" style="margin-top:10px">كلمة السر الجديدة (6 حروف أو أكتر)</div>
+        <input id="pwNew" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false">
+        <div class="min" style="margin-top:8px">اكتبها تاني</div>
+        <input id="pwNew2" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false">
+        <button id="btnPwSave" class="order" type="button">حفظ كلمة السر</button>
+        <div id="pwMsg" class="min" style="margin-top:8px"></div>
+      </div>
+    </div>
     <p class="min" style="margin-top:10px">لو محتاج تغيّر الاسم أو الموبايل، كلّم الدعم على واتساب.</p>
    </div>
 
@@ -146,7 +157,7 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
  </section>
  <div id="ct"></div>
 </main><div id="ft"></div><div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="/src.js?v=1"></script><script src="app.js?v=20261223R"></script><script src="auth.js?v=20261223T"></script><script src="i18n.js?v=20261223Q"></script><script>(async function(){ try{ await AUTH.ensure(); }catch(e){} window.__ready=1; })();</script><script>
+<script src="/src.js?v=1"></script><script src="app.js?v=20261223R"></script><script src="auth.js?v=20261223T"></script><script src="i18n.js?v=20261223R"></script><script>(async function(){ try{ await AUTH.ensure(); }catch(e){} window.__ready=1; })();</script><script>
 const LAB={sent:'اتسجل ووصل لفريق شومصر',confirmed:'تم تأكيد السعر',progress:'تحت التنفيذ',ready:'جاهز للتسليم',done:'تم التسليم',canceled:'ملغي',cancelled:'ملغي',in_production:'تحت التنفيذ',shipped:'اتشحن',delivered:'اتسلّم'};
 const SHIP={pickup:'استلام من المكتب',carrier:'شركة الشحن',transport:'عربية نقل'};
 const statusLab=s=>LAB[s]||'قيد المتابعة';
@@ -299,5 +310,27 @@ document.getElementById('btnVerifyCode').onclick=async function(){
   catch(e){ var t=String((e&&e.message)||''); mMsg(/expire|invalid|otp/i.test(t)?'الكود غلط أو انتهت صلاحيته — ابعت كود جديد':'مش قادر أأكد الكود دلوقتي — جرّب تاني'); }
   finally{ b.disabled=false; b.textContent=old; }
 };
+/* تغيير كلمة السر من «بياناتي» */
+function pwMsg(t,ok){ var m=document.getElementById('pwMsg'); if(!m) return; m.style.color=ok?'#1B7A3D':'#C0390F'; m.textContent=t||''; }
+(function(){
+  var b=document.getElementById('btnPw'); if(!b) return;
+  b.onclick=function(){
+    var f=document.getElementById('pwFlow');
+    f.style.display=f.style.display==='none'?'block':'none';
+    if(f.style.display==='block'){ var i=document.getElementById('pwNew'); if(i) i.focus(); }
+  };
+  document.getElementById('btnPwSave').onclick=async function(){
+    var p1=(document.getElementById('pwNew').value||''), p2=(document.getElementById('pwNew2').value||'');
+    pwMsg('');
+    if(p1.length<6){ pwMsg('كلمة السر 6 حروف أو أكتر'); return; }
+    if(p1!==p2){ pwMsg('كلمتين السر مش زي بعض'); return; }
+    var btn=this, old=btn.textContent; btn.disabled=true; btn.textContent='بيحفظ…';
+    try{ await AUTH.changePassword(p1);
+      document.getElementById('pwNew').value=''; document.getElementById('pwNew2').value='';
+      pwMsg('تم ✓ كلمة السر اتغيّرت — استخدمها في الدخول الجاي.',true);
+    }catch(e){ var t=String((e&&e.message)||''); pwMsg(t||'مش قادر أغيّر كلمة السر دلوقتي — جرّب تاني'); }
+    finally{ btn.disabled=false; btn.textContent=old; }
+  };
+})();
 paint();
 </script></body></html>
