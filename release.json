@@ -1,9 +1,9 @@
 {
- "version": "1.14.27",
- "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-1.14.27/customer-1.14.27-signed.apk",
- "apkSha256": "be57070acc37d36f8fed9647763901d4459d0702393e8425f17a63f2881f9101",
- "notes": "قاموس الترجمة كامل للتلات لغات + اسماء الاقسام من اعمدة الداتابيز + ايقاف الترجمة الالية الغلط + حالات الطلب ورسايل الاخطاء في القاموس",
- "versionCode": 243,
+ "version": "1.14.29",
+ "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-1.14.29/customer-1.14.29-signed.apk",
+ "apkSha256": "013da77dc123973cf4e6747f19fd7162a1bacad57fad3142641124a0727cab86",
+ "notes": "تحديث جديد للتطبيق — إصلاحات وتحسينات.",
+ "versionCode": 245,
  "size": 5661189,
- "lastModified": "2026-12-23T01:37:10"
+ "lastModified": "2026-12-23T04:23:36"
 }
