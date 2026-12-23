@@ -1,9 +1,13 @@
 {
- "version": "2.0.6",
- "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.6/customer-2.0.6.apk",
- "apkSha256": "5860fff11107cd8b557413cf6e6a94d14a65f32a76da4a2d1d1ca84aa95e1b92",
- "notes": "التطبيق بقى أندرويد أصلي — أسرع وأخف. نفس المتجر ونفس حسابك وطلباتك. إتمام الطلب وطلباتي والدعم والإشعارات شغالين.",
- "versionCode": 253,
- "size": 2767886,
- "lastModified": "2026-12-23T04:22:23"
+ "vc": 254,
+ "versionCode": 254,
+ "versionName": "2.0.7",
+ "version": "2.0.7",
+ "apk": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.7/customer-2.0.7.apk",
+ "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/customer-2.0.7/customer-2.0.7.apk",
+ "sha256": "1b316ea9f84ebb5e5b16d27b51f43514d492ce86b123cb51eb281155aaafbe3f",
+ "apkSha256": "1b316ea9f84ebb5e5b16d27b51f43514d492ce86b123cb51eb281155aaafbe3f",
+ "notes": "الرئيسية بقت زي التطبيق القديم: نفس التدرّج والبانر وشريط الأقسام وكارت الخطوات والناف بار، والوضع الليلي شغال.",
+ "size": 2831041,
+ "lastModified": "2026-12-23T07:22:40"
 }
