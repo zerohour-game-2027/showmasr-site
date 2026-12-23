@@ -128,13 +128,15 @@
  (async function(){
   const sel=$('csProduct');
   try{
-   const rows=await SM.api('products?select=id,name,cat,group_id&active=eq.true&parent_id=is.null&order=cat.asc,name.asc');
+   const rows=await SM.api('products?select=id,name,name_en,name_fr,name_de,cat,group_id&active=eq.true&parent_id=is.null&order=cat.asc,name.asc');
+   const LG=(window.SM_I18N&&SM_I18N.lang)?SM_I18N.lang():'ar';
+   const nm=function(p){ var t=(LG!=='ar')?p['name_'+LG]:''; return (t&&String(t).trim())?t:p.name; };
    let groups={};
    (rows||[]).forEach(function(p){ var g=(p.cat||'منتجات'); (groups[g]=groups[g]||[]).push(p); });
    let h='<option value="">اختار المنتج</option>';
    Object.keys(groups).forEach(function(g){
      h+='<optgroup label="'+SM.esc(g)+'">';
-     groups[g].forEach(function(p){ h+='<option value="'+SM.esc(p.id)+'" data-name="'+SM.esc(p.name)+'">'+SM.esc(p.name)+'</option>'; });
+     groups[g].forEach(function(p){ h+='<option value="'+SM.esc(p.id)+'" data-name="'+SM.esc(p.name)+'">'+SM.esc(nm(p))+'</option>'; });
      h+='</optgroup>';
    });
    sel.innerHTML=h;
