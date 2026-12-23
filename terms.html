@@ -171,4 +171,81 @@
 document.getElementById('hd').innerHTML=SM.header('');
 document.getElementById('ft').innerHTML=SM.footer();
 document.getElementById('ct').innerHTML=SM.contact();
-</script></body></html>
+</script>
+<style>
+.legal ul.chan{list-style:none;margin:8px 0 14px;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.legal ul.chan li{display:flex;gap:10px;align-items:baseline;padding:8px 11px;border-top:1px solid var(--line);font-size:13px;line-height:1.8}
+.legal ul.chan li:first-child{border-top:0}
+.legal ul.chan li b{flex:0 0 44%;font-weight:800}
+.legal ul.chan li span{flex:1;min-width:0;word-break:break-word}
+.legal ul.chan a{color:var(--ink)}
+@media(max-width:640px){.legal ul.chan li{flex-direction:column;gap:2px}.legal ul.chan li b{flex:none}}
+</style>
+<script>
+/* النص الرسمي بيتقرأ من public.legal_docs — والنص المدمج فوق يفضل كـfallback لو القراءة فشلت */
+(function(){
+ var SB=SM.SB_URL, KEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
+ var ID='terms';
+ var box=document.querySelector('.legal'); if(!box) return;
+ function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+ function metaLine(t){
+   var h=esc(t);
+   h=h.replace(/(آخر تحديث:)/,'<b>$1</b>');
+   h=h.replace(/(showmasr\.com)/,'<span class="ltr">$1</span>');
+   return h;
+ }
+ function chanValue(v){
+   var t=v.trim();
+   if(/^https?:\/\//i.test(t)){ var u=esc(t); return '<a href="'+u+'" target="_blank" rel="noopener" dir="ltr">'+u+'</a>'; }
+   if(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(t)){ return '<a href="mailto:'+esc(t)+'">'+esc(t)+'</a>'; }
+   if(/^01[0125][0-9]{8}$/.test(t.replace(/\s/g,''))){ var p=t.replace(/\s/g,''); return '<a href="tel:'+p+'" dir="ltr">'+esc(t)+'</a>'; }
+   return esc(t);
+ }
+ function render(row){
+   var body=String(row.body||'').replace(/\r/g,'');
+   if(body.replace(/\s/g,'').length<200) return false;
+   var lines=body.split('\n').map(function(s){ return s.trim(); });
+   var head=box.querySelector('.doc-head');
+   var html = head? head.outerHTML : '';
+   var title=String(row.title||'').trim();
+   html += '<h1>'+esc(title)+'</h1>';
+   var metaDone=false, titleDone=false, inList=false;
+   for(var i=0;i<lines.length;i++){
+     var ln=lines[i];
+     if(!ln){ inList=false; continue; }
+     if(!titleDone && (ln===title || (i===0))){
+       if(ln===title || !/آخر تحديث/.test(ln)){ titleDone=true; if(ln===title) continue; }
+     }
+     if(!metaDone && /آخر تحديث/.test(ln)){
+       html += '<p class="meta">'+metaLine(ln)+'</p><div class="rule"></div>';
+       metaDone=true; continue;
+     }
+     if(/^\d+\.\s/.test(ln)){ inList=false; html += '<h2>'+esc(ln)+'</h2>'; continue; }
+     var m=ln.match(/^(\d+\.\d+)\s*(.+)$/);
+     if(m){ inList=false; html += '<p class="cl"><span class="num">'+esc(m[1])+'</span>'+esc(m[2])+'</p>'; continue; }
+     var d=ln.match(/^[-•]\s*(.+)$/);
+     if(d){
+       var kv=d[1].match(/^([^:]{2,60}):\s*(.*)$/);
+       var li = kv ? ('<b>'+esc(kv[1])+':</b><span>'+chanValue(kv[2])+'</span>') : ('<span>'+esc(d[1])+'</span>');
+       if(!inList){ html += '<ul class="chan">'; inList=true; }
+       html += '<li>'+li+'</li>';
+       continue;
+     }
+     inList=false;
+     html += '<p>'+esc(ln)+'</p>';
+   }
+   if(inList) html += '</ul>';
+   box.innerHTML = html;
+   if(title){
+     document.title = title + ' — شومصر';
+     var cb=document.querySelector('.crumb b'); if(cb) cb.textContent=title;
+   }
+   return true;
+ }
+ fetch(SB+'/rest/v1/legal_docs?select=title,body,updated_at&id=eq.'+ID,{headers:{'apikey':KEY,'Authorization':'Bearer '+KEY}})
+  .then(function(r){ return r.ok? r.json(): Promise.reject(new Error('HTTP '+r.status)); })
+  .then(function(rows){ if(rows&&rows[0]) render(rows[0]); })
+  .catch(function(){ /* النص المدمج بيفضل ظاهر */ });
+})();
+</script>
+</body></html>
