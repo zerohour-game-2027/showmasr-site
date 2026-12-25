@@ -1,9 +1,9 @@
 {
- "version": "2.1.45",
+ "version": "2.1.48",
  "apkUrl": "https://showmasr.com/apk/showmasr-customer-latest.apk",
- "apkSha256": "f4f5a6551fdaaea2faf392fd1edfde603fdefa68848b568dea09a9ea290a8c83",
- "notes": "نسخة العملاء 2.1.45 — شيل سطر «تم الإرسال» بعد الرد عشان العميل مايحسّش بتأخير",
- "versionCode": 392,
- "size": 8104595,
- "lastModified": "2026-12-25T17:02:52"
+ "apkSha256": "b93331903e8a1a63042a2960a282fbf4400f3d284269c17b43b63c716054e3a8",
+ "notes": "نسخة العملاء 2.1.48 — قائمة التذاكر السابقة في شاشة الدعم، الإشعار بينزل على الرسالة نفسها، وإصلاح تاب الدعم",
+ "versionCode": 395,
+ "size": 8110018,
+ "lastModified": "2026-12-25T18:15:17"
 }
