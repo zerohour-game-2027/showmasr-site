@@ -1,9 +1,9 @@
 {
- "version": "2.1.51",
+ "version": "2.1.52",
  "apkUrl": "https://showmasr.com/apk/showmasr-customer-latest.apk",
- "apkSha256": "a9d166c093a70bba79e177123697d0c648e26be5aa78bf903938990864b25cd4",
- "notes": "نسخة العملاء 2.1.51 — رجوع بلاطات الإشعارات والدعم لرسمهم الملوّن الأصلي، واللوجو في الإشعار الخارجي بس",
- "versionCode": 398,
- "size": 8110691,
- "lastModified": "2026-12-25T18:43:37"
+ "apkSha256": "6e5ac65cf6df4285d22afe8a7158b666bd39d8c4240c7ce6af793e35f41f9e6f",
+ "notes": "نسخة العملاء 2.1.52 — إصلاح عرض صورة البروفايل (رابط الصورة من غير .jpg)، والتحديث اللحظي بيقرا avatar_key من sm_profiles",
+ "versionCode": 399,
+ "size": 8110805,
+ "lastModified": "2026-12-25T18:53:05"
 }
