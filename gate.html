@@ -52,7 +52,7 @@ body.sm-bars-fixed .gate{min-height:calc(100vh - var(--smbars,152px))}
   <label for="upPass">كلمة السر (6 حروف أو أكتر)</label><input id="upPass" name="new-password" type="password" autocomplete="new-password">
   <label for="upGender">النوع</label>
   <select id="upGender" name="gender"><option value="">اختار</option><option value="male">ذكر</option><option value="female">أنثى</option></select>
-  <label for="upDob">تاريخ الميلاد</label><input id="upDob" name="dob" type="date" max="2013-12-31">
+  <label for="upDob">تاريخ الميلاد</label><input id="upDob" name="dob" type="date" max="2013-12-31" onchange="this.blur();setTimeout(function(){var b=document.getElementById('doUp');if(b)b.focus();},50)">
   <label for="upSrc">جبت التطبيق منين؟</label>
   <select id="upSrc" name="source" data-notr><option value="">اختار (اختياري)</option><option value="صديق">صاحب أو معارف</option><option value="دعوة">كود دعوة</option><option value="فيسبوك">فيسبوك</option><option value="انستجرام">إنستجرام</option><option value="جوجل">جوجل</option><option value="تاني">تاني</option></select>
   <label for="upInv">كود الدعوة (اختياري)</label><input id="upInv" name="invite" autocapitalize="characters" autocorrect="off" spellcheck="false">
