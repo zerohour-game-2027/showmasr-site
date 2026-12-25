@@ -112,7 +112,7 @@ function errCode(e){
 }catch(e){} })();
 
 /* جاي من صفحة الدخول؟ البريد جاهز والكود اتبعت — نبدأ من خطوة الكود */
-(function(){ try{ const e=new URLSearchParams(location.search).get('e');
+(function(){ try{ const sp=new URLSearchParams(location.search); if(sp.get('have')==='1') return; const e=sp.get('e');
   if(e){ EMAIL=String(e).toLowerCase(); q('ident').value=EMAIL; q('mailShow').textContent=EMAIL; step(2);
          msg('بعتنالك كود على '+EMAIL+' — اكتبه تحت. راجع السبام كمان.',true); }
 }catch(e){} })();
