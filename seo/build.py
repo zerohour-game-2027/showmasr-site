@@ -639,7 +639,8 @@ def build():
         items.append({"@type": "ListItem", "position": len(items) + 1, "name": name, "item": url})
         bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
         static_ld = ld(prod_ld, 'static') + ld(bc, 'static')
-        t = t.replace('<script src="app.js?v=20261225c', static_ld + '<script src="app.js?v=20261225c', 1)
+        if '</head>' in t:
+            t = t.replace('</head>', static_ld + '</head>', 1)
         price_html = ('<b>%s ج.م</b><span>/ %s</span>' % (money(price), unit_label(p))) if price > 0 \
                      else '<b>حسب المقاس</b><span>— اطلب عرض سعر</span>'
         block = ('<div class="info"><h1>%s</h1><div class="price">%s</div>'
