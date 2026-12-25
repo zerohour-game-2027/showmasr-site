@@ -30,7 +30,7 @@ html[data-theme="dark"] .rzcard{background:var(--card)}
 
   <div class="rzcard" id="s2" style="display:none">
    <h1>اكتب الكود</h1>
-   <p class="min">بعتنالك كود على <b id="mailShow" dir="ltr" style="display:inline-block"></b> — راجع صندوق الوارد والسبام.</p>
+   <p class="min">اكتب الكود اللي وصلك على <b id="mailShow" dir="ltr" style="display:inline-block"></b> — راجع صندوق الوارد والسبام.</p>
    <label for="code">الكود (8 أرقام)</label>
    <input id="code" inputmode="numeric" maxlength="8" autocomplete="one-time-code" style="letter-spacing:3px;text-align:center;font-size:18px;font-weight:800">
    <button id="b2" class="order">التالي</button>
@@ -114,7 +114,7 @@ function errCode(e){
 /* جاي من صفحة الدخول؟ البريد جاهز والكود اتبعت — نبدأ من خطوة الكود */
 (function(){ try{ const sp=new URLSearchParams(location.search); if(sp.get('have')==='1') return; const e=sp.get('e');
   if(e){ EMAIL=String(e).toLowerCase(); q('ident').value=EMAIL; q('mailShow').textContent=EMAIL; step(2);
-         msg('بعتنالك كود على '+EMAIL+' — اكتبه تحت. راجع السبام كمان.',true); }
+         msg('اكتب الكود اللي وصلك على '+EMAIL+' — اكتبه تحت. راجع السبام كمان.',true); }
 }catch(e){} })();
 
 q('b1').onclick=async()=>{
