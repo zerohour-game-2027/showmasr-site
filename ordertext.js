@@ -83,7 +83,7 @@
       'عدد البنود: ':'Items: ','اللوجو: ':'Logo: ','مش مطلوب':'not required','مع الطلب':'attached','لسه ما اتبعتش':'not sent yet',
       'مقاس مخصوص: ':'Custom size: ','المواصفات: ':'Specs: ','الكمية: ':'Qty: ','المقاس: ':'Size: ','الطباعة: ':'Print: ',
       'التصميم: ':'Design: ','الملف: ':'File: ','اللوجو: ':'Logo: ','هيتعمل':'made by ShowMasr','هيتبعت على واتساب':'sent on WhatsApp','جاهز عندي':'ready (customer)','مطلوب تصميم من شومصر':'design by ShowMasr','مطلوب تصميم لوجو من شومصر':'logo design by ShowMasr','لسه ما اتحددش':'not set yet',
-      'سعر البند: ':'Line price: ','المنتجات: ':'Products: ','الإجمالي المبدئي: ':'Estimated total: ',' ج.م':' EGP',
+      'ملاحظات: ':'Notes: ','سعر البند: ':'Line price: ','المنتجات: ':'Products: ','الإجمالي المبدئي: ':'Estimated total: ',' ج.م':' EGP',
       'سعر البند: المبيعات هتبلغك بيه على حسب المقاس':'Line price: sales will confirm it for the custom size',
       'سعر البند: السعر مش متسجل على البند ده، المبيعات هتأكده':'Line price: not recorded on this line, sales will confirm',
       'في بنود حسب المقاس — سعرها بيتحدد بعرض سعر.':'Some lines are custom size — priced by quotation.',
@@ -93,7 +93,7 @@
       'عدد البنود: ':'Articles : ','اللوجو: ':'Logo : ','مش مطلوب':'non requis','مع الطلب':'joint','لسه ما اتبعتش':'pas encore envoyé',
       'مقاس مخصوص: ':'Taille sur mesure : ','المواصفات: ':'Spécifications : ','الكمية: ':'Quantité : ','المقاس: ':'Taille : ','الطباعة: ':'Impression : ',
       'التصميم: ':'Design : ','الملف: ':'Fichier : ','اللوجو: ':'Logo : ','هيتعمل':'réalisé par ShowMasr','هيتبعت على واتساب':'envoyé sur WhatsApp','جاهز عندي':'prêt (client)','مطلوب تصميم من شومصر':'design par ShowMasr','مطلوب تصميم لوجو من شومصر':'design du logo par ShowMasr','لسه ما اتحددش':'pas encore défini',
-      'سعر البند: ':'Prix de la ligne : ','المنتجات: ':'Produits : ','الإجمالي المبدئي: ':'Total estimé : ',' ج.م':' EGP',
+      'ملاحظات: ':'Remarques : ','سعر البند: ':'Prix de la ligne : ','المنتجات: ':'Produits : ','الإجمالي المبدئي: ':'Total estimé : ',' ج.م':' EGP',
       'سعر البند: المبيعات هتبلغك بيه على حسب المقاس':'Prix de la ligne : le service commercial le confirmera pour la taille sur mesure',
       'سعر البند: السعر مش متسجل على البند ده، المبيعات هتأكده':'Prix de la ligne : non enregistré, le service commercial le confirmera',
       'في بنود حسب المقاس — سعرها بيتحدد بعرض سعر.':'Certaines lignes sont sur mesure — prix sur devis.',
@@ -103,7 +103,7 @@
       'عدد البنود: ':'Positionen: ','اللوجو: ':'Logo: ','مش مطلوب':'nicht erforderlich','مع الطلب':'beigefügt','لسه ما اتبعتش':'noch nicht gesendet',
       'مقاس مخصوص: ':'Sondermaß: ','المواصفات: ':'Spezifikationen: ','الكمية: ':'Menge: ','المقاس: ':'Maß: ','الطباعة: ':'Druck: ',
       'التصميم: ':'Design: ','الملف: ':'Datei: ','اللوجو: ':'Logo: ','هيتعمل':'von ShowMasr erstellt','هيتبعت على واتساب':'per WhatsApp gesendet','جاهز عندي':'fertig (Kunde)','مطلوب تصميم من شومصر':'Design von ShowMasr','مطلوب تصميم لوجو من شومصر':'Logo-Design von ShowMasr','لسه ما اتحددش':'noch nicht festgelegt',
-      'سعر البند: ':'Positionspreis: ','المنتجات: ':'Produkte: ','الإجمالي المبدئي: ':'Geschätzte Summe: ',' ج.م':' EGP',
+      'ملاحظات: ':'Notizen: ','سعر البند: ':'Positionspreis: ','المنتجات: ':'Produkte: ','الإجمالي المبدئي: ':'Geschätzte Summe: ',' ج.م':' EGP',
       'سعر البند: المبيعات هتبلغك بيه على حسب المقاس':'Positionspreis: wird vom Vertrieb für das Sondermaß bestätigt',
       'سعر البند: السعر مش متسجل على البند ده، المبيعات هتأكده':'Positionspreis: nicht erfasst, der Vertrieb bestätigt ihn',
       'في بنود حسب المقاس — سعرها بيتحدد بعرض سعر.':'Einige Positionen sind Sondermaß — Preis auf Anfrage.',
@@ -174,6 +174,7 @@
       var dc=(l.design_choice||l.design_service||'');
       if(dc&&dc!=='ready') L.push('التصميم: مطلوب من شومصر');
     }
+    if(l.notes) L.push('ملاحظات: '+String(l.notes).slice(0,300));
     if(price>0||lineTotal>0) L.push('سعر البند: '+money(lineTotal)+' ج.م');
     else { L.push('سعر البند: السعر مش متسجل على البند ده، المبيعات هتأكده'); ask=true; }
     if(price>0) sum+=lineTotal;

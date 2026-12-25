@@ -177,6 +177,7 @@ function addToCart(p,qty,extra){ const c=cart(); const key=lineKeyOf(p,extra); c
   saveCart(c); return c.length; }
 function setLineFile(id,name,path){ const c=cart(); const i=c.findIndex(x=>(x.lid||x.id)===id); if(i<0) return; c[i].file=name||null; c[i].file_url=path||null; saveCart(c); }
 /* التصميم: العميل لازم يحدد — «معايا التصميم» / «تصميم» / «تصميم لوجو» (زي النسخة القديمة) */
+function setLineNotes(id,val){ const c=cart(); const i=c.findIndex(x=>(x.lid||x.id)===id); if(i<0) return; const v=String(val||'').slice(0,300).trim(); if(v) c[i].notes=v; else delete c[i].notes; saveCart(c); }
 function setLineDesign(id,val){ const c=cart(); const i=c.findIndex(x=>(x.lid||x.id)===id); if(i<0) return; c[i].design_choice=(val==='ready'||val==='design'||val==='logo')?val:null; saveCart(c); }
 /* upload a print/logo file to the same bucket the app uses, under the signed-in user's folder */
 async function uploadOrderFile(f){
@@ -220,7 +221,7 @@ function cartItemsPayload(list){
   const c=(list&&list.length)?list:cart();
   return c.map(l=>({product_id:(l.pid||l.id),product_name:l.name,qty:Number(l.qty)||1,qty_unit:l.unit||null,
     custom_size:l.custom_size||null,custom_specs:l.custom_specs||null,quote_needed:!!l.quote_needed,
-    notes:(l.custom?('مقاس مخصوص بكميات فقط — المقاس: '+l.custom_size+' — المواصفات: '+l.custom_specs+' — الكمية المطلوبة: '+l.qty+' — السعر تحدده المبيعات حسب المقاس'):null),
+    notes:(l.custom?('مقاس مخصوص بكميات فقط — المقاس: '+l.custom_size+' — المواصفات: '+l.custom_specs+' — الكمية المطلوبة: '+l.qty+' — السعر تحدده المبيعات حسب المقاس'):(l.notes?String(l.notes).slice(0,300):null)),
     size:l.size||null,material_id:l.material_id||null,material_name:l.material_name||null,
     print_on:!!l.print_on,print_state:(l.print_on?'on':'none'),file_mode:(l.print_on?(l.file_mode||(l.file?'upload':'whatsapp')):null),file:l.file||null,file_url:l.file_url||null,
     print_variant:(l.print_on?'normal':null),
@@ -232,20 +233,21 @@ function cartItemsPayload(list){
     /* نفس عُرف النسخة القديمة: معايا التصميم = null، وغير كده اسم الخدمة */
     design_service:(l.print_on&&(l.design_choice==='design'||l.design_choice==='logo'))?l.design_choice:null}));
 }
-async function placeOrder(customer, items){
+async function placeOrder(customer, items, logoChanged){
   const s=sess(); if(!s) throw new Error('سجّل دخول الأول');
   const c=(items&&items.length)?items:cart(); if(!c.length) throw new Error('السلة فاضية');
   /* server prices the order from the catalogue: no prices, no customer data in the payload */
   /* بيانات العميل اللي كتبها في الشيك أوت هي اللي تتسجل (مش البروفايل) — لازم تطابق رسالة واتساب */
   const payload={customer_name:(customer&&customer.name)||null,customer_phone:(customer&&customer.phone)||null,
     address:(customer&&customer.address)||null,notes:(customer&&customer.notes)||null,items:cartItemsPayload(c)};
-  const r=await call('/rest/v1/rpc/sm_site_order_create',{method:'POST',body:JSON.stringify({payload:payload})});
+  var _lc=(logoChanged!==undefined&&logoChanged!==null)?logoChanged:((customer&&customer.logo_changed!==undefined)?customer.logo_changed:null);
+  const r=await call('/rest/v1/rpc/sm_site_order_create',{method:'POST',body:JSON.stringify(_lc===null?{payload:payload}:{payload:payload,logo_changed:!!_lc})});
   const o=Array.isArray(r)?r[0]:r;
   if(!(items&&items.length)) saveCart([]);
   return o;
 }
 /* طلب زائر بدون حساب: بيتسجل في نفس جدول الطلبات وبياخد رقم SM- قبل أي تحويل على واتساب */
-async function guestOrder(customer, items){
+async function guestOrder(customer, items, logoChanged){
   const c=(items&&items.length)?items:cart(); if(!c.length) throw new Error('السلة فاضية');
   const payload={customer_name:(customer&&customer.name)||null,customer_phone:(customer&&customer.phone)||null,
     address:(customer&&customer.address)||null,notes:(customer&&customer.notes)||null,items:cartItemsPayload(c)};
@@ -341,7 +343,7 @@ async function refreshUser(){
   return null;
 }
 
-window.AUTH={rpc,isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,revalidatePrint,lineFloor,removeLine,setLineFile,setLineDesign,uploadOrderFile,cartTotal,placeOrder,guestOrder,myOrders,myProfile,myAddress,saveAddress,requestEmailChange,verifyEmailChange,refreshUser};
+window.AUTH={rpc,isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,revalidatePrint,lineFloor,removeLine,setLineFile,setLineDesign,setLineNotes,uploadOrderFile,cartTotal,placeOrder,guestOrder,myOrders,myProfile,myAddress,saveAddress,requestEmailChange,verifyEmailChange,refreshUser};
 
 /* ---- stay signed in between visits ---- */
 (function(){ try{ var s=sess(); if(s&&expired(s)) refresh(); }catch(e){} })();
