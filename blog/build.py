@@ -20,10 +20,22 @@ def article_count(n):
     return '%d مقال' % n
 
 
-VER='20261226a'          # auth.js
-APP_VER='20261226d'      # app.js
-I18N_VER='20261223Q'     # i18n.js
-CSS_VER='20261223n'      # styles.css
+# أرقام النسخ بقت في مكان واحد: sitever.json (وبتتطبق على كل الصفحات عن طريق tools/setver.py)
+def _sitever():
+    try:
+        return json.load(io.open(os.path.join(SITE,'sitever.json'),encoding='utf-8'))
+    except Exception:
+        return {}
+_SV=_sitever()
+VER=_SV.get('auth','20261227a')          # auth.js
+APP_VER=_SV.get('app','20261227d')       # app.js
+I18N_VER=_SV.get('i18n','20261225b')     # i18n.js
+CSS_VER=_SV.get('css','20261223n')       # styles.css
+try:
+    sys.path.insert(0,os.path.join(SITE,'tools'))
+    import setver
+except Exception:
+    setver=None
 BASE='https://showmasr.com'
 
 def esc(s): return html.escape(s or '', quote=True)
@@ -220,6 +232,8 @@ def main():
     sm=build_sitemap(posts)
     io.open(SITE+'/sitemap.xml','w',encoding='utf-8').write(sm)
     io.open(BLOG+'/rss.xml','w',encoding='utf-8').write(build_rss(posts))
+    if setver:
+        setver.apply_versions()   # ما نسيبش صفحات المدونة برقم نسخة قديم
     print('built index +',len(posts),'posts; sitemap urls:',io.open(SITE+'/sitemap.xml',encoding='utf-8').read().count('<loc>'))
 
 if __name__=='__main__': main()
