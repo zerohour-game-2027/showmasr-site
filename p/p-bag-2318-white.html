@@ -73,7 +73,7 @@
   /* ---- بيانات منظمة: Product + Offer + BreadcrumbList (من بيانات المنتج نفسه، مفيش تقييمات مختلقة) ---- */
   try{ if(!document.querySelector('script[data-ld="static"]')) (function(){
     var origin='https://showmasr.com';
-    var purl=origin+'/product.html?p='+encodeURIComponent(p.id);
+    var purl=origin+'/p/'+encodeURIComponent(p.id)+'.html';
     var imgList=[]; [u].concat(imgs||[]).forEach(function(x){ if(x&&imgList.indexOf(x)<0) imgList.push(x); });
     var desc=String(p.description||'').trim()||(p.name+' — متوفر من شومصر بمقاسات وأسعار وحد أدنى واضح للكمية.');
     var prod={"@context":"https://schema.org","@type":"Product","name":p.name,"sku":String(p.id),"url":purl,
