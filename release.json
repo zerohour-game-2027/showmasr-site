@@ -1,9 +1,9 @@
 {
- "version": "2.1.41",
+ "version": "2.1.43",
  "apkUrl": "https://showmasr.com/apk/showmasr-customer-latest.apk",
- "apkSha256": "d61c23bd8cf1ecfd590fe83fc937a6eacb1fa5d7ca7a839e468acc88be3bb499",
- "notes": "نسخة العملاء 2.1.41 — التطبيق بينادي sm_set_avatar بعد رفع متحقَّق منه، ولو الرفض يعتبر الرفع فشل",
- "versionCode": 388,
- "size": 8095765,
- "lastModified": "2026-12-25T16:24:20"
+ "apkSha256": "9d3941e7b86f12a04984955e766547effdc3f102a2f6f1d41a7fa8f4706365e1",
+ "notes": "نسخة العملاء 2.1.43 — أول إطار بالكاش، كسر كاش الصورة بعد الحفظ، تحديث شاشات الحساب، والكتابة على الكاش قبل السيرفر",
+ "versionCode": 390,
+ "size": 8100484,
+ "lastModified": "2026-12-25T16:40:27"
 }
