@@ -1082,6 +1082,17 @@ function mountAds(el,list){
 /* ---- جرس الإشعارات في الهيدر: ردود الدعم وحالة الطلبات ---- */
 (function(){
   var LAB={sent:'اتسجل ووصل لفريق شومصر',confirmed:'اتأكد',in_production:'تحت التنفيذ',ready:'جاهز',shipped:'تم الشحن',delivered:'اتسلّم',cancelled:'ملغي'};
+  /* جسم الإشعار بنفس كلام المرجع (1.13.x) */
+  function orderBody(st,updated){
+    var d='';
+    try{ d=updated?dtDate(updated):''; }catch(e){}
+    if(st==='done'||st==='delivered') return 'تم التوصيل'+(d?(' — '+d):'')+'. شكراً لثقتك فينا.';
+    if(st==='canceled'||st==='cancelled') return 'الطلب ملغي. لو مش متوقع ده ابعتلنا من «الدعم والمساعدة».';
+    if(st==='ready') return 'طلبك جاهز للتسليم.';
+    if(st==='confirmed') return 'تم تأكيد السعر وبنبدأ التنفيذ.';
+    if(st==='shipped') return 'طلبك اتشحن وبيوصل خلال أيام.';
+    return 'وصلنا طلبك وبنراجعه دلوقتي.';
+  }
   function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function when(ts){ return dtFull(ts); }
   function sess(){ try{ var x=(window.AUTH&&AUTH.sess)?AUTH.sess():null; if(x&&x.expires_at&&(Number(x.expires_at)*1000-Date.now()<60000)) return null; return x; }catch(e){ return null; } }
@@ -1138,12 +1149,12 @@ function mountAds(el,list){
     var h={apikey:SB_KEY,Authorization:'Bearer '+s.access_token};
     var rep=[],ord=[];
     try{ var r1=await fetch(SB_URL+'/rest/v1/support_messages?select=body,created_at&sender=neq.customer&user_id=eq.'+s.user.id+'&order=created_at.desc&limit=5',{headers:h}); if(r1.ok) rep=await r1.json(); }catch(e){}
-    try{ var r2=await fetch(SB_URL+'/rest/v1/orders?select=id,status,created_at&user_id=eq.'+s.user.id+'&order=created_at.desc&limit=5',{headers:h}); if(r2.ok) ord=await r2.json(); }catch(e){}
+    try{ var r2=await fetch(SB_URL+'/rest/v1/orders?select=id,status,created_at,updated_at&user_id=eq.'+s.user.id+'&order=created_at.desc&limit=5',{headers:h}); if(r2.ok) ord=await r2.json(); }catch(e){}
     var bar='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px"><b style="font-size:13px">الإشعارات</b><span style="display:flex;gap:10px;align-items:center"><a href="/account.html#notifPrefs" style="font-size:12px;font-weight:800;color:var(--mut);text-decoration:none">تفضيلات</a><button type="button" id="smNotifAll" style="border:0;background:transparent;color:var(--or);font-weight:900;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 0">تحديد الكل كمقروء</button></div>';
     var h1='<div style="font-size:12px;font-weight:900;color:var(--mut);margin:2px 0 8px">ردود الدعم</div>';
     var b1=rep.length?rep.map(function(m){ return '<a href="/support.html#chat" style="display:block;padding:9px 10px;border-radius:11px;border:1px solid var(--line);margin-bottom:7px;text-decoration:none;color:inherit"><div style="font-size:13px;line-height:1.8">'+esc(String(m.body||'').slice(0,120))+'</div><div style="font-size:11px;color:var(--mut);margin-top:3px">'+ago(m.created_at)+'</div></a>'; }).join(''):'<div style="font-size:12.5px;color:var(--mut);margin-bottom:10px">مفيش ردود جديدة.</div>';
     var h2='<div style="font-size:12px;font-weight:900;color:var(--mut);margin:12px 0 8px">طلباتك</div>';
-    var b2=ord.length?ord.map(function(d){ return '<a href="/orders.html#'+encodeURIComponent(d.id)+'" style="display:flex;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:11px;border:1px solid var(--line);margin-bottom:7px;text-decoration:none;color:inherit"><b style="font-size:13px">'+esc(d.id)+'</b><span style="font-size:12.5px;color:var(--or);font-weight:800">'+esc(LAB[d.status]||d.status||'—')+'</span></a>'; }).join(''):'<div style="font-size:12.5px;color:var(--mut)">مفيش طلبات لسه.</div>';
+    var b2=ord.length?ord.map(function(d){ return '<a href="/orders.html#'+encodeURIComponent(d.id)+'" style="display:block;padding:9px 10px;border-radius:11px;border:1px solid var(--line);margin-bottom:7px;text-decoration:none;color:inherit"><div style="display:flex;justify-content:space-between;gap:10px"><b style="font-size:13px">'+esc(d.id)+'</b><span style="font-size:12px;color:var(--or);font-weight:800">'+esc(LAB[d.status]||d.status||'—')+'</span></div><div style="font-size:12.5px;line-height:1.8;margin-top:3px">'+esc(orderBody(d.status,d.updated_at))+'</div></a>'; }).join(''):'<div style="font-size:12.5px;color:var(--mut)">مفيش طلبات لسه.</div>';
     p.innerHTML=bar+h1+b1+h2+b2;
     var all=document.getElementById('smNotifAll');
     if(all) all.onclick=function(){ try{ if(window.SM&&window.SM.markNotifRead) window.SM.markNotifRead(); }catch(e){} fill(); };
