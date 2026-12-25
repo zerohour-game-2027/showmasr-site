@@ -677,7 +677,7 @@ def build():
         items = [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": BASE + "/"},
                  {"@type": "ListItem", "position": 2, "name": name, "item": url}]
         bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
-        t = t.replace('<script src="app.js?v=20261226b', ld(bc, 'static') + '<script src="app.js?v=20261226b', 1)
+        t = t.replace('<script src="app.js?v=20261226c', ld(bc, 'static') + '<script src="app.js?v=20261226c', 1)
         crumb = ('<a href="/">الرئيسية</a> / <a href="/#%s">%s</a> / <b style="color:var(--ink)">%s</b>'
                  % (esc(cat), esc(cat), esc(name)))
         t = t.replace('<div class="crumb" id="crumb"></div>', '<div class="crumb" id="crumb">%s</div>' % crumb, 1)
@@ -701,7 +701,7 @@ def build():
             il = {"@context": "https://schema.org", "@type": "ItemList",
                   "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": str(x.get('name') or ''),
                                        "url": '%s/p/%s.html' % (BASE, x.get('id'))} for k, x in enumerate(gp)]}
-            t = t.replace('<script src="app.js?v=20261226b', ld(il, 'static') + '<script src="app.js?v=20261226b', 1)
+            t = t.replace('<script src="app.js?v=20261226c', ld(il, 'static') + '<script src="app.js?v=20261226c', 1)
         if 'live-cat.js' not in t:
             t = t.replace('</body>', '<script src="/live-cat.js?v=1"></script></body>', 1)
         write(SITE + '/c/%s.html' % gid, absolutize(t))

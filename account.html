@@ -186,6 +186,26 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
     
    </div>
 
+   <div class="acct-card" id="notifPrefs">
+    <h2>الإشعارات</h2>
+    <div class="min" style="margin:-6px 0 10px">اختار إيه اللي يوصلك. الاختيار بيتحفظ على حسابك، فبيتطبق على الموقع والتطبيق.</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)">
+      <div><b style="font-size:14px">الطلبات</b><div class="min" style="font-size:12px">تأكيد الطلب، تغيّر الحالة، والشحن</div></div>
+      <label style="position:relative;display:inline-block;width:48px;height:27px;flex:none">
+        <input type="checkbox" id="npOrders" style="opacity:0;width:0;height:0">
+        <span id="npOrdersBox" style="position:absolute;inset:0;border-radius:999px;background:#d9d0c7;transition:.18s;cursor:pointer"></span>
+      </label>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0">
+      <div><b style="font-size:14px">الدعم والمحادثات</b><div class="min" style="font-size:12px">ردود فريق شومصر على تذاكرك</div></div>
+      <label style="position:relative;display:inline-block;width:48px;height:27px;flex:none">
+        <input type="checkbox" id="npSupport" style="opacity:0;width:0;height:0">
+        <span id="npSupportBox" style="position:absolute;inset:0;border-radius:999px;background:#d9d0c7;transition:.18s;cursor:pointer"></span>
+      </label>
+    </div>
+    <div id="npMsg" class="min" style="margin-top:8px"></div>
+   </div>
+
    <div class="acct-card">
     <h2>طلباتي</h2>
     <div id="ordRows"><div class="min">بنجيب طلباتك…</div></div>
@@ -216,7 +236,7 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
  </section>
  <div id="ct"></div>
 </main><div id="ft"></div><div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="/src.js?v=1"></script><script src="/ordertext.js?v=20261226a"></script><script src="app.js?v=20261226b"></script><script src="auth.js?v=20261226a"></script><script src="i18n.js?v=20261225b"></script><script>(async function(){ try{ await AUTH.ensure(); }catch(e){} window.__ready=1; })();</script><script>
+<script src="/src.js?v=1"></script><script src="/ordertext.js?v=20261226a"></script><script src="app.js?v=20261226c"></script><script src="auth.js?v=20261226a"></script><script src="i18n.js?v=20261225b"></script><script>(async function(){ try{ await AUTH.ensure(); }catch(e){} window.__ready=1; })();</script><script>
 const LAB={sent:'اتسجل ووصل لفريق شومصر',confirmed:'تم تأكيد السعر',progress:'تحت التنفيذ',ready:'جاهز للتسليم',done:'تم التسليم',canceled:'ملغي',cancelled:'ملغي',in_production:'تحت التنفيذ',shipped:'اتشحن',delivered:'اتسلّم'};
 const SHIP={pickup:'استلام من المكتب',carrier:'شركة الشحن',transport:'عربية نقل'};
 const statusLab=s=>LAB[s]||'قيد المتابعة';
@@ -408,6 +428,53 @@ document.getElementById('btnUp').onclick=async()=>{ msg('');
     img.onerror=function(){ m('الصورة مش مقروءة'); };
     img.src=URL.createObjectURL(file);
   };
+})();
+
+/* تفضيلات الإشعارات — sm_notify_prefs (نفس جدول التطبيق: user_id/orders/support/updated_at) */
+(function(){
+  var NP={orders:true,support:true}, loaded=false;
+  function box(id,on){ var b=document.getElementById(id); if(b){ b.style.background=on?'var(--or)':'#d9d0c7'; } }
+  function knob(id,on){ var b=document.getElementById(id); if(b){ b.style.boxShadow=on?'inset 21px 0 0 0 #fff':'inset -21px 0 0 0 #fff'; b.style.borderRadius='999px'; } }
+  function paint(){
+    var o=document.getElementById('npOrders'), sp=document.getElementById('npSupport');
+    if(o) o.checked=!!NP.orders; if(sp) sp.checked=!!NP.support;
+    box('npOrdersBox',NP.orders); box('npSupportBox',NP.support);
+  }
+  function msg(t,ok){ var m=document.getElementById('npMsg'); if(!m) return; m.style.color=ok?'#1B7A3D':'#C0390F'; m.textContent=t||''; }
+  async function loadPrefs(){
+    var s=AUTH.sess(); if(!s||!s.user) return;
+    try{
+      var r=await fetch('https://lxurfcqzxcszkodlatls.supabase.co/rest/v1/sm_notify_prefs?select=orders,support&user_id=eq.'+s.user.id,{headers:{apikey:'sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6',Authorization:'Bearer '+s.access_token}});
+      if(r.ok){ var a=await r.json(); if(Array.isArray(a)&&a[0]){ NP.orders=a[0].orders!==false; NP.support=a[0].support!==false; } }
+    }catch(e){}
+    loaded=true; paint();
+  }
+  async function save(){
+    var s=AUTH.sess(); if(!s||!s.user){ msg('سجّل دخول عشان يتحفظ اختيارك',false); return; }
+    msg('بيتحفظ…',true);
+    var row={user_id:s.user.id,orders:!!NP.orders,support:!!NP.support,updated_at:new Date().toISOString()};
+    var H={apikey:'sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6',Authorization:'Bearer '+s.access_token,'Content-Type':'application/json'};
+    try{
+      var r=await fetch('https://lxurfcqzxcszkodlatls.supabase.co/rest/v1/sm_notify_prefs',{method:'POST',headers:Object.assign({Prefer:'resolution=merge-duplicates,return=minimal'},H),body:JSON.stringify(row)});
+      if(!r.ok){ throw new Error('HTTP '+r.status+' '+String(await r.text()).slice(0,120)); }
+      msg('اتحفظ ✓',true);
+    }catch(e){
+      try{
+        var r2=await fetch('https://lxurfcqzxcszkodlatls.supabase.co/rest/v1/sm_notify_prefs?user_id=eq.'+s.user.id,{method:'PATCH',headers:Object.assign({Prefer:'return=minimal'},H),body:JSON.stringify({orders:row.orders,support:row.support,updated_at:row.updated_at})});
+        if(!r2.ok) throw new Error('HTTP '+r2.status);
+        msg('اتحفظ ✓',true);
+      }catch(e2){ msg('الاختيار ماتحفظش — جرّب تاني ('+String(e2&&e2.message||e).slice(0,60)+')',false); }
+    }
+  }
+  function wire(id,key){
+    var el=document.getElementById(id); if(!el) return;
+    el.addEventListener('change',function(){ NP[key]=!!el.checked; paint(); save(); });
+  }
+  wire('npOrders','orders'); wire('npSupport','support');
+  var s=AUTH.sess();
+  if(s&&s.user){ loadPrefs(); }
+  else { paint(); }
+  if(location.hash==='#notifPrefs'){ setTimeout(function(){ var el=document.getElementById('notifPrefs'); if(el&&el.scrollIntoView) el.scrollIntoView({block:'center'}); },400); }
 })();
 
 document.getElementById('btnAd').onclick=async function(){
