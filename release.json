@@ -1,9 +1,9 @@
 {
- "version": "2.1.33",
+ "version": "2.1.34",
  "apkUrl": "https://showmasr.com/apk/showmasr-customer-latest.apk",
- "apkSha256": "d8660114f16e1543087ab0bf0bc99a31c850459deba62ac0f7258e8fd0bb7290",
- "notes": "نسخة العملاء 2.1.33",
- "versionCode": 380,
- "size": 8089054,
- "lastModified": "2026-12-25T09:34:59"
+ "apkSha256": "fef096c9b464591186d93f0dc0adf1556a917ef645f7cb81bb3da42e7fb80d5e",
+ "notes": "نسخة العملاء 2.1.34 — وضع ليلي في ملاحظات الطلب، زرار الإتمام مش بينوّر قبل ما البيانات تكتمل، تاج «محفوظ» على العنوان، وشريط منتجات مشابهة متحرك",
+ "versionCode": 381,
+ "size": 8090147,
+ "lastModified": "2026-12-25T09:58:37"
 }
