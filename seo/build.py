@@ -457,6 +457,16 @@ def build_cat_pages(groups, products):
                    '  <a class="order" href="/ad-request.html" style="text-decoration:none;text-align:center">طلب إعلانات</a>\n'
                    ' </div></section>\n ')
             t = t.replace(' <div id="ct"></div></main>', cta + '<div id="ct"></div></main>', 1)
+        # بيانات منظمة لصفحة القسم: BreadcrumbList + CollectionPage
+        cat_ld_bc = {"@context": "https://schema.org", "@type": "BreadcrumbList",
+                     "itemListElement": [
+                         {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": BASE + "/"},
+                         {"@type": "ListItem", "position": 2, "name": cat, "item": url}]}
+        cat_ld_cp = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title,
+                     "description": desc, "url": url, "inLanguage": "ar",
+                     "isPartOf": {"@type": "WebSite", "name": "ShowMasr — شومصر", "url": BASE + "/"}}
+        if '</head>' in t:
+            t = t.replace('</head>', ld(cat_ld_bc, 'static') + ld(cat_ld_cp, 'static') + '</head>', 1)
         os.makedirs(SITE + '/cat', exist_ok=True)
         io.open(SITE + '/cat/%s.html' % slug, 'w', encoding='utf-8').write(absolutize(t))
         made.append(url)
