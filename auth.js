@@ -81,8 +81,18 @@ async function rpc(name,body){
   return j;
 }
 async function signIn(mail,pw){
+  let prevUid=null;
+  try{ const pv=JSON.parse(localStorage.getItem(SK)||'{}'); prevUid=(pv&&pv.user&&pv.user.id)||null; }catch(e){}
   const j=await call('/auth/v1/token?grant_type=password',{auth:false,method:'POST',body:JSON.stringify({email:mail,password:pw})});
-  save(j); return j;
+  save(j);
+  /* حساب جديد على نفس المتصفح: مانسيبش سلة أو بيانات حساب الحساب اللي قبله */
+  try{ localStorage.removeItem(CART); }catch(e){}
+  const nowUid=(j&&j.user&&j.user.id)||null;
+  try{
+    if(/account|orders|track|support|chat/.test(location.pathname)){ location.reload(); return j; }
+    if(prevUid && nowUid && prevUid!==nowUid){ location.reload(); }
+  }catch(e){}
+  return j;
 }
 async function signOut(){ try{ await call('/auth/v1/logout',{method:'POST'}); }catch(e){} clear(); }
 function identClean(x){ return String(x||'').replace(/\s/g,''); }
