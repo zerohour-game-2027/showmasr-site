@@ -1,13 +1,13 @@
 {
- "version": "2.1.55",
- "versionName": "2.1.55",
- "versionCode": 402,
- "vc": 402,
+ "version": "2.1.56",
+ "versionName": "2.1.56",
+ "versionCode": 403,
+ "vc": 403,
  "apkUrl": "https://showmasr.com/apk/showmasr-customer-latest.apk",
  "apk": "https://showmasr.com/apk/showmasr-customer-latest.apk",
- "apkSha256": "a6f832d876e333aea9144cbb20ee2e43f1047730990502d17fd9eadd616ed567",
- "sha256": "a6f832d876e333aea9144cbb20ee2e43f1047730990502d17fd9eadd616ed567",
+ "apkSha256": "fe9eefb3ccb240f9574f5515d50a847edf833d51ebabd6a67ebe418510f1eef1",
+ "sha256": "fe9eefb3ccb240f9574f5515d50a847edf833d51ebabd6a67ebe418510f1eef1",
  "size": 8168480,
- "notes": "نسخة العملاء 2.1.55 — إصلاح كارت التحديث: التحميل بيبدأ من الأول في كل مرة بدل ما يستكمل من ملف قديم في الكاش، والتطبيق بيتحقق من البصمة قبل ما يفتح المثبّت، فالتحديث بينزل ويتثبت من أول محاولة",
- "lastModified": "2026-12-25T21:03:00Z"
+ "notes": "نسخة العملاء 2.1.56 — إصلاح كارت التحديث: التحميل بيبدأ من الأول في كل مرة (مفيش استكمال من ملف قديم في الكاش)، والتحقق من البصمة قبل فتح المثبّت، والكارت بقى يعيد الفحص حتى لو كان عالق على نسخة قديمة",
+ "lastModified": "2026-12-25T21:07:00Z"
 }
