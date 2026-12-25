@@ -219,6 +219,7 @@ async function paint(){
  /* رسم فوري من الكاش المحلي قبل أي شبكة — القيم تظهر في أول إطار */
  function applyProfile(d){
    if(!d) return;
+   try{ if(!window.__paintAt){ window.__paintAt=Math.round(performance.now()); } }catch(e){}
    const nm=d.name||md.name||'';
    const ph=d.phone||md.phone||'';
    const mail=String(d.email||em||'').trim();
