@@ -1,3 +1,8 @@
+/* 2026-12-26: liveSess was scoped inside the notification IIFE, so count() in the support-badge IIFE threw ReferenceError (app.js:1191). Global fallback: */
+async function liveSess(){
+  try{ if(window.AUTH&&window.AUTH.ensure){ var x=await window.AUTH.ensure(); if(x&&x.access_token) return x; } }catch(e){}
+  try{ return (window.AUTH&&window.AUTH.sess)?window.AUTH.sess():null; }catch(e){ return null; }
+}
 const SB_URL='https://lxurfcqzxcszkodlatls.supabase.co';
 const SB_KEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
 /* عميل Supabase واحد للصفحة كلها — أكتر من عميل بيدّي تحذير
