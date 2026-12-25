@@ -105,8 +105,14 @@ function errCode(e){
   if(sp.get('have')==='1'){
     const e=String(sp.get('e')||'').trim();
     if(e && e.indexOf('@')>-1){ EMAIL=e.toLowerCase(); q('ident').value=EMAIL; q('mailShow').textContent=EMAIL; }
-    q('code').value=''; step(2);
-    msg(e && e.indexOf('@')>-1 ? ('اكتب الكود اللي وصلك على '+EMAIL+' — من غير ما نطلب كود جديد.') : 'اكتب الكود اللي وصلك على بريدك — من غير ما نطلب كود جديد. ولو مش لاقيه، ارجع خطوة واطلب واحد.', true);
+    q('code').value='';
+    if(!(e && e.indexOf('@')>-1)){
+      step(1);
+      msg('اكتب بريد حسابك الأول — بعدها هتقدر تحط الكود اللي وصلك من غير ما نطلب واحد جديد.', true);
+      return;
+    }
+    step(2);
+    msg('اكتب الكود اللي وصلك على '+EMAIL+' — من غير ما نطلب كود جديد.', true);
     return;
   }
 }catch(e){} })();
@@ -122,9 +128,17 @@ q('b1').onclick=async()=>{
  const raw=q('ident').value.trim(), mail=raw.toLowerCase();
  if(!raw){ msg('اكتب الإيميل أو الموبايل أو اسم المستخدم'); return; }
  /* موبايل أو اسم مستخدم (أو إيميل شكلي): كود الدعم من الإدارة — بنروح على طول لخطوة الكود */
+ /* اسم مستخدم أو موبايل: بنجيب الإيميل المسجل الأول ونبعت عليه الكود */
+ if(mail.indexOf('@')<0){
+  const b0=q('b1'); b0.disabled=true; b0.textContent='بندوّر…';
+  let found='';
+  try{ found=await AUTH.resolveEmail(raw); }catch(e){ found=''; }
+  finally{ b0.disabled=false; b0.textContent='التالي'; }
+  if(found && found.indexOf('@')>0 && !/@showmasr\.(app|test)$/.test(found)){ mail=found.toLowerCase(); }
+ }
  if(mail.indexOf('@')<0 || /@showmasr\.(app|test)$/.test(mail)){
   IDENT=raw; SUPPORT=true; q('code').value=''; step(2);
-  msg('اكتب الكود اللي جالك من الدعم، وبعدها هتحدد كلمة سر جديدة.',true); return; }
+  msg('الحساب ده مش مربوط ببريد — الكود بييجي من الدعم. كلّمنا على واتساب 01270203871 أو اكتب بريدك لو عندك واحد مربوط بالحساب.',true); return; }
  const b=q('b1'); b.disabled=true; b.textContent='بيبعت…';
  try{
   await AUTH.requestResetEmail(mail);
