@@ -81,7 +81,7 @@ function step(n){
 function errCode(e){
  const m=String((e&&e.message)||e||'');
  const w=m.match(/RATE_WAIT:(\d+)/);
- if(w) return 'طلبنا كود للبريد ده حالًا — استنى '+w[1]+' ثانية وجرّب تاني.';
+ if(w) return 'لسه طالبين كود للبريد ده قبل ثواني — الكود اللي وصلك لسه صالح، استخدمه. لو محتاج كود جديد استنى '+w[1]+' ثانية.';
  if(/RATE_HOUR/.test(m)) return 'حد إرسال الرسائل خلص دلوقتي — جرّب تاني بعد ساعة، أو كلّمنا على واتساب 01270203871.';
  if(/rate limit|too many|over_/i.test(m)) return 'محاولات كتير — استنى دقيقة وجرّب تاني.';
  if(/expired|invalid|token|مش صحيح/i.test(m)) return 'الكود غلط أو انتهت صلاحيته. استخدم آخر كود وصلك — أي طلب جديد بيلغي الكود اللي قبله — أو ابعت كود جديد من تحت.';
@@ -98,6 +98,17 @@ function errCode(e){
   step(3); msg('الكود اتأكد — اكتب كلمة السر الجديدة.',true);
   history.replaceState(null,'','/reset.html');
  }
+}catch(e){} })();
+
+/* دخل من «عندي كود»؟ ما بنبعتش أي كود جديد — نروح على خطوة الكود على طول، ومن غير أي كولداون */
+(function(){ try{ const sp=new URLSearchParams(location.search);
+  if(sp.get('have')==='1'){
+    const e=String(sp.get('e')||'').trim();
+    if(e && e.indexOf('@')>-1){ EMAIL=e.toLowerCase(); q('ident').value=EMAIL; q('mailShow').textContent=EMAIL; }
+    q('code').value=''; step(2);
+    msg(e && e.indexOf('@')>-1 ? ('اكتب الكود اللي وصلك على '+EMAIL+' — من غير ما نطلب كود جديد.') : 'اكتب الكود اللي وصلك على بريدك — من غير ما نطلب كود جديد. ولو مش لاقيه، ارجع خطوة واطلب واحد.', true);
+    return;
+  }
 }catch(e){} })();
 
 /* جاي من صفحة الدخول؟ البريد جاهز والكود اتبعت — نبدأ من خطوة الكود */
@@ -122,7 +133,11 @@ q('b1').onclick=async()=>{
   msg('لو البريد ده مسجل عندنا، هيوصلك كود عليه خلال دقيقة. راجع السبام كمان.',true);
  }catch(e){
   const t=String((e&&e.message)||e||'');
-  if(/NO_EMAIL_ON_ACCOUNT/.test(t)) msg('حسابك مش مربوط ببريد — كلّم الدعم');
+  if(/RATE_WAIT:(\d+)/.test(t)){
+    EMAIL=mail; q('mailShow').textContent=mail; q('code').value=''; step(2);
+    msg(errCode(e)+' لو الكود اللي وصلك قبل كده لسه معاك، اكتبه تحت على طول.',true);
+  }
+  else if(/NO_EMAIL_ON_ACCOUNT/.test(t)) msg('حسابك مش مربوط ببريد — كلّم الدعم');
   else if(/EMAIL_REQUIRED/.test(t)) msg('الاستعادة بالبريد بس — اكتب بريد حسابك.');
   else msg(errCode(e));
  }
@@ -134,6 +149,7 @@ q('b2').onclick=async()=>{
  const code=q('code').value.replace(/[^0-9]/g,'');
  if(code.length<6){ msg(SUPPORT?'اكتب الكود اللي جالك من الدعم (٦ أرقام)':'اكتب الكود اللي وصلك على البريد'); return; }
  if(SUPPORT){ step(3); msg('اكتب كلمة السر الجديدة.',true); return; }
+ if(!EMAIL){ msg('اكتب بريد حسابك الأول (خطوة ١) عشان نتأكد من الكود.'); step(1); return; }
  const b=q('b2'); b.disabled=true; b.textContent='بيتأكد…';
  try{
   await AUTH.verifyRecoveryCode(EMAIL,code);

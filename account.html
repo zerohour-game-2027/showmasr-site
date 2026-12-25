@@ -53,7 +53,7 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
      <input id="fgIdent" type="text" inputmode="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="إيميل أو موبايل أو اسم مستخدم">
      <button id="doFg" type="button" class="order" style="background:var(--card);color:var(--or);border:1.5px solid var(--or)">ابعتلي كود الاستعادة</button>
      <div id="fgMsg" class="min" style="margin-top:8px"></div>
-     <a href="reset.html" style="display:block;margin-top:8px;font-size:12.5px;color:var(--or);font-weight:800">عندي كود — أحدد كلمة سر جديدة</a>
+     <a href="reset.html?have=1" id="haveCode" style="display:block;margin-top:8px;font-size:12.5px;color:var(--or);font-weight:800">عندي كود — أحدد كلمة سر جديدة</a>
     </div>
    </div>
    <div id="upForm" style="display:none">
@@ -282,6 +282,7 @@ document.getElementById('btnAd').onclick=async function(){
 document.getElementById('btnOut').onclick=async()=>{ await AUTH.signOut(); paint(); };
 document.getElementById('forgot').onclick=function(e){ e.preventDefault();
  var b=document.getElementById('fgBox'); b.style.display=b.style.display==='none'?'block':'none'; };
+try{ var _hc=document.getElementById('haveCode'); if(_hc){ _hc.onclick=function(ev){ try{ var _i=(document.getElementById('fgIdent')||{}).value||''; _i=String(_i).trim(); if(_i){ ev.preventDefault(); location.href='reset.html?have=1&e='+encodeURIComponent(_i); } }catch(e){} }; } }catch(e){}
 document.getElementById('doFg').onclick=async function(){
  const fEl=document.getElementById('fgIdent'); const ident=((fEl&&fEl.value)||document.getElementById('inMail').value||'').trim();
  const out=document.getElementById('fgMsg')||{textContent:''};
