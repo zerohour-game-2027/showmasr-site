@@ -382,6 +382,8 @@ function footer(){
 /* ================= product search (site's own products only) ================= */
 function norm(s){
   return String(s==null?'':s).toLowerCase()
+    .replace(/[\u0660-\u0669]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x0660+48))
+    .replace(/[\u06F0-\u06F9]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x06F0+48))
     .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
     .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
     .replace(/[\u00C0-\u017F]/g,c=>c.normalize('NFD').replace(/[\u0300-\u036f]/g,''))
@@ -404,7 +406,17 @@ const SYN={
   'هديه':['g-gift'],'هدايا':['g-gift'],
   'تغليف':['#تغليف'],'باكينج':['#تغليف'],'تعبئه':['#تغليف'],'تعبيه':['#تغليف'],'باكج':['#تغليف'],
   'طباعه':['#طباعة'],'مطبوع':['#طباعة'],'طبع':['#طباعة'],'برنت':['#طباعة'],
-  'دعايه':['#دعاية'],'اعلان':['#دعاية'],'اعلانات':['#دعاية'],'دعائي':['#دعاية'],'اعلانيه':['#دعاية']
+  'دعايه':['#دعاية'],'اعلان':['#دعاية'],'اعلانات':['#دعاية'],'دعائي':['#دعاية'],'اعلانيه':['#دعاية'],
+  /* زيادة ٢٥ ديسمبر: كلمات كل قسم فرعي في الكتالوج الحالي */
+  'كرتون':['g-box'],'كارتون':['g-box'],'كراتين':['g-box'],'صناديق':['g-box'],'بوكسات':['g-box'],
+  'قش':['g-straw'],'اكياس قش':['g-straw'],'شوال':['g-bags','g-straw'],
+  'زبده':['g-butter'],'ورق زبده':['g-butter'],'بتر':['g-butter'],
+  'خيش':['g-hessian'],'بكر':['g-hessian'],'بكره':['g-hessian'],
+  'فرخ':['g-kraft'],'افرخ':['g-kraft'],'فرخ كرافت':['g-kraft'],
+  'تيكت':['g-ticket'],'تكت':['g-ticket'],'تذاكر':['g-ticket'],'تزكره':['g-ticket'],
+  'كوشيه':['g-couche'],'مطفي':['g-couche'],'لامع':['g-couche'],
+  'تقفيل':['g-box'],'ذاتي':['g-box'],'مضلع':['g-box'],'ميكرو':['g-box'],
+  'بلاستيك':['g-bags','g-zipper'],'ورقي':['g-bags'],'ورقيه':['g-bags']
 };
 // Localized search prompts must find the same catalog even when product names are stored in Arabic.
 const LOCAL_SEARCH_WORDS={
@@ -450,8 +462,11 @@ function search(q){
     const out=[];
     d.products.forEach(function(p){
       const g=gById[p.group_id]||null;
-      const mats=((p.product_materials)||[]).filter(m=>m&&m.active!==false).map(m=>m.name).join(' ');
-      const hay=norm([p.name,p.qty_unit,g&&g.name,g&&g.cat,p.cat,mats].join(' '));
+      const mm=((p.product_materials)||[]).filter(m=>m&&m.active!==false);
+      const mats=mm.map(m=>m.name).join(' ');
+      const specs=mm.map(m=>m.specs||'').join(' ');
+      const sizes=((p.opt1)||[]).join(' ');
+      const hay=norm([p.name,p.description||'',p.qty_unit,g&&g.name,g&&g.cat,p.cat,mats,specs,sizes,p.print_note||'',p.id].join(' '));
       let ok=true, score=0;
       toks.forEach(function(t){
         let hit=false, byFamily=false;
@@ -462,7 +477,12 @@ function search(q){
             else if(p.group_id===s){ hit=true; byFamily=true; score+=2; }
           });
         }
-        if(!hit && hay.indexOf(t)>=0){ hit=true; score+=1; }
+        if(!hit){
+          const forms=(t.length>3 && t.indexOf('ال')===0)?[t,t.slice(2)]:(t.length>2?[t,'ال'+t]:[t]);
+          for(let fi=0; fi<forms.length; fi++){
+            if(hay.indexOf(forms[fi])>=0){ hit=true; score+=(fi===0?1:1); break; }
+          }
+        }
         if(!hit) ok=false;
       });
       if(ok) out.push({p:p,g:g,score:score+(norm(p.name).indexOf(toks[0])===0?4:0)});
