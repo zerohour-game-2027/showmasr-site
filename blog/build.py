@@ -20,8 +20,8 @@ def article_count(n):
     return '%d مقال' % n
 
 
-VER='20261223K'          # auth.js
-APP_VER='20261223Q'      # app.js
+VER='20261226a'          # auth.js
+APP_VER='20261226a'      # app.js
 I18N_VER='20261223Q'     # i18n.js
 CSS_VER='20261223n'      # styles.css
 BASE='https://showmasr.com'

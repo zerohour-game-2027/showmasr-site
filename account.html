@@ -186,7 +186,7 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
  </section>
  <div id="ct"></div>
 </main><div id="ft"></div><div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="/src.js?v=1"></script><script src="app.js?v=20261223Q"></script><script src="auth.js?v=20261225c"></script><script src="i18n.js?v=20261225b"></script><script>(async function(){ try{ await AUTH.ensure(); }catch(e){} window.__ready=1; })();</script><script>
+<script src="/src.js?v=1"></script><script src="app.js?v=20261226a"></script><script src="auth.js?v=20261226a"></script><script src="i18n.js?v=20261225b"></script><script>(async function(){ try{ await AUTH.ensure(); }catch(e){} window.__ready=1; })();</script><script>
 const LAB={sent:'اتسجل ووصل لفريق شومصر',confirmed:'تم تأكيد السعر',progress:'تحت التنفيذ',ready:'جاهز للتسليم',done:'تم التسليم',canceled:'ملغي',cancelled:'ملغي',in_production:'تحت التنفيذ',shipped:'اتشحن',delivered:'اتسلّم'};
 const SHIP={pickup:'استلام من المكتب',carrier:'شركة الشحن',transport:'عربية نقل'};
 const statusLab=s=>LAB[s]||'قيد المتابعة';
@@ -271,7 +271,7 @@ document.getElementById('btnIn').onclick=async()=>{ msg('');
  const iEl=document.getElementById('inMail');
  const m=((iEl&&iEl.value)||'').trim(), p=document.getElementById('inPass').value;
  if(!m||!p){ msg('اكتب الإيميل أو الموبايل أو اسم المستخدم، وكلمة السر'); return; }
- try{ await AUTH.signInIdent(m,p); paint(); }catch(e){ msg(e.message); } };
+ try{ await AUTH.signInIdent(m,p); paint(); try{ if(window.SM_AUTHPAINT) SM_AUTHPAINT(); }catch(e){} }catch(e){ msg(e.message); } };
 function autoUsername(name,phone){
  var base=String(name||'').toLowerCase().replace(/[^a-z0-9]+/g,'.').replace(/^\.+|\.+$/g,'');
  if(!/^[a-z]/.test(base)) base='user';
@@ -288,7 +288,7 @@ document.getElementById('btnUp').onclick=async()=>{ msg('');
  if(!AUTH.isRealMail(mail)){ msg('لازم بريد إلكتروني حقيقي — الحساب مش بيتعمل من غير بريد.'); return; }
  if(un && !/^[a-z][a-z0-9._-]{2,19}$/.test(un)){ msg('اسم المستخدم لازم يبدأ بحرف إنجليزي، من ٣ لـ٢٠، حروف وأرقام ونقطة أو شرطة بس.'); return; }
  if(!un) un=autoUsername(name,phone);
- try{ const j=await AUTH.signUp(mail,pw,name,phone,un); if(!AUTH.sess()){ msg('الحساب اتعمل — راجع إيميلك لتأكيد الحساب بعدين سجّل دخول. اسم المستخدم بتاعك: '+un); return; } paint(); }
+ try{ const j=await AUTH.signUp(mail,pw,name,phone,un); if(!AUTH.sess()){ msg('الحساب اتعمل — راجع إيميلك لتأكيد الحساب بعدين سجّل دخول. اسم المستخدم بتاعك: '+un); return; } paint(); try{ if(window.SM_AUTHPAINT) SM_AUTHPAINT(); }catch(e){} }
  catch(e){ const t=String((e&&e.message)||'');
    if(/duplicate|already|unique|username_uq/i.test(t)) msg('اسم المستخدم ده محجوز — جرّب غيره.');
    else msg('الحساب مش اتسجل دلوقتي — جرّب تاني بعد لحظة.'); } };

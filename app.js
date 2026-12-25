@@ -1114,9 +1114,22 @@ function mountAds(el,list){
   function open(){ var w=wrap(); if(w) w.classList.add('open'); var b=document.getElementById('smNotifBtn'); if(b) b.setAttribute('aria-expanded','true'); place(); }
   window.addEventListener('resize',function(){ var w=wrap(); if(w&&w.classList.contains('open')) place(); });
   window.addEventListener('scroll',function(){ var w=wrap(); if(w&&w.classList.contains('open')) place(); },{passive:true});
+  async function liveSess(){
+    try{ if(window.AUTH&&AUTH.ensure){ var x=await AUTH.ensure(); if(x&&x.access_token) return x; } }catch(e){}
+    return sess();
+  }
+  function ago(ts){
+    var t=Date.parse(ts)||0; if(!t) return '';
+    var d=Date.now()-t;
+    if(d<60000) return 'دلوقتي';
+    if(d<3600000) return Math.floor(d/60000)+' دقيقة';
+    if(d<86400000) return Math.floor(d/3600000)+' ساعة';
+    if(d<604800000) return Math.floor(d/86400000)+' يوم';
+    return dtFull(ts);
+  }
   async function fill(){
     var p=document.getElementById('smNotifPanel'); if(!p) return;
-    var s=sess();
+    var s=await liveSess();
     if(!s||!s.access_token){
       p.innerHTML='<div style="font-size:13px;line-height:1.9">سجّل دخول عشان تشوف ردود الدعم وحالة طلباتك.<div style="margin-top:10px"><a href="/gate.html#login" style="display:inline-block;background:linear-gradient(180deg,var(--or2),var(--or));color:#fff;border-radius:11px;padding:9px 16px;font-weight:800;font-size:13px">تسجيل الدخول</a></div></div>';
       return;
@@ -1126,11 +1139,14 @@ function mountAds(el,list){
     var rep=[],ord=[];
     try{ var r1=await fetch(SB_URL+'/rest/v1/support_messages?select=body,created_at&sender=neq.customer&user_id=eq.'+s.user.id+'&order=created_at.desc&limit=5',{headers:h}); if(r1.ok) rep=await r1.json(); }catch(e){}
     try{ var r2=await fetch(SB_URL+'/rest/v1/orders?select=id,status,created_at&user_id=eq.'+s.user.id+'&order=created_at.desc&limit=5',{headers:h}); if(r2.ok) ord=await r2.json(); }catch(e){}
+    var bar='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px"><b style="font-size:13px">الإشعارات</b><button type="button" id="smNotifAll" style="border:0;background:transparent;color:var(--or);font-weight:900;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 0">تحديد الكل كمقروء</button></div>';
     var h1='<div style="font-size:12px;font-weight:900;color:var(--mut);margin:2px 0 8px">ردود الدعم</div>';
-    var b1=rep.length?rep.map(function(m){ return '<a href="/support.html#chat" style="display:block;padding:9px 10px;border-radius:11px;border:1px solid var(--line);margin-bottom:7px;text-decoration:none;color:inherit"><div style="font-size:13px;line-height:1.8">'+esc(String(m.body||'').slice(0,120))+'</div><div style="font-size:11px;color:var(--mut);margin-top:3px">'+when(m.created_at)+'</div></a>'; }).join(''):'<div style="font-size:12.5px;color:var(--mut);margin-bottom:10px">مفيش ردود جديدة.</div>';
+    var b1=rep.length?rep.map(function(m){ return '<a href="/support.html#chat" style="display:block;padding:9px 10px;border-radius:11px;border:1px solid var(--line);margin-bottom:7px;text-decoration:none;color:inherit"><div style="font-size:13px;line-height:1.8">'+esc(String(m.body||'').slice(0,120))+'</div><div style="font-size:11px;color:var(--mut);margin-top:3px">'+ago(m.created_at)+'</div></a>'; }).join(''):'<div style="font-size:12.5px;color:var(--mut);margin-bottom:10px">مفيش ردود جديدة.</div>';
     var h2='<div style="font-size:12px;font-weight:900;color:var(--mut);margin:12px 0 8px">طلباتك</div>';
-    var b2=ord.length?ord.map(function(d){ return '<a href="/track.html" style="display:flex;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:11px;border:1px solid var(--line);margin-bottom:7px;text-decoration:none;color:inherit"><b style="font-size:13px">'+esc(d.id)+'</b><span style="font-size:12.5px;color:var(--or);font-weight:800">'+esc(LAB[d.status]||d.status||'—')+'</span></a>'; }).join(''):'<div style="font-size:12.5px;color:var(--mut)">مفيش طلبات لسه.</div>';
-    p.innerHTML=h1+b1+h2+b2;
+    var b2=ord.length?ord.map(function(d){ return '<a href="/orders.html#'+encodeURIComponent(d.id)+'" style="display:flex;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:11px;border:1px solid var(--line);margin-bottom:7px;text-decoration:none;color:inherit"><b style="font-size:13px">'+esc(d.id)+'</b><span style="font-size:12.5px;color:var(--or);font-weight:800">'+esc(LAB[d.status]||d.status||'—')+'</span></a>'; }).join(''):'<div style="font-size:12.5px;color:var(--mut)">مفيش طلبات لسه.</div>';
+    p.innerHTML=bar+h1+b1+h2+b2;
+    var all=document.getElementById('smNotifAll');
+    if(all) all.onclick=function(){ try{ if(window.SM&&window.SM.markNotifRead) window.SM.markNotifRead(); }catch(e){} fill(); };
     place();
   }
   document.addEventListener('click',function(e){
@@ -1161,7 +1177,9 @@ function mountAds(el,list){
   /* البادج = ردود دعم لسه مقروءة عند السيرفر (read_by_customer) + طلبات اتغيرت حالتها بعد آخر فتح للجرس */
   function ordSeenKey(uid){ return 'sm_ord_seen_'+uid; }
   function count(cb){
-    var s=sess(); if(!s||!s.access_token){ cb(0); return; }
+    liveSess().then(function(s){ if(!s||!s.access_token){ cb(0); return; } countWith(s,cb); }).catch(function(){ cb(0); });
+  }
+  function countWith(s,cb){
     var h={apikey:SB_KEY,Authorization:'Bearer '+s.access_token};
     var ordSince=''; try{ ordSince=localStorage.getItem(ordSeenKey(s.user.id))||''; }catch(e){}
     var p1=fetch(SB_URL+'/rest/v1/support_messages?select=id&sender=eq.admin&read_by_customer=eq.false&user_id=eq.'+s.user.id+'&limit=50',{headers:h})
@@ -1175,13 +1193,15 @@ function mountAds(el,list){
   }
   /* فتح الجرس = مقروء: السيرفر بيعلم الردود مقروءة، وبنحفظ وقت آخر فتح للطلبات */
   window.SM.markNotifRead=function(){
-    var s=sess(); if(!s||!s.access_token) return;
-    try{
-      fetch(SB_URL+'/rest/v1/rpc/support_mark_read',{method:'POST',
-        headers:{apikey:SB_KEY,Authorization:'Bearer '+s.access_token,'Content-Type':'application/json'},body:'{}'}).catch(function(){});
-    }catch(e){}
-    try{ localStorage.setItem(ordSeenKey(s.user.id),new Date().toISOString()); }catch(e){}
-    badge(0);
+    liveSess().then(function(s){
+      if(!s||!s.access_token) return;
+      try{
+        fetch(SB_URL+'/rest/v1/rpc/support_mark_read',{method:'POST',
+          headers:{apikey:SB_KEY,Authorization:'Bearer '+s.access_token,'Content-Type':'application/json'},body:'{}'}).catch(function(){});
+      }catch(e){}
+      try{ localStorage.setItem(ordSeenKey(s.user.id),new Date().toISOString()); }catch(e){}
+      badge(0);
+    }).catch(function(){});
   };
   function boot(){
     if(chatPage()){ try{ localStorage.setItem(SEEN,new Date().toISOString()); }catch(e){} badge(0); return; }

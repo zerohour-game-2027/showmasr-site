@@ -358,6 +358,7 @@ window.AUTH={rpc,isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh
     if(lbl) lbl.textContent = on?'حسابي':'تسجيل الدخول';
     if(menu) menu.innerHTML = on?LOGGED:GUEST;
   }
+  window.SM_AUTHPAINT=paint;
   function boot(){
     paint();
     document.addEventListener('click',function(e){
