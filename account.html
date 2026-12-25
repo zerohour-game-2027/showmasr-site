@@ -202,7 +202,7 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
     <a class="tile" href="/ad-request.html"><span class="ti" style="background:#FFF1E6;color:#C64B12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 10.5v3l3.2.8 2.4 5 2.2-1-1.9-4.2 8.9-2.6V6.1L5.5 9.7z"/><path d="M18.4 9.6a2.6 2.6 0 0 1 0 4.8"/></svg></span><span class="tlb">اطلب إعلان</span></a>
     <a class="tile" href="#addr"><span class="ti" style="background:#FDE8F3;color:#A50062"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s6.4-5.3 6.4-10.2A6.4 6.4 0 0 0 5.6 10.8C5.6 15.7 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.3"/></svg></span><span class="tlb">عنوان التوصيل</span></a>
     <button class="tile" type="button" id="mnuInvite"><span class="ti" style="background:#E7F8EE;color:#1F8A55"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.4" r="3.2"/><path d="M3 19.4c.9-3 3.1-4.5 6-4.5s5.1 1.5 6 4.5"/><path d="M17.6 7.2v5.2M15 9.8h5.2"/></svg></span><span class="tlb">دعوة صديق</span></button>
-    <a class="tile" href="#notifPrefs"><span class="ti" style="background:#FFF1E6;color:#C64B12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.5a6 6 0 1 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14.5 18 8.5z"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><span class="nbadge" id="pfNotifDot" style="display:none">0</span></span><span class="tlb">الإشعارات</span></a>
+    <a class="tile" href="#notif"><span class="ti" style="background:#FFF1E6;color:#C64B12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.5a6 6 0 1 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14.5 18 8.5z"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><span class="nbadge" id="pfNotifDot" style="display:none">0</span></span><span class="tlb">الإشعارات</span></a>
     <a class="tile" href="/orders.html"><span class="ti" style="background:#FFF1E6;color:#C64B12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 7.5 12 3 3.5 7.5v9L12 21l8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span><span class="tlb">طلباتي</span></a>
     <a class="tile" href="/support.html"><span class="ti" style="background:#E7F1FB;color:#1B3A8C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12.5c0 3.6-3.6 6.5-8 6.5-1 0-2-.2-2.9-.5L4.5 20l1.2-3.2C4.6 15.6 4 14.1 4 12.5 4 8.9 7.6 6 12 6s8 2.9 8 6.5z"/></svg></span><span class="tlb">الدعم والمساعدة</span></a>
     <a class="tile" href="tel:+201287777379"><span class="ti" style="background:#FFF6D6;color:#8A6A00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.3 3.6h3l1.5 3.7-2 1.3a11 11 0 0 0 5.6 5.6l1.3-2 3.7 1.5v3a2 2 0 0 1-2.2 2A16.4 16.4 0 0 1 4.3 5.8a2 2 0 0 1 2-2.2z"/></svg></span><span class="tlb">اتصل بينا</span></a>
@@ -342,6 +342,18 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
     <div id="rlMsg" class="min" style="margin-top:8px"></div>
    </div>
 
+   <div class="acct-card" id="notif">
+    <h2>الإشعارات</h2>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-6px 0 10px;flex-wrap:wrap">
+      <div class="min" style="font-size:12px">ردود الدعم وتغيّر حالة طلباتك</div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <a href="#notifPrefs" style="font-size:12px;font-weight:800;color:var(--mut);text-decoration:none">تفضيلات</a>
+        <button type="button" id="notifAll" style="border:0;background:transparent;color:var(--or);font-weight:900;font-size:12px;cursor:pointer;font-family:inherit">تحديد الكل كمقروء</button>
+      </div>
+    </div>
+    <div id="notifRows"><div class="min" style="font-size:12.5px">جارٍ التحميل…</div></div>
+   </div>
+
    <div class="acct-card" id="notifPrefs">
     <h2>الإشعارات</h2>
     <div class="min" style="margin:-6px 0 10px">اختار إيه اللي يوصلك. الاختيار بيتحفظ على حسابك، فبيتطبق على الموقع والتطبيق.</div>
@@ -383,7 +395,48 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
   </div>
  </section>
  <div id="ct"></div>
-</main><div id="ft"></div><div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
+</main><div id="mustPw" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(24,12,6,.55);padding:18px;overflow:auto">
+ <div style="max-width:520px;margin:6vh auto;background:var(--card);border:1.5px solid var(--or);border-radius:18px;padding:20px">
+  <div style="font-weight:900;font-size:18px;line-height:1.6">الإدارة أعطتك كلمة سر مؤقتة</div>
+  <div class="min" style="margin-top:6px;font-size:13px;line-height:1.9">لازم تغيرها دلوقتي قبل ما تكمل. كل حاجة تانية مقفولة لحد ما تحط كلمة سر جديدة.</div>
+  <label for="mpNew" class="min" style="display:block;font-size:12.5px;margin-top:14px">كلمة السر الجديدة</label>
+  <input id="mpNew" type="password" autocomplete="new-password" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit">
+  <label for="mpNew2" class="min" style="display:block;font-size:12.5px;margin-top:10px">تأكيد كلمة السر</label>
+  <input id="mpNew2" type="password" autocomplete="new-password" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit">
+  <button id="mpGo" type="button" class="order" style="width:100%;margin-top:14px;border:0;cursor:pointer;font-family:inherit">احفظ كلمة السر وكمّل</button>
+  <div id="mpMsg" class="min" role="status" style="margin-top:8px;font-size:12.5px;color:#C0390F"></div>
+  <a href="#" id="mpOut" class="min" style="display:block;margin-top:12px;font-size:12px;color:var(--mut);text-align:center">تسجيل الخروج</a>
+ </div>
+</div>
+<script>
+/* ===== كلمة سر مؤقتة من الإدارة: لازم تتغير قبل أي حاجة (زي المرجع) ===== */
+function mustPw(){
+  var ov=document.getElementById('mustPw'); if(!ov) return;
+  ov.style.display='block';
+  var go=document.getElementById('mpGo');
+  if(go) go.onclick=async function(){
+    var a=document.getElementById('mpNew').value||'', b=document.getElementById('mpNew2').value||'', m=document.getElementById('mpMsg');
+    m.style.color='#C0390F'; m.textContent='';
+    if(a.length<6){ m.textContent='كلمة السر لازم 6 حروف أو أكتر.'; return; }
+    if(a!==b){ m.textContent='كلمتين السر مش زي بعض.'; return; }
+    var btn=this, lbl=btn.textContent; btn.disabled=true; btn.textContent='بنحفظ…';
+    try{
+      await AUTH.changePassword(a);
+      m.style.color='#1B7A3D'; m.textContent='اتحفظت ✓';
+      try{ location.reload(); }catch(e){}
+    }catch(e){
+      m.style.color='#C0390F';
+      m.textContent=String((e&&e.message)||'')||'مش قادرين نحفظ كلمة السر دلوقتي — جرّب تاني.';
+      btn.disabled=false; btn.textContent=lbl;
+    }
+  };
+  var out=document.getElementById('mpOut');
+  if(out) out.onclick=function(e){ e.preventDefault(); try{ AUTH.signOut(); }catch(_){} location.href='/gate.html'; };
+}
+window.mustPw=mustPw;
+
+</script>
+<div id="ft"></div><div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
 <script src="/src.js?v=1"></script><script src="/ordertext.js?v=20261226b"></script><script src="app.js?v=20261226d"></script><script src="auth.js?v=20261226a"></script><script src="i18n.js?v=20261225b"></script><script>(async function(){ try{ await AUTH.ensure(); }catch(e){} window.__ready=1; })();</script><script>
 const LAB={sent:'اتسجل ووصل لفريق شومصر',confirmed:'تم تأكيد السعر',progress:'تحت التنفيذ',ready:'جاهز للتسليم',done:'تم التسليم',canceled:'ملغي',cancelled:'ملغي',in_production:'تحت التنفيذ',shipped:'اتشحن',delivered:'اتسلّم'};
 const SHIP={pickup:'استلام من المكتب',carrier:'شركة الشحن',transport:'عربية نقل'};
@@ -443,6 +496,7 @@ async function paint(){
      const d={uid:uid,name:m.name,username:m.username,phone:m.phone,email:em,avatar:m.avatar,addr:m.addr};
      applyProfile(d); try{ localStorage.setItem('sm_pcache',JSON.stringify(d)); }catch(e){}
    }
+   if(m&&m.must_change_pw){ try{ mustPw(); }catch(e){} }
  }catch(e){}
  /* التحقق من الجلسة بعد الرسم — عشان ما يعطّلش عرض البيانات */
  const mb=document.getElementById('btnAddMail');
@@ -625,6 +679,25 @@ document.getElementById('btnUp').onclick=async()=>{ msg('');
   if(s&&s.user){ loadPrefs(); }
   else { paint(); }
   if(location.hash==='#notifPrefs'){ setTimeout(function(){ var el=document.getElementById('notifPrefs'); if(el&&el.scrollIntoView) el.scrollIntoView({block:'center'}); },400); }
+})();
+
+/* ===== شاشة «الإشعارات» كاملة — نفس محتوى الجرس، مطابقة للمرجع ===== */
+(function(){
+  function render(){
+    var box=document.getElementById('notifRows'); if(!box) return;
+    if(window.SM&&SM.notifInto){ try{ SM.notifInto(box); return; }catch(e){} }
+    box.innerHTML='<div class="min" style="font-size:12.5px">مش قادرين نجيب الإشعارات دلوقتي — <a href="/support.html" style="color:var(--or);font-weight:800;text-decoration:none">افتح الدعم</a></div>';
+  }
+  var all=document.getElementById('notifAll');
+  if(all) all.onclick=function(){ try{ if(window.SM&&SM.markNotifRead) SM.markNotifRead(); }catch(e){} render(); };
+  window.__notifScreen=render;
+  function go(){
+    var el=document.getElementById('notif'); if(el&&el.scrollIntoView) el.scrollIntoView({block:'start'});
+    render();
+  }
+  if(location.hash==='#notif') setTimeout(go,400);
+  window.addEventListener('hashchange',function(){ if(location.hash==='#notif') setTimeout(go,120); });
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href="#notif"]'); if(a) setTimeout(go,120); });
 })();
 
 /* هيدر «حسابي» بمواصفة المرجع: صورة/اسم/يوزر/موبايل + لغة + رقم النسخة */

@@ -8,7 +8,7 @@
  <section class="sec cartsec" style="margin-top:10px"><div class="hd"><h2>السلة</h2><span id="cnt"></span></div>
   <div id="lines"></div>
   <div id="checkout" class="info" style="max-width:620px;margin-top:18px">
-   <h1 style="font-size:18px">بيانات الطلب</h1>
+   <h1 style="font-size:18px">بيانات الطلب <span style="font-size:12px;color:var(--mut)">— خطوة ١ من ٢</span></h1>
    <label for="cName" class="min" style="font-size:12.5px">الاسم</label><input id="cName" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit">
    <label for="cPhone" class="min" style="font-size:12.5px;margin-top:10px;display:block">رقم واتساب للتواصل <b style="color:var(--or)">(إجباري)</b></label><input id="cPhone" inputmode="tel" required aria-required="true" placeholder="01xxxxxxxxx" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit"><div class="min" style="font-size:11.5px;margin-top:5px">١١ رقم يبدأ بـ01 — عليه هنكمّل الطلب والعربون.</div>
    <label for="cGov" class="min" style="font-size:12.5px;margin-top:10px;display:block">المحافظة</label><select id="cGov" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit;background:var(--card);color:var(--ink)"><option value="">اختار المحافظة</option><option value="القاهرة">القاهرة</option><option value="الجيزة">الجيزة</option><option value="الإسكندرية">الإسكندرية</option><option value="القليوبية">القليوبية</option><option value="الشرقية">الشرقية</option><option value="الدقهلية">الدقهلية</option><option value="البحيرة">البحيرة</option><option value="المنوفية">المنوفية</option><option value="الغربية">الغربية</option><option value="كفر الشيخ">كفر الشيخ</option><option value="دمياط">دمياط</option><option value="بورسعيد">بورسعيد</option><option value="الإسماعيلية">الإسماعيلية</option><option value="السويس">السويس</option><option value="شمال سيناء">شمال سيناء</option><option value="جنوب سيناء">جنوب سيناء</option><option value="بني سويف">بني سويف</option><option value="الفيوم">الفيوم</option><option value="المنيا">المنيا</option><option value="أسيوط">أسيوط</option><option value="سوهاج">سوهاج</option><option value="قنا">قنا</option><option value="الأقصر">الأقصر</option><option value="أسوان">أسوان</option><option value="البحر الأحمر">البحر الأحمر</option><option value="الوادي الجديد">الوادي الجديد</option><option value="مطروح">مطروح</option></select><label for="cArea" class="min" style="font-size:12.5px;margin-top:10px;display:block">المنطقة</label><input id="cArea" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit"><label for="cStreet" class="min" style="font-size:12.5px;margin-top:10px;display:block">الشارع</label><input id="cStreet" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit"><label for="cBld" class="min" style="font-size:12.5px;margin-top:10px;display:block">رقم العمارة / الدور (اختياري)</label><input id="cBld" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit">
@@ -22,6 +22,46 @@
      <div class="min" style="margin-top:4px">سلتك هتفضل زي ما هي — سجّل دخول وارجع كمّل في ثانية.</div>
      <a id="btnLogin" class="order" href="gate.html?next=cart.html" style="display:block;text-align:center;text-decoration:none;margin-top:10px">تسجيل الدخول</a>
    </div>
+  </div>
+
+  <div id="reviewStep" style="display:none;max-width:620px;margin-top:18px">
+   <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px">
+    <div style="font-weight:900;font-size:18px">مراجعة الطلب</div>
+    <div class="min" style="font-size:12px;font-weight:800">خطوة ٢ من ٢</div>
+   </div>
+   <div id="rvLines"></div>
+   <div class="info" style="margin-top:10px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b style="font-size:14px">بياناتك</b><button type="button" onclick="rvEdit()" style="border:0;background:transparent;color:var(--or);font-weight:900;font-family:inherit;cursor:pointer;font-size:13px">تعديل</button></div>
+    <div id="rvCust" style="margin-top:8px"></div>
+   </div>
+   <div class="info" style="margin-top:10px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><b style="font-size:14px">السعر التقديري</b><b id="rvTotal" style="color:var(--or);font-size:18px"></b></div>
+    <div class="min" style="margin-top:6px;font-size:12px">السعر النهائي بيتأكد معاك على واتساب حسب التفاصيل</div>
+   </div>
+   <div class="info" style="margin-top:10px;font-size:11.5px;line-height:1.85">
+    <div style="margin-bottom:6px"><b>الدفع</b> عن طريق المبيعات وأرقامنا الرسمية فقط: إنستاباي، فودافون كاش، أو كاش في المكتب.</div>
+    <div>• شركة شحن: عربون ٥٠٪ من قيمة الطلب، والباقي + مصاريف الشحن تتدفع للمندوب عند الاستلام.</div>
+    <div>• استلام من المكتب: المبلغ كامل.</div>
+    <div>• مندوب خاص (أوبر / إن درايف / مرسول / ديدي / عربية نقل): المبلغ كامل قبل التسليم، بعد تأكيد إن الطلب جاهز وإرسال صور وفيديو.</div>
+    <div>• الطلب السادة الموجود في المخزن: نفس القاعدة، وبيخرج على طول (شحن فوري أو استلام فوري).</div>
+    <div style="margin-top:6px">التطبيق مابيسجّلش دفع أونلاين ومابيطلبش بيانات كارت.</div>
+   </div>
+   <div class="info" style="margin-top:10px;font-size:11.5px;line-height:1.85">
+    <div style="margin-bottom:6px"><b>سياسة الاستبدال والعيوب</b></div>
+    <div>• كل منتجاتنا تصنيع خاص حسب طلبك، ولذلك لا يوجد استرجاع أو استبدال بعد بدء التنفيذ، بما في ذلك المنتجات السادة.</div>
+    <div>• الاستثناء الوحيد: عيب تصنيع من جانبنا، أو اختلاف واضح عن المقاس أو المواصفات المعتمدة. في هذه الحالة نستبدل المنتج أو نعيد تنفيذه.</div>
+    <div>• مدة الإبلاغ: ٤٨ ساعة من تاريخ الاستلام مع صور واضحة للمنتج والعيب. أي بلاغ بعد هذه المدة لا نتحمّل مسؤوليته.</div>
+    <div>• المقاس والمواصفات المطلوبة: العميل مسؤول عن دقة المقاس والمواصفات التي يطلبها، ويتم تأكيدها معه قبل التنفيذ. لا يُقبل الاستبدال بسبب اختيار العميل لمقاس أو مواصفة.</div>
+    <div>• مصاريف الشحن غير قابلة للاسترداد.</div>
+    <div>• نحتفظ بحق رفض أي مطالبة لا تتوافق مع ما ورد أعلاه.</div>
+   </div>
+   <div style="margin-top:12px;padding:12px 14px;border-radius:16px;border:1.5px solid #F26522;background:rgba(242,101,34,.10)">
+    <div style="font-weight:900;font-size:13px;color:#E85D04;margin-bottom:6px">قبل ما تبعت: عربون ٥٠٪</div>
+    <div style="font-size:12px;line-height:1.9;color:var(--ink)">عربون ٥٠٪ من قيمة الطلب بيتدفع لتأكيد التنفيذ.<br>باقي الإجراءات بتتم على واتساب: تأكيد السعر النهائي، الطباعة/التصميم، والشحن.</div>
+   </div>
+   <button id="rvConfirm" type="button" class="order" style="border:0;width:100%;cursor:pointer;font-family:inherit;margin-top:14px">تأكيد وإرسال الطلب</button>
+   <button id="rvBack" type="button" style="width:100%;margin-top:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px;font-family:inherit;font-weight:900;font-size:13px;cursor:pointer">→ رجوع وتعديل الطلب</button>
+   <div id="rvMsg" class="min" role="status" style="font-size:12.5px;margin-top:10px;color:#C0390F"></div>
   </div>
 
   <div id="done" style="display:none;max-width:620px;margin-top:18px;border:1.5px solid #1B7A3D;border-radius:18px;padding:22px;background:var(--card)">
@@ -58,7 +98,7 @@
 <script src="qrlib.js?v=1"></script><script src="ordertext.js?v=5"></script><script src="/src.js?v=1"></script><script src="app.js?v=20261226d"></script><script src="auth.js?v=20261226a"></script><script src="i18n.js?v=20261225b"></script><script>
 const escH=s=>String(s==null?'':s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
-const msg=t=>document.getElementById('msg').textContent=t||'';
+const msg=t=>{document.getElementById('msg').textContent=t||'';var _rv=document.getElementById('rvMsg');if(_rv)_rv.textContent=t||'';};
 function logoBtn(l){
  if(!l.print_on||l.file) return '';
  const st='margin-top:8px;border:1px dashed var(--or);background:var(--card);color:var(--or);border-radius:12px;padding:8px 12px;font-family:inherit;cursor:pointer';
@@ -98,6 +138,7 @@ async function waOrder(){
    try{ localStorage.setItem('sm_last_order',JSON.stringify({id:oid,phone:phone})); }catch(e){}
    if(tab){ tab.location.href=url; } else { window.open(url,'_blank','noopener'); }
    msg('اتسجّل طلبك رقم '+oid+' ✓ — كمّل على واتساب، والطلب ظاهر عندنا في الطلبات.');
+   var _rvW=document.getElementById('reviewStep'); if(_rvW) _rvW.style.display='none';
    paint();
  }catch(e){
    try{ if(tab) tab.close(); }catch(_){}
@@ -202,23 +243,68 @@ upOne.onchange=async function(){
  try{ msg('بيرفع الملف…'); const path=await AUTH.uploadOrderFile(f); AUTH.setLineFile(id,f.name,path); msg(''); paint(); }
  catch(e){ msg('الملف مش اترفع دلوقتي — جرّب تاني، أو ابعت التصميم على واتساب.'); }
 };
-document.getElementById('btnGo').onclick=async()=>{
- const sendBtn=document.getElementById('btnGo'), waBtn=document.getElementById('btnWa');
- if(sendBtn.disabled) return;
+/* ===== مراجعة الطلب — خطوة ٢ من ٢ (مطابقة للمرجع) ===== */
+var rvMode='send', rvVals=null;
+function rvKv(k,v){ return '<div style="display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px dashed var(--line)"><span class="min" style="font-size:12.5px">'+k+'</span><b style="font-size:13px;text-align:end">'+v+'</b></div>'; }
+function rvCard(title,body,editable){
+  return '<div class="info" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b style="font-size:14px">'+title+'</b>'
+   +(editable?'<button type="button" onclick="rvEdit()" style="border:0;background:transparent;color:var(--or);font-weight:900;font-family:inherit;cursor:pointer;font-size:13px">تعديل</button>':'')
+   +'</div><div style="margin-top:8px">'+body+'</div></div>';
+}
+function rvDesignName(v){ return ({ready:'معايا التصميم',design:'تصميم',logo:'تصميم لوجو'})[v]||''; }
+function rvLineBody(l){
+  var r='';
+  r+=rvKv('المنتج', SM.bdi(esc(l.name))+(l.material_name?' — '+esc(l.material_name):''));
+  if(l.custom){ r+=rvKv('المقاس', SM.bdi(esc(l.custom_size||'—'))); if(l.custom_specs) r+=rvKv('المواصفات', esc(l.custom_specs)); }
+  r+=rvKv('الكمية', SM.bdi(esc(String(l.qty)))+' '+esc(String(l.unit||'').trim()));
+  r+=rvKv('الطباعة', l.print_on ? (esc(l.print_note||'لوجو لون واحد وجه واحد')+(Number(l.print_faces)===2&&!/وجه/.test(String(l.print_note||''))?' — وجهين':'')+(l.print_color_name?' — لون: '+esc(l.print_color_name):'')+(l.design_choice?' — '+esc(rvDesignName(l.design_choice)):'')) : 'سادة — من غير طباعة');
+  r+=rvKv('الملف المرفق', l.file ? esc(l.file) : (l.print_on ? (l.file_mode==='whatsapp'?'هيتبعت على واتساب':'لسه ما اترفعش') : '—'));
+  r+=rvKv('سعر الكمية', Number(l.price)>0 ? (SM.money(SM.lotTotal(l.price,l.per,l.qty))+' ج.م') : 'حسب المقاس');
+  return r;
+}
+function showReview(mode,v){
+  var c=AUTH.cart(); if(!c.length) return;
+  rvMode=mode; rvVals=v;
+  document.getElementById('rvLines').innerHTML=c.map(function(l){ return rvCard('البند', rvLineBody(l), true); }).join('');
+  document.getElementById('rvCust').innerHTML=rvKv('الاسم', esc(v.name))+rvKv('رقم واتساب للتواصل','<bdi dir="ltr">'+esc(v.phone)+'</bdi>')+rvKv('العنوان', esc(v.addr));
+  var tot=Number(AUTH.cartTotal())||0, ask=c.some(function(l){ return !(Number(l.price)>0); });
+  document.getElementById('rvTotal').innerHTML = ask ? (tot>0 ? (SM.money(tot)+' ج.م + بنود حسب المقاس') : 'حسب المقاس — اطلب عرض سعر') : (SM.money(tot)+' ج.م');
+  document.getElementById('rvConfirm').textContent = mode==='wa' ? 'تأكيد وابعت الطلب على واتساب' : 'تأكيد وإرسال الطلب';
+  document.getElementById('rvMsg').textContent='';
+  document.getElementById('lines').style.display='none';
+  document.getElementById('checkout').style.display='none';
+  var rv=document.getElementById('reviewStep'); rv.style.display='block';
+  try{ rv.scrollIntoView({block:'start'}); }catch(e){}
+}
+function hideReview(){
+  var rv=document.getElementById('reviewStep'); if(rv) rv.style.display='none';
+  var l=document.getElementById('lines'); if(l) l.style.display='';
+  paint();
+}
+window.rvEdit=hideReview;
+/* كل قواعد السيرفر بالحرف — نفس اللي كانت في زرار الإرسال */
+function checkoutVals(){
  msg('');
  const g=id=>document.getElementById(id).value.trim();
  const name=g('cName'), phone=g('cPhone'), gov=g('cGov'), area=g('cArea'), street=g('cStreet'), bld=g('cBld');
  const _ph=phone.replace(/\D/g,'');
- if(!name||!gov||!area||!street){ msg('كمّل الاسم والمحافظة والمنطقة والشارع'); return; }
- /* نفس قواعد السيرفر بالحرف — عشان العميل ميبعتش طلب مرفوض من الأساس */
- if(name.length<3){ msg('الاسم لازم 3 حروف على الأقل — اكتب اسمك بالكامل'); return; }
- if(!guestNameOk(name)){ msg('اكتب اسمك الثلاثي — الاسم واسم الأب والجد (٣ مقاطع على الأقل).'); return; }
- if(!/^01\d{9}$/.test(_ph)){ msg('رقم الواتساب لازم 11 رقم ويبدأ بـ01 — زي 01012345678'); return; }
- /* كل جزء من العنوان لازم يبقى كلمة حقيقية — «دق» مكانش بيعدّي لأن العنوان الكامل بيطول */
- if(area.length<2||street.length<2){ msg('العنوان مش كامل — اكتب المنطقة والشارع (حرفين على الأقل لكل واحد)'); return; }
+ if(!name||!gov||!area||!street){ msg('كمّل الاسم والمحافظة والمنطقة والشارع'); return null; }
+ if(name.length<3){ msg('الاسم لازم 3 حروف على الأقل — اكتب اسمك بالكامل'); return null; }
+ if(!guestNameOk(name)){ msg('اكتب اسمك الثلاثي — الاسم واسم الأب والجد (٣ مقاطع على الأقل).'); return null; }
+ if(!/^01\d{9}$/.test(_ph)){ msg('رقم الواتساب لازم 11 رقم ويبدأ بـ01 — زي 01012345678'); return null; }
+ if(area.length<2||street.length<2){ msg('العنوان مش كامل — اكتب المنطقة والشارع (حرفين على الأقل لكل واحد)'); return null; }
  const addr=[gov,area,street,bld].filter(Boolean).join(' — ');
- if(addr.length<8){ msg('العنوان مش كامل — اكتب المحافظة والمنطقة والشارع (8 حروف على الأقل)'); return; }
- { const md=missingDesign(); if(md.length){ msg('حدد التصميم لكل بند مطبوع قبل الطلب: «معايا التصميم» أو «تصميم» أو «تصميم لوجو» — البند: '+md[0].name); try{ document.getElementById('lines').scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} return; } }
+ if(addr.length<8){ msg('العنوان مش كامل — اكتب المحافظة والمنطقة والشارع (8 حروف على الأقل)'); return null; }
+ { const md=missingDesign(); if(md.length){ msg('حدد التصميم لكل بند مطبوع قبل الطلب: «معايا التصميم» أو «تصميم» أو «تصميم لوجو» — البند: '+md[0].name); try{ document.getElementById('lines').scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} return null; } }
+ return {name:name,phone:phone,gov:gov,area:area,street:street,bld:bld,addr:addr};
+}
+async function submitSend(){
+ const v=rvVals||{};
+ if(!v.name){ hideReview(); return; }
+ const sendBtn=document.getElementById('btnGo'), waBtn=document.getElementById('btnWa');
+ if(sendBtn.disabled) return;
+ msg('');
+ const name=v.name, phone=v.phone, gov=v.gov, area=v.area, street=v.street, bld=v.bld, addr=v.addr;
  const label=sendBtn.textContent;
  let orderAttempted=false;
  sendBtn.disabled=true;
@@ -261,6 +347,7 @@ document.getElementById('btnGo').onclick=async()=>{
         document.getElementById('btnTrack').href=oid?('track.html?oid='+encodeURIComponent(oid)):'track.html'; }catch(e){}
    document.getElementById('lines').style.display='none';
    document.getElementById('checkout').style.display='none';
+   var _rvS=document.getElementById('reviewStep'); if(_rvS) _rvS.style.display='none';
    const cntEl=document.getElementById('cnt'); if(cntEl) cntEl.textContent='';
    const d=document.getElementById('done'); d.style.display='block'; d.scrollIntoView({block:'center'});
    return;
@@ -283,8 +370,12 @@ document.getElementById('btnGo').onclick=async()=>{
    sendBtn.textContent=label;
    sendBtn.disabled=false;
    waBtn.disabled=false;
- } };
-document.getElementById('btnWa').onclick=waOrder;
+ }
+}
+document.getElementById('btnGo').onclick=function(){ var v=checkoutVals(); if(v) showReview('send',v); };
+document.getElementById('btnWa').onclick=function(){ var v=checkoutVals(); if(v) showReview('wa',v); };
+document.getElementById('rvBack').onclick=hideReview;
+document.getElementById('rvConfirm').onclick=function(){ if(rvMode==='wa'){ waOrder(); } else { submitSend(); } };
 paint();
 (async()=>{
  try{

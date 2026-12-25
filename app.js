@@ -1143,8 +1143,8 @@ function mountAds(el,list){
     if(d<604800000) return Math.floor(d/86400000)+' يوم';
     return dtFull(ts);
   }
-  async function fill(){
-    var p=document.getElementById('smNotifPanel'); if(!p) return;
+  async function fill(target,opts){
+    var p=target||document.getElementById('smNotifPanel'); if(!p) return;
     var s=await liveSess();
     if(!s||!s.access_token){
       p.innerHTML='<div style="font-size:13px;line-height:1.9">سجّل دخول عشان تشوف ردود الدعم وحالة طلباتك.<div style="margin-top:10px"><a href="/gate.html#login" style="display:inline-block;background:linear-gradient(180deg,var(--or2),var(--or));color:#fff;border-radius:11px;padding:9px 16px;font-weight:800;font-size:13px">تسجيل الدخول</a></div></div>';
@@ -1160,14 +1160,15 @@ function mountAds(el,list){
     var b1=rep.length?rep.map(function(m){ return '<a href="/support.html#chat" style="display:block;padding:9px 10px;border-radius:11px;border:1px solid var(--line);margin-bottom:7px;text-decoration:none;color:inherit"><div style="font-size:13px;line-height:1.8">'+esc(String(m.body||'').slice(0,120))+'</div><div style="font-size:11px;color:var(--mut);margin-top:3px">'+ago(m.created_at)+'</div></a>'; }).join(''):'<div style="font-size:12.5px;color:var(--mut);margin-bottom:10px">مفيش ردود جديدة.</div>';
     var h2='<div style="font-size:12px;font-weight:900;color:var(--mut);margin:12px 0 8px">طلباتك</div>';
     var b2=ord.length?ord.map(function(d){ return '<a href="/orders.html#'+encodeURIComponent(d.id)+'" style="display:block;padding:9px 10px;border-radius:11px;border:1px solid var(--line);margin-bottom:7px;text-decoration:none;color:inherit"><div style="display:flex;justify-content:space-between;gap:10px"><b style="font-size:13px">'+esc(d.id)+'</b><span style="font-size:12px;color:var(--or);font-weight:800">'+esc(LAB[d.status]||d.status||'—')+'</span></div><div style="font-size:12.5px;line-height:1.8;margin-top:3px">'+esc(orderBody(d.status,d.updated_at))+'</div></a>'; }).join(''):'<div style="font-size:12.5px;color:var(--mut)">مفيش طلبات لسه.</div>';
-    p.innerHTML=bar+h1+b1+h2+b2;
+    p.innerHTML=((opts&&opts.bar===false)?'':bar)+h1+b1+h2+b2;
     var all=document.getElementById('smNotifAll');
     if(all) all.onclick=function(){ try{ if(window.SM&&window.SM.markNotifRead) window.SM.markNotifRead(); }catch(e){} fill(); };
     place();
   }
+  try{ window.SM=window.SM||{}; window.SM.notifInto=function(el){ return fill(el,{bar:false}); }; }catch(e){}
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('#smNotifBtn');
-    if(b){ e.preventDefault(); var w=wrap(); var on=w&&w.classList.contains('open'); if(on){ close(); } else { open(); fill(); if(window.SM&&window.SM.markNotifRead) window.SM.markNotifRead(); } return; }
+    if(b){ e.preventDefault(); location.href='/account.html#notif'; return; }
     var w2=wrap(); if(w2&&!e.target.closest('#smNotif')) close();
   });
 })();
