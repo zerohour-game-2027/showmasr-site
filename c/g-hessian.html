@@ -22,7 +22,8 @@
   const pick=function(p){ return (p.opt1||[]).map(function(s){ return String(s||'').trim(); }); };
   const list=size? all.filter(function(p){ return pick(p).indexOf(size)>=0; }) : all;
   SM.setMeta(grp.name+(size?' — '+size:'')+' — مقاسات وأسعار | شومصر', (list.length?list.length+' ':'')+'منتج في قسم '+grp.name+' — مقاسات وأسعار وحد أدنى واضح للكمية. من شومصر.');
-  var _cr=document.getElementById('crumb'); if(!_cr.innerHTML.trim()) _cr.innerHTML=`<a href="/">الرئيسية</a> / <a href="/#${encodeURIComponent(grp.cat||'')}">${grp.cat||''}</a> / <b style="color:var(--ink)">${grp.name}</b>`;
+  var _cr=document.getElementById('crumb'); if(!_cr.innerHTML.trim()){ var _mid=(grp.cat&&String(grp.cat).trim())?(' / <a href="/#${encodeURIComponent(grp.cat)}">${grp.cat}</a>'):''; _cr.innerHTML='<a href="/">الرئيسية</a>'+_mid+' / <b style="color:var(--ink)">'+grp.name+'</b>'; }
+  try{ var _tt=document.getElementById('ttl'); if(_tt&&grp.name) _tt.textContent=grp.name; if(grp.name) document.title=grp.name+' — شومصر'; }catch(e){}
   /* ---- بيانات منظمة: BreadcrumbList للقسم ---- */
   try{ if(!document.querySelector('script[data-ld="static"]')) (function(){
     var origin='https://showmasr.com';

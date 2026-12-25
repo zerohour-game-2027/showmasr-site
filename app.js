@@ -173,6 +173,7 @@ function minsAttrs(p){
   if(pr) return `data-mins="print" data-mn="${n(pr)}" data-pr="" data-u="${u}"`;
   return `data-mins="base" data-mn="${n(mn)}" data-pr="" data-u="${u}"`;
 }
+function cur(){ try{ var l=(window.SM_I18N&&window.SM_I18N.lang&&window.SM_I18N.lang())||localStorage.getItem('sm_lang')||'ar'; return String(l).slice(0,2)==='ar'?'ج.م':'EGP'; }catch(e){ return 'ج.م'; } }
 function card(p,_i,all){
   const u=img((p.images||[])[0])||cover(p.group_id);
   const cn=colorCount(p,all);
@@ -181,7 +182,7 @@ function card(p,_i,all){
   return `<a class="p" href="/p/${encodeURIComponent(p.id)}.html"><div class="im">${u?`<img src="${u}" alt="${esc(p.name||"")}" width="640" height="360" loading="lazy" decoding="async">`:ICON}</div>
    ${badge?`<div class="clrrow">${badge}</div>`:''}
    <div class="bd"><div class="nm" data-notr="1" ${nAttrs(p)}>${bdi(pName(p))}</div>
-    ${hasPrice(p)?`<div class="pr"><b>${money(priceOf(p))} ج.م</b><span>/ ${unitLabel(p)}</span></div>`:`<div class="pr"><b>حسب المقاس</b><span>— اطلب عرض سعر</span></div>`}
+    ${hasPrice(p)?`<div class="pr"><b>${money(priceOf(p))} ${cur()}</b><span>/ ${unitLabel(p)}</span></div>`:`<div class="pr"><b>حسب المقاس</b><span>— اطلب عرض سعر</span></div>`}
     <div class="mins" data-notr="1" ${minsAttrs(p)}>${minsLine(p)}</div></div></a>`;
 }
 /* ---- browsing bar under the main header ---- */
@@ -698,7 +699,7 @@ function apiCached(url,ttl){
     return v;
   });
 }
-window.SM={sb:sbClient,gName,apiCached,cartWaText,sizeSafe,priceLine,printLine,ltrRun,colorCount,colorBadge,swatchOf,fixSizes,orderText,waLink,qrInto,copyText,WA_ORDER_NUM,api,img,cover,money,priceOf,hasPrice,perOf,arCount,minsLine,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
+window.SM={sb:sbClient,gName,apiCached,cartWaText,sizeSafe,priceLine,printLine,ltrRun,colorCount,colorBadge,swatchOf,fixSizes,orderText,waLink,qrInto,copyText,WA_ORDER_NUM,api,img,cover,money,cur,priceOf,hasPrice,perOf,arCount,minsLine,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
 
 (function(){
   /* --- login dropdown --- */
