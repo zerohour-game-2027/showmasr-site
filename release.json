@@ -1,9 +1,9 @@
 {
- "version": "2.1.44",
+ "version": "2.1.45",
  "apkUrl": "https://showmasr.com/apk/showmasr-customer-latest.apk",
- "apkSha256": "6cf8e3bf6dcc4d398bffb64cc0784b40fc69497fb96b904b653c240561963982",
- "notes": "نسخة العملاء 2.1.44 — Realtime حقيقي على بيانات الحساب، والـpolling اتشال (بقى fallback كل ٣٠ ثانية والشاشة ظاهرة)",
- "versionCode": 391,
- "size": 8104476,
- "lastModified": "2026-12-25T16:51:47"
+ "apkSha256": "f4f5a6551fdaaea2faf392fd1edfde603fdefa68848b568dea09a9ea290a8c83",
+ "notes": "نسخة العملاء 2.1.45 — شيل سطر «تم الإرسال» بعد الرد عشان العميل مايحسّش بتأخير",
+ "versionCode": 392,
+ "size": 8104595,
+ "lastModified": "2026-12-25T17:02:52"
 }
