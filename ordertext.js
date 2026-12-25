@@ -24,6 +24,13 @@
     if(String(l.print_mode||'')==='plain_only') return false;
     return !!l.print_on;
   };
+  var designShort=function(l){
+    var dc=(l&&(l.design_choice||l.design_service||l.design))||'';
+    if(dc==='ready') return 'معايا التصميم';
+    if(dc==='logo') return 'تصميم لوجو';
+    if(dc) return 'تصميم';
+    return 'لسه ما اتحددش';
+  };
   var designLine=function(l){
     /* design_choice = اللي العميل اختاره في السلة (معايا التصميم / تصميم / تصميم لوجو)
        design_service = اللي متسجل في الطلب — «معايا التصميم» بيتسجل null زي النسخة القديمة */
@@ -75,7 +82,7 @@
       'السعر النهائي بيتأكد مع فريق شومصر قبل التنفيذ.':'Der Endpreis wird vom ShowMasr-Team vor der Produktion bestätigt.',
       'السعر ده سادة. تكلفة الطباعة والتصميم بتتحسب من فريق المبيعات وبتتضاف على فاتورتك حسب الشكل المطلوب.':'Dieser Preis ist unbedruckt. Druck und Design werden vom Vertrieb berechnet.'}
   };
-  var EXTRA={"الطباعة: مطبوع": {"en": "Print: printed", "fr": "Impression : imprimé", "de": "Druck: bedruckt"}, "الملف: ": {"en": "File: ", "fr": "Fichier : ", "de": "Datei: "}, "اللوجو: ": {"en": "Logo: ", "fr": "Logo : ", "de": "Logo: "}, "السعر ده سادة. تكلفة الطباعة والتصميم بتتحسب من فريق المبيعات وبتتضاف على فاتورتك حسب الشكل المطلوب.": {"en": "This price is plain. Printing and design are calculated by the sales team and added to your invoice according to what is needed.", "fr": "Ce prix est uni. L’impression et le design sont calculés par le service commercial et ajoutés à votre facture selon le besoin.", "de": "Dieser Preis ist unbedruckt. Druck und Design werden vom Vertrieb berechnet und Ihrer Rechnung hinzugefügt."}};
+  var EXTRA={"الطباعة: مطبوع": {"en": "Print: printed", "fr": "Impression : imprimé", "de": "Druck: bedruckt"}, "الملف: ": {"en": "File: ", "fr": "Fichier : ", "de": "Datei: "}, "اللوجو: ": {"en": "Logo: ", "fr": "Logo : ", "de": "Logo: "}, "التصميم: معايا التصميم": {"en": "Design: I have the design", "fr": "Design : j’ai le design", "de": "Design: Design liegt vor"}, "التصميم: تصميم لوجو": {"en": "Design: logo design", "fr": "Design : création de logo", "de": "Design: Logo-Design"}, "التصميم: تصميم": {"en": "Design: design", "fr": "Design : création", "de": "Design: Design"}, "التصميم: لسه ما اتحددش": {"en": "Design: not set yet", "fr": "Design : pas encore défini", "de": "Design: noch nicht festgelegt"}, "السعر ده سادة. تكلفة الطباعة والتصميم بتتحسب من فريق المبيعات وبتتضاف على فاتورتك حسب الشكل المطلوب.": {"en": "This price is plain. Printing and design are calculated by the sales team and added to your invoice according to what is needed.", "fr": "Ce prix est uni. L’impression et le design sont calculés par le service commercial et ajoutés à votre facture selon le besoin.", "de": "Dieser Preis ist unbedruckt. Druck und Design werden vom Vertrieb berechnet und Ihrer Rechnung hinzugefügt."}};
   function locLine(line,L){
     if(!L||L==='ar') return line;
     var t=TBL[L]; if(!t) return line;
@@ -132,6 +139,9 @@
       L.push(pl);
       var fns=(l.files&&l.files.length)?l.files.map(function(x){ return x.name; }).join('، '):(l.file||'');
       L.push('الملف: '+(fns||'لسه ما اتبعتش'));
+      L.push('التصميم: '+designShort(l));
+      var furl=String(l.file_url||l.signed_url||l.signed_file_url||l.file_link||'').trim();
+      if(/^https?:\/\//i.test(furl)) L.push(furl);
     } else if(canPrint(l)){
       var dc=(l.design_choice||l.design_service||'');
       if(dc&&dc!=='ready') L.push('التصميم: مطلوب من شومصر');
@@ -168,7 +178,8 @@
           print_enabled:(it.print_enabled===false?false:it.print_enabled),
           print_mode:it.print_mode||null,
           file:(it.file||it.file_name),material_name:it.material_name,
-          design_service:it.design_service,size:it.size,
+          design_service:it.design_service,design_choice:(it.design_choice||it.design),
+          file_url:(it.file_url||it.signed_url||it.signed_file_url||it.file_link),size:it.size,
           custom:!!it.custom,custom_size:it.custom_size,custom_specs:it.custom_specs};
       })});
   }
