@@ -47,17 +47,17 @@
     'en':{'طلب جديد من شومصر':'New order from ShowMasr','الاسم: ':'Name: ','الموبايل: ':'Phone: ','التوصيل: ':'Delivery: ',
       'عدد البنود: ':'Items: ','اللوجو: ':'Logo: ','مش مطلوب':'not required','مع الطلب':'attached','لسه ما اتبعتش':'not sent yet',
       'مقاس مخصوص: ':'Custom size: ','المواصفات: ':'Specs: ','الكمية: ':'Qty: ','المقاس: ':'Size: ','الطباعة: ':'Print: ',
-      'التصميم: ':'Design: ','الملف: ':'File: ','جاهز عندي':'ready (customer)','مطلوب تصميم من شومصر':'design by ShowMasr','مطلوب تصميم لوجو من شومصر':'logo design by ShowMasr','لسه ما اتحددش':'not set yet',
+      'التصميم: ':'Design: ','الملف: ':'File: ','اللوجو: ':'Logo: ','هيتعمل':'made by ShowMasr','هيتبعت على واتساب':'sent on WhatsApp','جاهز عندي':'ready (customer)','مطلوب تصميم من شومصر':'design by ShowMasr','مطلوب تصميم لوجو من شومصر':'logo design by ShowMasr','لسه ما اتحددش':'not set yet',
       'سعر البند: ':'Line price: ','المنتجات: ':'Products: ','الإجمالي المبدئي: ':'Estimated total: ',' ج.م':' EGP',
       'سعر البند: المبيعات هتبلغك بيه على حسب المقاس':'Line price: sales will confirm it for the custom size',
       'سعر البند: السعر مش متسجل على البند ده، المبيعات هتأكده':'Line price: not recorded on this line, sales will confirm',
       'في بنود حسب المقاس — سعرها بيتحدد بعرض سعر.':'Some lines are custom size — priced by quotation.',
       'السعر النهائي بيتأكد مع فريق شومصر قبل التنفيذ.':'The final price is confirmed by the ShowMasr team before production.',
-      'السعر ده سادة. تكلفة الطباعة والتصميم بتتحسب من فريق المبيعات وبتتضاف على فاتورتك حسب الشكل المطلوب.':'This price is plain. Printing and design are priced by the sales team and added to your invoice.'},
+      'السعر ده سادة، وتكلفة الطباعة بتتحسب من فريق المبيعات وبتتضاف على الفاتورة.':'This price is plain; printing cost is calculated by the sales team and added to the invoice.','في حال تنفيذ التصميم من شومصر، تُحتسب تكلفة التصميم بشكل منفصل. وتُحتسب تكلفة تصميم اللوجو بتكلفة مختلفة. ويحدد فريق المبيعات قيمة كل منهما وفقًا للمطلوب في التصميم أو اللوجو، وتُضاف إلى الفاتورة.':'If ShowMasr does the design, the design cost is charged separately, and logo design at a different cost. Our sales team sets each according to what the design or logo needs, and adds it to the invoice.'},
     'fr':{'طلب جديد من شومصر':'Nouvelle commande ShowMasr','الاسم: ':'Nom : ','الموبايل: ':'Téléphone : ','التوصيل: ':'Livraison : ',
       'عدد البنود: ':'Articles : ','اللوجو: ':'Logo : ','مش مطلوب':'non requis','مع الطلب':'joint','لسه ما اتبعتش':'pas encore envoyé',
       'مقاس مخصوص: ':'Taille sur mesure : ','المواصفات: ':'Spécifications : ','الكمية: ':'Quantité : ','المقاس: ':'Taille : ','الطباعة: ':'Impression : ',
-      'التصميم: ':'Design : ','الملف: ':'Fichier : ','جاهز عندي':'prêt (client)','مطلوب تصميم من شومصر':'design par ShowMasr','مطلوب تصميم لوجو من شومصر':'design du logo par ShowMasr','لسه ما اتحددش':'pas encore défini',
+      'التصميم: ':'Design : ','الملف: ':'Fichier : ','اللوجو: ':'Logo : ','هيتعمل':'réalisé par ShowMasr','هيتبعت على واتساب':'envoyé sur WhatsApp','جاهز عندي':'prêt (client)','مطلوب تصميم من شومصر':'design par ShowMasr','مطلوب تصميم لوجو من شومصر':'design du logo par ShowMasr','لسه ما اتحددش':'pas encore défini',
       'سعر البند: ':'Prix de la ligne : ','المنتجات: ':'Produits : ','الإجمالي المبدئي: ':'Total estimé : ',' ج.م':' EGP',
       'سعر البند: المبيعات هتبلغك بيه على حسب المقاس':'Prix de la ligne : le service commercial le confirmera pour la taille sur mesure',
       'سعر البند: السعر مش متسجل على البند ده، المبيعات هتأكده':'Prix de la ligne : non enregistré, le service commercial le confirmera',
@@ -67,7 +67,7 @@
     'de':{'طلب جديد من شومصر':'Neue Bestellung von ShowMasr','الاسم: ':'Name: ','الموبايل: ':'Telefon: ','التوصيل: ':'Lieferung: ',
       'عدد البنود: ':'Positionen: ','اللوجو: ':'Logo: ','مش مطلوب':'nicht erforderlich','مع الطلب':'beigefügt','لسه ما اتبعتش':'noch nicht gesendet',
       'مقاس مخصوص: ':'Sondermaß: ','المواصفات: ':'Spezifikationen: ','الكمية: ':'Menge: ','المقاس: ':'Maß: ','الطباعة: ':'Druck: ',
-      'التصميم: ':'Design: ','الملف: ':'Datei: ','جاهز عندي':'fertig (Kunde)','مطلوب تصميم من شومصر':'Design von ShowMasr','مطلوب تصميم لوجو من شومصر':'Logo-Design von ShowMasr','لسه ما اتحددش':'noch nicht festgelegt',
+      'التصميم: ':'Design: ','الملف: ':'Datei: ','اللوجو: ':'Logo: ','هيتعمل':'von ShowMasr erstellt','هيتبعت على واتساب':'per WhatsApp gesendet','جاهز عندي':'fertig (Kunde)','مطلوب تصميم من شومصر':'Design von ShowMasr','مطلوب تصميم لوجو من شومصر':'Logo-Design von ShowMasr','لسه ما اتحددش':'noch nicht festgelegt',
       'سعر البند: ':'Positionspreis: ','المنتجات: ':'Produkte: ','الإجمالي المبدئي: ':'Geschätzte Summe: ',' ج.م':' EGP',
       'سعر البند: المبيعات هتبلغك بيه على حسب المقاس':'Positionspreis: wird vom Vertrieb für das Sondermaß bestätigt',
       'سعر البند: السعر مش متسجل على البند ده، المبيعات هتأكده':'Positionspreis: nicht erfasst, der Vertrieb bestätigt ihn',
@@ -102,9 +102,8 @@
   /* اللوجو: من البنود اللي منتجها بيقبل طباعة فعلاً */
   var anyPrintPre=its.some(function(l){ return canPrint(l); });
   var anyFile=its.some(function(l){ return canPrint(l)&&l.file; });
-  L.push('اللوجو: '+(anyPrintPre?(anyFile?'مع الطلب':'لسه ما اتبعتش'):'مش مطلوب'));
   L.push(sepLine());
-  var sum=0, ask=false, anyPrint=false;
+  var sum=0, ask=false, anyPrint=false, anyDesign=false;
   its.forEach(function(l,i){
     var qty=Number(l.qty)||0, price=Number(l.price)||0, per=Number(l.per)>0?Number(l.per):1;
     var lineTotal=price>0?lotTotal(price,per,qty):(Number(l.line_total||l.total)||0);
@@ -122,8 +121,16 @@
       if(l.print_on&&canPrint(l)){
         anyPrint=true;
         L.push('الطباعة: '+(l.print_note||'لوجو لون واحد وجه واحد'));
-        L.push('التصميم: '+designLine(l));
-        L.push('الملف: '+(l.file?String(l.file):'لسه ما اتبعتش'));
+        /* اللوجو: يا إما العميل هيبعته على واتساب، يا إما شومصر هتعمله */
+        var _dc=(l&&l.design_choice)||(l&&l.design_service)||'';
+        var _shop=(_dc==='design'||_dc==='logo');
+        if(_shop){
+          anyDesign=true;
+          L.push('التصميم: '+designLine(l));
+          L.push('اللوجو: هيتعمل');
+        } else {
+          L.push('اللوجو: '+(l.file?('مع الطلب — '+String(l.file)):'هيتبعت على واتساب'));
+        }
       }
       if(price>0||lineTotal>0) L.push('سعر البند: '+money(lineTotal)+' ج.م');
       else { L.push('سعر البند: السعر مش متسجل على البند ده، المبيعات هتأكده'); ask=true; }
@@ -138,7 +145,8 @@
   /* بند من غير سعر (مقاس مخصوص أو منتج لسه مسعّرش): الطلب لازم يبان إن فيه بند مستني عرض سعر */
   if(ask) L.push('في بنود حسب المقاس — سعرها بيتحدد بعرض سعر.');
   L.push('السعر النهائي بيتأكد مع فريق شومصر قبل التنفيذ.');
-  if(anyPrint) L.push('السعر ده سادة. تكلفة الطباعة والتصميم بتتحسب من فريق المبيعات وبتتضاف على فاتورتك حسب الشكل المطلوب.');
+  if(anyPrint) L.push('السعر ده سادة، وتكلفة الطباعة بتتحسب من فريق المبيعات وبتتضاف على الفاتورة.');
+  if(anyDesign) L.push('في حال تنفيذ التصميم من شومصر، تُحتسب تكلفة التصميم بشكل منفصل. وتُحتسب تكلفة تصميم اللوجو بتكلفة مختلفة. ويحدد فريق المبيعات قيمة كل منهما وفقًا للمطلوب في التصميم أو اللوجو، وتُضاف إلى الفاتورة.');
   var _L=curLang();
   return (_L==='ar'?L:L.map(function(x){ return locLine(x,_L); })).join('\n');
 }

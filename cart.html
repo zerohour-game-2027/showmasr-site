@@ -55,7 +55,7 @@
  <div id="ct"></div>
 </main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="qrlib.js?v=1"></script><script src="ordertext.js?v=2"></script><script src="/src.js?v=1"></script><script src="app.js?v=20261225c"></script><script src="auth.js?v=20261225a"></script><script src="i18n.js?v=20261223Q"></script><script>
+<script src="qrlib.js?v=1"></script><script src="ordertext.js?v=4"></script><script src="/src.js?v=1"></script><script src="app.js?v=20261225c"></script><script src="auth.js?v=20261225a"></script><script src="i18n.js?v=20261225a"></script><script>
 const escH=s=>String(s==null?'':s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 const msg=t=>document.getElementById('msg').textContent=t||'';
@@ -166,7 +166,7 @@ function paint(){
  const askLines=c.some(function(l){return !(Number(l.price)>0);});
  const totNum=Number(AUTH.cartTotal())||0;
  const totHtml=askLines ? (totNum>0 ? SM.money(totNum)+' ج.م <span style="font-size:12.5px;font-weight:700;color:var(--mut)">+ بنود حسب المقاس</span>' : 'حسب المقاس — اطلب عرض سعر') : SM.money(totNum)+' ج.م';
- if(c.length) el.insertAdjacentHTML('beforeend',`<div class="info" style="display:flex;justify-content:space-between"><b>إجمالي البنود</b><b style="color:var(--or);font-size:18px">${totHtml}</b></div>${c.some(l=>l.print_on)?'<div class="min" style="margin-top:6px;font-size:12px">تكلفة الطباعة والتصميم بيحددها فريق المبيعات وتتضاف على الفاتورة.</div>':''}<div class="min" style="margin-top:8px;font-size:12px">الدفع عن طريق المبيعات وأرقامنا الرسمية فقط: إنستاباي، فودافون كاش، أو كاش في المكتب. <a href="/terms.html" style="color:var(--or);font-weight:700">التفاصيل</a></div>`);
+ if(c.length) el.insertAdjacentHTML('beforeend',`<div class="info" style="display:flex;justify-content:space-between"><b>إجمالي البنود</b><b style="color:var(--or);font-size:18px">${totHtml}</b></div><div class="min" style="margin-top:8px;font-size:12px">الدفع عن طريق المبيعات وأرقامنا الرسمية فقط: إنستاباي، فودافون كاش، أو كاش في المكتب. <a href="/terms.html" style="color:var(--or);font-weight:700">التفاصيل</a></div>`);
 }
 /* رفع ملف اللوجو لبند مطبوع بعد الدخول */
 const upOne=document.createElement('input'); upOne.type='file'; upOne.hidden=true;
@@ -194,6 +194,7 @@ document.getElementById('btnGo').onclick=async()=>{
  if(area.length<2||street.length<2){ msg('العنوان مش كامل — اكتب المنطقة والشارع (حرفين على الأقل لكل واحد)'); return; }
  const addr=[gov,area,street,bld].filter(Boolean).join(' — ');
  if(addr.length<8){ msg('العنوان مش كامل — اكتب المحافظة والمنطقة والشارع (8 حروف على الأقل)'); return; }
+ { const md=missingDesign(); if(md.length){ msg('حدد التصميم لكل بند مطبوع قبل الطلب: «معايا التصميم» أو «تصميم» أو «تصميم لوجو» — البند: '+md[0].name); try{ document.getElementById('lines').scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} return; } }
  const label=sendBtn.textContent;
  let orderAttempted=false;
  sendBtn.disabled=true;
