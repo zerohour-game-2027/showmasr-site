@@ -282,6 +282,13 @@ def home(groups, products):
             t = t.replace('</title>', '</title>' + GVER, 1)
     if '<span id="topCount"></span>' in t:
         t = t.replace('<span id="topCount"></span>', '<span id="topCount">%s</span>' % ar_count(len(top), 'product'), 1)
+    ws = {"@context": "https://schema.org", "@type": "WebSite", "name": "ShowMasr — شومصر",
+          "alternateName": "شومصر", "url": BASE + "/", "inLanguage": "ar",
+          "potentialAction": {"@type": "SearchAction",
+                              "target": {"@type": "EntryPoint", "urlTemplate": BASE + "/search.html?q={search_term_string}"},
+                              "query-input": "required name=search_term_string"}}
+    if 'data-ld="website"' not in t and '</head>' in t:
+        t = t.replace('</head>', ld(ws, 'website') + '</head>', 1)
     io.open(path, 'w', encoding='utf-8').write(t)
     print('home prerendered: %d sections, %d top products' % (len(CATS), len(top)))
 
@@ -456,6 +463,18 @@ def build_cat_pages(groups, products):
     return made
 
 
+def _d(v):
+    """تاريخ ISO (YYYY-MM-DD) من قيمة جاية من الداتابيز، أو None."""
+    t = str(v or '').strip()
+    return t[:10] if len(t) >= 10 and t[4] == '-' and t[7] == '-' else None
+
+
+def _maxd(*vals):
+    """أحدث تاريخ بين القيم المتاحة (مقارنة نصية بتشتغل على ISO)."""
+    xs = [v for v in vals if v]
+    return max(xs) if xs else datetime.date.today().isoformat()
+
+
 def sync_sitemap(products, groups, cats):
     """Keep /p/ and /c/ entries in sitemap.xml in step with the database."""
     path = SITE + '/sitemap.xml'
@@ -472,14 +491,14 @@ def sync_sitemap(products, groups, cats):
         gid = str(g.get('id') or '').strip()
         if not gid or gid not in live_ids: continue
         u = '%s/c/%s.html' % (BASE, gid)
-        blocks.append((u, old.get(u, today), 'weekly', '0.7'))
+        blocks.append((u, _maxd(old.get(u), _d(g.get('updated_at')), today), 'weekly', '0.7'))
     for u in cats:
         blocks.append((u, old.get(u, today), 'weekly', '0.8'))
     for p in products:
         pid = str(p.get('id') or '').strip()
         if not pid: continue
         u = '%s/p/%s.html' % (BASE, pid)
-        blocks.append((u, old.get(u, today), 'weekly', '0.8'))
+        blocks.append((u, _maxd(old.get(u), _d(p.get('updated_at')), _d(p.get('created_at')), today), 'weekly', '0.8'))
     body = ''.join('\n  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>%s</changefreq>\n    <priority>%s</priority>\n  </url>' % b for b in blocks)
     sm = sm.replace('</urlset>', body + '\n</urlset>')
     io.open(path, 'w', encoding='utf-8').write(sm)
@@ -610,7 +629,7 @@ def build():
         items.append({"@type": "ListItem", "position": len(items) + 1, "name": name, "item": url})
         bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
         static_ld = ld(prod_ld, 'static') + ld(bc, 'static')
-        t = t.replace('<script src="app.js?v=20261223T', static_ld + '<script src="app.js?v=20261223T', 1)
+        t = t.replace('<script src="app.js?v=20261225c', static_ld + '<script src="app.js?v=20261225c', 1)
         price_html = ('<b>%s ج.م</b><span>/ %s</span>' % (money(price), unit_label(p))) if price > 0 \
                      else '<b>حسب المقاس</b><span>— اطلب عرض سعر</span>'
         block = ('<div class="info"><h1>%s</h1><div class="price">%s</div>'
@@ -638,7 +657,7 @@ def build():
         items = [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": BASE + "/"},
                  {"@type": "ListItem", "position": 2, "name": name, "item": url}]
         bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
-        t = t.replace('<script src="app.js?v=20261223T', ld(bc, 'static') + '<script src="app.js?v=20261223T', 1)
+        t = t.replace('<script src="app.js?v=20261225c', ld(bc, 'static') + '<script src="app.js?v=20261225c', 1)
         crumb = ('<a href="/">الرئيسية</a> / <a href="/#%s">%s</a> / <b style="color:var(--ink)">%s</b>'
                  % (esc(cat), esc(cat), esc(name)))
         t = t.replace('<div class="crumb" id="crumb"></div>', '<div class="crumb" id="crumb">%s</div>' % crumb, 1)
@@ -658,6 +677,11 @@ def build():
             t = t.replace('<div class="grid prods" id="grid"><div class="empty" style="grid-column:1/-1">جارٍ التحميل…</div></div>',
                           '<div class="grid prods" id="grid">%s</div>' % cards, 1)
             t = t.replace('<span id="cnt"></span>', '<span id="cnt" data-cnt="%d">%s</span>' % (len(gp), ar_count(len(gp), 'product')), 1)
+        if gp:
+            il = {"@context": "https://schema.org", "@type": "ItemList",
+                  "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": str(x.get('name') or ''),
+                                       "url": '%s/p/%s.html' % (BASE, x.get('id'))} for k, x in enumerate(gp)]}
+            t = t.replace('<script src="app.js?v=20261225c', ld(il, 'static') + '<script src="app.js?v=20261225c', 1)
         write(SITE + '/c/%s.html' % gid, absolutize(t))
         n_c += 1
     print('prerendered %d products, %d categories' % (n_p, n_c))
