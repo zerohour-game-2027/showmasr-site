@@ -96,6 +96,18 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
     <div class="acct-kv"><span>الاسم</span><b id="pName">—</b></div>
     <div class="acct-kv"><span>الموبايل</span><b id="pPhone">—</b></div>
     <div class="acct-kv"><span>اسم المستخدم</span><b id="pUser" dir="ltr">—</b></div>
+    <div id="nmBox" style="margin-top:10px">
+      <button id="btnNm" class="mailbtn" type="button">تعديل الاسم واسم المستخدم</button>
+      <div id="nmFlow" style="display:none">
+        <div class="min" style="margin-top:10px">الاسم بالكامل (ثلاثي)</div>
+        <input id="nmName" autocomplete="name">
+        <div class="min" style="margin-top:8px">اسم المستخدم</div>
+        <input id="nmUser" dir="ltr" autocapitalize="none" spellcheck="false" placeholder="ahmed.ali">
+        <p class="min" style="margin:4px 0 8px">حروف إنجليزي وأرقام، من ٣ لـ٢٠، يبدأ بحرف. نفس الاسم بيشتغل في الموقع والتطبيق.</p>
+        <button id="btnNmSave" class="order" type="button">حفظ</button>
+        <div id="nmMsg" class="min" style="margin-top:8px"></div>
+      </div>
+    </div>
     <div class="acct-kv"><span>الإيميل</span><b id="pMail" dir="ltr">—</b></div>
     <div id="mailBox">
       <button id="btnAddMail" class="mailbtn" type="button">إضافة بريد</button>
@@ -124,7 +136,18 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
         <div id="pwMsg" class="min" style="margin-top:8px"></div>
       </div>
     </div>
-    <p class="min" style="margin-top:10px">لو محتاج تغيّر الاسم أو الموبايل، كلّم الدعم على واتساب.</p>
+    <div id="phBox" style="margin-top:14px;border-top:1px solid var(--line,#e8e8e8);padding-top:12px">
+      <button id="btnPh" class="mailbtn" type="button">تغيير رقم الموبايل</button>
+      <div id="phFlow" style="display:none">
+        <div id="phNote" class="min" style="display:none;margin-top:10px;line-height:1.8;color:#C0390F;font-weight:800"></div>
+        <div class="min" style="margin-top:10px;line-height:1.8">الرقم مش بيتغير مباشرة عشان أمان حسابك. ابعت طلب تغيير والإدارة بتراجعه وتوافق عليه.</div>
+        <div class="min" style="margin-top:8px">الرقم الجديد</div>
+        <input id="newPhone" dir="ltr" inputmode="tel" autocomplete="tel" autocapitalize="none" spellcheck="false" placeholder="01xxxxxxxxx">
+        <button id="btnPhReq" class="order" type="button">ابعت طلب تغيير الرقم</button>
+        <div id="phMsg" class="min" style="margin-top:8px"></div>
+      </div>
+    </div>
+    <p class="min" style="margin-top:10px">لو محتاج تغيّر الاسم، كلّم الدعم على واتساب.</p>
    </div>
 
    <div class="acct-card">
@@ -157,8 +180,8 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
  </section>
  <div id="ct"></div>
 </main><div id="ft"></div><div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="/src.js?v=1"></script><script src="app.js?v=20261225c"></script><script src="auth.js?v=20261225c"></script><script src="i18n.js?v=20261225b"></script><script>(async function(){ try{ await AUTH.ensure(); }catch(e){} window.__ready=1; })();</script><script>
-const LAB={sent:'اتسجل ووصل لفريق شومصر',confirmed:'تم تأكيد السعر',progress:'تحت التنفيذ',ready:'جاهز للتسليم',done:'تم التسليم',canceled:'ملغي',cancelled:'ملغي',in_production:'تحت التنفيذ',shipped:'تم الشحن',delivered:'اتسلّم'};
+<script src="/src.js?v=1"></script><script src="app.js?v=20261223Q"></script><script src="auth.js?v=20261225c"></script><script src="i18n.js?v=20261225b"></script><script>(async function(){ try{ await AUTH.ensure(); }catch(e){} window.__ready=1; })();</script><script>
+const LAB={sent:'اتسجل ووصل لفريق شومصر',confirmed:'تم تأكيد السعر',progress:'تحت التنفيذ',ready:'جاهز للتسليم',done:'تم التسليم',canceled:'ملغي',cancelled:'ملغي',in_production:'تحت التنفيذ',shipped:'اتشحن',delivered:'اتسلّم'};
 const SHIP={pickup:'استلام من المكتب',carrier:'شركة الشحن',transport:'عربية نقل'};
 const statusLab=s=>LAB[s]||'قيد المتابعة';
 const numOf=v=>v==null||v===''?null:Number(v);
@@ -205,7 +228,7 @@ async function paint(){
  try{
   const olist=await AUTH.myOrders();
   const box=document.getElementById('ordRows');
-  const LBL={sent:'اتسجل ووصل لفريق شومصر',confirmed:'تم تأكيد السعر',progress:'تحت التنفيذ',ready:'جاهز للتسليم',done:'تم التسليم',canceled:'ملغي',cancelled:'ملغي',in_production:'تحت التنفيذ',shipped:'تم الشحن',delivered:'اتسلّم'};
+  const LBL={sent:'اتسجل ووصل لفريق شومصر',confirmed:'تم تأكيد السعر',progress:'تحت التنفيذ',ready:'جاهز للتسليم',done:'تم التسليم',canceled:'ملغي',cancelled:'ملغي',in_production:'تحت التنفيذ',shipped:'اتشحن',delivered:'اتسلّم'};
   if(!olist||!olist.length){ box.innerHTML='<div class="min">مفيش طلبات لسه — <a href="/" style="color:var(--or);font-weight:800;text-decoration:none">ابدأ من المنتجات</a></div>'; }
   else{
    box.innerHTML=olist.map(function(o){
@@ -330,6 +353,90 @@ function pwMsg(t,ok){ var m=document.getElementById('pwMsg'); if(!m) return; m.s
       pwMsg('تم ✓ كلمة السر اتغيّرت — استخدمها في الدخول الجاي.',true);
     }catch(e){ var t=String((e&&e.message)||''); pwMsg(t||'مش قادر أغيّر كلمة السر دلوقتي — جرّب تاني'); }
     finally{ btn.disabled=false; btn.textContent=old; }
+  };
+})();
+
+/* تغيير رقم الموبايل بطلب موافقة الإدارة — request_phone_change(p_phone) */
+function phMsg(t,ok){ var m=document.getElementById('phMsg'); if(!m) return; m.style.color=ok?'#1B7A3D':'#C0390F'; m.textContent=t||''; }
+(function(){
+  var b=document.getElementById('btnPh'); if(!b) return;
+  var loaded=false;
+  function note(t){ var n=document.getElementById('phNote'); if(!n) return; n.style.display=t?'block':'none'; n.textContent=t||''; }
+  async function loadPh(){
+    try{
+      var mp=await AUTH.rpc('my_profile'); if(Array.isArray(mp)) mp=mp[0];
+      if(!mp) return;
+      if(mp.pending_phone){ note('طلبك على الرقم '+mp.pending_phone+' مستني موافقة الإدارة.'); }
+      else if(String(mp.last_phone_status||'')==='rejected'){ note('الطلب السابق اترفض — جرّب رقم تاني أو كلّم الدعم.'); }
+    }catch(e){}
+  }
+  b.onclick=function(){
+    var f=document.getElementById('phFlow');
+    var open=(f.style.display==='none');
+    f.style.display=open?'block':'none';
+    if(open){ var i=document.getElementById('newPhone'); if(i) i.focus(); if(!loaded){ loaded=true; loadPh(); } }
+  };
+  document.getElementById('btnPhReq').onclick=async function(){
+    var v=(document.getElementById('newPhone').value||'').replace(/\D/g,'');
+    phMsg('');
+    if(!/^01\d{9}$/.test(v)){ phMsg('اكتب رقم صحيح من ١١ رقم يبدأ بـ01'); return; }
+    var btn=this, old=btn.textContent; btn.disabled=true; btn.textContent='بيبعت…';
+    try{
+      await AUTH.rpc('request_phone_change',{p_phone:v});
+      document.getElementById('newPhone').value='';
+      phMsg('طلبك وصل — هيتراجع من الإدارة وهنبلغك.',true);
+      note('طلبك على الرقم '+v+' مستني موافقة الإدارة.');
+    }catch(e){
+      var t=String((e&&e.message)||'');
+      if(/bad phone/i.test(t)) phMsg('اكتب رقم صحيح من ١١ رقم يبدأ بـ01');
+      else if(/same phone/i.test(t)) phMsg('الرقم ده هو رقمك الحالي');
+      else if(/phone taken/i.test(t)) phMsg('الرقم ده مستخدم بالفعل — جرّب رقم تاني');
+      else if(/banned/i.test(t)) phMsg('الحساب ده موقوف — كلّم الدعم');
+      else if(/not signed in/i.test(t)) phMsg('سجّل دخول تاني وأعد المحاولة');
+      else phMsg('مش قادر أبعت الطلب دلوقتي — جرّب تاني أو كلّم الدعم على واتساب');
+    }finally{ btn.disabled=false; btn.textContent=old; }
+  };
+})();
+
+/* تعديل الاسم واسم المستخدم — نفس دالة التطبيق update_my_profile */
+function nmMsg(t,ok){ var m=document.getElementById('nmMsg'); if(!m) return; m.style.color=ok?'#1B7A3D':'#C0390F'; m.textContent=t||''; }
+(function(){
+  var b=document.getElementById('btnNm'); if(!b) return;
+  b.onclick=function(){
+    var f=document.getElementById('nmFlow');
+    f.style.display=f.style.display==='none'?'block':'none';
+    if(f.style.display==='block'){
+      var n=document.getElementById('pName').textContent, u=document.getElementById('pUser').textContent;
+      var i1=document.getElementById('nmName'); if(i1 && !i1.value) i1.value=(n&&n!=='—')?n:'';
+      var i2=document.getElementById('nmUser'); if(i2 && !i2.value) i2.value=(u&&u!=='—')?u.replace(/^@/,''):'';
+      if(i1) i1.focus();
+    }
+  };
+  document.getElementById('btnNmSave').onclick=async function(){
+    var name=(document.getElementById('nmName').value||'').trim().replace(/\s+/g,' ');
+    var un=(document.getElementById('nmUser').value||'').trim().toLowerCase().replace(/^@+/,'');
+    nmMsg('');
+    if(name.split(' ').filter(Boolean).length<3){ nmMsg('اكتب اسمك الثلاثي'); return; }
+    if(!un){ nmMsg('اكتب اسم المستخدم — لازم يفضل موجود.'); return; }
+    if(!/^[a-z][a-z0-9_.]{2,19}$/.test(un)){ nmMsg('اسم المستخدم لازم يبدأ بحرف إنجليزي، ٣ حروف على الأقل، وحروف صغيرة وأرقام و_ و. بس'); return; }
+    var btn=this, old=btn.textContent; btn.disabled=true; btn.textContent='بيحفظ…';
+    var body={p_name:name,p_username:un};
+    try{
+      await AUTH.rpc('update_my_profile',body);
+      nmMsg('تم ✓ اتحدّثت بياناتك — نفس البيانات ظاهرة في التطبيق.',true);
+      try{ await AUTH.refreshUser(); }catch(e){}
+      var i1=document.getElementById('nmName'); if(i1) i1.value='';
+      var i2=document.getElementById('nmUser'); if(i2) i2.value='';
+      try{ await paint(); }catch(e){}
+    }catch(e){
+      var t=String((e&&e.message)||'');
+      if(/username taken/i.test(t)) nmMsg('اسم المستخدم ده محجوز — جرّب غيره');
+      else if(/bad username/i.test(t)) nmMsg('اسم المستخدم لازم يبدأ بحرف إنجليزي، ٣ حروف على الأقل، وحروف صغيرة وأرقام و_ و. بس');
+      else if(/name required/i.test(t)) nmMsg('اكتب اسمك (٦٠ حرف كحد أقصى)');
+      else if(/banned/i.test(t)) nmMsg('الحساب ده موقوف — كلّم الدعم');
+      else if(/not signed in/i.test(t)) nmMsg('سجّل دخول تاني وأعد المحاولة');
+      else nmMsg('مش قادر أحفظ دلوقتي — جرّب تاني.');
+    }finally{ btn.disabled=false; btn.textContent=old; }
   };
 })();
 paint();
