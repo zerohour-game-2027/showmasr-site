@@ -102,6 +102,15 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
 .acct-row .ch{color:var(--mut,#bbb);font-size:20px;line-height:1;flex:none}
 .acct-row.out{color:#E0402A}
 .acct-row.out .ic{background:#FDECEA;color:#E0402A}
+
+.sw{position:relative;display:inline-block;width:48px;height:27px;flex:none}
+.sw input{position:absolute;opacity:0;width:0;height:0}
+.sw .tr{position:absolute;inset:0;border-radius:999px;background:#d9d0c7;transition:background .18s;cursor:pointer}
+.sw .tr:after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .18s}
+.sw input:checked+.tr{background:var(--or)}
+.sw input:checked+.tr:after{transform:translateX(21px)}
+[dir=rtl] .sw input:checked+.tr:after{transform:translateX(-21px)}
+[dir=rtl] .sw .tr:after{left:auto;right:3px}
 </style></head>
 <body><div id="hd"></div>
 <main class="wrap">
@@ -338,16 +347,16 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
     <div class="min" style="margin:-6px 0 10px">اختار إيه اللي يوصلك. الاختيار بيتحفظ على حسابك، فبيتطبق على الموقع والتطبيق.</div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)">
       <div><b style="font-size:14px">الطلبات</b><div class="min" style="font-size:12px">تأكيد الطلب، تغيّر الحالة، والشحن</div></div>
-      <label style="position:relative;display:inline-block;width:48px;height:27px;flex:none">
-        <input type="checkbox" id="npOrders" style="opacity:0;width:0;height:0">
-        <span id="npOrdersBox" style="position:absolute;inset:0;border-radius:999px;background:#d9d0c7;transition:.18s;cursor:pointer"></span>
+      <label class="sw">
+        <input type="checkbox" id="npOrders">
+        <span class="tr" id="npOrdersBox"></span>
       </label>
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0">
       <div><b style="font-size:14px">الدعم والمحادثات</b><div class="min" style="font-size:12px">ردود فريق شومصر على تذاكرك</div></div>
-      <label style="position:relative;display:inline-block;width:48px;height:27px;flex:none">
-        <input type="checkbox" id="npSupport" style="opacity:0;width:0;height:0">
-        <span id="npSupportBox" style="position:absolute;inset:0;border-radius:999px;background:#d9d0c7;transition:.18s;cursor:pointer"></span>
+      <label class="sw">
+        <input type="checkbox" id="npSupport">
+        <span class="tr" id="npSupportBox"></span>
       </label>
     </div>
     <div id="npMsg" class="min" style="margin-top:8px"></div>
@@ -575,7 +584,7 @@ document.getElementById('btnUp').onclick=async()=>{ msg('');
 (function(){
   var NP={orders:true,support:true}, loaded=false;
   function box(id,on){ var b=document.getElementById(id); if(b){ b.style.background=on?'var(--or)':'#d9d0c7'; } }
-  function knob(id,on){ var b=document.getElementById(id); if(b){ b.style.boxShadow=on?'inset 21px 0 0 0 #fff':'inset -21px 0 0 0 #fff'; b.style.borderRadius='999px'; } }
+  function knob(id,on){ /* الشريط والزرار بقوا CSS كامل (.sw) — الدالة سايبينها للتوافق */ }
   function paint(){
     var o=document.getElementById('npOrders'), sp=document.getElementById('npSupport');
     if(o) o.checked=!!NP.orders; if(sp) sp.checked=!!NP.support;
