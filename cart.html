@@ -148,7 +148,7 @@ function designPick(l){
 /* زرار − : البند المطبوع مينفعش ينزل تحت حد الطباعة (مش بنحوّله سادة لوحده) */
 
 /* اسم الزائر لازم يكون ثلاثي — ٣ مقاطع على الأقل */
-function nameParts(n){ return String(n||'').trim().split(/\s+/).filter(function(x){ return x.length>0; }).length; }
+function nameParts(n){ return String(n||'').trim().split(/\s+/).filter(function(x){ return (x.replace(/[^\u0621-\u064Aa-zA-Z]/g,'').length)>=2; }).length; }
 function guestNameOk(n){ return AUTH.sess()? true : nameParts(n)>=3; }
 
 window.qtyDown=function(lid){
