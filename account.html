@@ -208,8 +208,6 @@ function fillAd(ad){
 }
 async function paint(){
  let s=AUTH.sess();
- if(s){ try{ s=await AUTH.verifySession(); }catch(e){} }
- if(s){ try{ await AUTH.me(); }catch(e){} }
  document.getElementById('authbox').style.display=s?'none':'';
  document.getElementById('logged').style.display=s?'':'none';
  var gi=document.getElementById('guestInfo'); if(gi) gi.style.display=s?'none':'';
@@ -217,19 +215,38 @@ async function paint(){
  const em=AUTH.email()||'';
  document.getElementById('who').textContent=em||'حسابك';
  const u=(AUTH.sess()&&AUTH.sess().user)||{}; const md=u.user_metadata||{};
- let pr=null; try{ pr=await AUTH.myProfile(); }catch(e){}
- document.getElementById('pName').textContent=(pr&&pr.name)||md.name||'—';
- try{ const mp=await AUTH.rpc('my_profile'); const m=(Array.isArray(mp)?mp[0]:mp)||{}; if(m.avatar){ const w=document.getElementById('avaWrap'), i=document.getElementById('avaImg'); i.src='https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/avatars/'+m.avatar+'.jpg'; i.onerror=function(){ w.style.display='none'; }; w.style.display='flex'; } }catch(e){}
- document.getElementById('pPhone').textContent=(pr&&pr.phone)||md.phone||'—';
- const realMail=((pr&&pr.email)||em||'').trim();
- const synth=AUTH.isSyntheticMail(realMail)||!realMail;
- const uname=String((pr&&pr.username)||md.username||'').trim().replace(/^@+/,'');
- const handle=uname?('@'+uname):(synth?realMail:(realMail.split('@')[0]||'—'));
- document.getElementById('pUser').textContent=handle||'—';
- document.getElementById('pMail').textContent=synth?'مش مربوط ببريد':realMail;
- document.getElementById('who').textContent=handle||'—';
+ const uid=(u&&u.id)||'';
+ /* رسم فوري من الكاش المحلي قبل أي شبكة — القيم تظهر في أول إطار */
+ function applyProfile(d){
+   if(!d) return;
+   const nm=d.name||md.name||'';
+   const ph=d.phone||md.phone||'';
+   const mail=String(d.email||em||'').trim();
+   const synth=AUTH.isSyntheticMail(mail)||!mail;
+   const uname=String(d.username||md.username||'').trim().replace(/^@+/,'');
+   const handle=uname?('@'+uname):(synth?mail:(mail.split('@')[0]||''));
+   if(nm) document.getElementById('pName').textContent=nm;
+   if(ph) document.getElementById('pPhone').textContent=ph;
+   if(handle){ document.getElementById('pUser').textContent=handle; document.getElementById('who').textContent=handle; }
+   document.getElementById('pMail').textContent=synth?'مش مربوط ببريد':mail;
+   const mb0=document.getElementById('btnAddMail'); if(mb0) mb0.textContent=synth?'إضافة بريد':'تغيير البريد';
+   const w=document.getElementById('avaWrap'), i=document.getElementById('avaImg');
+   if(d.avatar&&w&&i){ i.src='https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/avatars/'+d.avatar+'.jpg'; i.onerror=function(){ w.style.display='none'; }; w.style.display='flex'; }
+   if(d.addr) applyAddr(d.addr);
+ }
+ try{ const c=JSON.parse(localStorage.getItem('sm_pcache')||'null'); if(c&&c.uid===uid) applyProfile(c); }catch(e){}
+ /* طلب واحد بس بيرجع الاسم/اليوزر/الموبايل/الصورة/العنوان مع بعض */
+ try{ if(s){ try{ const s2=await AUTH.verifySession(); if(!s2){ document.getElementById('authbox').style.display=''; document.getElementById('logged').style.display='none'; return; } }catch(e){} } }catch(e){}
+ try{
+   const mp=await AUTH.rpc('my_profile'); const m=(Array.isArray(mp)?mp[0]:mp)||{};
+   if(m&&m.name!==undefined){
+     const d={uid:uid,name:m.name,username:m.username,phone:m.phone,email:em,avatar:m.avatar,addr:m.addr};
+     applyProfile(d); try{ localStorage.setItem('sm_pcache',JSON.stringify(d)); }catch(e){}
+   }
+ }catch(e){}
+ /* التحقق من الجلسة بعد الرسم — عشان ما يعطّلش عرض البيانات */
  const mb=document.getElementById('btnAddMail');
- if(mb) mb.textContent=synth?'إضافة بريد':'تغيير البريد';
+ if(mb){ const _m=String(em||'').trim(); mb.textContent=(AUTH.isSyntheticMail(_m)||!_m)?'إضافة بريد':'تغيير البريد'; }
  window.__mailSynth=synth; window.__mailNow=realMail;
  try{ fillAd(await AUTH.myAddress()); }catch(e){}
  try{
