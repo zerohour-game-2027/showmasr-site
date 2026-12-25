@@ -55,7 +55,7 @@
  <div id="ct"></div>
 </main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="qrlib.js?v=1"></script><script src="ordertext.js?v=2"></script><script src="/src.js?v=1"></script><script src="app.js?v=20261225c"></script><script src="auth.js?v=20261223T"></script><script src="i18n.js?v=20261223Q"></script><script>
+<script src="qrlib.js?v=1"></script><script src="ordertext.js?v=3"></script><script src="/src.js?v=1"></script><script src="app.js?v=20261225c"></script><script src="auth.js?v=20261225a"></script><script src="i18n.js?v=20261223Q"></script><script>
 const escH=s=>String(s==null?'':s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 const msg=t=>document.getElementById('msg').textContent=t||'';
@@ -75,6 +75,7 @@ async function waOrder(){
  const btn=document.getElementById('btnWa');
  if(!name||name.length<3||!gov||!area||!street||addr.length<8){ msg('كمّل الاسم (٣ حروف على الأقل) والمحافظة والمنطقة والشارع (٨ حروف على الأقل) — من غيرهم الطلب مش بيتسجل.'); return; }
  if(!/^01\d{9}$/.test(phone)){ msg('رقم الواتساب لازم 11 رقم ويبدأ بـ01 — زي 01012345678'); return; }
+ { const md=missingDesign(); if(md.length){ msg('حدد التصميم لكل بند مطبوع قبل الطلب: «معايا التصميم» أو «تصميم» أو «تصميم لوجو» — البند: '+md[0].name); try{ document.getElementById('lines').scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} return; } }
  if(btn&&btn.disabled) return;
  /* نفتح التاب بدري (جوه ضغطة الزرار) عشان المتصفح ما يمنعش واتساب بعد التسجيل */
  const tab=window.open('','_blank');
@@ -124,12 +125,33 @@ function customCard(l){
      <button onclick="AUTH.removeLine('${l.lid||l.id}');paint()" style="border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-family:inherit;cursor:pointer">إلغاء</button></div>
    </div></div>`;
 }
+
+/* ---- التصميم لكل بند مطبوع: إجباري — «معايا التصميم» / «تصميم» / «تصميم لوجو» (نص المرجع ٢٣ ديسمبر) ---- */
+var DESIGN_OPTS=[['ready','معايا التصميم'],['design','تصميم'],['logo','تصميم لوجو']];
+var DESIGN_NOTE='لو مفيش تصميم جاهز على المقاس المطلوب، تكلفة التصميم بتتحدد من فريق المبيعات حسب المقاس والطلب، وبتتضاف على الفاتورة.';
+function designPick(l){
+  if(!l.print_on) return '';
+  var cur=l.design_choice||'';
+  var btns=DESIGN_OPTS.map(function(o){
+    var on=(cur===o[0]);
+    return '<button type="button" onclick="pickDesign(\''+String(l.lid||l.id)+'\',\''+o[0]+'\')" style="flex:1;min-width:120px;padding:9px 12px;border-radius:11px;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;border:1.5px solid '+(on?'var(--or)':'var(--line)')+';background:'+(on?'rgba(255,138,61,.12)':'var(--card)')+';color:'+(on?'var(--or)':'var(--ink)')+'">'+o[1]+'</button>';
+  }).join('');
+  return '<div style="margin-top:9px">'
+    +'<div style="font-size:12px;font-weight:800;margin-bottom:6px">التصميم: <span style="color:'+(cur?'var(--or)':'#c0392b')+'">'+(cur?({ready:'معايا التصميم',design:'تصميم',logo:'تصميم لوجو'})[cur]:'لازم تحدد')+'</span></div>'
+    +'<div style="display:flex;gap:8px;flex-wrap:wrap">'+btns+'</div>'
+    +'<div style="margin-top:7px"><b style="font-size:12px;line-height:1.85">'+DESIGN_NOTE+'</b></div></div>';
+}
+window.pickDesign=function(lid,val){ try{ AUTH.setLineDesign(lid,val); }catch(e){} paint(); };
+function missingDesign(){
+  return AUTH.cart().filter(function(l){ return l.print_on && !l.design_choice; });
+}
+
 function paint(){
  try{ AUTH.revalidatePrint(); }catch(e){}
  const c=AUTH.cart(); document.getElementById('cnt').textContent=c.length+' بند';
  const el=document.getElementById('lines');
  el.innerHTML=c.length?c.map(l=>l.custom?customCard(l):`<div class="info" style="margin-bottom:10px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center">
-   <div><div style="font-weight:800">${SM.bdi(esc(l.name))}${l.material_name?`<span style="font-weight:800;color:var(--or)"> — ${esc(l.material_name)}</span>`:""}</div><div class="min" style="font-size:12.5px">${Number(l.price)>0?`${SM.money(l.price)} ج.م / ${esc(Number(l.per)>1?(SM.money(l.per)+' '+l.unit):l.unit)}`:'حسب المقاس — اطلب عرض سعر'}</div>${l.print_on?'<div class="min" style="font-size:12px;margin-top:4px">مطبوع · '+esc(l.print_note||'لوجو لون واحد وجه واحد')+((Number(l.print_faces)===2&&!/وجه/.test(String(l.print_note||'')))?' — وجهين':'')+(l.print_color_name?' — لون: '+esc(l.print_color_name):'')+(l.file?' — '+esc(l.file):(l.file_mode==='whatsapp'?' — التصميم هيتبعت على واتساب':''))+'</div>'+logoBtn(l):'<div class="min" style="font-size:12px;margin-top:4px">من غير طباعة ومن غير ملف</div>'}</div>
+   <div><div style="font-weight:800">${SM.bdi(esc(l.name))}${l.material_name?`<span style="font-weight:800;color:var(--or)"> — ${esc(l.material_name)}</span>`:""}</div><div class="min" style="font-size:12.5px">${Number(l.price)>0?`${SM.money(l.price)} ج.م / ${esc(Number(l.per)>1?(SM.money(l.per)+' '+l.unit):l.unit)}`:'حسب المقاس — اطلب عرض سعر'}</div>${l.print_on?'<div class="min" style="font-size:12px;margin-top:4px">مطبوع · '+esc(l.print_note||'لوجو لون واحد وجه واحد')+((Number(l.print_faces)===2&&!/وجه/.test(String(l.print_note||'')))?' — وجهين':'')+(l.print_color_name?' — لون: '+esc(l.print_color_name):'')+(l.file?' — '+esc(l.file):(l.file_mode==='whatsapp'?' — التصميم هيتبعت على واتساب':''))+'</div>'+logoBtn(l):'<div class="min" style="font-size:12px;margin-top:4px">من غير طباعة ومن غير ملف</div>'}${designPick(l)}</div>
    <div class="lnside" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;row-gap:8px;justify-content:flex-end;margin-inline-start:auto">
     <div class="qty" style="margin:0;gap:6px"><button type="button" aria-label="أقل" onclick="try{AUTH.bumpQty('${l.lid||l.id}',-1);}catch(e){};paint();if(AUTH.cart().filter(x=>(x.lid||x.id)==='${l.lid||l.id}')[0].qty<=AUTH.lineFloor(AUTH.cart().filter(x=>(x.lid||x.id)==='${l.lid||l.id}')[0]))msg('${Number(l.print_min)>0&&l.print_on?'الطباعة بتبدأ من '+l.print_min+' — لو عايز كمية أقل اختار سادة الأول':'أقل كمية للبند ده '+l.min}')">−</button><input value="${l.qty}" readonly aria-label="الكمية" style="width:78px"><button type="button" aria-label="أكتر" onclick="AUTH.bumpQty('${l.lid||l.id}',1);paint()">+</button></div>
     <span style="color:var(--or);font-weight:900;white-space:nowrap">${Number(l.price)>0?SM.money(SM.lotTotal(l.price,l.per,l.qty))+' ج.م':'حسب المقاس'}</span>

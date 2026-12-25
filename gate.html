@@ -54,7 +54,7 @@ body.sm-bars-fixed .gate{min-height:calc(100vh - var(--smbars,152px))}
   <select id="upGender" name="gender"><option value="">اختار</option><option value="male">ذكر</option><option value="female">أنثى</option></select>
   <label for="upDob">تاريخ الميلاد</label><input id="upDob" name="dob" type="date" max="2013-12-31">
   <label for="upSrc">جبت التطبيق منين؟</label>
-  <select id="upSrc" name="source" data-notr><option value="">اختار</option><option value="صديق">صاحب أو معارف</option><option value="دعوة">كود دعوة</option><option value="فيسبوك">فيسبوك</option><option value="انستجرام">إنستجرام</option><option value="جوجل">جوجل</option><option value="تاني">تاني</option></select>
+  <select id="upSrc" name="source" data-notr><option value="">اختار (اختياري)</option><option value="صديق">صاحب أو معارف</option><option value="دعوة">كود دعوة</option><option value="فيسبوك">فيسبوك</option><option value="انستجرام">إنستجرام</option><option value="جوجل">جوجل</option><option value="تاني">تاني</option></select>
   <label for="upInv">كود الدعوة (اختياري)</label><input id="upInv" name="invite" autocapitalize="characters" autocorrect="off" spellcheck="false">
   <label style="display:flex;gap:9px;align-items:flex-start;margin-top:14px;font-size:12px;line-height:1.8;color:var(--ink)">
    <input type="checkbox" id="upTerms" style="width:auto;margin-top:3px">
@@ -65,7 +65,7 @@ body.sm-bars-fixed .gate{min-height:calc(100vh - var(--smbars,152px))}
  </div>
  <div class="gmsg" id="msg"></div>
 </div></div>
-<script src="/src.js?v=1"></script><script src="app.js?v=20261225c"></script><script src="auth.js?v=20261223T"></script><script src="i18n.js?v=20261223Q"></script><script>
+<script src="/src.js?v=1"></script><script src="app.js?v=20261225c"></script><script src="auth.js?v=20261225a"></script><script src="i18n.js?v=20261223Q"></script><script>
 const msg=t=>document.getElementById('msg').textContent=t||'';
 document.getElementById('bIn').onclick=()=>{document.getElementById('fIn').style.display='block';document.getElementById('fUp').style.display='none';};
 document.getElementById('bUp').onclick=()=>{document.getElementById('fUp').style.display='block';document.getElementById('fIn').style.display='none';};
@@ -96,12 +96,11 @@ document.getElementById('doUp').onclick=async()=>{msg('');
  if(!gd){msg('اختار النوع');return;}
  if(!dob){msg('اكتب تاريخ الميلاد');return;}
  if(dob>'2013-12-31'){msg('لازم يكون السن 13 سنة على الأقل');return;}
- if(!src){msg('قولنا جبت التطبيق منين');return;}
  if(!terms){msg('لازم توافق على الشروط والأحكام وسياسة الخصوصية');return;}
  if(!mail){msg('لازم بريد إلكتروني حقيقي — الحساب مش بيتعمل من غير بريد.');return;}
  if(!AUTH.isRealMail(mail)){msg('لازم بريد إلكتروني حقيقي — الحساب مش بيتعمل من غير بريد.');return;}
  try{
-   await AUTH.signUp(mail,pw,name,phone,un,{gender:gd,dob:dob,source:src,invite_code:inv});
+   await AUTH.signUp(mail,pw,name,phone,un,{gender:gd,dob:dob,source:src||'غير محدد',invite_code:inv});
    if(AUTH.sess()){
      try{ await AUTH.rpc('sm_complete_signup',{p_gender:gd,p_dob:dob}); }catch(e){ try{ console.warn('complete_signup',e&&e.message); }catch(_e){} }
      if(src||inv){

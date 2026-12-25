@@ -166,6 +166,8 @@ function addToCart(p,qty,extra){ const c=cart(); const key=lineKeyOf(p,extra); c
   if(i>=0){ c[i].qty=line.qty; c[i].step=line.step; c[i].min=line.min; c[i].per=line.per; c[i].price=line.price; if(extra){ c[i].material_id=line.material_id; c[i].material_name=line.material_name; c[i].print_on=line.print_on; c[i].file=line.file; c[i].file_url=line.file_url; c[i].print_price=line.print_price; c[i].file_mode=line.file_mode; c[i].print_color_name=line.print_color_name; c[i].print_note=line.print_note; c[i].print_faces=line.print_faces; c[i].print_option_id=line.print_option_id; } } else c.push(line);
   saveCart(c); return c.length; }
 function setLineFile(id,name,path){ const c=cart(); const i=c.findIndex(x=>(x.lid||x.id)===id); if(i<0) return; c[i].file=name||null; c[i].file_url=path||null; saveCart(c); }
+/* التصميم: العميل لازم يحدد — «معايا التصميم» / «تصميم» / «تصميم لوجو» (زي النسخة القديمة) */
+function setLineDesign(id,val){ const c=cart(); const i=c.findIndex(x=>(x.lid||x.id)===id); if(i<0) return; c[i].design_choice=(val==='ready'||val==='design'||val==='logo')?val:null; saveCart(c); }
 /* upload a print/logo file to the same bucket the app uses, under the signed-in user's folder */
 async function uploadOrderFile(f){
   const s=sess(); if(!s||!s.access_token) throw new Error('سجّل دخول الأول');
@@ -216,7 +218,9 @@ function cartItemsPayload(list){
     print_faces:(l.print_on?(Number(l.print_faces)||1):null),
     print_color_names:(l.print_on&&l.print_color_name?[String(l.print_color_name).trim()]:null),
     print_option_id:(l.print_on?(l.print_option_id||null):null),print_mode:(l.print_mode||null),
-    print_note:(l.print_on?(l.print_note||null):null)}));
+    print_note:(l.print_on?(l.print_note||null):null),
+    /* نفس عُرف النسخة القديمة: معايا التصميم = null، وغير كده اسم الخدمة */
+    design_service:(l.print_on&&(l.design_choice==='design'||l.design_choice==='logo'))?l.design_choice:null}));
 }
 async function placeOrder(customer, items){
   const s=sess(); if(!s) throw new Error('سجّل دخول الأول');
@@ -327,7 +331,7 @@ async function refreshUser(){
   return null;
 }
 
-window.AUTH={rpc,isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,revalidatePrint,lineFloor,removeLine,setLineFile,uploadOrderFile,cartTotal,placeOrder,guestOrder,myOrders,myProfile,myAddress,saveAddress,requestEmailChange,verifyEmailChange,refreshUser};
+window.AUTH={rpc,isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,revalidatePrint,lineFloor,removeLine,setLineFile,setLineDesign,uploadOrderFile,cartTotal,placeOrder,guestOrder,myOrders,myProfile,myAddress,saveAddress,requestEmailChange,verifyEmailChange,refreshUser};
 
 /* ---- stay signed in between visits ---- */
 (function(){ try{ var s=sess(); if(s&&expired(s)) refresh(); }catch(e){} })();
