@@ -123,7 +123,7 @@
         L.push('الطباعة: '+(l.print_note||'لوجو لون واحد وجه واحد'));
         /* اللوجو: يا إما العميل هيبعته على واتساب، يا إما شومصر هتعمله */
         var _dc=(l&&l.design_choice)||(l&&l.design_service)||'';
-        var _shop=(_dc==='design'||_dc==='logo');
+        var _shop=(_dc==='design'||_dc==='logo'||_dc==='layout');
         if(_shop){
           anyDesign=true;
           L.push('التصميم: '+designLine(l));
