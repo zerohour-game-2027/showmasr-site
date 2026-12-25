@@ -8,7 +8,7 @@
 
   <div class="dl" id="dlAndroid">
    <div><b>أندرويد</b>
-    <p><!--rel:start-->الإصدار <span id="ver">1.14.29</span> · نزل بتاريخ <span id="relDate">26 ديسمبر 2026</span> · حجم الملف <span id="apkSize">5.4 ميجا</span>.<br>بصمة الملف (SHA-256): <span id="apkSha" style="font-family:ui-monospace,Menlo,monospace;direction:ltr;display:inline-block;word-break:break-all">013da77dc123973cf4e6747f19fd7162a1bacad57fad3142641124a0727cab86</span><!--rel:end--></p>
+    <p><!--rel:start-->الإصدار <span id="ver">1.14.29</span> · نزل بتاريخ <span id="relDate">26 ديسمبر 2026</span> · حجم الملف <span id="apkSize">5.4 ميجا</span>.<br>بصمة الملف (SHA-256): <span id="apkSha" style="font-family:ui-monospace,Menlo,monospace;direction:ltr;display:inline-block;word-break:break-all">013da77dc123973cf4e6747f19fd7162a1bacad57fad3142641124a0727cab86</span><!--rel:end--></p><p class="min" style="font-size:12.5px;margin-top:6px">متوافق مع أندرويد ٧ وأحدث.</p>
     </div>
    <a id="apkBtn" href="https://showmasr.com/apk/showmasr-customer-latest.apk" rel="noopener">حمّل للأندرويد (APK)</a>
   </div>
@@ -94,9 +94,6 @@ document.getElementById('hd').innerHTML=SM.header('');document.getElementById('f
   if(v.apkSha256&&shaEl) shaEl.textContent=v.apkSha256;
   if(info&&info.last_modified&&dateEl) dateEl.textContent=arDate(info.last_modified);
   if(info&&info.size&&sizeEl) sizeEl.textContent=mb(info.size);
-  if(v.notes&&btn){ var host=btn.closest('.dl').querySelector('div'); if(host&&!host.querySelector('.relnotes')){
-    var p=document.createElement('p'); p.className='min relnotes'; p.style.cssText='font-size:12.5px;margin-top:8px;opacity:.9';
-    var lb=document.createElement('b'); lb.textContent='الجديد: '; p.appendChild(lb); p.appendChild(document.createTextNode(v.notes)); host.appendChild(p); } }
  }
  async function infoOf(url){
   try{ var f=String(url||'').split('/object/public/')[1]; if(!f) return null;
