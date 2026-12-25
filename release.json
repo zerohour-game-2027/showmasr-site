@@ -1,9 +1,9 @@
 {
- "version": "2.1.32",
+ "version": "2.1.33",
  "apkUrl": "https://showmasr.com/apk/showmasr-customer-latest.apk",
- "apkSha256": "61d8f60d92b7933f5a859c5b8c0d0505716f0533e33ad988f4da7d5e68b81d89",
- "notes": "نسخة العملاء 2.1.32",
- "versionCode": 379,
- "size": 8089582,
- "lastModified": "2026-12-25T05:26:11"
+ "apkSha256": "d8660114f16e1543087ab0bf0bc99a31c850459deba62ac0f7258e8fd0bb7290",
+ "notes": "نسخة العملاء 2.1.33",
+ "versionCode": 380,
+ "size": 8089054,
+ "lastModified": "2026-12-25T06:00:47"
 }
