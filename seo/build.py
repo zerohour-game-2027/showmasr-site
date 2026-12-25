@@ -702,6 +702,8 @@ def build():
                   "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": str(x.get('name') or ''),
                                        "url": '%s/p/%s.html' % (BASE, x.get('id'))} for k, x in enumerate(gp)]}
             t = t.replace('<script src="app.js?v=20261225c', ld(il, 'static') + '<script src="app.js?v=20261225c', 1)
+        if 'live-cat.js' not in t:
+            t = t.replace('</body>', '<script src="/live-cat.js?v=1"></script></body>', 1)
         write(SITE + '/c/%s.html' % gid, absolutize(t))
         n_c += 1
     print('prerendered %d products, %d categories' % (n_p, n_c))

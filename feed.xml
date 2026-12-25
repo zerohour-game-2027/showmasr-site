@@ -694,5 +694,20 @@
     <g:min_handling_time>2</g:min_handling_time>
     <g:max_handling_time>5</g:max_handling_time>
   </item>
+  <item>
+    <g:id>p-live-check</g:id>
+    <title>منتج لايف للاختبار</title>
+    <description>اختبار الظهور اللحظي أقل كمية للطلب 100 استيكر.</description>
+    <link>https://showmasr.com/p/p-live-check.html</link>
+    <g:image_link>https://showmasr.com/img/products/p-stk-5r/20261222-vtfgpp.jpg</g:image_link>
+    <g:price>300.00 EGP</g:price>
+    <g:availability>in_stock</g:availability>
+    <g:condition>new</g:condition>
+    <g:brand>ShowMasr</g:brand>
+    <g:identifier_exists>no</g:identifier_exists>
+    <g:google_product_category>Business &amp; Industrial &gt; Packaging &amp; Shipping Supplies</g:google_product_category>
+    <g:min_handling_time>2</g:min_handling_time>
+    <g:max_handling_time>5</g:max_handling_time>
+  </item>
  </channel>
 </rss>
