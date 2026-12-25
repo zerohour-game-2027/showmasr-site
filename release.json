@@ -1,9 +1,9 @@
 {
  "version": "2.1.20",
- "apkUrl": "https://github.com/zerohour-game-2027/showmasr-releases/releases/download/store-2.1.20/store-2.1.20.apk",
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-latest.apk",
  "apkSha256": "e067ca8cbd0bbac57aaafa43d6234a4119f0548919074b310a1a3cd6fa335086",
  "notes": "نسخة العملاء 2.1.20",
  "versionCode": 367,
  "size": 8082972,
- "lastModified": "2026-12-25T03:47:53"
+ "lastModified": "2026-12-25T03:50:36"
 }
