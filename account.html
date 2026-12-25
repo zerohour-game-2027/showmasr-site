@@ -123,6 +123,12 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
    <div class="acct-card">
     <h2>بياناتي</h2>
     <div class="acct-ava" id="avaWrap" style="display:none"><img id="avaImg" alt=""><div class="nm">صورتك من حسابك</div></div>
+    <div style="margin:0 0 12px">
+      <button id="btnAv" class="mailbtn" type="button">اختيار صورة</button>
+      <input id="avFile" type="file" accept="image/*" style="display:none">
+      <div class="min" style="margin-top:6px">بتظهر صغيرة جنب اسمك في تقييماتك بس، ومحدش يقدر يفتحها أو يكبّرها.</div>
+      <div id="avMsg" class="min" style="margin-top:6px"></div>
+    </div>
     <div class="acct-kv"><span>الاسم</span><b id="pName"><span class="skel"></span></b></div>
     <div class="acct-kv"><span>الموبايل</span><b id="pPhone"><span class="skel"></span></b></div>
     <div class="acct-kv"><span>اسم المستخدم</span><b id="pUser" dir="ltr"><span class="skel"></span></b></div>
@@ -189,7 +195,7 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
    <div class="acct-card">
     <h2>العنوان</h2>
     <div class="acct-row2">
-      <div><label for="adGov">المحافظة</label><input id="adGov" autocomplete="address-level1"></div>
+      <div><label for="adGov">المحافظة</label><select id="adGov" autocomplete="address-level1"><option value="">اختر المحافظة</option><option value="القاهرة">القاهرة</option><option value="الجيزة">الجيزة</option><option value="الإسكندرية">الإسكندرية</option><option value="القليوبية">القليوبية</option><option value="الشرقية">الشرقية</option><option value="الدقهلية">الدقهلية</option><option value="البحيرة">البحيرة</option><option value="المنوفية">المنوفية</option><option value="الغربية">الغربية</option><option value="كفر الشيخ">كفر الشيخ</option><option value="دمياط">دمياط</option><option value="بورسعيد">بورسعيد</option><option value="الإسماعيلية">الإسماعيلية</option><option value="السويس">السويس</option><option value="الفيوم">الفيوم</option><option value="بني سويف">بني سويف</option><option value="المنيا">المنيا</option><option value="أسيوط">أسيوط</option><option value="سوهاج">سوهاج</option><option value="قنا">قنا</option><option value="الأقصر">الأقصر</option><option value="أسوان">أسوان</option><option value="البحر الأحمر">البحر الأحمر</option><option value="الوادي الجديد">الوادي الجديد</option><option value="مطروح">مطروح</option><option value="شمال سيناء">شمال سيناء</option><option value="جنوب سيناء">جنوب سيناء</option></select></div>
       <div><label for="adArea">المنطقة</label><input id="adArea" autocomplete="address-level2"></div>
     </div>
     <label for="adStreet">الشارع</label><input id="adStreet" autocomplete="street-address">
@@ -222,7 +228,7 @@ document.getElementById('toIn').onclick=e=>{e.preventDefault();document.getEleme
 const msg=t=>{document.getElementById('msg').textContent=t||'';};
 function fillAd(ad){
   ad=ad||{};
-  document.getElementById('adGov').value=ad.governorate||'';
+  try{ document.getElementById('adGov').value=ad.governorate||''; }catch(e){}
   document.getElementById('adArea').value=ad.area||'';
   document.getElementById('adStreet').value=ad.street||'';
   document.getElementById('adBld').value=ad.building||'';
@@ -367,6 +373,43 @@ document.getElementById('btnUp').onclick=async()=>{ msg('');
    if(/duplicate|already|unique|username_uq|phone_uq|email_uq/i.test(t2)) msg('البيانات دي مسجلة قبل كده — جرّب تدخل، أو غيّر الإيميل/الموبايل.');
    else msg(t2||'الحساب مش اتسجل دلوقتي — جرّب تاني بعد لحظة.'); }
  finally{ btn.disabled=false; btn.textContent=old; } };
+/* صورة البروفايل — نفس مسار التطبيق: sm_new_avatar_key ← رفع في bucket avatars ← sm_avatar_done */
+(function(){
+  var b=document.getElementById('btnAv'); if(!b) return;
+  var f=document.getElementById('avFile');
+  function m(t,ok){ var e=document.getElementById('avMsg'); if(!e) return; e.style.color=ok?'#1B7A3D':'#C0390F'; e.textContent=t||''; }
+  b.onclick=function(){ m(''); f.click(); };
+  f.onchange=function(ev){
+    var file=ev.target.files&&ev.target.files[0]; ev.target.value=''; if(!file) return;
+    var img=new Image();
+    img.onload=function(){
+      var c=document.createElement('canvas'); c.width=c.height=128;
+      var x=c.getContext('2d'); var mn=Math.min(img.width,img.height);
+      x.drawImage(img,(img.width-mn)/2,(img.height-mn)/2,mn,mn,0,0,128,128);
+      c.toBlob(async function(blob){
+        if(!blob){ m('الصورة مش مقروءة'); return; }
+        m('بيرفع…',true);
+        try{
+          var key=await AUTH.rpc('sm_new_avatar_key');
+          if(key && typeof key==='object') key=key.key||key.name||key.avatar;
+          var s0=AUTH.sess();
+          var r=await fetch('https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/avatars/'+encodeURIComponent(String(key)),{method:'POST',
+            headers:{apikey:'sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6',Authorization:'Bearer '+(s0?s0.access_token:''),'x-upsert':'true','Content-Type':'image/jpeg'},
+            body:blob});
+          if(!r.ok){ m('الرفع فشل: '+String(await r.text()).slice(0,80)); return; }
+          var done=await AUTH.rpc('sm_avatar_done',{p_ok:true});
+          var av=(done&&(done.avatar||done.key))||key;
+          var w=document.getElementById('avaWrap'), i=document.getElementById('avaImg');
+          if(w&&i&&av){ i.src='https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/avatars/'+encodeURIComponent(String(av))+'.jpg'; w.style.display='flex'; }
+          m('اتحفظت صورتك ✓',true);
+        }catch(e){ m((e&&e.message)||'مش قادر أرفع الصورة دلوقتي'); }
+      },'image/jpeg',0.8);
+    };
+    img.onerror=function(){ m('الصورة مش مقروءة'); };
+    img.src=URL.createObjectURL(file);
+  };
+})();
+
 document.getElementById('btnAd').onclick=async function(){
   var m=document.getElementById('adMsg'); m.style.color='#C0390F'; m.textContent='';
   var ad={governorate:document.getElementById('adGov').value.trim(),area:document.getElementById('adArea').value.trim(),
