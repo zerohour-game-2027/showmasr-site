@@ -161,6 +161,7 @@
     var _nm=String(p.name||''), _sz=(p.opt1||[]).join(' · ');
     if(_sz && _nm.indexOf(_sz)<0) SPECS.push(['المقاس', SM.bdi(_sz)]);
     if(MATS.length) SPECS.push(['الخامة / اللون', MATS.map(function(m){return SM.esc(m.name);}).join(' · ')]);
+    else if(p.material_label) SPECS.push(['الخامة', SM.esc(p.material_label)]);
     if(unit) SPECS.push(['وحدة البيع', SM.esc(unit)]);
     SPECS.push(['أقل كمية', SM.money(MIN0)+' '+SM.esc(unit)+(STEP>1?' — وبتزيد بـ '+SM.money(STEP)+' '+SM.esc(unit):'')]);
     if(MODE!=='plain_only'&&PMIN) SPECS.push(['حد الطباعة', SM.money(PMIN)+' '+SM.esc(unit)]);
