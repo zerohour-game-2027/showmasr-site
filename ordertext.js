@@ -28,8 +28,36 @@
     var dc=(l&&(l.design_choice||l.design_service||l.design))||'';
     if(dc==='ready') return 'معايا التصميم';
     if(dc==='logo') return 'تصميم لوجو';
+    if(dc==='layout'||dc==='design') return 'تصميم';
     if(dc) return 'تصميم';
     return 'لسه ما اتحددش';
+  };
+  /* الرابط الموقّع: العمود order_items.file_path جوه bucket order-files، والتوقيع وقت بناء الرسالة
+     (نفس طريقة التطبيقين: POST /storage/v1/object/sign/order-files/<path> {expiresIn:604800}) */
+  var SBURL='https://lxurfcqzxcszkodlatls.supabase.co';
+  var SBKEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
+  var signedCache={};
+  var authTok=function(){ try{ var s=(window.SB&&window.SB.auth&&window.SB.auth.session&&window.SB.auth.session()); return (s&&s.access_token)||''; }catch(e){ return ''; } };
+  var signPath=function(path){
+    path=String(path||''); if(!path) return Promise.resolve('');
+    if(signedCache[path]) return Promise.resolve(signedCache[path]);
+    var enc=path.split('/').map(encodeURIComponent).join('/');
+    return fetch(SBURL+'/storage/v1/object/sign/order-files/'+enc,{method:'POST',
+      headers:{apikey:SBKEY,Authorization:'Bearer '+(authTok()||SBKEY),'Content-Type':'application/json'},
+      body:JSON.stringify({expiresIn:604800})})
+      .then(function(r){ return r.ok?r.json():null; })
+      .then(function(j){ var u=(j&&(j.signedURL||j.signedUrl))||''; if(!u) return '';
+        if(u.charAt(0)!=='h') u=SBURL+'/storage/v1'+u; signedCache[path]=u; return u; })
+      .catch(function(){ return ''; });
+  };
+  /* تتنده قبل بناء النص (async): بتملّي file_url من file_path */
+  var prepItems=function(items){
+    items=items||[];
+    var jobs=items.map(function(it){
+      if(!it||!it.file_path||it.file_url) return Promise.resolve();
+      return signPath(it.file_path).then(function(u){ if(u) it.file_url=u; });
+    });
+    return Promise.all(jobs).then(function(){ return items; });
   };
   var designLine=function(l){
     /* design_choice = اللي العميل اختاره في السلة (معايا التصميم / تصميم / تصميم لوجو)
@@ -140,7 +168,7 @@
       var fns=(l.files&&l.files.length)?l.files.map(function(x){ return x.name; }).join('، '):(l.file||'');
       L.push('الملف: '+(fns||'لسه ما اتبعتش'));
       L.push('التصميم: '+designShort(l));
-      var furl=String(l.file_url||l.signed_url||l.signed_file_url||l.file_link||'').trim();
+      var furl=String(l.file_url||signedCache[l.file_path]||l.signed_url||'').trim();
       if(/^https?:\/\//i.test(furl)) L.push(furl);
     } else if(canPrint(l)){
       var dc=(l.design_choice||l.design_service||'');
@@ -179,11 +207,12 @@
           print_mode:it.print_mode||null,
           file:(it.file||it.file_name),material_name:it.material_name,
           design_service:it.design_service,design_choice:(it.design_choice||it.design),
-          file_url:(it.file_url||it.signed_url||it.signed_file_url||it.file_link),size:it.size,
+          file_url:(it.file_url||it.signed_url||''),file_path:(it.file_path||it.file),size:it.size,
           custom:!!it.custom,custom_size:it.custom_size,custom_specs:it.custom_specs};
       })});
   }
   window.SM_ORDER_TEXT=cartWaText;
   window.SM_ORDER_TEXT_FROM_ORDER=fromOrder;
+  window.SM_ORDER_TEXT_SIGN=prepItems;
   window.SM_ORDER_TEXT_HELPERS={money:money,ltrRun:ltrRun,sizeSafe:sizeSafe,canPrint:canPrint,sepLine:sepLine};
 })();
