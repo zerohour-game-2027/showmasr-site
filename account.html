@@ -147,7 +147,7 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
         <div id="phMsg" class="min" style="margin-top:8px"></div>
       </div>
     </div>
-    <p class="min" style="margin-top:10px">لو محتاج تغيّر الاسم، كلّم الدعم على واتساب.</p>
+    
    </div>
 
    <div class="acct-card">
@@ -243,7 +243,7 @@ async function paint(){
  }catch(e){ const box=document.getElementById('ordRows'); if(box) box.innerHTML='<div class="min">مش قادرين نجيب الطلبات دلوقتي — <a href="orders.html" style="color:var(--or);font-weight:800;text-decoration:none">افتح صفحة الطلبات</a></div>'; }
 }
 document.getElementById('btnIn').onclick=async()=>{ msg('');
- const iEl=document.getElementById('fgIdent')||document.getElementById('inMail');
+ const iEl=document.getElementById('inMail');
  const m=((iEl&&iEl.value)||'').trim(), p=document.getElementById('inPass').value;
  if(!m||!p){ msg('اكتب الإيميل أو الموبايل أو اسم المستخدم، وكلمة السر'); return; }
  try{ await AUTH.signInIdent(m,p); paint(); }catch(e){ msg(e.message); } };
@@ -408,7 +408,9 @@ function nmMsg(t,ok){ var m=document.getElementById('nmMsg'); if(!m) return; m.s
     if(f.style.display==='block'){
       var n=document.getElementById('pName').textContent, u=document.getElementById('pUser').textContent;
       var i1=document.getElementById('nmName'); if(i1 && !i1.value) i1.value=(n&&n!=='—')?n:'';
-      var i2=document.getElementById('nmUser'); if(i2 && !i2.value) i2.value=(u&&u!=='—')?u.replace(/^@/,''):'';
+      var cur=(u&&u!=='—')?u.replace(/^@/,''):'';
+      var i2=document.getElementById('nmUser');
+      if(i2 && !i2.value){ i2.value=/^[a-z][a-z0-9_.]{2,19}$/.test(cur)?cur:''; if(!i2.value && cur) nmMsg('اسم المستخدم الحالي مش مطابق للقواعد — اختار اسم جديد.'); }
       if(i1) i1.focus();
     }
   };
