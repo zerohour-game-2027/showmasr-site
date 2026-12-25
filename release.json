@@ -1,13 +1,13 @@
 {
- "version": "2.1.57",
- "versionName": "2.1.57",
- "versionCode": 404,
- "vc": 404,
+ "version": "2.1.58",
+ "versionName": "2.1.58",
+ "versionCode": 405,
+ "vc": 405,
  "apkUrl": "https://showmasr.com/apk/showmasr-customer-latest.apk",
  "apk": "https://showmasr.com/apk/showmasr-customer-latest.apk",
- "apkSha256": "03d5960fee1a6bc4eb9f3f31a07fd97b5220a1f7c4286c6c64f207494287a6c5",
- "sha256": "03d5960fee1a6bc4eb9f3f31a07fd97b5220a1f7c4286c6c64f207494287a6c5",
+ "apkSha256": "47ea50b3dd21823db8b7c52eee45a02302224a5999a0c137036d68fd42d2415a",
+ "sha256": "47ea50b3dd21823db8b7c52eee45a02302224a5999a0c137036d68fd42d2415a",
  "size": 8168480,
- "notes": "نسخة العملاء 2.1.57 — رقم النسخة بقى صح جوه التطبيق، الإشعار بيطلع أول ما تنزل نسخة أحدث وبصيغة «فيه تحديث متاح» مع لوجو شومصر، والكارت بيتنضف ويعيد الفحص بدل ما يعلق على ملف قديم، وأي خطأ في التثبيت بيرجع يعيد التنزيل بدل ما يقف",
- "lastModified": "2026-12-25T21:19:00Z"
+ "notes": "نسخة العملاء 2.1.58 — رجوع لكود 2.1.56 اللي كان بيفتح تمام، مع رفع رقم النسخة عشان شاشة الخطأ تقدر تنزّلها",
+ "lastModified": "2026-12-25T21:25:00Z"
 }
