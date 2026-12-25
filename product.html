@@ -14,6 +14,9 @@
  try{
   const rows=await SM.api('products?select=*,product_materials(id,name,prices,images,specs,active,min_qty,qty_step,print_min)&id=eq.'+encodeURIComponent(id));
   const p=rows[0]; if(!p) throw 0;
+  /* المنتج المقفول/المخفي في اللوحة مايظهرش للعميل: صفحة "المنتج مش متاح" من غير أضف للسلة */
+  if(p.active===false){ try{SM.setMeta('المنتج مش متاح | شومصر','المنتج ده مش متاح دلوقتي — بص على باقي منتجات شومصر.')}catch(e){}
+    document.getElementById('pd').innerHTML='<div class="empty">المنتج مش متاح دلوقتي — بص على باقي المنتجات من <a href="/">الرئيسية</a> أو <a href="/groups.html">كل الأقسام</a>.</div>'; return; }
   var _d=String(p.description||'').split('\n').map(function(x){return x.trim();}).filter(Boolean)[0]||'';
   SM.setMeta(p.name+' | شومصر', (_d? _d.slice(0,158) : (p.name+' — متوفر من شومصر بمقاسات وأسعار وحد أدنى واضح للكمية.')));
   const imgs=(p.images||[]).map(function(x){return SM.img(x);}).filter(Boolean);
@@ -567,6 +570,6 @@
    else { vd.remove(); box.classList.add('solo'); }
    box.style.display='';
   }
- }catch(e){var _pd=document.getElementById('pd');if(e===0){_pd.innerHTML='<div class="empty">المنتج ده مش متاح دلوقتي — بص على باقي المنتجات من <a href="/">الرئيسية</a>.</div>';}else if(!_pd.innerHTML.trim()){_pd.innerHTML='<div class="empty">جارٍ التحميل…</div>';}}
+ }catch(e){var _pd=document.getElementById('pd');if(e===0){_pd.innerHTML='<div class="empty">المنتج مش متاح دلوقتي — بص على باقي المنتجات من <a href="/">الرئيسية</a> أو <a href="/groups.html">كل الأقسام</a>.</div>';}else if(!_pd.innerHTML.trim()){_pd.innerHTML='<div class="empty">جارٍ التحميل…</div>';}}
 })();
 </script></body></html>

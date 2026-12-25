@@ -544,14 +544,16 @@ def prune(active_products, active_groups):
         target = ('/c/' + tgt + '.html') if (tgt and tgt in keep_c and tgt in live_ids) else '/groups.html'
         stub = ('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
                 '<meta name="viewport" content="width=device-width,initial-scale=1">'
-                '<title>المنتج ده اتغيّر — شومصر</title>'
+                '<title>المنتج مش متاح — شومصر</title>'
                 '<link rel="canonical" href="%s%s">'
                 '<meta name="robots" content="noindex,follow">'
-                '<meta http-equiv="refresh" content="0; url=%s">'
-                '<script>location.replace(%s);</script></head>'
+                '</head>'
                 '<body style="font-family:system-ui,sans-serif;padding:28px;text-align:center">'
-                '<p>المنتج ده اتغيّر. <a href="%s" style="color:#F06A24;font-weight:800">شوف باقي المنتجات هنا</a>.</p>'
-                '</body></html>' % (BASE, target, target, json.dumps(target), target))
+                '<h1 style="font-size:20px;margin:0 0 10px">المنتج مش متاح دلوقتي</h1>'
+                '<p style="color:#6b5a4e;margin:0 0 14px">المنتج ده مش معروض حالياً. تقدر تشوف باقي المنتجات من هنا.</p>'
+                '<p><a href="%s" style="color:#F06A24;font-weight:800">شوف باقي المنتجات</a> · '
+                '<a href="/groups.html" style="color:#F06A24;font-weight:800">كل الأقسام</a></p>'
+                '</body></html>' % (BASE, target, target))
         io.open(f, 'w', encoding='utf-8').write(stub)
         gone.append('p/' + pid + ' -> ' + target)
     for f in glob.glob(SITE + '/c/*.html'):
