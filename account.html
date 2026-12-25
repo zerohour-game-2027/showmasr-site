@@ -501,7 +501,7 @@ async function paint(){
  /* التحقق من الجلسة بعد الرسم — عشان ما يعطّلش عرض البيانات */
  const mb=document.getElementById('btnAddMail');
  if(mb){ const _m=String(em||'').trim(); mb.textContent=(AUTH.isSyntheticMail(_m)||!_m)?'إضافة بريد':'تغيير البريد'; }
- window.__mailSynth=synth; window.__mailNow=realMail;
+ try{ window.__mailSynth=(AUTH.isSyntheticMail(String(em||'').trim())||!String(em||'').trim()); window.__mailNow=String(em||''); }catch(e){}
  try{ fillAd(await AUTH.myAddress()); }catch(e){}
  try{
   const olist=await AUTH.myOrders();
