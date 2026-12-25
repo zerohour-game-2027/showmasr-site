@@ -1,13 +1,13 @@
 {
- "version": "2.1.56",
- "versionName": "2.1.56",
- "versionCode": 403,
- "vc": 403,
+ "version": "2.1.57",
+ "versionName": "2.1.57",
+ "versionCode": 404,
+ "vc": 404,
  "apkUrl": "https://showmasr.com/apk/showmasr-customer-latest.apk",
  "apk": "https://showmasr.com/apk/showmasr-customer-latest.apk",
- "apkSha256": "fe9eefb3ccb240f9574f5515d50a847edf833d51ebabd6a67ebe418510f1eef1",
- "sha256": "fe9eefb3ccb240f9574f5515d50a847edf833d51ebabd6a67ebe418510f1eef1",
+ "apkSha256": "03d5960fee1a6bc4eb9f3f31a07fd97b5220a1f7c4286c6c64f207494287a6c5",
+ "sha256": "03d5960fee1a6bc4eb9f3f31a07fd97b5220a1f7c4286c6c64f207494287a6c5",
  "size": 8168480,
- "notes": "نسخة العملاء 2.1.56 — إصلاح كارت التحديث: التحميل بيبدأ من الأول في كل مرة (مفيش استكمال من ملف قديم في الكاش)، والتحقق من البصمة قبل فتح المثبّت، والكارت بقى يعيد الفحص حتى لو كان عالق على نسخة قديمة",
- "lastModified": "2026-12-25T21:07:00Z"
+ "notes": "نسخة العملاء 2.1.57 — رقم النسخة بقى صح جوه التطبيق، الإشعار بيطلع أول ما تنزل نسخة أحدث وبصيغة «فيه تحديث متاح» مع لوجو شومصر، والكارت بيتنضف ويعيد الفحص بدل ما يعلق على ملف قديم، وأي خطأ في التثبيت بيرجع يعيد التنزيل بدل ما يقف",
+ "lastModified": "2026-12-25T21:19:00Z"
 }
