@@ -233,7 +233,7 @@ async function paint(){
    const mb0=document.getElementById('btnAddMail'); if(mb0) mb0.textContent=synth?'إضافة بريد':'تغيير البريد';
    const w=document.getElementById('avaWrap'), i=document.getElementById('avaImg');
    if(d.avatar&&w&&i){ i.src='https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/avatars/'+d.avatar+'.jpg'; i.onerror=function(){ w.style.display='none'; }; w.style.display='flex'; }
-   if(d.addr) applyAddr(d.addr);
+   if(d.addr){ try{ fillAd(d.addr); }catch(e){} }
  }
  try{ const c=JSON.parse(localStorage.getItem('sm_pcache')||'null'); if(c&&c.uid===uid) applyProfile(c); }catch(e){}
  /* طلب واحد بس بيرجع الاسم/اليوزر/الموبايل/الصورة/العنوان مع بعض */
