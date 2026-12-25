@@ -125,9 +125,8 @@ function errCode(e){
 
 q('b1').onclick=async()=>{
  msg('');
- const raw=q('ident').value.trim(), mail=raw.toLowerCase();
+ const raw=q('ident').value.trim(); let mail=raw.toLowerCase();
  if(!raw){ msg('اكتب الإيميل أو الموبايل أو اسم المستخدم'); return; }
- /* موبايل أو اسم مستخدم (أو إيميل شكلي): كود الدعم من الإدارة — بنروح على طول لخطوة الكود */
  /* اسم مستخدم أو موبايل: بنجيب الإيميل المسجل الأول ونبعت عليه الكود */
  if(mail.indexOf('@')<0){
   const b0=q('b1'); b0.disabled=true; b0.textContent='بندوّر…';
