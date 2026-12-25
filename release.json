@@ -1,13 +1,13 @@
 {
- "version": "2.1.58",
- "versionName": "2.1.58",
- "versionCode": 405,
- "vc": 405,
+ "version": "2.1.54",
+ "versionName": "2.1.54",
+ "versionCode": 401,
+ "vc": 401,
  "apkUrl": "https://showmasr.com/apk/showmasr-customer-latest.apk",
  "apk": "https://showmasr.com/apk/showmasr-customer-latest.apk",
  "apkSha256": "47ea50b3dd21823db8b7c52eee45a02302224a5999a0c137036d68fd42d2415a",
  "sha256": "47ea50b3dd21823db8b7c52eee45a02302224a5999a0c137036d68fd42d2415a",
  "size": 8168480,
- "notes": "نسخة العملاء 2.1.58 — رجوع لكود 2.1.56 اللي كان بيفتح تمام، مع رفع رقم النسخة عشان شاشة الخطأ تقدر تنزّلها",
- "lastModified": "2026-12-25T21:25:00Z"
+ "notes": "نسخة العملاء — نفس النسخة الشغالة الحالية (كود 2.1.56). الرقم معلن 2.1.54 لأن التطبيق بيعرّف نفسه كده، فمفيش تحديث وهمي.",
+ "lastModified": "2026-12-25T21:28:00Z"
 }
