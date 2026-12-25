@@ -359,6 +359,15 @@ def sync_release():
     out = {'version': v.get('version'), 'apkUrl': v.get('apkUrl'), 'apkSha256': v.get('apkSha256'),
            'notes': v.get('notes'), 'versionCode': v.get('versionCode'),
            'size': info.get('size'), 'lastModified': info.get('last_modified')}
+    # ثبات lastModified: هيدر الملف اللايف بيتغير مع كل نشر Pages، فبنحافظ على القيمة القديمة
+    # طول ما النسخة/الكود/البصمة زي ما هي — عشان البيلد الدوري ما يعملش كوميت فاضي كل لفة
+    try:
+        prev = json.load(io.open(SITE + '/release.json', encoding='utf-8'))
+        if (prev.get('version') == out.get('version') and prev.get('versionCode') == out.get('versionCode')
+                and prev.get('apkSha256') == out.get('apkSha256') and prev.get('lastModified')):
+            out['lastModified'] = prev['lastModified']
+    except Exception:
+        pass
     io.open(SITE + '/release.json', 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))
     # static fallback inside download.html (works with JS off / DB down)
     path = SITE + '/download.html'
