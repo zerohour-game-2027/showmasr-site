@@ -75,9 +75,11 @@
       'السعر النهائي بيتأكد مع فريق شومصر قبل التنفيذ.':'Der Endpreis wird vom ShowMasr-Team vor der Produktion bestätigt.',
       'السعر ده سادة. تكلفة الطباعة والتصميم بتتحسب من فريق المبيعات وبتتضاف على فاتورتك حسب الشكل المطلوب.':'Dieser Preis ist unbedruckt. Druck und Design werden vom Vertrieb berechnet.'}
   };
+  var EXTRA={"الطباعة: مطبوع": {"en": "Print: printed", "fr": "Impression : imprimé", "de": "Druck: bedruckt"}, "الملف: ": {"en": "File: ", "fr": "Fichier : ", "de": "Datei: "}, "اللوجو: ": {"en": "Logo: ", "fr": "Logo : ", "de": "Logo: "}, "السعر ده سادة. تكلفة الطباعة والتصميم بتتحسب من فريق المبيعات وبتتضاف على فاتورتك حسب الشكل المطلوب.": {"en": "This price is plain. Printing and design are calculated by the sales team and added to your invoice according to what is needed.", "fr": "Ce prix est uni. L’impression et le design sont calculés par le service commercial et ajoutés à votre facture selon le besoin.", "de": "Dieser Preis ist unbedruckt. Druck und Design werden vom Vertrieb berechnet und Ihrer Rechnung hinzugefügt."}};
   function locLine(line,L){
     if(!L||L==='ar') return line;
     var t=TBL[L]; if(!t) return line;
+    for(var _k in EXTRA){ if(line.indexOf(_k)===0&&EXTRA[_k][L]){ return EXTRA[_k][L]+line.slice(_k.length); } }
     if(t[line]) return t[line];
     var UN={'بوكس':{en:'box',fr:'boîte',de:'Box'},'شنطة':{en:'bag',fr:'sac',de:'Tasche'},'كيس':{en:'bag',fr:'sachet',de:'Beutel'},
       'قطعة':{en:'piece',fr:'pièce',de:'Stück'},'استيكر':{en:'sticker',fr:'autocollant',de:'Aufkleber'},'تيكت':{en:'ticket',fr:'ticket',de:'Ticket'},
@@ -91,7 +93,9 @@
     return line.replace(/ ج\.م/g,' EGP').replace(/\b(بوكس|شنطة|كيس|قطعة|استيكر|تيكت|كارت|ورقة|فرخ|متر|كوب|رول|علبة|بروشور|كتالوج|رزمة|بكرة)\b/g,function(m){ return (UN[m]&&UN[m][L])||m; });
   }
   function cartWaText(o){
-  /* المصدر الموحّد للنص المعتمد: ordertext.js (نفس الملف بيستخدمه الموقع واللوحة) */
+  /* المصدر الموحّد للنص المعتمد: الموقع واللوحة والتطبيقات كلهم بيقروا من هنا.
+     الصيغة دي مطابقة للمرجع القديم (1.13.98) بالحرف: سطر اللوجو في الهيدر، «الطباعة: مطبوع — …»،
+     «الملف: …»، وجملة السادة الأخيرة. */
   if(window.SM_ORDER_TEXT&&window.SM_ORDER_TEXT!==cartWaText) return window.SM_ORDER_TEXT(o);
   o=o||{}; const its=o.items||[]; const L=[];
   L.push('طلب جديد من شومصر'+(o.id?(' — '+ltrRun(o.id)):''));
@@ -99,54 +103,50 @@
   if(o.phone) L.push('الموبايل: '+ltrRun(o.phone));
   if(o.address) L.push('التوصيل: '+o.address);
   L.push('عدد البنود: '+ltrRun(its.length));
-  /* اللوجو: من البنود اللي منتجها بيقبل طباعة فعلاً */
-  var anyPrintPre=its.some(function(l){ return canPrint(l); });
-  var anyFile=its.some(function(l){ return canPrint(l)&&l.file; });
+  var anyPrintHdr=its.some(function(l){ return canPrint(l); });
+  var anyFileHdr=its.some(function(l){ return canPrint(l)&&(l.file||(l.files&&l.files.length)); });
+  L.push('اللوجو: '+(anyPrintHdr?(anyFileHdr?'مع الطلب':'لسه ما اتبعتش'):'مش مطلوب'));
   L.push(sepLine());
-  var sum=0, ask=false, anyPrint=false, anyDesign=false;
+  var sum=0, ask=false, anyPrint=false;
   its.forEach(function(l,i){
     var qty=Number(l.qty)||0, price=Number(l.price)||0, per=Number(l.per)>0?Number(l.per):1;
     var lineTotal=price>0?lotTotal(price,per,qty):(Number(l.line_total||l.total)||0);
-    L.push((i+1)+') '+sizeSafe(l.custom?l.name:(l.name+(l.material_name?(' — '+l.material_name):''))));
+    var nm=String(l.custom?l.name:(l.name+(l.material_name?(' — '+l.material_name):'')));
+    L.push((i+1)+') '+sizeSafe(nm));
     if(l.custom){
       L.push('مقاس مخصوص: '+ltrRun(l.custom_size||''));
       if(l.custom_specs) L.push('المواصفات: '+l.custom_specs);
-      L.push('الكمية: '+ltrRun(qty)+' '+String(l.unit||'قطعة').trim());
-      L.push('سعر البند: المبيعات هتبلغك بيه على حسب المقاس');
-      ask=true;
     } else {
-      var sz=sizeOf(l);
+      var sz=l.size?String(l.size).trim():'';
       if(sz) L.push('المقاس: '+ltrRun(sz));
-      L.push('الكمية: '+ltrRun(qty)+' '+String(l.unit||'قطعة').trim());
-      if(l.print_on&&canPrint(l)){
-        anyPrint=true;
-        L.push('الطباعة: '+(l.print_note||'لوجو لون واحد وجه واحد'));
-        /* اللوجو: يا إما العميل هيبعته على واتساب، يا إما شومصر هتعمله */
-        var _dc=(l&&l.design_choice)||(l&&l.design_service)||'';
-        var _shop=(_dc==='design'||_dc==='logo'||_dc==='layout');
-        if(_shop){
-          anyDesign=true;
-          L.push('التصميم: '+designLine(l));
-          L.push('اللوجو: هيتعمل');
-        } else {
-          L.push('اللوجو: '+(l.file?('مع الطلب — '+String(l.file)):'هيتبعت على واتساب'));
-        }
-      }
-      if(price>0||lineTotal>0) L.push('سعر البند: '+money(lineTotal)+' ج.م');
-      else { L.push('سعر البند: السعر مش متسجل على البند ده، المبيعات هتأكده'); ask=true; }
-      if(price>0) sum+=lineTotal;
     }
+    L.push('الكمية: '+ltrRun(qty)+' '+String(l.unit||'قطعة').trim());
+    if(l.print_on&&canPrint(l)){
+      anyPrint=true;
+      var note=String(l.print_note||'').trim();
+      var pl='الطباعة: مطبوع';
+      if(note) pl+=' — '+note;
+      else if(l.print_color_name) pl+=' — لون اللوجو: '+l.print_color_name;
+      else if(Number(l.print_colors)>0) pl+=' — '+(Number(l.print_colors)===1?'لون واحد':l.print_colors+' ألوان');
+      if(Number(l.print_faces)===2&&!/وجه/.test(note)) pl+=' — وجهين';
+      L.push(pl);
+      var fns=(l.files&&l.files.length)?l.files.map(function(x){ return x.name; }).join('، '):(l.file||'');
+      L.push('الملف: '+(fns||'لسه ما اتبعتش'));
+    } else if(canPrint(l)){
+      var dc=(l.design_choice||l.design_service||'');
+      if(dc&&dc!=='ready') L.push('التصميم: مطلوب من شومصر');
+    }
+    if(price>0||lineTotal>0) L.push('سعر البند: '+money(lineTotal)+' ج.م');
+    else { L.push('سعر البند: السعر مش متسجل على البند ده، المبيعات هتأكده'); ask=true; }
+    if(price>0) sum+=lineTotal;
     L.push(sepLine());
   });
-  /* مجموع البنود هو الأصل — بنستخدم إجمالي السيرفر بس لو البنود مش مسعّرة */
   var total=sum>0?sum:((o.total!=null&&Number(o.total)>0)?Number(o.total):0);
   L.push('المنتجات: '+money(total)+' ج.م');
   L.push('الإجمالي المبدئي: '+money(total)+' ج.م');
-  /* بند من غير سعر (مقاس مخصوص أو منتج لسه مسعّرش): الطلب لازم يبان إن فيه بند مستني عرض سعر */
   if(ask) L.push('في بنود حسب المقاس — سعرها بيتحدد بعرض سعر.');
   L.push('السعر النهائي بيتأكد مع فريق شومصر قبل التنفيذ.');
-  if(anyPrint) L.push('السعر ده سادة، وتكلفة الطباعة بتتحسب من فريق المبيعات وبتتضاف على الفاتورة.');
-  if(anyDesign) L.push('في حال تنفيذ التصميم من شومصر، تُحتسب تكلفة التصميم بشكل منفصل. وتُحتسب تكلفة تصميم اللوجو بتكلفة مختلفة. ويحدد فريق المبيعات قيمة كل منهما وفقًا للمطلوب في التصميم أو اللوجو، وتُضاف إلى الفاتورة.');
+  if(anyPrint) L.push('السعر ده سادة. تكلفة الطباعة والتصميم بتتحسب من فريق المبيعات وبتتضاف على فاتورتك حسب الشكل المطلوب.');
   var _L=curLang();
   return (_L==='ar'?L:L.map(function(x){ return locLine(x,_L); })).join('\n');
 }

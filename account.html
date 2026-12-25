@@ -65,17 +65,41 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
     <h2>حساب جديد</h2>
     <label for="upName">الاسم</label>
     <input id="upName" name="name" autocomplete="name">
-    <label for="upPhone">الموبايل</label>
-    <input id="upPhone" name="tel" inputmode="tel" autocomplete="tel">
-    <label for="upMail">الإيميل (إجباري)</label>
-    <input id="upMail" name="email" type="email" autocomplete="email">
-    <label for="upUser">اسم المستخدم (اختياري)</label>
+    <label for="upUser">اسم المستخدم</label>
     <input id="upUser" dir="ltr" autocapitalize="none" spellcheck="false" placeholder="ahmed.ali">
     <p class="min" style="margin:-4px 0 10px">حروف إنجليزي وأرقام، من ٣ لـ٢٠، يبدأ بحرف. بيشتغل في الموقع والتطبيق. لو سيبته فاضي هنعملك واحد تلقائي.</p>
+    <label for="upMail">الإيميل (إجباري — عليه استعادة كلمة السر)</label>
+    <input id="upMail" name="email" type="email" autocomplete="email">
+    <label for="upPhone">الموبايل</label>
+    <input id="upPhone" name="tel" inputmode="tel" autocomplete="tel">
+    <label>النوع</label>
+    <div style="display:flex;gap:8px;margin-top:6px">
+      <button type="button" id="gM" class="gd" data-g="male" style="flex:1;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px;font-family:inherit;font-weight:800;cursor:pointer">ذكر</button>
+      <button type="button" id="gF" class="gd" data-g="female" style="flex:1;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px;font-family:inherit;font-weight:800;cursor:pointer">أنثى</button>
+    </div>
+    <label>تاريخ الميلاد (يوم / شهر / سنة)</label>
+    <div style="display:flex;gap:8px;margin-top:6px">
+      <input id="bd" inputmode="numeric" placeholder="يوم" style="flex:1">
+      <input id="bm" inputmode="numeric" placeholder="شهر" style="flex:1">
+      <input id="by" inputmode="numeric" placeholder="سنة" style="flex:1">
+    </div>
+    <label for="srcSel">جبت التطبيق منين؟</label>
+    <select id="srcSel">
+      <option value="">اختار (اختياري)</option>
+      <option value="صديق">صديق</option>
+      <option value="دعوة">دعوة</option>
+      <option value="فيسبوك">فيسبوك</option>
+      <option value="انستجرام">انستجرام</option>
+      <option value="جوجل">جوجل</option>
+      <option value="تاني">تاني</option>
+    </select>
+    <label for="invCode">كود الدعوة (لو معاك)</label>
+    <input id="invCode" dir="ltr" autocapitalize="characters" spellcheck="false" placeholder="مثال: A7K2Q9">
     <label for="upPass">كلمة السر (6 حروف أو أكتر)</label>
     <input id="upPass" name="new-password" type="password" autocomplete="new-password">
     <button id="btnUp" class="order">إنشاء الحساب</button>
     <p class="min" style="margin-top:12px">عندك حساب؟ <a href="#" id="toIn" style="color:var(--or);font-weight:800">دخول</a></p>
+    <p class="min" style="margin-top:10px">بالتسجيل أنت موافق على <a href="/terms.html" target="_blank" rel="noopener" style="color:var(--or);font-weight:800">الشروط والأحكام</a> و<a href="/privacy.html" target="_blank" rel="noopener" style="color:var(--or);font-weight:800">سياسة الخصوصية</a>.</p>
    </div>
    <div id="msg" class="min" style="margin-top:10px;color:#C0390F"></div>
   </div>
@@ -186,7 +210,7 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
  </section>
  <div id="ct"></div>
 </main><div id="ft"></div><div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="/src.js?v=1"></script><script src="app.js?v=20261226a"></script><script src="auth.js?v=20261226a"></script><script src="i18n.js?v=20261225b"></script><script>(async function(){ try{ await AUTH.ensure(); }catch(e){} window.__ready=1; })();</script><script>
+<script src="/src.js?v=1"></script><script src="/ordertext.js?v=20261226a"></script><script src="app.js?v=20261226a"></script><script src="auth.js?v=20261226a"></script><script src="i18n.js?v=20261225b"></script><script>(async function(){ try{ await AUTH.ensure(); }catch(e){} window.__ready=1; })();</script><script>
 const LAB={sent:'اتسجل ووصل لفريق شومصر',confirmed:'تم تأكيد السعر',progress:'تحت التنفيذ',ready:'جاهز للتسليم',done:'تم التسليم',canceled:'ملغي',cancelled:'ملغي',in_production:'تحت التنفيذ',shipped:'اتشحن',delivered:'اتسلّم'};
 const SHIP={pickup:'استلام من المكتب',carrier:'شركة الشحن',transport:'عربية نقل'};
 const statusLab=s=>LAB[s]||'قيد المتابعة';
@@ -279,19 +303,70 @@ function autoUsername(name,phone){
  var tail=String(phone||'').replace(/\D/g,'').slice(-4);
  return (base+(tail?('.'+tail):'')).slice(0,20);
 }
+var GENDER='';
+(function(){
+  var btns=document.querySelectorAll('.gd');
+  function paintG(){
+    btns.forEach(function(b){
+      var on=b.getAttribute('data-g')===GENDER;
+      b.style.borderColor=on?'var(--or)':'var(--line)';
+      b.style.background=on?'rgba(242,101,34,.10)':'var(--card)';
+      b.style.color=on?'var(--or)':'var(--ink)';
+    });
+  }
+  btns.forEach(function(b){ b.onclick=function(){ GENDER=b.getAttribute('data-g')||''; paintG(); }; });
+  paintG();
+})();
+function readDob(){
+  var d=parseInt((document.getElementById('bd').value||'').replace(/\D/g,''),10);
+  var m=parseInt((document.getElementById('bm').value||'').replace(/\D/g,''),10);
+  var y=parseInt((document.getElementById('by').value||'').replace(/\D/g,''),10);
+  if(!d||!m||!y||y<1900||m<1||m>12||d<1||d>31) return null;
+  var t=new Date(Date.UTC(y,m-1,d));
+  if(t.getUTCFullYear()!==y||t.getUTCMonth()!==m-1||t.getUTCDate()!==d) return null;
+  if(y>2013) return 'young';
+  return y+'-'+(m<10?'0':'')+m+'-'+(d<10?'0':'')+d;
+}
+function dobMsg(v){ return v==='young'?'لازم يكون السن 13 سنة على الأقل':'تاريخ الميلاد غير صحيح'; }
 document.getElementById('btnUp').onclick=async()=>{ msg('');
- const name=document.getElementById('upName').value.trim(), phone=document.getElementById('upPhone').value.trim(),
-       mail=document.getElementById('upMail').value.trim(), pw=document.getElementById('upPass').value;
+ const name=document.getElementById('upName').value.trim();
+ const phone=document.getElementById('upPhone').value.replace(/\D/g,'');
+ const mail=document.getElementById('upMail').value.trim().toLowerCase();
+ const pw=document.getElementById('upPass').value;
  let un=((document.getElementById('upUser')||{}).value||'').trim().toLowerCase();
- if(!name||phone.replace(/\D/g,'').length<8||pw.length<6){ msg('كمّل الاسم والموبايل، وكلمة السر 6 حروف أو أكتر'); return; }
- if(!mail){ msg('لازم بريد إلكتروني حقيقي — الحساب مش بيتعمل من غير بريد.'); return; }
- if(!AUTH.isRealMail(mail)){ msg('لازم بريد إلكتروني حقيقي — الحساب مش بيتعمل من غير بريد.'); return; }
- if(un && !/^[a-z][a-z0-9._-]{2,19}$/.test(un)){ msg('اسم المستخدم لازم يبدأ بحرف إنجليزي، من ٣ لـ٢٠، حروف وأرقام ونقطة أو شرطة بس.'); return; }
+ if(!name){ msg('اكتب اسمك'); return; }
+ if(un && !/^[a-z][a-z0-9_.]{2,19}$/.test(un)){ msg('اسم المستخدم إنجليزي وأرقام (من 3 إلى 20) ويبدأ بحرف'); return; }
+ if(!/^01[0-9]{9}$/.test(phone)){ msg('اكتب رقم موبايل مصري صحيح (11 رقم)'); return; }
+ if(!mail){ msg('الإيميل إجباري — اكتب إيميل صحيح'); return; }
+ if(!AUTH.isRealMail(mail)){ msg('الإيميل إجباري — اكتب إيميل صحيح'); return; }
+ if(!GENDER){ msg('من فضلك اختر النوع'); return; }
+ var dob=readDob(); if(!dob||dob==='young'){ msg(dobMsg(dob)); return; }
+ if(pw.length<6){ msg('كلمة السر 6 حروف على الأقل'); return; }
  if(!un) un=autoUsername(name,phone);
- try{ const j=await AUTH.signUp(mail,pw,name,phone,un); if(!AUTH.sess()){ msg('الحساب اتعمل — راجع إيميلك لتأكيد الحساب بعدين سجّل دخول. اسم المستخدم بتاعك: '+un); return; } paint(); try{ if(window.SM_AUTHPAINT) SM_AUTHPAINT(); }catch(e){} }
- catch(e){ const t=String((e&&e.message)||'');
-   if(/duplicate|already|unique|username_uq/i.test(t)) msg('اسم المستخدم ده محجوز — جرّب غيره.');
-   else msg('الحساب مش اتسجل دلوقتي — جرّب تاني بعد لحظة.'); } };
+ var btn=document.getElementById('btnUp'); var old=btn.textContent; btn.disabled=true; btn.textContent='بنسجل…';
+ try{
+   /* نفس فحص المرجع: ممنوع/مستخدم/مسجل قبل ما نعمل الحساب */
+   var t=null;
+   try{ t=await AUTH.rpc('check_signup',{un:un,ph:phone,em:mail}); }catch(e){ t=null; }
+   if(typeof t==='string' && t){
+     if(t==='banned'){ msg('البيانات دي مش متاحة للتسجيل. لو البيانات صح ابعتلنا من «الدعم والمساعدة» جوه التطبيق.'); return; }
+     if(t==='username'){ msg('اسم المستخدم ده مستخدم، اختار غيره'); return; }
+     if(t==='phone'){ msg('رقم الموبايل ده مسجل قبل كده، ادخل بدل ما تسجل'); return; }
+     if(t==='email'){ msg('الإيميل ده مسجل قبل كده، ادخل بدل ما تسجل'); return; }
+   }
+   const j=await AUTH.signUp(mail,pw,name,phone,un,{gender:GENDER,dob:dob});
+   if(!AUTH.sess()){ msg('الحساب اتعمل — راجع إيميلك لتأكيد الحساب بعدين سجّل دخول. اسم المستخدم بتاعك: '+un); return; }
+   /* النوع وتاريخ الميلاد والمصدر — نفس نداءات التطبيق، عشان الحساب مايطلعش ناقص */
+   try{ await AUTH.rpc('sm_complete_signup',{p_gender:GENDER,p_dob:dob}); }catch(e){}
+   var sv=(document.getElementById('srcSel')||{}).value||'';
+   var cv=((document.getElementById('invCode')||{}).value||'').trim().toUpperCase();
+   if(sv||cv){ try{ await AUTH.rpc('sm_set_source',{p_source:sv||'دعوة',p_code:cv||null}); }catch(e){} }
+   paint(); try{ if(window.SM_AUTHPAINT) SM_AUTHPAINT(); }catch(e){}
+ }
+ catch(e){ const t2=String((e&&e.message)||'');
+   if(/duplicate|already|unique|username_uq|phone_uq|email_uq/i.test(t2)) msg('البيانات دي مسجلة قبل كده — جرّب تدخل، أو غيّر الإيميل/الموبايل.');
+   else msg(t2||'الحساب مش اتسجل دلوقتي — جرّب تاني بعد لحظة.'); }
+ finally{ btn.disabled=false; btn.textContent=old; } };
 document.getElementById('btnAd').onclick=async function(){
   var m=document.getElementById('adMsg'); m.style.color='#C0390F'; m.textContent='';
   var ad={governorate:document.getElementById('adGov').value.trim(),area:document.getElementById('adArea').value.trim(),
