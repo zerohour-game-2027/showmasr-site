@@ -10,7 +10,7 @@ function sbClient(){
   _sbClient=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
   return _sbClient;
 }
-const WA='201270203871';
+var WA='201270203871';
 const CATS=[['تغليف','التغليف'],['طباعة','الطباعة'],['دعاية','الدعاية']];
 /* كل قسم ليه صفحة ثابتة /cat/<slug>.html — مفيش روابط بباراميتر عشان الـcanonical */
 const CAT_SLUG={'تغليف':'packaging','طباعة':'printing','دعاية':'ads'};
@@ -26,11 +26,11 @@ const ICON='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="
 const WAI='<svg class="wa-i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.02c-.24.68-1.4 1.3-1.93 1.35-.53.06-1.02.24-3.44-.72-2.9-1.14-4.72-4.14-4.86-4.33-.14-.19-1.15-1.53-1.15-2.92 0-1.39.73-2.07 1-2.36.26-.29.57-.36.76-.36l.55.01c.18.01.41-.07.64.49.24.58.81 2 .88 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.48l-.42.49c-.14.14-.29.29-.13.57.16.29.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.6-.07.17-.19.7-.81.88-1.09.19-.28.38-.23.64-.14.26.09 1.65.78 1.93.92.28.14.47.21.54.33.07.11.07.66-.17 1.34z"/></svg>';
 
 /* ---- contact + social config: put a URL here and its icon appears everywhere, no other code change ---- */
-const WA_DISP='01270203871';
-const HOT_TEL='01287777379';
-const HOT_TEL_HREF='tel:+201287777379';
+var WA_DISP='01270203871';
+var HOT_TEL='01287777379';
+var HOT_TEL_HREF='tel:+201287777379';
 const MAIL='support@showmasr.com';
-const WA_LINK='https://wa.me/'+WA;
+var WA_LINK='https://wa.me/'+WA;
 /* the platform row is exactly these four, in this order */
 const SOCIAL_ORDER=['facebook','instagram','tiktok','youtube'];
 const SOCIAL={
@@ -346,11 +346,12 @@ function smApplySettings(v){
     else { _t2.textContent=tags; }
   }
   var s=document.getElementById('smSeo'); if(s) s.textContent=smSeoText(v);
+  smApplyRemote(v);
 }
 function smLoadSettings(){
   var c=null; try{ c=JSON.parse(localStorage.getItem('sm_set')||sessionStorage.getItem('sm_set')||'null'); }catch(e){}
-  if(c && (Date.now()-c.t)<1800000){ SITE_SET={v:c.v||{},t:c.t}; smApplySettings(c.v); return; }
-  apiCached('settings?select=value&key=eq.store',1800000).then(function(rows){
+  if(c && (Date.now()-c.t)<60000){ SITE_SET={v:c.v||{},t:c.t}; smApplySettings(c.v); return; }
+  apiCached('settings?select=value&key=eq.store',60000).then(function(rows){
     var v=(rows&&rows[0]&&rows[0].value)||{};
     SITE_SET={v:v,t:Date.now()};
     try{ localStorage.setItem('sm_set',JSON.stringify({v:v,t:SITE_SET.t})); }catch(e){}
@@ -519,7 +520,7 @@ function waHref(extra){ return 'https://wa.me/'+WA+'?text='+encodeURIComponent(w
 function fixSizes(s){ return String(s==null?'':s).replace(/(\d+(?:\.\d+)?(?:\s*[×xX]\s*\d+(?:\.\d+)?)+)/g,'<bdi dir="ltr">$1</bdi>'); }
 
 /* ---- واتساب لكل طلب: النص واللينك والـQR بيتبنوا من بيانات الطلب ده بس (مفيش لينك ثابت) ---- */
-const WA_ORDER_NUM='201270203871';
+var WA_ORDER_NUM='201270203871';
 /* عزل أي مقاس فيه × جوه كتلة LTR — عشان واتساب ما يقلبش «15 × 20 × 8» */
 function ltrRun(v){ return '\u2066'+String(v==null?'':v).trim()+'\u2069'; }
 function sizeSafe(name){
@@ -1202,4 +1203,76 @@ function mountAds(el,list){
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
+
+/* =====================================================================
+   ربط الموقع بلوحة الإدارة / تطبيق الإدارة — 25 ديسمبر 2026
+   ١) أرقام التواصل (واتساب + الخط الساخن) بقت من settings.store
+      بدل ما تكون مكتوبة في الكود — نفس مصدر اللوحة والتطبيق.
+   ٢) شعارات المنصات بقت من جدول platforms (نفس اللي بيتعدّل من
+      «المنصات» في اللوحة/التطبيق) بدل ما تكون مكتوبة في الكود.
+   مفيش أي تغيير في الشكل: نفس العناصر ونفس الترتيب ونفس الأيقونات.
+   ===================================================================== */
+function smDigits(x){ return String(x==null?'':x).replace(/[^\d]/g,''); }
+function smWaIntl(d){ d=smDigits(d); if(!d) return ''; if(d.indexOf('20')===0) return d; if(d.charAt(0)==='0') return '20'+d.slice(1); return d; }
+function smLocal(d){ d=smDigits(d); if(!d) return ''; if(d.charAt(0)==='0') return d; if(d.indexOf('20')===0) return '0'+d.slice(2); return d; }
+function smTextSwap(root,from,to){
+  if(!from||!to||from===to||!root) return;
+  try{
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null), n, hits=[];
+    while((n=w.nextNode())){ if(n.nodeValue&&n.nodeValue.indexOf(from)>=0) hits.push(n); }
+    for(var i=0;i<hits.length;i++) hits[i].nodeValue=hits[i].nodeValue.split(from).join(to);
+  }catch(e){}
+}
+function smApplyRemote(v){
+  v=v||{};
+  var newWa=smWaIntl(v.wa), newPh=smDigits(v.phone);
+  var oldWaDisp=WA_DISP, oldHot=HOT_TEL;
+  if(newWa && newWa!==WA){
+    WA=newWa; WA_ORDER_NUM=newWa; WA_DISP=smLocal(newWa); WA_LINK='https://wa.me/'+newWa;
+  }
+  if(newPh && newPh!==smDigits(HOT_TEL)){
+    HOT_TEL=smLocal(newPh); HOT_TEL_HREF='tel:+'+smWaIntl(newPh);
+  }
+  /* الروابط والأرقام الظاهرة في الهيدر/الفوتر/التواصل — من غير إعادة رسم
+     (إعادة رسم الهيدر بتكسر مستمعات البحث والسلة) */
+  try{
+    var a=document.querySelectorAll('a[href^="https://wa.me/"]');
+    for(var i=0;i<a.length;i++) a[i].setAttribute('href',a[i].getAttribute('href').replace(/^https:\/\/wa\.me\/\d+/, 'https://wa.me/'+WA));
+    var t=document.querySelectorAll('a[href^="tel:"]');
+    for(var j=0;j<t.length;j++) t[j].setAttribute('href',HOT_TEL_HREF);
+  }catch(e){}
+  smTextSwap(document.body,oldWaDisp,WA_DISP);
+  smTextSwap(document.body,oldHot,HOT_TEL);
+}
+/* ---- المنصات: نفس مصدر الإدارة ---- */
+(function(){
+  var done=false;
+  function svgFor(k){ try{ return (typeof SI!=='undefined'&&SI[k])?SI[k]:''; }catch(e){ return ''; } }
+  function nameFor(r,k){ var n=String(r&&r.name||''); if(n) return n; try{ return SOCIAL_NAMES[k]||k; }catch(e){ return k; } }
+  function paint(rows){
+    if(!rows||!rows.length) return;
+    var list=rows.filter(function(r){ return r&&r.url&&r.visible!==false; });
+    if(!list.length) return;
+    var html=list.map(function(r){
+      var k=String(r.icon||r.id||''), n=nameFor(r,k), svg=svgFor(k);
+      var esc2=function(x){ return String(x==null?'':x).replace(/[<>&"]/g,function(c){ return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]; }); };
+      return '<a href="'+esc2(r.url)+'" aria-label="'+esc2(n)+'" title="'+esc2(n)+'" target="_blank" rel="noopener">'+(svg||esc2(n))+'</a>';
+    }).join('');
+    var els=document.querySelectorAll('.soc');
+    for(var i=0;i<els.length;i++) els[i].innerHTML=html;
+    done=true;
+  }
+  function load(){
+    try{
+      fetch(SB_URL+'/rest/v1/platforms?select=id,name,url,icon,sort,visible&order=sort.asc',{cache:'no-store',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}})
+        .then(function(r){ return r.ok?r.json():null; })
+        .then(function(rows){ paint(rows); })
+        .catch(function(){});
+    }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',load);
+  else load();
+  /* لقطة تانية بعد ما الصفحات ترسم الفوتر/التواصل */
+  setTimeout(function(){ if(!done) load(); },1200);
 })();
