@@ -685,7 +685,7 @@ function copyText(t){
 
 /* كاش على العميل للطلبات اللي بتتكرر مع كل صفحة (إعدادات/أقسام) — بيقلل الـegress والـAPI */
 function apiCached(url,ttl){
-  ttl=ttl||1800000;
+  ttl=ttl||90000;   /* شبكة أمان: أي تغيير من الإدارة يظهر في أقرب ٩٠ ثانية حتى لو الاشتراك اللحظي وقع */
   var k='sm_ac_'+url;
   try{ var c=JSON.parse(localStorage.getItem(k)||'null'); if(c&&c.t&&(Date.now()-c.t)<ttl) return Promise.resolve(c.v); }catch(e){}
   return api(url).then(function(v){
@@ -1315,4 +1315,51 @@ function smApplyRemote(v){
   else load();
   /* لقطة تانية بعد ما الصفحات ترسم الفوتر/التواصل */
   setTimeout(function(){ if(!done) load(); },1200);
+})();
+
+/* ---- التحديث اللحظي للكتالوج: تعديل الإدارة (منتج/قسم) يظهر للعميل على طول ----
+   بيسمع على products و product_groups، يمسح كاش sm_ac_* والـindex، ويعيد رسم الصفحة. */
+(function(){
+  var live=null, timer=null, last=0;
+  function purge(){
+    try{
+      var kill=[];
+      for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k&&k.indexOf('sm_ac_')===0) kill.push(k); }
+      for(var j=0;j<kill.length;j++){ localStorage.removeItem(kill[j]); }
+      sessionStorage.removeItem('smIdx');
+    }catch(e){}
+    try{ IDX=null; }catch(e){}
+  }
+  function catalogPage(){
+    var p=location.pathname;
+    return p==='/'||p===''||/^\/(p|c|cat|search)(\/|\.html)/.test(p);
+  }
+  function refresh(){
+    purge();
+    if(typeof window.__SM_REFRESH==='function'){ try{ window.__SM_REFRESH(); return; }catch(e){} }
+    try{ document.dispatchEvent(new CustomEvent('sm:catalog')); }catch(e){}
+    if(!catalogPage()) return;
+    if(document.visibilityState==='hidden') return;
+    var a=document.activeElement;
+    if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;   /* مش بنقطع اللي بيكتب */
+    try{ location.reload(); }catch(e){}
+  }
+  function schedule(){
+    var now=Date.now(); if(now-last<800) return; last=now;
+    clearTimeout(timer); timer=setTimeout(refresh,1500);
+  }
+  function start(){
+    try{
+      if(live||!window.supabase||typeof sbClient!=='function') return;
+      var c=sbClient();
+      live=c.channel('sm-catalog-'+Date.now())
+        .on('postgres_changes',{event:'*',schema:'public',table:'products'},schedule)
+        .on('postgres_changes',{event:'*',schema:'public',table:'product_groups'},schedule)
+        .subscribe();
+    }catch(e){}
+  }
+  window.SM=window.SM||{};
+  window.SM.purgeCatalogCache=purge;
+  window.SM.liveCatalog=start;
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 })();
