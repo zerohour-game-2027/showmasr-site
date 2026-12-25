@@ -1,9 +1,13 @@
 {
- "version": "2.1.59",
+ "version": "1.14.29",
+ "versionName": "1.14.29",
+ "versionCode": 245,
+ "vc": 245,
  "apkUrl": "https://showmasr.com/apk/showmasr-customer-latest.apk",
- "apkSha256": "93007aa669b4d24b05ca9b4ed613f8c8693492c8a63db61a47159e1a319e55ed",
- "notes": "نسخة العملاء 2.1.59 — رقم النسخة متطابق في التطبيق والمانيفست والمانيفست المنشور (406 / 2.1.59)",
- "versionCode": 406,
- "size": 8168480,
- "lastModified": "2026-12-25T21:35:00Z"
+ "apk": "https://showmasr.com/apk/showmasr-customer-latest.apk",
+ "apkSha256": "013da77dc123973cf4e6747f19fd7162a1bacad57fad3142641124a0727cab86",
+ "sha256": "013da77dc123973cf4e6747f19fd7162a1bacad57fad3142641124a0727cab86",
+ "size": 5661189,
+ "notes": "نسخة العملاء 1.14.29 — الرجوع للنسخة القديمة وإيقاف التحديث الجديد.",
+ "lastModified": "2026-12-26T00:11:00Z"
 }
