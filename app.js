@@ -1081,7 +1081,7 @@ function mountAds(el,list){
 
 /* ---- جرس الإشعارات في الهيدر: ردود الدعم وحالة الطلبات ---- */
 (function(){
-  var LAB={sent:'اتسجل ووصل لفريق شومصر',confirmed:'اتأكد',in_production:'تحت التنفيذ',ready:'جاهز',shipped:'اتشحن',delivered:'اتسلّم',cancelled:'ملغي'};
+  var LAB={sent:'اتسجل ووصل لفريق شومصر',confirmed:'اتأكد',in_production:'تحت التنفيذ',ready:'جاهز',shipped:'تم الشحن',delivered:'اتسلّم',cancelled:'ملغي'};
   function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function when(ts){ return dtFull(ts); }
   function sess(){ try{ var x=(window.AUTH&&AUTH.sess)?AUTH.sess():null; if(x&&x.expires_at&&(Number(x.expires_at)*1000-Date.now()<60000)) return null; return x; }catch(e){ return null; } }
