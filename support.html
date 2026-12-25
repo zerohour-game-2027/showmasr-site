@@ -9,6 +9,16 @@
  <span id="talk"></span>
  <section class="sec" id="chat" style="margin-top:10px"><div class="hd"><h1>الدعم والمساعدة</h1><span id="st">بيتصل…</span></div>
 
+  <div id="tkPick" class="info" style="display:none;max-width:560px">
+   <b style="font-size:16px">إيه نوع رسالتك؟</b>
+   <p class="min" style="font-size:13px;margin-top:6px;line-height:1.9">الشكوى بتتسجل «شكوى» وبتاخد رقم، والطلب بيتسجل «طلب». رقم التذكرة بيفضل معاك للرجوع.</p>
+   <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:12px">
+    <button type="button" class="order" id="tkComplaint" style="margin:0;flex:1 1 150px">شكوى</button>
+    <button type="button" class="order" id="tkRequest" style="margin:0;flex:1 1 150px;background:var(--card);color:var(--or);border:1px solid var(--or);box-shadow:none">طلب</button>
+   </div>
+  </div>
+  <div id="tkHist" style="display:none;max-width:560px;margin-top:12px"></div>
+
   <div id="needLogin" class="info" style="display:none;max-width:560px">
    <b style="font-size:16px">سجّل دخول الأول</b>
    <p class="min" style="font-size:13px;margin-top:6px;line-height:1.9">الشات مربوط بحسابك عشان فريق شومصر يشوف طلباتك ويجاوبك في نفس المكان. حسابك واحد على الموقع والتطبيق.</p>
@@ -311,6 +321,34 @@ async function loadNew(){
   }catch(e){}
 }
 let ALLOW_ATT=false;
+function tkNum(n){ return String(n==null?'':n).replace(/[0-9]/g,function(d){ return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.charAt(+d); }); }
+function tkLabel(kind,no){ return (kind==='complaint'?'شكوى':'طلب')+' رقم '+tkNum(no); }
+function showPick(){
+  var p=document.getElementById('tkPick'); if(p) p.style.display='';
+  var c=document.getElementById('chatBox'); if(c) c.style.display='none';
+  stEl.textContent='اختار نوع رسالتك';
+}
+async function paintTicket(){
+  try{
+    var rows=await rest('/rest/v1/sm_support_sessions?select=kind,customer_no,closed_at&id=eq.'+encodeURIComponent(SID)+'&limit=1');
+    var r=Array.isArray(rows)&&rows[0];
+    if(r) stEl.textContent=tkLabel(r.kind,r.customer_no)+(r.closed_at?' · مقفولة':' · احتفظ بالرقم للرجوع');
+  }catch(e){}
+}
+async function paintHistory(){
+  var box=document.getElementById('tkHist'); if(!box) return;
+  try{
+    var rows=await rest('/rest/v1/sm_support_sessions?select=id,kind,customer_no,opened_at,closed_at&order=opened_at.desc&limit=10');
+    if(!Array.isArray(rows)||rows.length<2){ box.style.display='none'; return; }
+    box.style.display='';
+    box.innerHTML='<div class="info"><b style="font-size:15px">تذاكرك</b><div style="margin-top:8px">'+rows.map(function(r){
+      var d=r.opened_at?new Date(r.opened_at).toLocaleDateString('ar-EG'):'';
+      return '<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px">'
+        +'<b>'+tkLabel(r.kind,r.customer_no)+'</b><span class="min" style="font-size:12px">'+d+'</span>'
+        +'<span style="font-size:12px;font-weight:800;color:'+(r.closed_at?'var(--mut)':'var(--or)')+'">'+(r.closed_at?'مقفولة':'مفتوحة')+'</span></div>';
+    }).join('')+'</div></div>';
+  }catch(e){ box.style.display='none'; }
+}
 async function openSession(){
   /* لو آخر تذكرة اتقفلت ولسه متقيّمتش: منفتحش تذكرة جديدة — نوديه صفحة الدعم يقيّم */
   try{
@@ -323,7 +361,8 @@ async function openSession(){
     }
   }catch(e0){}
   try{
-    const r=await rpc('sm_support_open_src',{p_kind:'request',p_source:'site'});
+    if(!window.__SUPKIND){ showPick(); return false; }
+    const r=await rpc('sm_support_open_src',{p_kind:window.__SUPKIND,p_source:'site'});
     SID=pickId(r);
     if(r&&typeof r.allow_attachments!=='undefined') setAllow(!!r.allow_attachments);
   }catch(e){
@@ -331,6 +370,7 @@ async function openSession(){
   }
   if(!SID){ stEl.textContent='مش قادر أفتح المحادثة'; return false; }
   stEl.textContent='متصل';
+  paintTicket(); paintHistory();
   syncLang();
   return true;
 }
@@ -510,10 +550,12 @@ async function uploadSupportFile(f){
 document.getElementById('attach').onclick=function(){ document.getElementById('file').click(); };
 document.getElementById('file').onchange=function(){ const f=this.files&&this.files[0]; PEND=f||null; paintPend(); this.value=''; };
 document.addEventListener('click',function(e){ if(e.target&&e.target.id==='pendX'){ e.preventDefault(); PEND=null; paintPend(); } });
+document.getElementById('tkComplaint').onclick=function(){ window.__SUPKIND='complaint'; smBoot(); };
+document.getElementById('tkRequest').onclick=function(){ window.__SUPKIND='request'; smBoot(); };
 document.getElementById('send').onclick=send;
 document.getElementById('txt').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); send(); } });
 document.getElementById('txt').addEventListener('input',function(){ this.style.height='auto'; this.style.height=Math.min(120,this.scrollHeight)+'px'; });
-(async function(){
+async function smBoot(){
   const s=await AUTH.ensure();
   if(!s){ document.getElementById('needLogin').style.display=''; stEl.textContent='محتاج تسجيل دخول'; return; }
   UID=s.user&&s.user.id;
@@ -549,6 +591,7 @@ document.getElementById('txt').addEventListener('input',function(){ this.style.h
   try{ localStorage.setItem('sm_sup_seen',new Date().toISOString()); }catch(e){}
   if(window.SM&&SM.setHelpBadge) SM.setHelpBadge(0);
   try{ await rpc('support_mark_read',{p_session:SID}); }catch(e){}
-})();
+}
+smBoot();
 </script>
 </body></html>
