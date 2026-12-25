@@ -36,6 +36,17 @@
 #mailFlow input{margin-top:6px}
 #mailFlow .order{margin-top:8px}
 html[data-theme="dark"] .acct-card{background:var(--card)}
+
+.acct-menu{display:flex;flex-direction:column;gap:0;margin:2px 0 0}
+.acct-row{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line,#eee);text-decoration:none;color:var(--ink,#222);font-weight:800;font-size:14px;background:transparent;border-left:0;border-right:0;border-top:0;font-family:inherit;cursor:pointer;width:100%;text-align:right}
+.acct-row:last-child{border-bottom:0}
+.acct-row .ic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;font-size:17px;background:#FFF3E6;color:#C85A12}
+.acct-row .ic svg{width:19px;height:19px;fill:currentColor}
+.acct-row .tx{flex:1;min-width:0}
+.acct-row .sub{display:block;font-weight:600;font-size:11.5px;color:var(--mut,#888);margin-top:2px}
+.acct-row .ch{color:var(--mut,#bbb);font-size:20px;line-height:1;flex:none}
+.acct-row.out{color:#E0402A}
+.acct-row.out .ic{background:#FDECEA;color:#E0402A}
 </style></head>
 <body><div id="hd"></div>
 <main class="wrap">
@@ -114,13 +125,31 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
 
   <div id="logged" style="display:none">
    <div class="acct-card">
+    <h2>حسابي</h2>
+    <div class="acct-menu">
+      <a class="acct-row" href="#settings"><span class="ic">&#9881;</span><span class="tx">الإعدادات<span class="sub">بياناتك وبريدك وكلمة السر</span></span><span class="ch">&#8249;</span></a>
+      <a class="acct-row" href="/ad-request.html"><span class="ic">&#128227;</span><span class="tx">اطلب إعلان<span class="sub">بنر · رول أب · طباعة إعلانية</span></span><span class="ch">&#8249;</span></a>
+      <a class="acct-row" href="#addr"><span class="ic">&#128205;</span><span class="tx">عنوان التوصيل<span class="sub">عنوانك المحفوظ للطلبات</span></span><span class="ch">&#8249;</span></a>
+      <button type="button" class="acct-row" id="mnuInvite"><span class="ic">&#128101;</span><span class="tx">دعوة صديق<span class="sub">ابعتلنا لينك شومصر على واتساب</span></span><span class="ch">&#8249;</span></button>
+      <a class="acct-row" href="#notifPrefs"><span class="ic">&#128276;</span><span class="tx">الإشعارات<span class="sub">الطلبات · الدعم والمحادثات</span></span><span class="ch">&#8249;</span></a>
+      <a class="acct-row" href="#orders"><span class="ic">&#128230;</span><span class="tx">طلباتي<span class="sub">كل طلباتك وحالتها</span></span><span class="ch">&#8249;</span></a>
+      <a class="acct-row" href="/support.html"><span class="ic">&#128172;</span><span class="tx">الدعم والمساعدة<span class="sub">كلّم فريق شومصر</span></span><span class="ch">&#8249;</span></a>
+      <a class="acct-row" href="/contact.html"><span class="ic">&#9742;</span><span class="tx">اتصل بينا<span class="sub">العنوان ومواعيد العمل</span></span><span class="ch">&#8249;</span></a>
+      <a class="acct-row" id="mnuWa" href="#" target="_blank" rel="noopener"><span class="ic">&#128241;</span><span class="tx">واتساب المبيعات<span class="sub">اطلب أو اسأل على طول</span></span><span class="ch">&#8249;</span></a>
+      <button type="button" class="acct-row" id="mnuUpd"><span class="ic">&#8635;</span><span class="tx">التحقق من التحديث<span class="sub">آخر نسخة من الموقع</span></span><span class="ch">&#8249;</span></button>
+      <button type="button" class="acct-row out" id="btnOut"><span class="ic">&#9099;</span><span class="tx">تسجيل خروج</span><span class="ch">&#8249;</span></button>
+    </div>
+    <div id="mnuMsg" class="min" style="margin-top:8px"></div>
+   </div>
+
+   <div class="acct-card">
     <div class="acct-top">
       <div><div class="min">مسجل دخول</div><div id="who" style="font-weight:900;font-size:16px" dir="ltr"></div></div>
       
     </div>
    </div>
 
-   <div class="acct-card">
+   <div class="acct-card" id="settings">
     <h2>بياناتي</h2>
     <div class="acct-ava" id="avaWrap" style="display:none"><img id="avaImg" alt=""><div class="nm">صورتك من حسابك</div></div>
     <div style="margin:0 0 12px">
@@ -206,13 +235,13 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
     <div id="npMsg" class="min" style="margin-top:8px"></div>
    </div>
 
-   <div class="acct-card">
+   <div class="acct-card" id="orders">
     <h2>طلباتي</h2>
     <div id="ordRows"><div class="min">بنجيب طلباتك…</div></div>
     <a href="orders.html" style="display:block;margin-top:12px;font-size:12.5px;font-weight:800;color:var(--or);text-decoration:none">كل الطلبات والتفاصيل ←</a>
    </div>
 
-   <div class="acct-card">
+   <div class="acct-card" id="addr">
     <h2>العنوان</h2>
     <div class="acct-row2">
       <div><label for="adGov">المحافظة</label><select id="adGov" autocomplete="address-level1"><option value="">اختر المحافظة</option><option value="القاهرة">القاهرة</option><option value="الجيزة">الجيزة</option><option value="الإسكندرية">الإسكندرية</option><option value="القليوبية">القليوبية</option><option value="الشرقية">الشرقية</option><option value="الدقهلية">الدقهلية</option><option value="البحيرة">البحيرة</option><option value="المنوفية">المنوفية</option><option value="الغربية">الغربية</option><option value="كفر الشيخ">كفر الشيخ</option><option value="دمياط">دمياط</option><option value="بورسعيد">بورسعيد</option><option value="الإسماعيلية">الإسماعيلية</option><option value="السويس">السويس</option><option value="الفيوم">الفيوم</option><option value="بني سويف">بني سويف</option><option value="المنيا">المنيا</option><option value="أسيوط">أسيوط</option><option value="سوهاج">سوهاج</option><option value="قنا">قنا</option><option value="الأقصر">الأقصر</option><option value="أسوان">أسوان</option><option value="البحر الأحمر">البحر الأحمر</option><option value="الوادي الجديد">الوادي الجديد</option><option value="مطروح">مطروح</option><option value="شمال سيناء">شمال سيناء</option><option value="جنوب سيناء">جنوب سيناء</option></select></div>
@@ -230,8 +259,6 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
     <button id="btnAd" class="order">حفظ العنوان</button>
     <div id="adMsg" class="min" style="margin-top:8px"></div>
    </div>
-
-   <div class="acct-out"><button id="btnOut">تسجيل الخروج</button></div>
   </div>
  </section>
  <div id="ct"></div>
@@ -489,6 +516,28 @@ document.getElementById('btnAd').onclick=async function(){
   catch(e){ m.textContent=(e&&e.message)||'مش قادر أحفظ العنوان دلوقتي'; }
   finally{ this.disabled=false; this.textContent=old; }
 };
+/* قائمة «حسابي»: دعوة صديق · واتساب المبيعات · التحقق من التحديث */
+(function(){
+  var wa=document.getElementById('mnuWa');
+  if(wa) wa.href='https://wa.me/201270203871?text='+encodeURIComponent('مرحباً شومصر، عايز أستفسر عن طلب');
+  var inv=document.getElementById('mnuInvite');
+  if(inv) inv.onclick=function(){
+    var t='جرّب شومصر — تغليف وطباعة ودعاية: https://showmasr.com/';
+    if(navigator.share){ navigator.share({title:'شومصر',text:t,url:'https://showmasr.com/'}).catch(function(){}); return; }
+    window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');
+  };
+  var up=document.getElementById('mnuUpd');
+  if(up) up.onclick=async function(){
+    var m=document.getElementById('mnuMsg'); if(!m) return;
+    m.style.color='var(--mut)'; m.textContent='بنتأكد من آخر نسخة…';
+    try{
+      var r=await fetch('/release.json?cb='+Date.now(),{cache:'no-store'});
+      var j=await r.json();
+      m.style.color='#1B7A3D';
+      m.textContent='آخر نسخة للعملاء: '+(j.version||'—')+(j.size?(' · '+(Math.round(j.size/1024/1024*10)/10)+' م.ب'):'');
+    }catch(e){ m.style.color='#C0390F'; m.textContent='مش قادر أتحقق دلوقتي، جرّب تاني.'; }
+  };
+})();
 document.getElementById('btnOut').onclick=async()=>{ await AUTH.signOut(); paint(); };
 document.getElementById('forgot').onclick=function(e){ e.preventDefault();
  var b=document.getElementById('fgBox'); b.style.display=b.style.display==='none'?'block':'none'; };
