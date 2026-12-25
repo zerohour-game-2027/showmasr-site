@@ -74,6 +74,7 @@ async function waOrder(){
  const addr=[gov,area,street,bld].filter(Boolean).join(' — ');
  const btn=document.getElementById('btnWa');
  if(!name||name.length<3||!gov||!area||!street||addr.length<8){ msg('كمّل الاسم (٣ حروف على الأقل) والمحافظة والمنطقة والشارع (٨ حروف على الأقل) — من غيرهم الطلب مش بيتسجل.'); return; }
+ if(!guestNameOk(name)){ msg('اكتب اسمك الثلاثي — الاسم واسم الأب والجد (٣ مقاطع على الأقل).'); return; }
  if(!/^01\d{9}$/.test(phone)){ msg('رقم الواتساب لازم 11 رقم ويبدأ بـ01 — زي 01012345678'); return; }
  { const md=missingDesign(); if(md.length){ msg('حدد التصميم لكل بند مطبوع قبل الطلب: «معايا التصميم» أو «تصميم» أو «تصميم لوجو» — البند: '+md[0].name); try{ document.getElementById('lines').scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} return; } }
  if(btn&&btn.disabled) return;
@@ -145,6 +146,11 @@ function designPick(l){
 }
 
 /* زرار − : البند المطبوع مينفعش ينزل تحت حد الطباعة (مش بنحوّله سادة لوحده) */
+
+/* اسم الزائر لازم يكون ثلاثي — ٣ مقاطع على الأقل */
+function nameParts(n){ return String(n||'').trim().split(/\s+/).filter(function(x){ return x.length>0; }).length; }
+function guestNameOk(n){ return AUTH.sess()? true : nameParts(n)>=3; }
+
 window.qtyDown=function(lid){
   var l=AUTH.cart().filter(function(x){ return (x.lid||x.id)===lid; })[0];
   if(!l) return;
@@ -206,6 +212,7 @@ document.getElementById('btnGo').onclick=async()=>{
  if(!name||!gov||!area||!street){ msg('كمّل الاسم والمحافظة والمنطقة والشارع'); return; }
  /* نفس قواعد السيرفر بالحرف — عشان العميل ميبعتش طلب مرفوض من الأساس */
  if(name.length<3){ msg('الاسم لازم 3 حروف على الأقل — اكتب اسمك بالكامل'); return; }
+ if(!guestNameOk(name)){ msg('اكتب اسمك الثلاثي — الاسم واسم الأب والجد (٣ مقاطع على الأقل).'); return; }
  if(!/^01\d{9}$/.test(_ph)){ msg('رقم الواتساب لازم 11 رقم ويبدأ بـ01 — زي 01012345678'); return; }
  /* كل جزء من العنوان لازم يبقى كلمة حقيقية — «دق» مكانش بيعدّي لأن العنوان الكامل بيطول */
  if(area.length<2||street.length<2){ msg('العنوان مش كامل — اكتب المنطقة والشارع (حرفين على الأقل لكل واحد)'); return; }
