@@ -11,9 +11,11 @@
   var gid = decodeURIComponent(m[1]);
   var live = null, pollTimer = null, running = false;
 
+  var IMGB = 'https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/product-images/';
+  function imgu(v) { v = String(v || ''); if (!v) return ''; return /^https?:/i.test(v) ? v : (IMGB + v.split('/').map(encodeURIComponent).join('/')); }
   function money(n) { return (Number(n) || 0) + ' ج.م'; }
   function card(p) {
-    var img = (p.images && p.images[0]) || '';
+    var img = imgu((p.images || [])[0]);
     var unit = p.qty_unit || p.unit || 'قطعة';
     var per = Number(p.per || 0), base = Number(p.base || 0);
     var priceTxt = per > 0 ? (money(base) + '<span>/ ' + per + ' ' + unit + '</span>') : money(base);
