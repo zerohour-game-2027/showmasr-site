@@ -81,6 +81,7 @@
    <button id="rvConfirm" type="button" class="order" style="border:0;width:100%;cursor:pointer;font-family:inherit;margin-top:14px">تأكيد وإرسال الطلب</button>
    <button id="rvBack" type="button" style="width:100%;margin-top:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px;font-family:inherit;font-weight:900;font-size:13px;cursor:pointer">→ رجوع وتعديل الطلب</button>
    <div id="rvMsg" class="min" role="status" style="font-size:12.5px;margin-top:10px;color:#C0390F"></div>
+   <div id="loginBack2" style="display:none;margin-top:10px;text-align:start"><a href="gate.html?next=cart.html" style="display:inline-block;border:0;border-radius:14px;padding:12px 18px;background:linear-gradient(180deg,var(--or2),var(--or));color:#fff;font-family:inherit;font-weight:900;font-size:13.5px;text-decoration:none">سجّل دخول وارجع كمّل طلبك</a></div>
   </div>
 
   <div id="done" style="display:none;max-width:620px;margin-top:18px;border:1.5px solid #1B7A3D;border-radius:18px;padding:22px;background:var(--card)">
@@ -156,6 +157,7 @@ async function waOrder(){
    try{ if(tab) tab.close(); }catch(_){}
    const m=String((e&&e.message)||'');
    var _lb=document.getElementById('loginBack'); if(_lb) _lb.style.display='none';
+   var _lb2x=document.getElementById('loginBack2'); if(_lb2x) _lb2x.style.display='none';
    if(/CUSTOMER_NAME_REQUIRED/.test(m)) msg('اكتب الاسم بالكامل عشان نقدر نسجّل الطلب.');
    else if(/CUSTOMER_PHONE_INVALID/.test(m)) msg('رقم الواتساب لازم 11 رقم ويبدأ بـ01.');
    else if(/CUSTOMER_ADDRESS_REQUIRED/.test(m)) msg('العنوان ناقص — اكتب المحافظة والمنطقة والشارع.');
@@ -164,6 +166,7 @@ async function waOrder(){
    else if(/NOT_SIGNED_IN|not_signed_in/i.test(m)){
      msg('جلستك انتهت — سجّل دخول تاني وارجع كمّل طلبك. سلتك محفوظة زي ما هي.');
      var _lb2=document.getElementById('loginBack'); if(_lb2) _lb2.style.display='block';
+     var _lb3=document.getElementById('loginBack2'); if(_lb3) _lb3.style.display='block';
    }
    else msg('مش قادرين نسجّل الطلب دلوقتي — متحوّلناش على واتساب عشان طلبك ما يضيعش. جرّب تاني أو كلّمنا على واتساب من تحت.');
  }finally{
