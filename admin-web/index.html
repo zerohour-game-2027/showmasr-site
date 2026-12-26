@@ -4422,7 +4422,7 @@ function openThread(uid){ TH_USER=uid; TH_SIG=''; TH_VIEW=null; TH_TK=[]; TH_TK_
   if(TH_TIMER) clearInterval(TH_TIMER); TH_TIMER=setInterval(function(){ var cur=document.querySelector('.screen.on'); if(!cur||cur.id!=='thread'){ clearInterval(TH_TIMER); TH_TIMER=null; return; } loadThread(false); if(!TH_VIEW) loadTickets(); },5000); }
 function loadThread(force){
   if(!LIVE){ document.getElementById('thChat').innerHTML='<div class="msg them">'+smTr('عايز أغير الكمية في طلبي')+'<div class="tm">02:08</div></div><div class="msg me">'+smTr('أكيد، قولي الكمية الجديدة')+'<div class="tm">02:10</div></div>'; return; }
-  var sid=thSid(); var q='support_messages?select=*&order=id.asc&limit=300&'+(sid?('session_id=eq.'+sid):('user_id=eq.'+TH_USER));
+  var sid=thSid(); if(sid&&TH_ALLOW===null) loadAllow(); var q='support_messages?select=*&order=id.asc&limit=300&'+(sid?('session_id=eq.'+sid):('user_id=eq.'+TH_USER));
   SB.rest(q).then(function(rows){
     var sig=(sid||'')+':'+rows.length+':'+(rows.length?rows[rows.length-1].id:0); if(!force&&sig===TH_SIG) return; TH_SIG=sig;
     var box=document.getElementById('thChat');
