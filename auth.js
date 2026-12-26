@@ -216,7 +216,7 @@ function bumpQty(id,dir){ const c=cart(); const i=c.findIndex(x=>(x.lid||x.id)==
   const st=Number(c[i].step||1)||1, mn=Number(c[i].min||1)||1;
   setQty(id, Number(c[i].qty||mn)+dir*st); }
 function removeLine(id){ saveCart(cart().filter(x=>(x.lid||x.id)!==id)); }
-function cartTotal(){ return cart().reduce((s,l)=>s+window.SM.lotTotal(l.price,l.per,l.qty),0); }
+function cartTotal(){ return cart().reduce((s,l)=>s+window.SM.lineTotalOf(l),0); }
 /* بنود السلة بالشكل اللي الـRPC بيستقبله — الأسعار بتتحسب على السيرفر */
 function cartItemsPayload(list){
   const c=(list&&list.length)?list:cart();
