@@ -1604,7 +1604,7 @@ var SB=(function(){
     remove:function(bucket,paths){
       return call('/storage/v1/object/'+bucket,{method:'DELETE',json:{prefixes:paths}}).then(parse);
     },
-    watch:function(table,filter,onRec){
+    watch:function(table,filter,onRec,events){
       var ws=null,ref=0,hb=null,closed=false;
       function tok(){ return (sess&&sess.access_token)||KEY; }
       function connect(){
@@ -1614,7 +1614,8 @@ var SB=(function(){
         ws.onopen=function(){
           try{
             var topic='realtime:public:'+table+(filter?':'+filter:'');
-            ws.send(JSON.stringify({topic:topic,event:'phx_join',payload:{config:{postgres_changes:[{event:'INSERT',schema:'public',table:table,filter:filter||undefined}]},access_token:tok()},ref:++ref}));
+            var evs=(events&&events.length)?events:['INSERT'];
+            ws.send(JSON.stringify({topic:topic,event:'phx_join',payload:{config:{postgres_changes:evs.map(function(ev){ return {event:ev,schema:'public',table:table,filter:filter||undefined}; })},access_token:tok()},ref:++ref}));
             hb=setInterval(function(){ try{ ws.send(JSON.stringify({topic:'phoenix',event:'heartbeat',payload:{},ref:++ref})); }catch(e){} },25000);
           }catch(e){}
         };
@@ -1882,6 +1883,20 @@ function loginErr(e){
   if(/[\u0600-\u06FF]/.test(m)) return m;
   return 'حصل خطأ، جرّب تاني'+(m?' ('+String(m).slice(0,48)+')':'');
 }
+/* 1.12.242: أي تغيير في الطلبات أو محادثات الدعم (إضافة/تعديل/حذف) بيوصل من التطبيق يظهر في اللوحة على طول */
+var RT_ORDERS=null, RT_SESS=null, RT_T=null;
+function rtRefresh(){
+  if(RT_T) clearTimeout(RT_T);
+  RT_T=setTimeout(function(){
+    try{ if(!LIVE) return; syncAll().then(function(){ try{ rerender(); }catch(e){} }).catch(function(){}); }catch(e){}
+    try{ if(TH_VIEW) loadThread(false); }catch(e){}
+  },700);
+}
+function startRealtime(){
+  try{ if(RT_ORDERS){ RT_ORDERS.close(); RT_ORDERS=null; } if(RT_SESS){ RT_SESS.close(); RT_SESS=null; } }catch(e){}
+  try{ RT_ORDERS=SB.watch('orders',null,rtRefresh,['*']); }catch(e){}
+  try{ RT_SESS=SB.watch('sm_support_sessions',null,rtRefresh,['*']); }catch(e){}
+}
 function enterWithSession(){
   var u=SB.user(); if(!u) return Promise.reject(new Error('مفيش جلسة دخول، اكتب الإيميل وكلمة السر'));
   return SB.rest('profiles?select=*&id=eq.'+u.id).then(function(rows){
@@ -1890,7 +1905,7 @@ function enterWithSession(){
     if(p.role==='customer'){ SB.signOut(); throw new Error('الحساب ده حساب عميل مش حساب إدارة. لو معاك كود تفعيل استخدمه.'); }
     state.user={id:p.id,email:p.email,name:p.name,role:p.role,perms:p.permissions||[]}; try{ smPushInit('admin'); }catch(e){}
     return syncAll().catch(function(e){ if(isOff(e)) throw e; throw new Error('دخلت الحساب، بس تحميل بيانات المتجر فشل: '+((e&&e.message)||'')+' — دوس دخول تاني'); });
-  }).then(function(){ LIVE=true; try{ boot(); }catch(e){ throw new Error('دخلت الحساب، بس فتح الشاشة فشل: '+((e&&e.message)||'')); } });
+  }).then(function(){ LIVE=true; try{ boot(); }catch(e){ throw new Error('دخلت الحساب، بس فتح الشاشة فشل: '+((e&&e.message)||'')); } try{ startRealtime(); }catch(e){} });
 }
 function busy(b){ var x=document.getElementById('lBtn'); x.disabled=b; }
 function doLogin(){
