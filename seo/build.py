@@ -542,42 +542,62 @@ def _maxd(*vals):
 
 
 def sync_sitemap(products, groups, cats):
-    """Keep /p/ and /c/ entries in sitemap.xml in step with the database."""
+    """Rebuild sitemap.xml from live data only: no dead links, absolute URLs, real lastmod."""
     path = SITE + '/sitemap.xml'
-    sm = io.open(path, encoding='utf-8').read()
-    old = {}
-    for m in re.finditer(r'<loc>(https://showmasr\.com/(?:p|c)/[^<]*)</loc>\s*<lastmod>([^<]*)</lastmod>', sm):
-        old[m.group(1)] = m.group(2)
-    sm = re.sub(r'\s*<url>\s*<loc>https://showmasr\.com/(?:p|c|cat)/[^<]*</loc>.*?</url>', '', sm, flags=re.S)
-    sm = re.sub(r'\s*<url>\s*<loc>https://showmasr\.com/groups\.html\?[^<]*</loc>.*?</url>', '', sm, flags=re.S)
     today = datetime.date.today().isoformat()
-    blocks = []
+    keep, old_mod = [], {}
+    # الصفحات الثابتة + المدونة: قائمة صريحة، وكل رابط لازم ملفه يكون موجود
+    static = ['', 'contact.html', 'support.html', 'download.html', 'privacy.html',
+              'terms.html', 'groups.html', 'search.html']
+    for rel in static:
+        if os.path.exists(os.path.join(SITE, rel)) if rel else True:
+            u = BASE + ('/' + rel if rel else '/')
+            keep.append(u); old_mod[u] = today
+    if os.path.isdir(os.path.join(SITE, 'blog')):
+        keep.append(BASE + '/blog/'); old_mod[BASE + '/blog/'] = today
+        for f in sorted(glob.glob(os.path.join(SITE, 'blog', '*.html'))):
+            u = BASE + '/blog/' + os.path.basename(f)
+            keep.append(u)
+            old_mod[u] = datetime.date.fromtimestamp(os.path.getmtime(f)).isoformat()
+    def d(v):
+        v = str(v or '')
+        return v[:10] if re.match(r'^\d{4}-\d{2}-\d{2}', v) else today
+    entries = [(u, old_mod.get(u, today), 'weekly', '0.9' if u.rstrip('/') == BASE else '0.5') for u in keep]
     live_ids = {str(p.get('group_id') or '') for p in products if not p.get('parent_id')}
     for g in groups:
         gid = str(g.get('id') or '').strip()
-        if not gid or gid not in live_ids: continue
-        u = '%s/c/%s.html' % (BASE, gid)
-        blocks.append((u, _maxd(old.get(u), _d(g.get('updated_at')), today), 'weekly', '0.7'))
+        if not gid or gid not in live_ids:
+            continue
+        if not os.path.exists(SITE + '/c/' + gid + '.html'):
+            continue
+        entries.append(('%s/c/%s.html' % (BASE, gid), max(d(g.get('updated_at')), d(g.get('created_at'))), 'weekly', '0.7'))
     for u in cats:
-        blocks.append((u, old.get(u, today), 'weekly', '0.8'))
+        if os.path.exists(SITE + u[len(BASE):]):
+            entries.append((u, today, 'weekly', '0.8'))
     for p in products:
         pid = str(p.get('id') or '').strip()
-        if not pid: continue
-        u = '%s/p/%s.html' % (BASE, pid)
-        blocks.append((u, _maxd(old.get(u), _d(p.get('updated_at')), _d(p.get('created_at')), today), 'weekly', '0.8'))
-    # أي رابط ملفه مش موجود على الديسك ميتحطش في الخريطة (صفحات ممسوحة أو أقسام فاضية)
-    blocks = [b for b in blocks if os.path.exists(SITE + b[0][len(BASE):])]
-    body = ''.join('\n  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>%s</changefreq>\n    <priority>%s</priority>\n  </url>' % b for b in blocks)
-    sm = sm.replace('</urlset>', body + '\n</urlset>')
-    io.open(path, 'w', encoding='utf-8').write(sm)
-    return len(blocks)
+        if not pid or not os.path.exists(SITE + '/p/' + pid + '.html'):
+            continue
+        entries.append(('%s/p/%s.html' % (BASE, pid), max(d(p.get('updated_at')), d(p.get('created_at'))), 'weekly', '0.8'))
+    seen, uniq = set(), []
+    for e in entries:
+        if e[0] in seen:
+            continue
+        seen.add(e[0]); uniq.append(e)
+    uniq.sort(key=lambda e: (0 if e[0].rstrip('/') == BASE else 1, e[0]))
+    body = ''.join('\n  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>%s</changefreq>\n    <priority>%s</priority>\n  </url>'
+                   % (html.escape(u), m, cf, pr) for u, m, cf, pr in uniq)
+    out = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + body + '\n</urlset>\n')
+    io.open(path, 'w', encoding='utf-8').write(out)
+    return len(uniq)
 
 
 def prune(active_products, active_groups, all_product_ids=None):
     """Products/groups that went inactive or were deleted: turn their page into a redirect to the group (no 404s)."""
     keep_p = {str(p.get('id') or '').strip() for p in active_products}
     # منتجات موجودة في الداتا بس متوقفة (مش ظاهرة للمفتاح العام): صفحاتها تفضل «المنتج مش متاح» ومتتمسحش
-    KEEP_STUBS = {'p-straw-250'}
+    KEEP_STUBS = set()
     exists_p = {str(x) for x in (all_product_ids or [])} | keep_p | KEEP_STUBS
     keep_c = {str(g.get('id') or '').strip() for g in active_groups}
     live_ids = {str(p.get('group_id') or '') for p in active_products if not p.get('parent_id')}
