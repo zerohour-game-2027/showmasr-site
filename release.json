@@ -1,13 +1,13 @@
 {
- "version": "1.14.44",
- "versionName": "1.14.44",
- "versionCode": 259,
- "vc": 259,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.44.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.44.apk",
- "apkSha256": "117190ac7a6aa5f54d4179a625a377688349d8ef804ccd62e33b61c8aed6bfce",
- "sha256": "117190ac7a6aa5f54d4179a625a377688349d8ef804ccd62e33b61c8aed6bfce",
+ "version": "1.14.45",
+ "versionName": "1.14.45",
+ "versionCode": 260,
+ "vc": 260,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.45.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.45.apk",
+ "apkSha256": "b57cc1e22f428d3dc70a32fe755c6b6d819fe8de6350195cd54831b7306d78eb",
+ "sha256": "b57cc1e22f428d3dc70a32fe755c6b6d819fe8de6350195cd54831b7306d78eb",
  "size": 5702213,
- "notes": "• الترجمة كاملة في الإنجليزي والفرنساوي والألماني\n• الطلب بيقولك لو ملف التصميم مش اترفع",
- "lastModified": "2026-12-26T19:15:00Z"
+ "notes": "• إشعار التحديث بيفتح الرئيسية وكارت التحديث\n• كل إشعار بيفتح شاشته الصح",
+ "lastModified": "2026-12-26T19:30:00Z"
 }
