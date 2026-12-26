@@ -510,13 +510,25 @@ async function paint(){
   const LBL={sent:'اتسجل ووصل لفريق شومصر',confirmed:'تم تأكيد السعر',progress:'تحت التنفيذ',ready:'جاهز للتسليم',shipping:'قيد الشحن',done:'تم التسليم',canceled:'ملغي',cancelled:'ملغي',in_production:'تحت التنفيذ',shipped:'اتشحن',delivered:'اتسلّم'};
   if(!olist||!olist.length){ box.innerHTML='<div class="min">مفيش طلبات لسه — <a href="/" style="color:var(--or);font-weight:800;text-decoration:none">ابدأ من المنتجات</a></div>'; }
   else{
+   /* المدفوع من نفس مصدر التطبيق والصفحة الكاملة: sm_my_order_money() */
+   let PAID={};
+   try{ const pm=await AUTH.rpc('sm_my_order_money'); (pm||[]).forEach(function(r){ PAID[r.order_id]=Number(r.paid)||0; }); }catch(e){}
+   const nm=function(v){ return (v==null||v==='')?null:Number(v); };
+   const tot=function(o){ return (nm(o.subtotal)||0)+(nm(o.print_total)||0)+(nm(o.design_total)||0)+(nm(o.shipping_amount)||0); };
+   const fmt=function(v){ const x=Math.round((Number(v)||0)*100)/100; return x.toLocaleString('en-US',{maximumFractionDigits:2}); };
    box.innerHTML=olist.map(function(o){
      const d=o.created_at?dtDate(o.created_at):'';
-     const n=(o.order_items&&o.order_items.length)||o.item_count||0;
+     const t=tot(o), paid=Number(PAID[o.id])||0, rest=Math.max(0,Math.round((t-paid)*100)/100);
+     const money=(t>0)
+       ? '<span style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;margin-inline-start:auto">'
+         +'<b style="font-size:13px;color:var(--ink)">'+fmt(t)+' ج.م</b>'
+         +'<span class="min" style="font-size:11px;white-space:nowrap">مدفوع '+fmt(paid)+(rest>0?(' · <b style="color:#B42318">متبقي '+fmt(rest)+'</b>'):' · <b style="color:#067647">مسدد</b>')+'</span></span>'
+       : '';
      return '<a class="ordrow" href="orders.html#'+encodeURIComponent(o.id)+'" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line);text-decoration:none;color:inherit">'
-       +'<b dir="ltr" style="font-size:13.5px">'+escH(o.id)+'</b>'
-       +'<span class="min" style="font-size:12px">'+escH(d)+'</span>'
-       +'<span style="font-size:12px;font-weight:900;color:var(--or)">'+escH(LBL[o.status]||'قيد المتابعة')+'</span></a>';
+       +'<span style="display:flex;flex-direction:column;gap:2px"><b dir="ltr" style="font-size:13.5px">'+escH(o.id)+'</b>'
+       +'<span class="min" style="font-size:11.5px">'+escH(d)+'</span></span>'
+       +money
+       +'<span style="font-size:12px;font-weight:900;color:var(--or);white-space:nowrap">'+escH(LBL[o.status]||'قيد المتابعة')+'</span></a>';
    }).join('');
   }
  }catch(e){ const box=document.getElementById('ordRows'); if(box) box.innerHTML='<div class="min">مش قادرين نجيب الطلبات دلوقتي — <a href="orders.html" style="color:var(--or);font-weight:800;text-decoration:none">افتح صفحة الطلبات</a></div>'; }
