@@ -1,13 +1,13 @@
 {
- "version": "1.14.47",
- "versionName": "1.14.47",
- "versionCode": 262,
- "vc": 262,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.47.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.47.apk",
- "apkSha256": "8402a5808ce813cfa0e97af16db9e423dd5d3165da6dee6b9ad018f8c02cd6e6",
- "sha256": "8402a5808ce813cfa0e97af16db9e423dd5d3165da6dee6b9ad018f8c02cd6e6",
+ "version": "1.14.48",
+ "versionName": "1.14.48",
+ "versionCode": 263,
+ "vc": 263,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.48.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.48.apk",
+ "apkSha256": "38998066d5ec336ce276d3a62b233f0f5a9b480a3e3a5aad8fc87316d9a88695",
+ "sha256": "38998066d5ec336ce276d3a62b233f0f5a9b480a3e3a5aad8fc87316d9a88695",
  "size": 5702213,
- "notes": "• الأغلفة الجديدة ظاهرة في الأقسام\n• صورة البروفايل بتتحدث لما تفتح «حسابي»\n• حساب من غير اسم مابقاش بيعرض الإيميل مرتين",
- "lastModified": "2026-12-26T20:05:00Z"
+ "notes": "• الأقسام بتفتح أسرع (الكتالوج بقى بيتحمّل بالتوازي)\n• صور المنتجات بقت نسخة مصغّرة WebP بدل الأصل (أخف ~8 مرات)\n• طلب واحد أقل للبروفايل عند الفتح",
+ "lastModified": "2026-12-26T21:57:00Z"
 }
