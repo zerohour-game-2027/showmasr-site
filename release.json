@@ -1,9 +1,13 @@
 {
- "version": "1.14.30",
+ "version": "1.14.31",
+ "versionName": "1.14.31",
+ "versionCode": 247,
+ "vc": 247,
  "apkUrl": "https://showmasr.com/apk/showmasr-customer-latest.apk",
- "apkSha256": "77eca07e17148c019faaa70aa818474826bc2561c119fc01cc217da50d2fc712",
- "notes": "نسخة العملاء 1.14.30 — تسجيل سبب فشل الطلب الحقيقي وإظهاره للعميل",
- "versionCode": 246,
+ "apk": "https://showmasr.com/apk/showmasr-customer-latest.apk",
+ "apkSha256": "b039420f164ee616c4f456d3112175521dc973aea83694a43749805b8ea940ee",
+ "sha256": "b039420f164ee616c4f456d3112175521dc973aea83694a43749805b8ea940ee",
  "size": 5657093,
- "lastModified": "2026-12-26T00:47:00Z"
+ "notes": "نسخة العملاء 1.14.31 — إصلاح كسر تسجيل الطلب لما الجلسة تكون من غير user.",
+ "lastModified": "2026-12-26T01:06:30Z"
 }
