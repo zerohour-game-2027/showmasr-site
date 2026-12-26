@@ -21,6 +21,9 @@ const CATS=[['تغليف','التغليف'],['طباعة','الطباعة'],['د
 const CAT_SLUG={'تغليف':'packaging','طباعة':'printing','دعاية':'ads'};
 function catHref(cat){ var sl=CAT_SLUG[cat]; return sl?('/cat/'+sl+'.html'):'/groups.html'; }
 const IMG_BASE='https://showmasr.com/img/';
+/* تسجيل الـservice worker: بيخلي المتصفح يتحقق من الصور والصفحات من الشبكة كل مرة (no-cache)
+   فالصورة الجديدة تظهر على طول والرابط يفضل ثابت. لو المتصفح مش مدعوم بنكمل عادي. */
+try{ if('serviceWorker' in navigator){ window.addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js', {scope:'/'}).catch(function(){}); }); } }catch(e){}
 /* لو صورة في /img/ مش موجودة (منتج جديد اترفع على سوبابيز) نرجع نجيبها من سوبابيز مرة واحدة */
 try{window.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.src&&t.src.indexOf('https://showmasr.com/img/')===0&&!t.dataset.sbfb){t.dataset.sbfb='1';t.src=SB_URL+'/storage/v1/object/public/product-images/'+t.src.split('/img/')[1];}},true);}catch(e){}
 
