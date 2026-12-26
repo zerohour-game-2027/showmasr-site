@@ -72,7 +72,7 @@ async function api(path){
 const img=(p)=>{ if(!p) return null; p=String(p); return p.indexOf('http')===0? p : IMG_BASE+p; };
 const GROUP_COVERS={};
 const setCovers=(gs)=>{ try{ (gs||[]).forEach(function(x){ if(x&&x.id&&x.image_url) GROUP_COVERS[x.id]=x.image_url; }); }catch(e){} };
-const cover=(g)=>{ if(g&&typeof g==='object'){ if(g.image_url) return g.image_url; g=g.id; } return GROUP_COVERS[g]||(COVERS[g]? (COVER_BASE+g+'.jpg') : null); };
+const cover=(g)=>{ var _u; if(g&&typeof g==='object'){ if(g.image_url) _u=g.image_url; else { g=g.id; _u=GROUP_COVERS[g]||(COVERS[g]? (COVER_BASE+g+'.jpg') : null); } } else { _u=GROUP_COVERS[g]||(COVERS[g]? (COVER_BASE+g+'.jpg') : null); } return OPTIMG(_u,400); };
 const money=(n)=>(Math.round(Number(n||0)*100)/100).toLocaleString('en-US');
 /* اللغة الحالية + تنسيق تواريخ/أرقام بأرقام لاتينية دايمًا (مش عربية-هندية) */
 const curLang=()=>{ try{ return localStorage.getItem('sm_lang')||'ar'; }catch(e){ return 'ar'; } };
