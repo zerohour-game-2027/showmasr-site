@@ -247,5 +247,26 @@
     "label": "شنطة كرافت 15 × 15 × 5"
    }
   ]
+ },
+ {
+  "slug": "shop-banner-sizes-and-mounting",
+  "related": [
+   {
+    "href": "/blog/design-file-for-print-cmyk-bleed-dpi.html",
+    "label": "ملف التصميم قبل الطباعة"
+   },
+   {
+    "href": "/blog/small-shop-logo-checklist.html",
+    "label": "لوجو لمحل صغير"
+   },
+   {
+    "href": "/category.html?g=g-rollup",
+    "label": "بانرات ورول أب"
+   },
+   {
+    "href": "/groups.html?c=دعاية",
+    "label": "أقسام الدعاية"
+   }
+  ]
  }
 ]

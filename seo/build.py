@@ -479,6 +479,18 @@ def build_cat_pages(groups, products):
         os.makedirs(SITE + '/cat', exist_ok=True)
         io.open(SITE + '/cat/%s.html' % slug, 'w', encoding='utf-8').write(absolutize(t))
         made.append(url)
+    # صفحات الأقسام الحقيقية لازم تتفهرس — بنشيل noindex اللي جاي من القالب
+    for _slug in CAT_SLUG.values():
+        _f = SITE + '/cat/%s.html' % _slug
+        try:
+            _t = io.open(_f, encoding='utf-8').read()
+        except Exception:
+            continue
+        if '<title>القسم ده لسه فاضي' in _t:
+            continue
+        _n = re.sub(r'<meta name="robots" content="noindex[^"]*">', '', _t, count=1)
+        if _n != _t:
+            io.open(_f, 'w', encoding='utf-8').write(_n)
     return made
 
 
