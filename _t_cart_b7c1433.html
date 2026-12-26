@@ -8120,7 +8120,9 @@ window.smFold=function(btn){
   function anyPrintedLine(){
     try{
       if(window.state&&state.cart&&state.cart.length){
-        for(var i=0;i<state.cart.length;i++){ var l=state.cart[i]; if(l&&l.print&&l.print.on) return true; }
+        for(var i=0;i<state.cart.length;i++){ var l=state.cart[i]; if(!l) continue;
+          /* 1.14.33: بنود السلة بتحمل print_on (مش print.on) — الشرط لازم يقرا الاتنين */
+          if(l.print_on||l.print_requested||(l.print&&l.print.on)) return true; }
       }
     }catch(e){}
     return false;
