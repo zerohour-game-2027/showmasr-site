@@ -1,13 +1,13 @@
 {
- "version": "1.14.45",
- "versionName": "1.14.45",
- "versionCode": 260,
- "vc": 260,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.45.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.45.apk",
- "apkSha256": "b57cc1e22f428d3dc70a32fe755c6b6d819fe8de6350195cd54831b7306d78eb",
- "sha256": "b57cc1e22f428d3dc70a32fe755c6b6d819fe8de6350195cd54831b7306d78eb",
+ "version": "1.14.46",
+ "versionName": "1.14.46",
+ "versionCode": 261,
+ "vc": 261,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.46.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.46.apk",
+ "apkSha256": "2b06af1db43845f360054f8c61e2aa8d81176ecfc072ed51f1fca042756bb938",
+ "sha256": "2b06af1db43845f360054f8c61e2aa8d81176ecfc072ed51f1fca042756bb938",
  "size": 5702213,
- "notes": "• إشعار التحديث بيفتح الرئيسية وكارت التحديث\n• كل إشعار بيفتح شاشته الصح",
- "lastModified": "2026-12-26T19:30:00Z"
+ "notes": "• صورة البروفايل بتتحدث لما تفتح «حسابي» أو ترجع للتطبيق",
+ "lastModified": "2026-12-26T19:45:00Z"
 }
