@@ -8100,7 +8100,8 @@ function smLegalOpen(id,from){
 .rvbtn{flex:0 0 auto !important;white-space:nowrap !important}
 
 /* 1.14.33: بلوكات السلة الطويلة سطر بيتفتح ويقفل — النص كامل زي ما هو */
-.fold{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0 18px 10px}
+/* 1.14.33: flex:0 0 auto ضروري — شاشة السلة flex column والبلوك المقفول كان بيتعصر لـ2px */
+.fold{flex:0 0 auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0 18px 10px}
 .fold>button.foldh{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;background:none;border:0;
   padding:11px 12px;font:inherit;font-size:12px;font-weight:800;color:var(--ink);cursor:pointer;text-align:start}
 .fold>button.foldh .ar{transition:transform .18s;font-size:14px;color:var(--mut);line-height:1}
