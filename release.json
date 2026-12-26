@@ -1,13 +1,13 @@
 {
- "version": "1.14.31",
- "versionName": "1.14.31",
- "versionCode": 247,
- "vc": 247,
+ "version": "1.14.32",
+ "versionName": "1.14.32",
+ "versionCode": 248,
+ "vc": 248,
  "apkUrl": "https://showmasr.com/apk/showmasr-customer-latest.apk",
  "apk": "https://showmasr.com/apk/showmasr-customer-latest.apk",
- "apkSha256": "b039420f164ee616c4f456d3112175521dc973aea83694a43749805b8ea940ee",
- "sha256": "b039420f164ee616c4f456d3112175521dc973aea83694a43749805b8ea940ee",
- "size": 5657093,
- "notes": "نسخة العملاء 1.14.31 — إصلاح كسر تسجيل الطلب لما الجلسة تكون من غير user.",
- "lastModified": "2026-12-26T01:06:30Z"
+ "apkSha256": "c61a2cf5e8cb0f8956604c5b875670aaef599433f17473274e49a9ee510e5c16",
+ "sha256": "c61a2cf5e8cb0f8956604c5b875670aaef599433f17473274e49a9ee510e5c16",
+ "size": 5661189,
+ "notes": "نسخة العملاء 1.14.32 — إصلاح مسار رسائل الدعم لما الجلسة تكون من غير user.",
+ "lastModified": "2026-12-26T01:09:20Z"
 }
