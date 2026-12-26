@@ -1,13 +1,13 @@
 {
- "version": "1.14.49",
- "versionName": "1.14.49",
- "versionCode": 264,
- "vc": 264,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.49.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.49.apk",
- "apkSha256": "11358a7a5fc1df1ef54844e0616dc7bad8a95b7499d9decfe514de3ca79de4d6",
- "sha256": "11358a7a5fc1df1ef54844e0616dc7bad8a95b7499d9decfe514de3ca79de4d6",
- "size": 5702213,
- "notes": "• كل صور المنتجات بقت النسخة المصغّرة (أخف بكتير على النت)\n• التطبيق مابقاش ينزّل طلباتك قبل ما تفتح «طلباتي»\n• فتح أسرع: 6 طلبات أقل و13 كيلو JSON أقل عند الفتح",
- "lastModified": "2026-12-26T22:05:00Z"
+ "version": "1.14.50",
+ "versionName": "1.14.50",
+ "versionCode": 265,
+ "vc": 265,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.50.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.50.apk",
+ "apkSha256": "321c88644ac95af1c1086297087f60c9350682d60498f8be5f961770de4d742e",
+ "sha256": "321c88644ac95af1c1086297087f60c9350682d60498f8be5f961770de4d742e",
+ "size": 5706309,
+ "notes": "• البحث بقى زي الموقع بالظبط (همزة/تاء مربوطة/جمع/مرادفات/وصف المنتج)\n• سطر الطباعة في المنتجات الديجيتال بقى «ديجيتال — ألوان كاملة»\n• البحث مابقاش يبعت طلب للسيرفر مع كل حرف",
+ "lastModified": "2026-12-26T22:30:00Z"
 }
