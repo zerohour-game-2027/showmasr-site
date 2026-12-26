@@ -149,9 +149,10 @@ def bdi(s):
     return _re.sub(r'(\d+(?:\.\d+)?(?:\s*×\s*\d+(?:\.\d+)?)+)', r'<bdi dir="ltr">\1</bdi>', str(s if s is not None else ''))
 
 def img_of(p):
+    """نفس منطق storage_url: لينك كامل زي ما هو، ملف موجود في img/، وإلا من bucket المنتجات.
+    (قبل كده كان بيفترض إن أي اسم ملف متكرر في img/ — وده كان بيعمل صورة 404 لما ترفع صورة جديدة.)"""
     if not p: return None
-    p=str(p)
-    return p if p.startswith('http') else (IMG + p)
+    return storage_url(p) or None
 
 def cover_of(g):
     return (COVER_BASE + str(g) + '.jpg') if g in COVERS else None
