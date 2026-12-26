@@ -1,7 +1,7 @@
-/* ShowMasr — منتجات القسم لايف من الداتابيز (v2)
-   - أول رسم: fetch من products على طول (الصفحة الستاتيك للسيو بس).
-   - إعادة رسم كاملة: الاسم/السعر/الحذف بيتحدّثوا، مش بس الإضافة.
-   - realtime: channel على products و product_groups → إعادة رسم فورية.
+/* ShowMasr — منتجات القسم لايف من الداتابيز (v3)
+   - الصفحة بقت بتجي بكروت جاهزة في الـHTML، فمفيش طلب شبكة أول ما تفتح: بنستخدم اللي متـرسم.
+   - مفيش تكرار: بنطابق الكروت بالـid اللي في اللينك، وأي نسخة زيادة بتتشال.
+   - realtime: channel على products و product_groups → تحديث فوري.
    - poll كل ٦٠ ثانية كشبكة أمان لو الـsocket وقع أو اتحجب. */
 (function () {
   var SB = 'https://lxurfcqzxcszkodlatls.supabase.co';
@@ -29,6 +29,12 @@
       '<div class="mins" data-notr="1" data-mn="' + min + '" data-u="' + unit + '">من ' + min + ' ' + unit + '</div></div>';
     return a;
   }
+  function idOf(a) {
+    var id = a.getAttribute('data-pid');
+    if (id) return id;
+    var mm = (a.getAttribute('href') || '').match(/\/p\/(.+?)\.html/);
+    return mm ? decodeURIComponent(mm[1]) : '';
+  }
   function count(n) {
     var cnt = document.getElementById('cnt');
     if (!cnt) return;
@@ -38,20 +44,23 @@
   function apply(rows) {
     var grid = document.getElementById('grid');
     if (!grid || !Array.isArray(rows)) return;
-    var keep = {};
+    /* ١) فهرس الكروت اللي على الصفحة بالـid — وأي نسخة مكررة بتتشال من أول لحظة */
+    var map = {};
     [].forEach.call(grid.querySelectorAll('a.p'), function (a) {
-      var mm = (a.getAttribute('href') || '').match(/\/p\/(.+?)\.html/);
-      if (mm) keep[decodeURIComponent(mm[1])] = 1;
+      var id = idOf(a);
+      if (!id) return;
+      if (!a.getAttribute('data-pid')) a.setAttribute('data-pid', id);
+      if (map[id]) { if (a.parentNode) a.parentNode.removeChild(a); return; }
+      map[id] = a;
     });
+    /* ٢) احذف اللي اتشال من الداتا */
     var have = {}; rows.forEach(function (p) { have[p.id] = 1; });
-    /* احذف اللي اتشال من الداتا */
-    [].forEach.call(grid.querySelectorAll('a.p'), function (a) {
-      var id = a.getAttribute('data-pid') || decodeURIComponent(((a.getAttribute('href') || '').match(/\/p\/(.+?)\.html/) || [])[1] || '');
-      if (id && !have[id]) a.parentNode.removeChild(a);
+    Object.keys(map).forEach(function (id) {
+      if (!have[id]) { var el = map[id]; if (el && el.parentNode) el.parentNode.removeChild(el); delete map[id]; }
     });
-    /* حدّث اللي موجود وغيّر الاسم/السعر، وضيف الجديد */
+    /* ٣) حدّث اللي موجود (اسم/سعر) وضيف الجديد — من غير أي تكرار */
     rows.forEach(function (p) {
-      var el = grid.querySelector('a.p[data-pid="' + p.id + '"]');
+      var el = map[p.id];
       if (el) {
         var nm = el.querySelector('.nm'), pr = el.querySelector('.pr b');
         if (nm && nm.textContent !== (p.name || '')) nm.textContent = p.name || '';
@@ -59,7 +68,7 @@
         var want = (per > 0 ? (money(base) + '/ ' + per + ' ' + unit) : money(base));
         if (pr && pr.textContent.replace(/\s+/g, ' ').trim() !== want.replace(/\s+/g, ' ').trim()) pr.innerHTML = per > 0 ? (money(base) + '<span>/ ' + per + ' ' + unit + '</span>') : money(base);
       } else {
-        grid.appendChild(card(p));
+        var c = card(p); grid.appendChild(c); map[p.id] = c;
       }
     });
     count(grid.querySelectorAll('a.p').length);
@@ -73,7 +82,14 @@
       .catch(function () { })
       .then(function () { running = false; });
   }
-  /* realtime: نحمّل supabase-js لو مش موجود (الصفحات دي مش بتستورده دايمًا) */
+  /* أول تحميل: لو الصفحة فيها كروت جاهزة (SSR) أو القايمة اتـرسمت خلاص، مبنعملش طلب تاني */
+  function boot() {
+    var grid = document.getElementById('grid');
+    var has = !!(grid && grid.querySelector('a.p'));
+    if (window.__catRows && window.__catRows.length) { apply(window.__catRows); return; }
+    if (!has) run();
+  }
+  /* realtime: نحمّل supabase-js بس بعد ما الصفحة تخلص تحميل، عشان مايزاحمش التحميل الأساسي */
   function startLive() {
     function sub() {
       try {
@@ -92,12 +108,19 @@
     s.async = true; s.onload = sub; s.onerror = function () { };
     document.head.appendChild(s);
   }
+  function idle(fn) {
+    if (window.requestIdleCallback) requestIdleCallback(fn, { timeout: 2500 });
+    else setTimeout(fn, 1500);
+  }
   function start() {
-    run();
-    startLive();
+    boot();
+    if (document.readyState === 'complete') idle(startLive);
+    else window.addEventListener('load', function () { idle(startLive); });
     pollTimer = setInterval(function () { if (document.visibilityState !== 'hidden') run(); }, 60000);
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') run(); });
-    document.addEventListener('sm:catalog', run);
+    document.addEventListener('sm:catalog', function () {
+      if (window.__catRows && window.__catRows.length) apply(window.__catRows); else run();
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();

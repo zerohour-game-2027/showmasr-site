@@ -299,16 +299,42 @@ def card_html(p, gid):
     price = price_of(p)
     mn = p.get('min_qty') or 1
     name = str(p.get('name') or '')
+    sizes = '|'.join(str(s or '').strip() for s in (p.get('opt1') or []) if str(s or '').strip())
     printed = (' · مطبوع من ' + money(p.get('print_min'))) if p.get('print_min') else ''
     im = ('<img src="%s" alt="%s" width="640" height="360" loading="lazy" decoding="async">' % (esc(img), esc(name))) if img else ''
-    return ('<a class="p" href="/p/%s.html"><div class="im">%s</div>'
+    return ('<a class="p" data-pid="%s" data-sizes="%s" href="/p/%s.html"><div class="im">%s</div>'
             '<div class="bd"><div class="nm" data-notr="1" %s>%s</div>'
             '%s'
             '<div class="mins" data-notr="1" %s>%s</div></div></a>'
-            % (esc(pid), im, n_attrs(p), esc(name),
+            % (esc(pid), esc(sizes), esc(pid), im, n_attrs(p), esc(name),
                ('<div class="pr"><b>%s ج.م</b><span>/ %s</span></div>' % (money(price), unit_label(p))) if price > 0
                else '<div class="pr"><b>حسب المقاس</b><span>— اطلب عرض سعر</span></div>',
                mins_attrs(p), mins_line(p)))
+
+
+def size_chips(gid, gp):
+    """شرائط المقاسات جوه الـHTML نفسه — نفس ترتيب SM.sizeSort في app.js."""
+    raw = []
+    for p in gp:
+        for s in (p.get('opt1') or []):
+            s = str(s or '').strip()
+            if s and s not in raw:
+                raw.append(s)
+    if not raw:
+        return ''
+    sizes = raw
+    if all(re.search(r'\d', s) for s in sizes):
+        def key(s):
+            return [float(x) for x in re.findall(r'\d+(?:\.\d+)?', str(s))]
+        try:
+            sizes = sorted(sizes, key=key)
+        except Exception:
+            sizes = raw
+    lbl = 'المقاسات' if any(('×' in s) or re.search(r'\d', s) for s in sizes) else 'الخيارات'
+    out = '<span class="szl">%s:</span>' % esc(lbl)
+    for s in sizes:
+        out += '<a class="sz" data-sz="%s" href="/c/%s.html?size=%s">%s</a>' % (esc(s), esc(gid), esc(quote(s, safe='')), bdi(s))
+    return out
 
 AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 
@@ -821,13 +847,16 @@ def build():
             t = t.replace('<div class="grid prods" id="grid"><div class="empty" style="grid-column:1/-1">جارٍ التحميل…</div></div>',
                           '<div class="grid prods" id="grid">%s</div>' % cards, 1)
             t = t.replace('<span id="cnt"></span>', '<span id="cnt" data-cnt="%d">%s</span>' % (len(gp), ar_count(len(gp), 'product')), 1)
+            chips = size_chips(gid, gp)
+            if chips:
+                t = t.replace('<div class="szrow" id="sizes"></div>', '<div class="szrow" id="sizes">%s</div>' % chips, 1)
         if gp:
             il = {"@context": "https://schema.org", "@type": "ItemList",
                   "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": str(x.get('name') or ''),
                                        "url": '%s/p/%s.html' % (BASE, x.get('id'))} for k, x in enumerate(gp)]}
             t = t.replace('<script src="app.js?v=20261226d', ld(il, 'static') + '<script src="app.js?v=20261226d', 1)
         if 'live-cat.js' not in t:
-            t = t.replace('</body>', '<script src="/live-cat.js?v=3"></script></body>', 1)
+            t = t.replace('</body>', '<script src="/live-cat.js?v=4"></script></body>', 1)
         write(SITE + '/c/%s.html' % gid, absolutize(t))
         n_c += 1
     print('prerendered %d products, %d categories' % (n_p, n_c))

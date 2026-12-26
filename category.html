@@ -12,11 +12,37 @@
 (async function(){
  const q=new URLSearchParams(location.search);
  const g=q.get('g')||q.get('id')||window.__GID||''; const size=(q.get('size')||'').trim();
+ /* ---- فلتر المقاس فورًا على الكروت الجاهزة في الـHTML، قبل أي طلب شبكة:
+    كده العميل مايشوفش منتجات مقاسات تانية لحظة التحميل. ---- */
+ try{
+  const _grid=document.getElementById('grid');
+  if(_grid&&_grid.querySelector('a.p')){
+   if(size){
+    [].forEach.call(_grid.querySelectorAll('a.p'),function(a){
+     var sz=String(a.getAttribute('data-sizes')||'').split('|');
+     if(sz.indexOf(size)<0&&a.parentNode) a.parentNode.removeChild(a);
+    });
+   }
+   var _szr=document.getElementById('sizes');
+   if(_szr){
+    var _on=_szr.querySelector('.sz[data-sz="'+size.replace(/"/g,'')+'"]');
+    if(_on) _on.className='sz on';
+    if(size){ var _all=document.createElement('a'); _all.className='sz'; _all.href='/c/'+encodeURIComponent(g)+'.html'; _all.textContent='كل المقاسات'; _szr.insertBefore(_all,_szr.children[1]||null); }
+   }
+   var _n=_grid.querySelectorAll('a.p').length, _cnt=document.getElementById('cnt');
+   if(_cnt&&_n) _cnt.textContent=SM.arCount(_n,'product');
+  }
+ }catch(e){}
  document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
  try{
-  const groups=await SM.apiCached('product_groups?select=*&active=eq.true');
+  const _pair=await Promise.all([
+   SM.apiCached('product_groups?select=*&active=eq.true'),
+   SM.api('products?select=*,product_materials(name,prices,active)&active=eq.true&group_id=eq.'+encodeURIComponent(g)+'&order=sort.asc,created_at.desc')
+  ]);
+  const groups=_pair[0];
   const grp=groups.filter(x=>x.id===g)[0]||{name:'القسم',cat:''};
-  const all=await SM.api('products?select=*,product_materials(name,prices,active)&active=eq.true&group_id=eq.'+encodeURIComponent(g)+'&order=sort.asc,created_at.desc');
+  const all=_pair[1];
+  window.__catRows=all;
   const rawSizes=[]; all.forEach(function(p){ (p.opt1||[]).forEach(function(s){ s=String(s||'').trim(); if(s&&rawSizes.indexOf(s)<0) rawSizes.push(s); }); });
   const sizes=SM.sizeSort(rawSizes);
   const pick=function(p){ return (p.opt1||[]).map(function(s){ return String(s||'').trim(); }); };
@@ -60,6 +86,16 @@
       :`<div class="empty" style="grid-column:1/-1">مفيش منتجات بالمقاس ده في ${grp.name}. <a href="/c/${encodeURIComponent(g)}.html" style="color:var(--or);font-weight:800">شوف كل القسم</a></div>`;
     if(prog) prog.textContent=LIST.length?('بتشوف '+vis.length+' من '+SM.arCount(LIST.length,'product')):'';
     if(moreBtn){ moreBtn.hidden=shown>=LIST.length; moreBtn.textContent='شوف المزيد ('+SM.arCount(LIST.length-shown,'product')+')'; }
+    /* الكروت اللي اتـرسمت هنا بتاخد نفس الـdata attributes، وبنبلّغ live-cat إن القايمة جاهزة
+       عشان مايعملش نسخة تانية فوقها. */
+    try{
+      [].forEach.call(grid.querySelectorAll('a.p'),function(a){
+        var mm=(a.getAttribute('href')||'').match(/\/p\/(.+?)\.html/);
+        if(mm&&!a.getAttribute('data-pid')) a.setAttribute('data-pid',decodeURIComponent(mm[1]));
+      });
+      window.__catRows=LIST.slice();
+      document.dispatchEvent(new Event('sm:catalog'));
+    }catch(e){}
   };
   if(LIST.length){
     if(toolsEl) toolsEl.style.display='';
