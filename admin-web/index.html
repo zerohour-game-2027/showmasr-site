@@ -397,6 +397,7 @@ html[data-theme="dark"] #thread>.endbtn2{background:#2E1516;color:#FF9C84;border
 .tkhead .tkh-c{font-size:11px;font-weight:700;color:var(--mut);display:flex;align-items:center;gap:4px;flex:none}
 .tkbody{padding:0 16px}
 #thRoBox{display:none;flex:0 0 auto;padding:0 16px 6px}
+#thAllowBox{flex:0 0 auto;padding:0 16px 6px}
 #thread.ro #thRoBox{display:block}#thread.ro #thTickets{display:none}
 #thread.ro>.chatbar,#thread.ro>.endbtn2,#thread.cl>.chatbar,#thread.cl>.endbtn2,#thread.ro>.note,#thread.nv>.chatbar,#thread.nv>.endbtn2,#thread.nv>.note{display:none}
 .thro{margin:8px 0;padding:11px;border-radius:14px;text-align:center;font-size:12.5px;font-weight:700;color:#6B5A6E;background:#F3EAF3}
@@ -763,6 +764,7 @@ html[data-theme="dark"] .plprev{background:#241C18;border-color:#3A2F28}
     <div class="thhead" id="thHead"></div>
     <div id="thTickets"></div>
     <div id="thRoBox"></div>
+    <div id="thAllowBox"></div>
     <div class="chat" id="thChat"></div>
     <div class="endbtn2" id="endChatBtn" onclick="endChat()" data-i18n="إنهاء المحادثة وإرسال طلب تقييم للعميل">إنهاء المحادثة وإرسال طلب تقييم للعميل</div>
     <div class="chatbar">
@@ -4388,7 +4390,7 @@ function supAdminLive(){
 var TH_ALLOW=null;
 /* 1.12.243: زرار «استقبال صور من العميل» — بيكتب allow_attachments على الجلسة، والموقع بيقراه */
 function renderAllow(){
-  var box=document.getElementById('thRoBox'); if(!box) return;
+  var box=document.getElementById('thAllowBox'); if(!box) return;
   var sid=thSid();
   if(!sid||TH_ALLOW===null){ box.innerHTML=''; return; }
   var on=!!TH_ALLOW;
