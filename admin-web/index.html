@@ -4410,8 +4410,8 @@ function toggleAllow(){
   var sid=thSid(); if(!sid) return;
   if(!can('support_reply')){ toast(smTr('مالكش صلاحية الرد على الدعم')); return; }
   var v=!TH_ALLOW; TH_ALLOW=v; renderAllow();
-  SB.rest('sm_support_sessions?id=eq.'+sid,{method:'PATCH',prefer:'return=minimal',json:{allow_attachments:v}})
-   .then(function(){ toast(smTr(v?'العميل يقدر يبعت صور دلوقتي':'استقبال الصور اتقفل')); })
+  SB.rpc('sm_support_set_attachments',{p_session:sid,p_allow:v})
+   .then(function(){ toast(smTr(v?'العميل يقدر يبعت صور دلوقتي':'استقبال الصور اتقفل')); loadAllow(); })
    .catch(function(e){ TH_ALLOW=!v; renderAllow(); toast(errTxt(e)); });
 }
 var TH_TK=[],TH_VIEW=null,TH_NAME='';
