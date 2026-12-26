@@ -251,8 +251,8 @@ async function trTitle(L0){
     document.documentElement.dataset.trTitleSrc=tt;
     var dT=dictGet(tt,L)||patGet(tt,L);
     if(dT){ document.title=dT; document.documentElement.dataset.trTitleSrc=fnText(); return; }
-    var m=await pageTr([tt],L).catch(function(){return {};});
-    var translated=pageTranslation(tt,m[tt]);
+    var r=await tr([tt],L).catch(function(){return {};});
+    var translated=r&&r[tt];
     if(translated&&translated!==tt){ document.title=translated; document.documentElement.dataset.trTitleSrc=fnText(); }
   }catch(e){}
 }
