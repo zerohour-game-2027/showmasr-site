@@ -1,13 +1,13 @@
 {
- "version": "1.14.33",
- "versionName": "1.14.33",
- "versionCode": 249,
- "vc": 249,
+ "version": "1.14.34",
+ "versionName": "1.14.34",
+ "versionCode": 250,
+ "vc": 250,
  "apkUrl": "https://showmasr.com/apk/showmasr-customer-latest.apk",
  "apk": "https://showmasr.com/apk/showmasr-customer-latest.apk",
- "apkSha256": "0ca13db7cbe34a38e8e5e91f746c8c40d0f6a742076741383991425d87ebe13b",
- "sha256": "0ca13db7cbe34a38e8e5e91f746c8c40d0f6a742076741383991425d87ebe13b",
- "size": 5661189,
- "notes": "نسخة العملاء 1.14.33 — صندوق اللوجو مخفي أول تحميل، عداد سلة صغير، بلوكات السلة بتتفتح وتتقفل، قسم اللوجو للبند المطبوع بس، وواتساب بيفتح لوحده بعد تسجيل الطلب.",
- "lastModified": "2026-12-26T02:15:00Z"
+ "apkSha256": "68953075077f1f47577d394bd11dadc270431d8bcf71b1c7156f9a451367e91d",
+ "sha256": "68953075077f1f47577d394bd11dadc270431d8bcf71b1c7156f9a451367e91d",
+ "size": 5718533,
+ "notes": "نسخة العملاء 1.14.34 — سعر الوحدة بقى متسجل صح في الطلبات (للفاتورة)، وزرار إرسال ملف أو صورة جوه الدردشة — يفتحه الموظف ويظهرلك على طول",
+ "lastModified": "2026-12-26T02:55:00Z"
 }
