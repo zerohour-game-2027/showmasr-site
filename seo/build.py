@@ -764,11 +764,11 @@ def static_product_block(p, name, price, unit, mn, gname_s, gid):
     steps = ('<h2 style="font-size:17px;margin:22px 0 8px">إزاي تطلب</h2>'
              '<ol style="margin:0;padding-inline-start:20px;line-height:2;font-size:13.5px">'
              '<li>اختار %s والكمية من الصفحة دي، والكمية بتزيد بـ%s %s.</li>'
-             '<li>حدّد حالة الطباعة: سادة من غير طباعة، أو مطبوع بلوجو/تصميم.</li>'
+             + ('<li>حدّد حالة الطباعة: سادة من غير طباعة، أو مطبوع بلوجو/تصميم.</li>' if p.get('print_enabled') is not False else '') +
              '<li>راجع الطلب في السلة، واكتب اسمك ورقم واتساب والعنوان.</li>'
              '<li>بعد ما تبعت الطلب، السعر النهائي والتصميم والشحن بيتأكدوا مع فريق المبيعات على واتساب.</li>'
              '</ol>') % (esc(size_lab), esc(money(p.get('step') or 1)), esc(unit_lab))
-    print_block = ('<h2 style="font-size:17px;margin:22px 0 8px">الطباعة والتصميم</h2>'
+    print_block = '' if p.get('print_enabled') is False else ('<h2 style="font-size:17px;margin:22px 0 8px">الطباعة والتصميم</h2>'
                    '<p style="margin:0;line-height:2;font-size:13.5px">الطباعة على %s بتتم بعد تأكيد التصميم. '
                    'بنقبل ملفات PDF أو AI أو PSD أو CDR أو صورة بجودة عالية، ولو معندكش ملف جاهز فريق شومصر يقدر يعمل التصميم '
                    'أو تصميم اللوجو بتكلفة منفصلة تتحدد حسب الشغل. اللوجو بيتحفظ عندنا باسمك، فمش هتحتاج تبعته كل مرة.</p>'
