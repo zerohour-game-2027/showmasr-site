@@ -49,6 +49,15 @@ function totalOf(o){
  const sub=numOf(o.subtotal), prt=numOf(o.print_total), dsg=numOf(o.design_total), shp=numOf(o.shipping_amount);
  return (sub||0)+(prt||0)+(dsg||0)+(shp||0);
 }
+/* المدفوع والمتبقي: نفس مصدر التطبيق — sm_my_order_money() (بترجّع paid لكل طلب للمستخدم الحالي) */
+function paidBlock(o){
+ const total=totalOf(o);
+ if(!(total>0)) return '';
+ const paid=Number((window.__PAID||{})[o.id])||0;
+ const rest=Math.max(0, Math.round((total-paid)*100)/100);
+ return `<div style="display:flex;justify-content:space-between;gap:10px;font-size:12.5px;margin-top:6px;color:var(--mut)"><span>المدفوع</span><span>${SM.money(paid)} ج.م</span></div>`
+  + `<div style="display:flex;justify-content:space-between;gap:10px;font-size:12.5px;margin-top:2px"><span>${rest>0?'المتبقي':'مسدد بالكامل'}</span><span style="font-weight:900;color:${rest>0?'#B42318':'#067647'}">${rest>0?SM.money(rest)+' ج.م':'✓'}</span></div>`;
+}
 function orderCard(o){
  const sub=numOf(o.subtotal), prt=numOf(o.print_total), dsg=numOf(o.design_total), shp=numOf(o.shipping_amount);
  const lines=[];
@@ -67,7 +76,7 @@ function orderCard(o){
   </summary>
   <div style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px">
    ${(o.order_items||[]).map(i=>`<div class="min" style="font-size:13px;margin-top:4px">• ${SM.fixSizes(escH(i.product_name))} — ${SM.money(i.qty)} ${escH(i.qty_unit||'')}${i.print_on?' · مطبوع':(i.print_state==='none'?' · من غير طباعة':'')}</div>`).join('')||'<div class="min">مفيش بنود مسجلة</div>'}
-   ${lines.length?`<div style="margin-top:10px">${lines.map(l=>`<div class="min" style="font-size:12.5px;display:flex;justify-content:space-between;gap:10px"><span>${escH(l[0])}</span><span>${SM.money(l[1])} ج.م</span></div>`).join('')}<div style="display:flex;justify-content:space-between;gap:10px;font-weight:900;font-size:14px;margin-top:6px"><span>الإجمالي</span><span>${SM.money(totalOf(o))} ج.م</span></div></div>`:''}
+   ${lines.length?`<div style="margin-top:10px">${lines.map(l=>`<div class="min" style="font-size:12.5px;display:flex;justify-content:space-between;gap:10px"><span>${escH(l[0])}</span><span>${SM.money(l[1])} ج.م</span></div>`).join('')}<div style="display:flex;justify-content:space-between;gap:10px;font-weight:900;font-size:14px;margin-top:6px"><span>الإجمالي</span><span>${SM.money(totalOf(o))} ج.م</span></div>${paidBlock(o)}</div>`:''}
    <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap">
      <button type="button" onclick="buyAgain('${escH(o.id)}')" style="border:1.5px solid var(--or);background:var(--card);color:var(--or);border-radius:11px;padding:8px 12px;font-family:inherit;font-size:12.5px;font-weight:900;cursor:pointer">اطلب تاني</button>
    </div>
@@ -100,6 +109,8 @@ window.buyAgain=function(oid){
  try{
   const rows=await AUTH.myOrders();
   window.__ORDERS=rows||[];
+  window.__PAID={};
+  try{ const pm=await AUTH.rpc('sm_my_order_money'); (pm||[]).forEach(r=>{ window.__PAID[r.order_id]=Number(r.paid)||0; }); }catch(e){}
   el.innerHTML=rows.length?rows.map(orderCard).join(''):'<div class="empty">مفيش طلبات لسه. <a href="/" style="color:var(--or);font-weight:800">اتفرج على المنتجات</a></div>';
  }catch(e){ el.innerHTML='<div class="empty">تعذر تحميل الطلبات: '+escH(e.message)+'</div>'; }
 })();
