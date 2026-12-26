@@ -1,7 +1,42 @@
 /* ShowMasr — service worker للـWeb Push (أساس فقط: لا يلمس أي UI).
    الإشعار بيوصل من الإيدج فانكشن بالشكل: {title, body, url, icon, image, tag, data:{type,screen,id}} */
+const SM_CACHE = 'sm-cache-v1';
 self.addEventListener('install', function(e){ self.skipWaiting(); });
-self.addEventListener('activate', function(e){ e.waitUntil(self.clients.claim()); });
+self.addEventListener('activate', function(e){
+  e.waitUntil((async function(){
+    try{
+      const keys = await caches.keys();
+      await Promise.all(keys.filter(function(k){ return k !== SM_CACHE; }).map(function(k){ return caches.delete(k); }));
+    }catch(err){}
+    await self.clients.claim();
+  })());
+});
+
+/* الكاش: الرابط بيفضل ثابت (قرار محمود ٥ ديسمبر للسيو)، والمشكلة بتتحل من ناحية التحقق:
+   كل طلب صورة أو صفحة بيروح للشبكة بـno-cache، فلو الصورة اتغيّرت على السيرفر بيرجع الملف الجديد
+   على طول (ETag مختلف)، ولو ما اتغيّرتش بيرجع 304 من غير تحميل. لو الشبكة وقعت بنخدم من الكاش. */
+self.addEventListener('fetch', function(e){
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  let u;
+  try { u = new URL(req.url); } catch(err){ return; }
+  if (u.origin !== self.location.origin) return;
+  const isImg = u.pathname.indexOf('/img/') === 0;
+  const isDoc = req.mode === 'navigate';
+  if (!isImg && !isDoc) return;
+  e.respondWith((async function(){
+    const cache = await caches.open(SM_CACHE);
+    try{
+      const fresh = await fetch(req, { cache: 'no-cache' });
+      if (fresh && fresh.ok) { try { cache.put(req, fresh.clone()); } catch(err){} }
+      return fresh;
+    }catch(err){
+      const hit = await cache.match(req);
+      if (hit) return hit;
+      throw err;
+    }
+  })());
+});
 
 self.addEventListener('push', function(e){
   var d = {};
