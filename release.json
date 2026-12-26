@@ -1,13 +1,13 @@
 {
- "version": "1.14.42",
- "versionName": "1.14.42",
- "versionCode": 257,
- "vc": 257,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.42.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.42.apk",
- "apkSha256": "3c86bd584f0e3d040f96963ce9b50c1615c031230a32483002e6c35653002629",
- "sha256": "3c86bd584f0e3d040f96963ce9b50c1615c031230a32483002e6c35653002629",
+ "version": "1.14.43",
+ "versionName": "1.14.43",
+ "versionCode": 258,
+ "vc": 258,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.43.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.43.apk",
+ "apkSha256": "590a5cb1e1e9a45e2637fd442cd298376ca782d8ebc4844c7d4803786e59ba14",
+ "sha256": "590a5cb1e1e9a45e2637fd442cd298376ca782d8ebc4844c7d4803786e59ba14",
  "size": 5689925,
- "notes": "• إشعار التحديث بقى بييجي مرة واحدة من السيرفر",
- "lastModified": "2026-12-26T18:46:00Z"
+ "notes": "• الجلسة بتفضل محفوظة بعد التحديث\n• إشعار التحديث مرة واحدة من السيرفر",
+ "lastModified": "2026-12-26T18:57:00Z"
 }
