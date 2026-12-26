@@ -447,12 +447,39 @@ const LOCAL_SEARCH_WORDS={
 Object.keys(LOCAL_SEARCH_WORDS).forEach(function(family){
   LOCAL_SEARCH_WORDS[family].split(' ').forEach(function(word){ (SYN[word]||(SYN[word]=[])).push(family); });
 });
-let IDX=null;
+let IDX=null, _reval=false;
+/* جلب طازج للأقسام/المنتجات — بيستخدم في التحديث الصامت */
+function _fetchIndex(){
+  return Promise.all([
+    api('products?select=*,product_materials(name,prices,active)&active=eq.true&order=sort.asc,created_at.desc'),
+    api('product_groups?select=*&active=eq.true&order=sort.asc')
+  ]).then(function(r){
+    return {products:(r[0]||[]).filter(p=>!p.parent_id),groups:r[1]||[]};
+  });
+}
+/* الكاش القديم بيظهر فورًا، وفي نفس اللحظة بنجيب نسخة جديدة:
+   أي تعديل من الإدارة (قسم/منتج/صورة/اسم/ترتيب) بيظهر من غير ما العميل يقفل التطبيق */
+function _revalidate(cachedData){
+  if(_reval) return; _reval=true;
+  _fetchIndex().then(function(fresh){
+    var a=JSON.stringify(fresh), b='';
+    try{ b=JSON.stringify(cachedData||{}); }catch(e){}
+    if(a===b) return;
+    try{ sessionStorage.setItem('smIdx',JSON.stringify({t:Date.now(),d:fresh})); }catch(e){}
+    IDX=null;
+    if(typeof window.__SM_REFRESH==='function'){ try{ window.__SM_REFRESH(); return; }catch(e){} }
+    try{ document.dispatchEvent(new CustomEvent('sm:catalog')); }catch(e){}
+  }).catch(function(){});
+}
 function loadIndex(){
   if(IDX) return IDX;
   let cached=null;
   try{ cached=JSON.parse(sessionStorage.getItem('smIdx')||'null'); }catch(e){}
-  if(cached&&cached.t&&Date.now()-cached.t<300000){ IDX=Promise.resolve(cached.d); return IDX; }
+  if(cached&&cached.d){
+    IDX=Promise.resolve(cached.d);
+    setTimeout(function(){ _revalidate(cached.d); },0);
+    return IDX;
+  }
   IDX=Promise.all([
     api('products?select=*,product_materials(name,prices,active)&active=eq.true&order=sort.asc,created_at.desc'),
     api('product_groups?select=*&active=eq.true&order=sort.asc')
