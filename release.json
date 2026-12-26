@@ -1,13 +1,9 @@
 {
  "version": "1.14.30",
- "versionName": "1.14.30",
- "versionCode": 246,
- "vc": 246,
  "apkUrl": "https://showmasr.com/apk/showmasr-customer-latest.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-latest.apk",
  "apkSha256": "77eca07e17148c019faaa70aa818474826bc2561c119fc01cc217da50d2fc712",
- "sha256": "77eca07e17148c019faaa70aa818474826bc2561c119fc01cc217da50d2fc712",
+ "notes": "نسخة العملاء 1.14.30 — تسجيل سبب فشل الطلب الحقيقي وإظهاره للعميل",
+ "versionCode": 246,
  "size": 5657093,
- "notes": "نسخة العملاء 1.14.30 — تسجيل سبب فشل الطلب الحقيقي وإظهاره للعميل.",
  "lastModified": "2026-12-26T00:47:00Z"
 }

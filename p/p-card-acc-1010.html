@@ -206,8 +206,8 @@
     qEl.value=q;
     /* الطباعة ليها حد أدنى خاص بيها: لو الكمية نزلت تحته نرجّعها سادة أوتوماتيك */
     if(typeof PRINT!=='undefined' && PRINT.on && PMIN && q<PMIN){
-      qEl.value=PMIN; q=PMIN;
-      say('الطباعة بتبدأ من '+PMIN+' '+unit+' — الكمية متقلش عن كده. لو عايز كمية أقل اختار «سادة» الأول.');
+      /* 2026-12-26: تحت حد الطباعة البند بيرجع «سادة» أوتوماتيك — مفيش صندوق ملف ولا ذكر للطباعة (نفس التطبيق 1.14.29) */
+      say('الطباعة بتبدأ من '+PMIN+' '+unit+' — لو عايز كمية أقل اختار «سادة».');
     }
     if(HASP){
       pv.textContent=money(tierPrice(q))+' ج.م';
@@ -326,7 +326,7 @@
     if(MODE==='print_only'){ PRINT.on=true; }
     else if(!PMIN||q<PMIN){
       /* تحت حد الطباعة: مفيش اختيار، وبنقول الطباعة تبدأ من كام */
-      PRINT.on=false;
+      PRINT.on=false; FILE_MODE='upload'; picked.length=0;
       var s0='under|'+q+'|'+MODE;
       if(s0!==lastSig){ lastSig=s0;
         /* زرار «مطبوع» بيبان بس مقفول، وبانبه نقول الحد الحقيقي للمنتج (print_min) */
