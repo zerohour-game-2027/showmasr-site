@@ -184,7 +184,8 @@ function card(p,_i,all){
   const cn=colorCount(p,all);
   const cnames=((p.product_materials)||[]).filter(m=>m&&m.active!==false&&m.name).map(m=>m.name);
   const badge=cn>1?colorBadge(cn,cnames):'';
-  return `<a class="p" href="/p/${encodeURIComponent(p.id)}.html"><div class="im">${u?`<img src="${u}" alt="${esc(p.name||"")}" width="640" height="360" loading="lazy" decoding="async">`:ICON}</div>
+  const _sz=((p.opt1)||[]).map(s=>String(s||"").trim()).filter(Boolean).join("|");
+  return `<a class="p" data-pid="${esc(p.id)}" data-sizes="${esc(_sz)}" href="/p/${encodeURIComponent(p.id)}.html"><div class="im">${u?`<img src="${u}" alt="${esc(p.name||"")}" width="640" height="360" loading="lazy" decoding="async">`:ICON}</div>
    ${badge?`<div class="clrrow">${badge}</div>`:''}
    <div class="bd"><div class="nm" data-notr="1" ${nAttrs(p)}>${bdi(pName(p))}</div>
     ${hasPrice(p)?`<div class="pr"><b>${money(priceOf(p))} ${cur()}</b><span>/ ${unitLabel(p)}</span></div>`:`<div class="pr"><b>حسب المقاس</b><span>— اطلب عرض سعر</span></div>`}
