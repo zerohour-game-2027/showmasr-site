@@ -3,6 +3,10 @@ async function liveSess(){
   try{ if(window.AUTH&&window.AUTH.ensure){ var x=await window.AUTH.ensure(); if(x&&x.access_token) return x; } }catch(e){}
   try{ return (window.AUTH&&window.AUTH.sess)?window.AUTH.sess():null; }catch(e){ return null; }
 }
+/* 2026-12-27: صور خفيفة — كل صورة ليها نسخة WebP مولّدة (-w400/-w900) وبترجع للأصل لو النسخة مش موجودة */
+const OPTIMG=(u,w)=>{ if(!u||typeof u!=='string') return u; if(/^data:/i.test(u)||/\.svg($|\?)/i.test(u)||/\.webp($|\?)/i.test(u)) return u; return u.replace(/\.(jpe?g|png)(\?.*)?$/i,'-w'+(w||400)+'.webp$2'); };
+const OPTATTR=(u)=>' data-o="'+esc(u||'')+'" onerror="smImgErr(this)"';
+window.smImgErr=function(el){ try{ var o=el&&el.dataset&&el.dataset.o; if(o&&el.getAttribute('src')!==o){ el.onerror=null; el.src=o; return; } if(window.smAdErr) smAdErr(el); }catch(e){} };
 const SB_URL='https://lxurfcqzxcszkodlatls.supabase.co';
 const SB_KEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
 /* عميل Supabase واحد للصفحة كلها — أكتر من عميل بيدّي تحذير
@@ -190,7 +194,7 @@ function card(p,_i,all){
   const cnames=((p.product_materials)||[]).filter(m=>m&&m.active!==false&&m.name).map(m=>m.name);
   const badge=cn>1?colorBadge(cn,cnames):'';
   const _sz=((p.opt1)||[]).map(s=>String(s||"").trim()).filter(Boolean).join("|");
-  return `<a class="p" data-pid="${esc(p.id)}" data-sizes="${esc(_sz)}" href="/p/${encodeURIComponent(p.id)}.html"><div class="im">${u?`<img src="${u}" alt="${esc(p.name||"")}" width="640" height="360" loading="lazy" decoding="async">`:ICON}</div>
+  return `<a class="p" data-pid="${esc(p.id)}" data-sizes="${esc(_sz)}" href="/p/${encodeURIComponent(p.id)}.html"><div class="im">${u?`<img src="${OPTIMG(u,400)}"${OPTATTR(u)} alt="${esc(p.name||"")}" width="640" height="360" loading="lazy" decoding="async">`:ICON}</div>
    ${badge?`<div class="clrrow">${badge}</div>`:''}
    <div class="bd"><div class="nm" data-notr="1" ${nAttrs(p)}>${bdi(pName(p))}</div>
     ${hasPrice(p)?`<div class="pr"><b>${money(priceOf(p))} ${cur()}</b><span>/ ${unitLabel(p)}</span></div>`:`<div class="pr"><b>حسب المقاس</b><span>— اطلب عرض سعر</span></div>`}
@@ -543,7 +547,7 @@ function resultHTML(res){
   const rows=res.items.slice(0,6).map(function(it){
     const u=img((it.p.images||[])[0])||cover(it.p.group_id);
     return `<a class="srow" role="option" href="/p/${encodeURIComponent(it.p.id)}.html">
-      <span class="sim">${u?`<img src="${u}" alt="" loading="lazy">`:ICON}</span>
+      <span class="sim">${u?`<img src="${OPTIMG(u,400)}"${OPTATTR(u)} alt="" loading="lazy">`:ICON}</span>
       <span class="stx"><b>${bdi(esc(pName(it.p)))}</b><i data-notr>${esc(gName(it.g)||it.p.cat||'')}</i></span>
       ${hasPrice(it.p)?`<span class="spr">${money(priceOf(it.p))} ج.م<span style="font-size:11px;color:var(--mut)"> / ${unitLabel(it.p)}</span></span>`:`<span class="spr">حسب المقاس</span>`}</a>`;
   }).join('');
@@ -859,7 +863,7 @@ function mountAds(el,list){
     var pAttr=poster? ' poster="'+esc(adMedia(poster))+'" data-chain="'+esc(adMediaChain(poster))+'" onerror="smAdErr(this)"' : '';
     var media = adKind(a)==='video'
       ? '<video src="'+esc(u)+'" data-chain="'+chain+'" onerror="smAdErr(this)"'+pAttr+' muted autoplay loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>'
-      : '<img src="'+esc(u)+'" data-chain="'+chain+'" onerror="smAdErr(this)" alt="'+esc(a.title||'إعلان')+'" loading="eager" decoding="async">';
+      : '<img src="'+esc(OPTIMG(u,900))+'" data-o="'+esc(u)+'" data-chain="'+chain+'" onerror="smImgErr(this)" alt="'+esc(a.title||'إعلان')+'" loading="'+((i===0)?'eager':'lazy')+'" decoding="async">';
     var inner = media + (href?'<span class="adcta">اعرف أكثر</span>':'');
     var cls='ads'+(i===0?' on':'');
     return href

@@ -11,6 +11,20 @@ IMG = BASE + '/img/'
 COVER_BASE = BASE + '/img/'
 COVERS = {'g-box','g-bags','g-couche','g-cards','g-sticker','g-zipper','g-brochure'}
 GROUP_IMG = {}   # gid -> image_url من جدول product_groups (نفس اللي التطبيق بيعرضه)
+
+def opt_img(u, w=400):
+    """رابط نسخة الـWebP المولّدة (-w400/-w900) لنفس الصورة، مع سيب الأصل لو مش قابل للتحويل."""
+    import re as _re
+    if not u:
+        return u
+    u = str(u)
+    if u.startswith('data:') or u.lower().endswith('.webp') or '.svg' in u.lower():
+        return u
+    return _re.sub(r'\.(jpe?g|png)(\?.*)?$', lambda m: '-w%d.webp' % w + (m.group(2) or ''), u, flags=_re.I)
+
+def img_attrs(u):
+    """onerror يرجع للأصل لو نسخة الـWebP مش موجودة."""
+    return ' data-o="%s" onerror="this.onerror=null;this.src=this.dataset.o"' % esc(u)
 STORAGE = SB + '/storage/v1/object/public/product-images/'
 
 def storage_url(v):
@@ -254,7 +268,7 @@ def home_card(p):
     u = img_of((p.get('images') or [None])[0]) or cover_of(p.get('group_id'))
     unit = esc(p.get('qty_unit') or 'قطعة')
     pr = p.get('print_min')
-    im = ('<img src="%s" alt="%s" width="640" height="360" loading="lazy" decoding="async">' % (esc(u), esc(p.get('name') or ''))) if u else ICON
+    im = ('<img src="%s"%s alt="%s" width="640" height="360" loading="lazy" decoding="async">' % (esc(opt_img(u)), img_attrs(u), esc(p.get('name') or ''))) if u else ICON
     return ('<a class="p" href="/p/%s.html"><div class="im">%s</div>\n'
             '   <div class="bd"><div class="nm" data-notr="1" %s>%s</div>\n'
             '    <div class="pr"><b>%s ج.م</b><span>/ %s</span></div>\n'
@@ -276,7 +290,7 @@ def sections_html(groups, products):
             gid = g.get('id')
             gp = by_group.get(gid) or []
             c = cover_of(gid) or img_of((gp[0].get('images') or [None])[0]) if gp else cover_of(gid)
-            pic = ('<img src="%s" alt="">' % esc(c)) if c else ('<div class="ph">%s</div>' % ICON)
+            pic = ('<img src="%s"%s alt="" width="400" height="225" loading="lazy" decoding="async">' % (esc(opt_img(c)), img_attrs(c))) if c else ('<div class="ph">%s</div>' % ICON)
             cards.append('<a class="cat" href="/c/%s.html">%s\n     <div class="ov"><b data-notr="1" %s>%s</b><span data-cnt="%d">%s</span></div></a>'
                          % (esc(str(gid)), pic, n_attrs(g), esc(g.get('name') or ''),
                             len(gp), ar_count(len(gp), 'product')))
@@ -335,7 +349,7 @@ def card_html(p, gid):
     name = str(p.get('name') or '')
     sizes = '|'.join(str(s or '').strip() for s in (p.get('opt1') or []) if str(s or '').strip())
     printed = (' · مطبوع من ' + money(p.get('print_min'))) if p.get('print_min') else ''
-    im = ('<img src="%s" alt="%s" width="640" height="360" loading="lazy" decoding="async">' % (esc(img), esc(name))) if img else ''
+    im = ('<img src="%s"%s alt="%s" width="640" height="360" loading="lazy" decoding="async">' % (esc(opt_img(img)), img_attrs(img), esc(name))) if img else ''
     return ('<a class="p" data-pid="%s" data-sizes="%s" href="/p/%s.html"><div class="im">%s</div>'
             '<div class="bd"><div class="nm" data-notr="1" %s>%s</div>'
             '%s'
@@ -889,9 +903,9 @@ def build():
         t = t.replace('<h1 id="ttl">القسم</h1>', '<h1 id="ttl" data-notr="1" %s>%s</h1>' % (n_attrs(g), esc(name)), 1)
         if cover:
             gcount = len([x for x in products if x.get('group_id') == gid])
-            banner = ('<img src="%s" alt="%s"><div class="ov"><strong class="bh1" data-notr="1" %s>%s</strong>'
+            banner = ('<img src="%s"%s alt="%s" width="1200" height="675"><div class="ov"><strong class="bh1" data-notr="1" %s>%s</strong>'
                       '<p><span data-cnt="%d">%s</span> · <span data-t="الأسعار بالوحدة وحدود الكمية مكتوبة على كل منتج">الأسعار بالوحدة وحدود الكمية مكتوبة على كل منتج</span></p></div>'
-                      % (esc(cover), esc(name), n_attrs(g), esc(name), gcount, ar_count(gcount, 'product')))
+                      % (esc(opt_img(cover, 900)), img_attrs(cover), esc(name), n_attrs(g), esc(name), gcount, ar_count(gcount, 'product')))
             t = t.replace('<div class="banner" id="banner" style="display:none"></div>',
                           '<div class="banner" id="banner">%s</div>' % banner, 1)
         gp = [x for x in products if x.get('group_id') == gid]
