@@ -1,13 +1,13 @@
 {
- "version": "1.14.46",
- "versionName": "1.14.46",
- "versionCode": 261,
- "vc": 261,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.46.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.46.apk",
- "apkSha256": "2b06af1db43845f360054f8c61e2aa8d81176ecfc072ed51f1fca042756bb938",
- "sha256": "2b06af1db43845f360054f8c61e2aa8d81176ecfc072ed51f1fca042756bb938",
+ "version": "1.14.47",
+ "versionName": "1.14.47",
+ "versionCode": 262,
+ "vc": 262,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.47.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.47.apk",
+ "apkSha256": "8402a5808ce813cfa0e97af16db9e423dd5d3165da6dee6b9ad018f8c02cd6e6",
+ "sha256": "8402a5808ce813cfa0e97af16db9e423dd5d3165da6dee6b9ad018f8c02cd6e6",
  "size": 5702213,
- "notes": "• صورة البروفايل بتتحدث لما تفتح «حسابي» أو ترجع للتطبيق",
- "lastModified": "2026-12-26T19:45:00Z"
+ "notes": "• الأغلفة الجديدة ظاهرة في الأقسام\n• صورة البروفايل بتتحدث لما تفتح «حسابي»\n• حساب من غير اسم مابقاش بيعرض الإيميل مرتين",
+ "lastModified": "2026-12-26T20:05:00Z"
 }
