@@ -67,7 +67,7 @@ background:linear-gradient(96deg,#BC3B11 0%,#B32C3A 42%,#A60E4B 78%,#A00052 100%
 .p .mins{font-size:11.5px;color:var(--mut);line-height:1.8}
 .crumb{display:flex;gap:8px;align-items:center;color:var(--mut);font-size:12.5px;margin:24px 0 6px}
 .crumb a{color:var(--ink2);font-weight:700}
-.banner{margin-top:14px;border-radius:24px;overflow:hidden;position:relative;aspect-ratio:3.2/1;background:#1F1F1D}
+.banner{margin-top:14px;border-radius:24px;overflow:hidden;position:relative;aspect-ratio:16/9;max-width:760px;margin-left:auto;margin-right:auto;background:#1F1F1D}
 .banner img{width:100%;height:100%;object-fit:cover}
 .banner .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:32px;background:linear-gradient(to top,rgba(18,12,10,.9),rgba(18,12,10,.08));color:#fff}
 .banner h1{font-size:32px;font-weight:900}
