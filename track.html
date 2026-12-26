@@ -19,7 +19,11 @@
 </main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
 <script src="ordertext.js?v=20261227a"></script><script src="/src.js?v=1"></script><script src="app.js?v=20261229c"></script><script src="auth.js?v=20261227a"></script><script src="i18n.js?v=20261225b"></script><script>
-const LAB={sent:'اتسجل ووصل لفريق شومصر',confirmed:'اتأكد',in_production:'تحت التنفيذ',ready:'جاهز',shipping:'قيد الشحن',shipped:'تم الشحن',delivered:'اتسلّم',cancelled:'ملغي',new:'جديد'};
+/* خريطة الحالات بالعربي + لون لكل حالة. مفيش كود إنجليزي بيطلع للعميل، وأي حالة مش معروفة بتظهر «قيد المتابعة». */
+const ST={sent:['تم الإرسال','#9AA0A6'],confirmed:['تم التأكيد','#9AA0A6'],progress:['قيد التنفيذ','#9AA0A6'],ready:['جاهز للتسليم','#FFB27A'],shipping:['قيد الشحن','#5BA8FF'],shipped:['تم الشحن','#5BA8FF'],done:['تم التسليم','#38C172'],canceled:['ملغي','#FF6B6B'],
+ in_production:['قيد التنفيذ','#9AA0A6'],delivered:['تم التسليم','#38C172'],cancelled:['ملغي','#FF6B6B'],new:['جديد','#9AA0A6'],pending:['قيد المتابعة','#9AA0A6'],returned:['مرتجع','#FF6B6B'],archived:['مؤرشف','#9AA0A6']};
+function stLabel(s){var v=ST[String(s||'').trim().toLowerCase()];return v?v[0]:'قيد المتابعة';}
+function stColor(s){var v=ST[String(s||'').trim().toLowerCase()];return v?v[1]:'#9AA0A6';}
 function esc(s){return String(s==null?'':s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));}
 async function track(){
  const oid=document.getElementById('oid').value.trim(), phn=document.getElementById('phn').value.trim();
@@ -37,7 +41,7 @@ async function track(){
   window.__lastWaTxt=_wtxt;
   out.innerHTML=`<div style="border:1px solid #332B22;border-radius:16px;padding:18px;background:#201A14">
     <div class="min" style="font-size:12.5px">رقم الطلب</div><div style="font-size:19px;font-weight:900;color:#fff">${esc(d.id)}</div>
-    <div class="min" style="font-size:12.5px;margin-top:10px">الحالة</div><div style="font-size:16px;font-weight:800;color:#FFB27A">${esc(d.status_label||LAB[d.status]||d.status||'—')}</div>
+    <div class="min" style="font-size:12.5px;margin-top:10px">الحالة</div><div style="font-size:16px;font-weight:800;color:${stColor(d.status)}">${esc(d.status_label||stLabel(d.status))}</div>
     <div class="min" style="font-size:12.5px;margin-top:10px">تاريخ الطلب</div><div style="font-size:13.5px;color:#DFD2C1">${esc(dtFull(d.created_at))}</div>
     <div class="min" style="font-size:12.5px;margin-top:10px">البنود</div>${items||'<div class="min" style="font-size:13px">—</div>'}
     ${d.subtotal!=null?`<div class="min" style="font-size:13px;margin-top:10px">إجمالي البنود: <b style="color:var(--ink)">${SM.money(d.subtotal)} ج.م</b></div>`:''}
