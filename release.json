@@ -1,13 +1,13 @@
 {
- "version": "1.14.35",
- "versionName": "1.14.35",
- "versionCode": 251,
- "vc": 251,
+ "version": "1.14.36",
+ "versionName": "1.14.36",
+ "versionCode": 252,
+ "vc": 252,
  "apkUrl": "https://showmasr.com/apk/showmasr-customer-latest.apk",
  "apk": "https://showmasr.com/apk/showmasr-customer-latest.apk",
- "apkSha256": "d0d64bf20cb84e8afdf4cad45f90e757d67e48f046a75471eca967c4aa13020a",
- "sha256": "d0d64bf20cb84e8afdf4cad45f90e757d67e48f046a75471eca967c4aa13020a",
+ "apkSha256": "edd68593e033104515e4baaa396a360380244b81ab2789294cc36dd774f407d3",
+ "sha256": "edd68593e033104515e4baaa396a360380244b81ab2789294cc36dd774f407d3",
  "size": 5718533,
- "notes": "• إشعار التحديث بيختفي بعد ما تحدّث\n• رقم النسخة ظاهر في حسابي",
- "lastModified": "2026-12-26T13:05:00Z"
+ "notes": "نسخة العملاء 1.14.36 — تحديث جديد من شومصر.",
+ "lastModified": "2026-12-26T14:20:00Z"
 }
