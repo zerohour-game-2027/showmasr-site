@@ -1890,6 +1890,7 @@ function rtRefresh(){
   RT_T=setTimeout(function(){
     try{ if(!LIVE) return; syncAll().then(function(){ try{ rerender(); }catch(e){} }).catch(function(){}); }catch(e){}
     try{ if(TH_VIEW) loadThread(false); }catch(e){}
+    try{ if(document.getElementById('thread')&&document.getElementById('thread').classList.contains('on')) loadAllow(); }catch(e){}
   },700);
 }
 function startRealtime(){
@@ -4384,11 +4385,38 @@ function supAdminLive(){
     });
   }catch(e){}
 }
+var TH_ALLOW=null;
+/* 1.12.243: زرار «استقبال صور من العميل» — بيكتب allow_attachments على الجلسة، والموقع بيقراه */
+function renderAllow(){
+  var box=document.getElementById('thRoBox'); if(!box) return;
+  var sid=thSid();
+  if(!sid||TH_ALLOW===null){ box.innerHTML=''; return; }
+  var on=!!TH_ALLOW;
+  box.innerHTML='<div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)">'
+   +'<div style="flex:1;min-width:0"><b style="font-size:13px">استقبال صور من العميل</b>'
+   +'<div class="muted" style="font-size:11px;line-height:1.7;margin-top:2px">'+(on?'مفتوح — العميل يقدر يرفع صور وملفات في المحادثة.':'مقفول — العميل مش هيقدر يرفع صور، والموقع بيقوله إن الرفع مقفول.')+'</div></div>'
+   +'<button type="button" onclick="toggleAllow()" style="border:0;border-radius:999px;padding:9px 16px;font-family:inherit;font-weight:900;font-size:12.5px;cursor:pointer;color:#fff;background:'+(on?'#1B7A3D':'#9A8F86')+'">'+(on?'مفتوح':'مقفول')+'</button></div>';
+}
+function loadAllow(){
+  var sid=thSid();
+  if(!sid||!LIVE){ TH_ALLOW=null; renderAllow(); return; }
+  SB.rest('sm_support_sessions?select=id,allow_attachments&id=eq.'+sid).then(function(r){
+    TH_ALLOW=!!(r&&r[0]&&r[0].allow_attachments); renderAllow();
+  }).catch(function(){ TH_ALLOW=null; renderAllow(); });
+}
+function toggleAllow(){
+  var sid=thSid(); if(!sid) return;
+  if(!can('support_reply')){ toast(smTr('مالكش صلاحية الرد على الدعم')); return; }
+  var v=!TH_ALLOW; TH_ALLOW=v; renderAllow();
+  SB.rest('sm_support_sessions?id=eq.'+sid,{method:'PATCH',prefer:'return=minimal',json:{allow_attachments:v}})
+   .then(function(){ toast(smTr(v?'العميل يقدر يبعت صور دلوقتي':'استقبال الصور اتقفل')); })
+   .catch(function(e){ TH_ALLOW=!v; renderAllow(); toast(errTxt(e)); });
+}
 var TH_TK=[],TH_VIEW=null,TH_NAME='';
 var TH_TK_OPEN=false;
 function toggleTickets(){ TH_TK_OPEN=!TH_TK_OPEN; renderTickets(); }
 function openThread(uid){ TH_USER=uid; TH_SIG=''; TH_VIEW=null; TH_TK=[]; TH_TK_OPEN=false; document.getElementById('thTickets').innerHTML=''; document.getElementById('thread').className='screen'; var t=THR.filter(function(x){return x.user_id===uid})[0]||{};
-  TH_NAME=t.name||smTr('عميل'); document.getElementById('thHead').textContent=TH_NAME+(t.phone?' · '+t.phone:''); go('thread'); loadTickets().then(function(){ loadThread(true); });
+  TH_NAME=t.name||smTr('عميل'); document.getElementById('thHead').textContent=TH_NAME+(t.phone?' · '+t.phone:''); go('thread'); TH_ALLOW=null; loadTickets().then(function(){ loadThread(true); loadAllow(); });
   if(TH_TIMER) clearInterval(TH_TIMER); TH_TIMER=setInterval(function(){ var cur=document.querySelector('.screen.on'); if(!cur||cur.id!=='thread'){ clearInterval(TH_TIMER); TH_TIMER=null; return; } loadThread(false); if(!TH_VIEW) loadTickets(); },5000); }
 function loadThread(force){
   if(!LIVE){ document.getElementById('thChat').innerHTML='<div class="msg them">'+smTr('عايز أغير الكمية في طلبي')+'<div class="tm">02:08</div></div><div class="msg me">'+smTr('أكيد، قولي الكمية الجديدة')+'<div class="tm">02:10</div></div>'; return; }
@@ -4474,7 +4502,7 @@ function renderTickets(){
   } else ro.innerHTML='';
   var note=document.getElementById('thChat'); if(!TH_VIEW&&cur&&cur.closed_at&&note) { /* closed current ticket: input hidden by class cl */ }
 }
-function openTicket(id){ TH_VIEW=(id&&TH_TK[0]&&id!==TH_TK[0].id)?id:null; TH_SIG=''; renderTickets(); loadThread(true); }
+function openTicket(id){ TH_VIEW=(id&&TH_TK[0]&&id!==TH_TK[0].id)?id:null; TH_SIG=''; TH_ALLOW=null; renderTickets(); loadThread(true); loadAllow(); }
 function openAtt(el){ SB.signedUrl('support-files',el.getAttribute('data-att'),3600).then(function(u){ openUrl(u); }); }
 function thPick(i){ TH_FILE=i.files&&i.files[0]||null; document.getElementById('thFileName').textContent=TH_FILE?(smTr('مرفق: ')+TH_FILE.name):''; }
 function sendReply(){
