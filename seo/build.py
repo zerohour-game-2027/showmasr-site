@@ -618,6 +618,101 @@ def prune(active_products, active_groups, all_product_ids=None):
     return gone
 
 
+def _opt_list(p):
+    v = p.get('opt1')
+    if isinstance(v, list):
+        out = [str(x).strip() for x in v if str(x).strip()]
+    elif isinstance(v, str) and v.strip():
+        try:
+            j = json.loads(v)
+            out = [str(x).strip() for x in j] if isinstance(j, list) else [v.strip()]
+        except Exception:
+            out = [x.strip() for x in v.split(',') if x.strip()]
+    else:
+        out = []
+    return out
+
+
+def static_product_block(p, name, price, unit, mn, gname_s, gid):
+    """محتوى المنتج كنص حقيقي في الـHTML وقت البناء — عشان الزاحف يشوفه من غير JS.
+    الـJS بعد كده بي hydrate فوقه، فالتجربة للمستخدم ما بتتغيرش."""
+    desc = str(p.get('description') or '').strip()
+    paras = [x.strip() for x in desc.split('\n') if x.strip()]
+    sizes = _opt_list(p)
+    size_lab = str(p.get('opt1_lab') or '').strip() or 'المقاس'
+    unit_lab = unit_label(p)
+    per = per_of(p)
+    price_html = ('<b>%s ج.م</b><span>/ %s</span>' % (money(price), unit_lab)) if price > 0 \
+                 else '<b>حسب المقاس</b><span>— اطلب عرض سعر</span>'
+    rows = []
+    rows.append(('القسم', gname_s))
+    if sizes:
+        rows.append((size_lab, '، '.join(sizes[:12]) + ('…' if len(sizes) > 12 else '')))
+    if p.get('material_label'):
+        rows.append(('الخامة', str(p.get('material_label'))))
+    rows.append(('الوحدة', unit_lab))
+    rows.append(('أقل كمية', '%s %s' % (money(mn), unit_lab)))
+    if Number_step := p.get('step'):
+        try:
+            st = float(Number_step)
+        except Exception:
+            st = 0
+        if st > 1:
+            rows.append(('الكمية بتزيد بـ', '%s %s' % (money(st), unit_lab)))
+    if p.get('print_enabled') is not False:
+        pr = p.get('print_min')
+        face = p.get('print_faces_max')
+        line = 'متاحة'
+        try:
+            if pr and float(pr) > 0:
+                line += ' — أقل كمية للطباعة %s %s' % (money(float(pr)), unit_lab)
+        except Exception:
+            pass
+        try:
+            if face and float(face) > 1:
+                line += ' — لحد %d وجه' % int(float(face))
+        except Exception:
+            pass
+        if p.get('print_note'):
+            line += ' — ' + str(p.get('print_note'))
+        rows.append(('الطباعة', line))
+    if per > 1:
+        rows.append(('طريقة البيع', '%s %s في المرة' % (money(per), unit_lab)))
+    spec = ''.join('<div class="acct-kv"><span>%s</span><b>%s</b></div>' % (esc(k), esc(v)) for k, v in rows)
+    body = ''.join('<p style="margin-top:10px">%s</p>' % esc(t) for t in paras) or \
+           '<p style="margin-top:10px">%s متوفر من شومصر بمقاسات وأسعار وحد أدنى واضح للكمية.</p>' % esc(name)
+    steps = ('<h2 style="font-size:17px;margin:22px 0 8px">إزاي تطلب</h2>'
+             '<ol style="margin:0;padding-inline-start:20px;line-height:2;font-size:13.5px">'
+             '<li>اختار %s والكمية من الصفحة دي، والكمية بتزيد بـ%s %s.</li>'
+             '<li>حدّد حالة الطباعة: سادة من غير طباعة، أو مطبوع بلوجو/تصميم.</li>'
+             '<li>راجع الطلب في السلة، واكتب اسمك ورقم واتساب والعنوان.</li>'
+             '<li>بعد ما تبعت الطلب، السعر النهائي والتصميم والشحن بيتأكدوا مع فريق المبيعات على واتساب.</li>'
+             '</ol>') % (esc(size_lab), esc(money(p.get('step') or 1)), esc(unit_lab))
+    print_block = ('<h2 style="font-size:17px;margin:22px 0 8px">الطباعة والتصميم</h2>'
+                   '<p style="margin:0;line-height:2;font-size:13.5px">الطباعة على %s بتتم بعد تأكيد التصميم. '
+                   'بنقبل ملفات PDF أو AI أو PSD أو CDR أو صورة بجودة عالية، ولو معندكش ملف جاهز فريق شومصر يقدر يعمل التصميم '
+                   'أو تصميم اللوجو بتكلفة منفصلة تتحدد حسب الشغل. اللوجو بيتحفظ عندنا باسمك، فمش هتحتاج تبعته كل مرة.</p>'
+                   % esc(name))
+    ship_block = ('<h2 style="font-size:17px;margin:22px 0 8px">التوصيل والدفع</h2>'
+                  '<p style="margin:0;line-height:2;font-size:13.5px">الشحن داخل مصر، وتكلفته بتتحسب حسب الحجم والوزن والكمية '
+                  'وقت تجهيز الطلب. عربون ٥٠٪ من قيمة الطلب بيتدفع لتأكيد التنفيذ، والباقي حسب طريقة الاستلام. '
+                  'الدفع عن طريق المبيعات وأرقامنا الرسمية فقط: إنستاباي، فودافون كاش، أو كاش في المكتب. '
+                  'الموقع مابيسجّلش دفع أونلاين ومابيطلبش بيانات كارت.</p>')
+    head_block = ('<div class="info"><h1>' + esc(name) + '</h1><div class="price">' + price_html + '</div>'
+                  '<div class="min">أقل كمية ' + money(mn) + ' ' + esc(unit_lab) + '</div>'
+                  + body + '</div>')
+    spec_block = ('<div class="info" style="margin-top:12px"><h2 style="font-size:17px;margin:0 0 10px">المواصفات</h2>'
+                  + spec + '</div>')
+    lead_block = ('<h2 style="font-size:17px;margin:22px 0 8px">مدة التنفيذ والاستلام</h2>'
+                  '<p style="margin:0;line-height:2;font-size:13.5px">مدة التنفيذ بتتحدد حسب الكمية وحسب نوع الطباعة، '
+                  'وبتتأكد معاك على واتساب قبل ما نبدأ. الطلبات السادة اللي موجودة في المخزن بتخرج على طول، '
+                  'والطلبات المطبوعة بتدخل خط التنفيذ بعد اعتماد التصميم. تقدر تستلم من المكتب في شبرا الخيمة، '
+                  'أو نشحن لعنوانك في أي محافظة، والاستلام من المكتب بيوفر مصاريف الشحن.</p>')
+    tail_block = '<div class="info" style="margin-top:12px">' + steps + print_block + lead_block + ship_block + '</div>'
+    return head_block + spec_block + tail_block
+
+
+
 def build():
     prod_tpl = io.open(SITE + '/product.html', encoding='utf-8').read()
     cat_tpl = io.open(SITE + '/category.html', encoding='utf-8').read()
@@ -682,9 +777,7 @@ def build():
             t = t.replace('</head>', static_ld + '</head>', 1)
         price_html = ('<b>%s ج.م</b><span>/ %s</span>' % (money(price), unit_label(p))) if price > 0 \
                      else '<b>حسب المقاس</b><span>— اطلب عرض سعر</span>'
-        block = ('<div class="info"><h1>%s</h1><div class="price">%s</div>'
-                 '<div class="min">أقل كمية %s %s</div><p style="margin-top:10px">%s</p></div>'
-                 % (esc(name), price_html, money(mn), esc(unit), esc(desc)))
+        block = static_product_block(p, name, price, unit, mn, gname_s, gid)
         crumb = ('<a href="/">الرئيسية</a> / <a href="/c/%s.html">%s</a> / <b data-notr="1" style="color:var(--ink)">%s</b>'
                  % (esc(str(gid or '')), esc(gname_s), esc(name)))
         t = t.replace('<div class="crumb" id="crumb"></div>', '<div class="crumb" id="crumb">%s</div>' % crumb, 1)
