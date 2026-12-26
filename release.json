@@ -1,13 +1,13 @@
 {
- "version": "1.14.50",
- "versionName": "1.14.50",
- "versionCode": 265,
- "vc": 265,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.50.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.50.apk",
- "apkSha256": "321c88644ac95af1c1086297087f60c9350682d60498f8be5f961770de4d742e",
- "sha256": "321c88644ac95af1c1086297087f60c9350682d60498f8be5f961770de4d742e",
+ "version": "1.14.51",
+ "versionName": "1.14.51",
+ "versionCode": 266,
+ "vc": 266,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.51.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.51.apk",
+ "apkSha256": "58559982713cd83bc1429302fee3b3514d49af8349825a7c51e6c4ee96bc6ed9",
+ "sha256": "58559982713cd83bc1429302fee3b3514d49af8349825a7c51e6c4ee96bc6ed9",
  "size": 5706309,
- "notes": "• البحث بقى زي الموقع بالظبط (همزة/تاء مربوطة/جمع/مرادفات/وصف المنتج)\n• سطر الطباعة في المنتجات الديجيتال بقى «ديجيتال — ألوان كاملة»\n• البحث مابقاش يبعت طلب للسيرفر مع كل حرف",
- "lastModified": "2026-12-26T22:30:00Z"
+ "notes": "• سطر المنصات بقى من البيانات (أي منصة جديدة تظهر، والمخفي يختفي)\n• كمية أقل من الحد الأدنى بقت بتترفع للحد الأدنى زي الموقع\n• البحث زي الموقع بالظبط + سطر طباعة الديجيتال صح",
+ "lastModified": "2026-12-26T22:50:00Z"
 }
