@@ -607,8 +607,11 @@ def prune(active_products, active_groups, all_product_ids=None):
                     '<body style="font-family:system-ui,sans-serif;padding:28px;text-align:center">'
                     '<p>القسم ده لسه فاضي. <a href="%s" style="color:#F06A24;font-weight:800">شوف الأقسام المتاحة</a>.</p>'
                     '</body></html>' % (BASE, target, target, json.dumps(target), target))
-            io.open(f, 'w', encoding='utf-8').write(stub)
-            gone.append('c/' + gid + ' -> ' + target)
+            try:
+                os.remove(f)
+            except OSError:
+                pass
+            gone.append('c/' + gid + ' -> 404')
             continue
         os.remove(f)
         gone.append('c/' + gid + ' (removed)')
