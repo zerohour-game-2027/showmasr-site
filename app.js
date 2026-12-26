@@ -1093,7 +1093,7 @@ function mountAds(el,list){
 
 /* ---- جرس الإشعارات في الهيدر: ردود الدعم وحالة الطلبات ---- */
 (function(){
-  var LAB={sent:'اتسجل ووصل لفريق شومصر',confirmed:'اتأكد',in_production:'تحت التنفيذ',ready:'جاهز',shipped:'تم الشحن',delivered:'اتسلّم',cancelled:'ملغي'};
+  var LAB={sent:'اتسجل ووصل لفريق شومصر',confirmed:'اتأكد',in_production:'تحت التنفيذ',ready:'جاهز',shipping:'قيد الشحن',shipped:'تم الشحن',delivered:'اتسلّم',cancelled:'ملغي'};
   /* جسم الإشعار بنفس كلام المرجع (1.13.x) */
   function orderBody(st,updated){
     var d='';
