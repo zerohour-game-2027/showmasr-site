@@ -1,13 +1,13 @@
 {
- "version": "1.14.43",
- "versionName": "1.14.43",
- "versionCode": 258,
- "vc": 258,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.43.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.43.apk",
- "apkSha256": "590a5cb1e1e9a45e2637fd442cd298376ca782d8ebc4844c7d4803786e59ba14",
- "sha256": "590a5cb1e1e9a45e2637fd442cd298376ca782d8ebc4844c7d4803786e59ba14",
- "size": 5689925,
- "notes": "• الجلسة بتفضل محفوظة بعد التحديث\n• إشعار التحديث مرة واحدة من السيرفر",
- "lastModified": "2026-12-26T18:57:00Z"
+ "version": "1.14.44",
+ "versionName": "1.14.44",
+ "versionCode": 259,
+ "vc": 259,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.44.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.44.apk",
+ "apkSha256": "117190ac7a6aa5f54d4179a625a377688349d8ef804ccd62e33b61c8aed6bfce",
+ "sha256": "117190ac7a6aa5f54d4179a625a377688349d8ef804ccd62e33b61c8aed6bfce",
+ "size": 5702213,
+ "notes": "• الترجمة كاملة في الإنجليزي والفرنساوي والألماني\n• الطلب بيقولك لو ملف التصميم مش اترفع",
+ "lastModified": "2026-12-26T19:15:00Z"
 }
