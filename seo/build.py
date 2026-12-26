@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Prerender static product (/p/<id>.html) and category (/c/<g>.html) pages."""
 import io, json, os, sys, html, re, glob, datetime, urllib.request
+from urllib.parse import quote
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SB = 'https://lxurfcqzxcszkodlatls.supabase.co'
