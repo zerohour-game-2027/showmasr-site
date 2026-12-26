@@ -1,13 +1,13 @@
 {
- "version": "1.14.37",
- "versionName": "1.14.37",
- "versionCode": 253,
- "vc": 253,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-latest.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-latest.apk",
- "apkSha256": "521030d6f4b71210fe6cf4cc1e92dee2f2481142af73e62e9ab2f35da9387763",
- "sha256": "521030d6f4b71210fe6cf4cc1e92dee2f2481142af73e62e9ab2f35da9387763",
- "size": 5718533,
- "notes": "التطبيق مبقاش يعرض إشعار تحديث وهو على أحدث نسخة، وبيبعت رقم نسخته مع تسجيل الإشعارات.",
- "lastModified": "2026-12-26T15:25:00Z"
+ "version": "1.14.38",
+ "versionName": "1.14.38",
+ "versionCode": 254,
+ "vc": 254,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.38.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.38.apk",
+ "apkSha256": "4f0640f4487697c2bac199700d99242b9692c8ded57ce6d0ff72b32eaad7e90a",
+ "sha256": "4f0640f4487697c2bac199700d99242b9692c8ded57ce6d0ff72b32eaad7e90a",
+ "size": 5792325,
+ "notes": "• إصلاح التحديث: التطبيق كان بيرفض التثبيت وبيقول «النسخة اللي نزّلتها مش أحدث» — بقى يثبّت عادي",
+ "lastModified": "2026-12-26T18:05:50Z"
 }
