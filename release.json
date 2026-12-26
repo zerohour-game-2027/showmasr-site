@@ -1,13 +1,13 @@
 {
- "version": "1.14.40",
- "versionName": "1.14.40",
- "versionCode": 255,
- "vc": 255,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.40.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.40.apk",
- "apkSha256": "3ca88142f30a539d108c56007c6ed606f4f135f4e0646e38f4cea2e90e085058",
- "sha256": "3ca88142f30a539d108c56007c6ed606f4f135f4e0646e38f4cea2e90e085058",
- "size": 5792325,
- "notes": "• إشعار التحديث مبقى يظهر بعد ما تحدّث",
- "lastModified": "2026-12-26T18:24:30Z"
+ "version": "1.14.41",
+ "versionName": "1.14.41",
+ "versionCode": 256,
+ "vc": 256,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.41.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.41.apk",
+ "apkSha256": "1c8070d97515e9f9bda04e1f01c57967df971945c41b43e06452b821ffa0c764",
+ "sha256": "1c8070d97515e9f9bda04e1f01c57967df971945c41b43e06452b821ffa0c764",
+ "size": 5689925,
+ "notes": "• إشعار التحديث مبقى يظهر بعد ما تحدّث\n• الكارت يختفي أول ما تكون على آخر نسخة",
+ "lastModified": "2026-12-26T18:33:00Z"
 }
