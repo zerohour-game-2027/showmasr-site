@@ -1,13 +1,13 @@
 {
- "version": "1.14.36",
- "versionName": "1.14.36",
- "versionCode": 252,
- "vc": 252,
+ "version": "1.14.37",
+ "versionName": "1.14.37",
+ "versionCode": 253,
+ "vc": 253,
  "apkUrl": "https://showmasr.com/apk/showmasr-customer-latest.apk",
  "apk": "https://showmasr.com/apk/showmasr-customer-latest.apk",
- "apkSha256": "edd68593e033104515e4baaa396a360380244b81ab2789294cc36dd774f407d3",
- "sha256": "edd68593e033104515e4baaa396a360380244b81ab2789294cc36dd774f407d3",
+ "apkSha256": "521030d6f4b71210fe6cf4cc1e92dee2f2481142af73e62e9ab2f35da9387763",
+ "sha256": "521030d6f4b71210fe6cf4cc1e92dee2f2481142af73e62e9ab2f35da9387763",
  "size": 5718533,
- "notes": "رقم النسخة بقى ظاهر في «حسابي». التطبيق بيمسح إشعارات التحديث القديمة أول ما يفتح، وبيتأكد إن ملف التحديث أحدث قبل تثبيته.",
- "lastModified": "2026-12-26T14:20:00Z"
+ "notes": "التطبيق مبقاش يعرض إشعار تحديث وهو على أحدث نسخة، وبيبعت رقم نسخته مع تسجيل الإشعارات.",
+ "lastModified": "2026-12-26T15:25:00Z"
 }
