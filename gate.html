@@ -79,11 +79,12 @@ function smHash(){var h=location.hash;
 smHash();window.addEventListener('hashchange',smHash);
 /* داخل بالفعل؟ مفيش داعي نسأله تاني */
 (async function(){ try{ const q=new URLSearchParams(location.search).get('e'); if(q){ var el=document.getElementById('inMail'); if(el&&!el.value) el.value=q; var fg=document.getElementById('fgMail'); if(fg&&!fg.value) fg.value=q; } }catch(e){} })();
+function gateNext(){try{var n=new URLSearchParams(location.search).get('next')||'';n=n.replace(/^\/+/,'');if(/^[a-z0-9._\-\/]+\.html(\?[a-z0-9=&_\-]*)?$/i.test(n))return '/'+n;}catch(e){}return '/';}
 (async function(){ try{ const s=await AUTH.ensure(); if(s){ location.replace('/'); } }catch(e){} })();
 document.getElementById('doIn').onclick=async()=>{msg('');
  const m=document.getElementById('inMail').value.trim(), p=document.getElementById('inPass').value;
  if(!m||!p){msg('اكتب الإيميل أو الموبايل أو اسم المستخدم وكلمة السر');return;}
- try{ await AUTH.signInIdent(m,p); location.replace('/'); }catch(e){ msg(e.message); } };
+ try{ await AUTH.signInIdent(m,p); location.replace(gateNext()); }catch(e){ msg(e.message); } };
 document.getElementById('doUp').onclick=async()=>{msg('');
  const name=document.getElementById('upName').value.trim(), phone=document.getElementById('upPhone').value.trim(),
        mail=document.getElementById('upMail').value.trim(), pw=document.getElementById('upPass').value,
@@ -106,7 +107,7 @@ document.getElementById('doUp').onclick=async()=>{msg('');
      if(src||inv){
        try{ await AUTH.rpc('sm_set_source',{p_source:src||'دعوة',p_code:inv||null}); }catch(e){ try{ console.warn('set_source',e&&e.message); }catch(_e){} }
      }
-     location.replace('/');
+     location.replace(gateNext());
    } else { msg('الحساب اتعمل — أكّد الإيميل بعدين سجّل دخول.'); }
  }
  catch(e){ const m=String(e.message||'');

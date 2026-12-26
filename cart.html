@@ -17,6 +17,7 @@
    <button id="btnWa" type="button" class="order" style="background:var(--card);color:var(--or);border:1px solid var(--or);box-shadow:none;width:100%;cursor:pointer;font-family:inherit;margin-top:10px">كمّل الطلب على واتساب</button>
    <div id="waNote" class="min" style="font-size:11.5px;margin-top:8px;display:none">من غير حساب: بنسجّل طلبك الأول (بياخد رقم طلب ويظهر عندنا في الطلبات) وبعدها بنفتح واتساب بنفس التفاصيل. لو المنتج مطبوع، ابعت ملف اللوجو في نفس المحادثة.</div>
    <div id="msg" class="min" role="status" style="font-size:12.5px;margin-top:10px;color:#C0390F"></div>
+   <div id="loginBack" style="display:none;margin-top:10px"><a href="gate.html?next=cart.html" style="display:inline-block;border:0;border-radius:14px;padding:12px 18px;background:linear-gradient(180deg,var(--or2),var(--or));color:#fff;font-family:inherit;font-weight:900;font-size:13.5px;text-decoration:none">سجّل دخول وارجع كمّل طلبك</a></div>
    <p class="min" style="font-size:11.5px;margin-top:10px">السعر المعروض للوحدة الساده. الطباعة والتصميم والتوصيل بيتأكدوا مع فريق المبيعات على واتساب قبل التنفيذ.</p>
    <div id="loginAsk" style="display:none;margin-top:14px;border:1.5px solid var(--or);border-radius:14px;padding:12px">
      <div style="font-weight:900;color:var(--or)">سجّل دخول عشان تكمّل طلبك</div>
@@ -132,6 +133,9 @@ async function waOrder(){
  if(btn){ btn.disabled=true; btn.textContent='بنسجّل الطلب…'; }
  msg('');
  try{
+   const _wasIn=!!AUTH.sess();
+   if(_wasIn){ try{ await AUTH.refresh(); }catch(_r){} }
+   if(_wasIn&&!AUTH.sess()) throw new Error('NOT_SIGNED_IN');
    let o;
    if(AUTH.sess()){
      try{ await AUTH.saveAddress({governorate:gov,area:area,street:street,building:bld||null}); }catch(e){}
@@ -151,11 +155,16 @@ async function waOrder(){
  }catch(e){
    try{ if(tab) tab.close(); }catch(_){}
    const m=String((e&&e.message)||'');
+   var _lb=document.getElementById('loginBack'); if(_lb) _lb.style.display='none';
    if(/CUSTOMER_NAME_REQUIRED/.test(m)) msg('اكتب الاسم بالكامل عشان نقدر نسجّل الطلب.');
    else if(/CUSTOMER_PHONE_INVALID/.test(m)) msg('رقم الواتساب لازم 11 رقم ويبدأ بـ01.');
    else if(/CUSTOMER_ADDRESS_REQUIRED/.test(m)) msg('العنوان ناقص — اكتب المحافظة والمنطقة والشارع.');
    else if(/TOO_MANY_ORDERS/.test(m)) msg('فيه أكتر من طلب بنفس الرقم في وقت قصير — جرّب بعد شوية أو كلّمنا على واتساب.');
    else if(/الكمية|أقل كمية|مضاعفات/.test(m)) msg(m);
+   else if(/NOT_SIGNED_IN|not_signed_in/i.test(m)){
+     msg('جلستك انتهت — سجّل دخول تاني وارجع كمّل طلبك. سلتك محفوظة زي ما هي.');
+     var _lb2=document.getElementById('loginBack'); if(_lb2) _lb2.style.display='block';
+   }
    else msg('مش قادرين نسجّل الطلب دلوقتي — متحوّلناش على واتساب عشان طلبك ما يضيعش. جرّب تاني أو كلّمنا على واتساب من تحت.');
  }finally{
    if(btn){ btn.disabled=false; btn.textContent=lbl; }
