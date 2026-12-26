@@ -103,7 +103,32 @@ def set_head(t, reps, title, desc, url, image):
                       '<meta property="og:image" content="%s">' % esc(image), 1)
         t = t.replace('<meta name="twitter:image" content="https://showmasr.com/og-image.jpg">',
                       '<meta name="twitter:image" content="%s">' % esc(image), 1)
+        # أبعاد og لازم تطابق الصورة الحقيقية (مش 1200×630 الثابتة)
+        sz = local_image_size(image)
+        if sz:
+            t = t.replace('<meta property="og:image:width" content="1200">',
+                          '<meta property="og:image:width" content="%d">' % sz[0], 1)
+            t = t.replace('<meta property="og:image:height" content="630">',
+                          '<meta property="og:image:height" content="%d">' % sz[1], 1)
     return t
+
+def local_image_size(url):
+    """أبعاد الصورة الحقيقية من الملف المحلي المطابق للرابط، أو None."""
+    try:
+        from PIL import Image
+    except Exception:
+        return None
+    if not url or not url.startswith('https://showmasr.com/'):
+        return None
+    path = url[len('https://showmasr.com/'):].split('?')[0]
+    if not os.path.exists(path):
+        return None
+    try:
+        with Image.open(path) as im:
+            return im.size
+    except Exception:
+        return None
+
 
 REL_FIX = [('src="src.js?', 'src="/src.js?'), ('src="app.js?', 'src="/app.js?'), ('src="auth.js?', 'src="/auth.js?'),
            ('src="i18n.js?', 'src="/i18n.js?'), ('href="styles.css?', 'href="/styles.css?')]
