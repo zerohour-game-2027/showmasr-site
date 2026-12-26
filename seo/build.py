@@ -698,7 +698,8 @@ def static_product_block(p, name, price, unit, mn, gname_s, gid):
                   'وقت تجهيز الطلب. عربون ٥٠٪ من قيمة الطلب بيتدفع لتأكيد التنفيذ، والباقي حسب طريقة الاستلام. '
                   'الدفع عن طريق المبيعات وأرقامنا الرسمية فقط: إنستاباي، فودافون كاش، أو كاش في المكتب. '
                   'الموقع مابيسجّلش دفع أونلاين ومابيطلبش بيانات كارت.</p>')
-    head_block = ('<div class="info"><h1>' + esc(name) + '</h1><div class="price">' + price_html + '</div>'
+    _h1name = esc(name).replace(' × ', '\u00a0×\u00a0')
+    head_block = ('<div class="info"><h1><bdi>' + _h1name + '</bdi></h1><div class="price">' + price_html + '</div>'
                   '<div class="min">أقل كمية ' + money(mn) + ' ' + esc(unit_lab) + '</div>'
                   + body + '</div>')
     spec_block = ('<div class="info" style="margin-top:12px"><h2 style="font-size:17px;margin:0 0 10px">المواصفات</h2>'
