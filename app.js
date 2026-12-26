@@ -1167,7 +1167,7 @@ function mountAds(el,list){
     p.style.overflowX='hidden';
     p.style.boxSizing='border-box';
   }
-  function open(){ var w=wrap(); if(w) w.classList.add('open'); var b=document.getElementById('smNotifBtn'); if(b) b.setAttribute('aria-expanded','true'); place(); }
+  function open(){ var w=wrap(); if(w) w.classList.add('open'); var b=document.getElementById('smNotifBtn'); if(b) b.setAttribute('aria-expanded','true'); place(); var p=document.getElementById('smNotifPanel'); if(p&&!p.innerHTML.trim()) fill(p); }
   window.addEventListener('resize',function(){ var w=wrap(); if(w&&w.classList.contains('open')) place(); });
   window.addEventListener('scroll',function(){ var w=wrap(); if(w&&w.classList.contains('open')) place(); },{passive:true});
   async function liveSess(){
