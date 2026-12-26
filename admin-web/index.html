@@ -1194,7 +1194,7 @@ function renderHomeTiles(){
     h+='<div style="padding:0 14px"><div class="tgrid3">'+
       CATS.map(function(c){
         return '<button class="ctile" onclick="orgOpenCat(\''+esc(c.id)+'\')">'+
-          '<span class="cv">'+(c.image_url?'<img src="'+esc(c.image_url)+'" alt="">':ico('grid',30))+'</span>'+
+          '<span class="cv">'+(c.image_url?'<img src="'+esc(aimg(c.image_url))+'" data-o="'+esc(c.image_url)+'" onerror="aimgErr(this)" alt="">':ico('grid',30))+'</span>'+
           '<span class="cn">'+esc(c.name||c.id)+'<span class="cs">'+plSec(secCount(c))+' · '+plProd(catCount(c))+'</span></span>'+
         '</button>';
       }).join('')+'</div></div><div style="height:16px"></div>';
@@ -1227,7 +1227,7 @@ function renderHomeTiles(){
       secs.map(function(s){
         var n=PR.filter(function(p){ return p.group_id===s.id && !p.parent_id; }).length;
         return '<button class="ctile" onclick="orgOpenSec(\''+esc(s.id)+'\')">'+
-          '<span class="cv">'+(s.image_url?'<img src="'+esc(s.image_url)+'" alt="">':ico('layers',30))+'</span>'+
+          '<span class="cv">'+(s.image_url?'<img src="'+esc(aimg(s.image_url))+'" data-o="'+esc(s.image_url)+'" onerror="aimgErr(this)" alt="">':ico('layers',30))+'</span>'+
           '<span class="cn">'+esc(s.name)+'<span class="cs" data-i18n="'+plProd(n)+(s.active===false?' · مقفول':'')+'">'+plProd(n)+(s.active===false?' · مقفول':'')+'</span></span></button>';
       }).join('')+'</div></div><div style="height:16px"></div>';
     screen('cat',h);
@@ -1376,7 +1376,7 @@ function renderHomeTiles(){
     var im=p.images&&p.images[0];
     var url=im? (String(im).indexOf('http')===0?im:SMIMG(im)) : '';
     return '<div class="orgcard">'+
-      '<div class="oim">'+(url?'<img src="'+esc(url)+'" alt="" data-ph="'+esc(String(p.name||'').trim().charAt(0))+'">':'<span style="font-weight:800;font-size:15px;color:var(--mut,#8A7F76)">'+esc(String(p.name||'').trim().charAt(0)||'\u25C6')+'</span>')+'</div>'+
+      '<div class="oim">'+(url?'<img src="'+esc(aimg(url))+'" data-o="'+esc(url)+'" onerror="aimgErr(this)" alt="" data-ph="'+esc(String(p.name||'').trim().charAt(0))+'">':'<span style="font-weight:800;font-size:15px;color:var(--mut,#8A7F76)">'+esc(String(p.name||'').trim().charAt(0)||'\u25C6')+'</span>')+'</div>'+
       '<div class="ob"><div class="on2">'+esc(p.name)+'</div>'+
         '<div class="om">'+esc(p.cat||'')+(p.group_id?' · '+esc((SECS.filter(function(s){return s.id===p.group_id;})[0]||{}).name||''):'')+'</div>'+
         '<div class="om">'+esc(priceTxt(p))+' <span class="badge '+(p.active?'g':'')+'" data-i18n="'+(p.active?'ظاهر':'مقفول')+'">'+(p.active?'ظاهر':'مقفول')+'</span>'+(nkids?' <span class="badge" data-i18n="'+nkids+' فرعي">'+nkids+' فرعي</span>':'')+'</div>'+
@@ -1388,7 +1388,7 @@ function renderHomeTiles(){
   /* ---------- image box ---------- */
   function imgBox(table,id,url,hint){
     return '<div class="orgimg" id="orgImgBox">'+
-      '<div class="pv2">'+(url?'<img src="'+esc(url)+'" alt="">':ico('image',22))+'</div>'+
+      '<div class="pv2">'+(url?'<img src="'+esc(aimg(url))+'" data-o="'+esc(url)+'" onerror="aimgErr(this)" alt="">':ico('image',22))+'</div>'+
       '<div style="flex:1;min-width:0"><div class="hint">'+esc(hint)+'</div>'+
         '<div class="acts"><button class="mini2" onclick="orgPickImg(\''+table+'\',\''+esc(id)+'\')" data-i18n="رفع صورة">رفع صورة</button>'+
         (url?'<button class="mini2 d" onclick="orgDelImg(\''+table+'\',\''+esc(id)+'\')" data-i18n="حذف">حذف</button>':'')+
@@ -4387,6 +4387,9 @@ function supAdminLive(){
     });
   }catch(e){}
 }
+/* صور خفيفة: نفس قاعدة الموقع — نسخة -w400/-w900 WebP مع رجوع للأصل */
+function aimg(u,w){ if(!u) return u; u=String(u); if(/^data:/i.test(u)) return u; if(/-w\d+\.webp($|\?)/i.test(u)) return u; if(/\.(jpe?g|png|webp)($|\?)/i.test(u)) return u.replace(/\.(jpe?g|png|webp)(\?.*)?$/i,'-w'+(w||400)+'.webp$2'); return u; }
+function aimgErr(el){ try{ var o=el&&el.dataset&&el.dataset.o; if(o&&el.getAttribute('src')!==o){ el.onerror=null; el.src=o; } }catch(e){} }
 var TH_ALLOW=null;
 /* 1.12.243: زرار «استقبال صور من العميل» — بيكتب allow_attachments على الجلسة، والموقع بيقراه */
 function renderAllow(){
