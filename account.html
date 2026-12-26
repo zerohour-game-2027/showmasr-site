@@ -255,6 +255,7 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
     <div class="acct-kv"><span>الإيميل</span><b id="pMail" dir="ltr"><span class="skel"></span></b></div>
     <div id="nmBox" style="margin-top:10px">
       <button id="btnNm" class="mailbtn" type="button">تعديل الاسم واسم المستخدم</button>
+      <div id="nmDone" class="min" role="status" aria-live="polite" style="margin-top:8px;font-weight:800"></div>
       <div id="nmFlow" style="display:none">
         <div class="min" style="margin-top:10px">الاسم بالكامل (ثلاثي)</div>
         <input id="nmName" autocomplete="name">
@@ -357,6 +358,7 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
         <button type="button" id="notifAll" style="border:0;background:transparent;color:var(--or);font-weight:900;font-size:12px;cursor:pointer;font-family:inherit">تحديد الكل كمقروء</button>
       </div>
     </div>
+    <div id="notifAllMsg" class="min" role="status" aria-live="polite" style="margin:-4px 0 8px;font-weight:800"></div>
     <div id="notifRows"><div class="min" style="font-size:12.5px">جارٍ التحميل…</div></div>
    </div>
 
@@ -707,7 +709,15 @@ document.getElementById('btnUp').onclick=async()=>{ msg('');
     box.innerHTML='<div class="min" style="font-size:12.5px">مش قادرين نجيب الإشعارات دلوقتي — <a href="/support.html" style="color:var(--or);font-weight:800;text-decoration:none">افتح الدعم</a></div>';
   }
   var all=document.getElementById('notifAll');
-  if(all) all.onclick=function(){ try{ if(window.SM&&SM.markNotifRead) SM.markNotifRead(); }catch(e){} render(); };
+  function nMsg(t,ok){ var m=document.getElementById('notifAllMsg'); if(!m) return; m.style.color=ok?'#1B7A3D':'#C0390F'; m.textContent=t||''; if(t&&ok){ try{ clearTimeout(m.__t); m.__t=setTimeout(function(){ m.textContent=''; },6000); }catch(e){} } }
+  if(all) all.onclick=async function(){
+    var b=this; if(b.disabled) return; var old=b.textContent; b.disabled=true; b.textContent='بيتعلّم…'; nMsg('');
+    try{
+      if(window.SM&&SM.markNotifRead) await SM.markNotifRead();
+      nMsg('✓ اتعلّم كل الإشعارات كمقروءة',true);
+    }catch(e){ nMsg('مش قادر أعلّمها كمقروءة دلوقتي — جرّب تاني',false); }
+    finally{ b.disabled=false; b.textContent=old; try{ render(); }catch(e){} }
+  };
   window.__notifScreen=render;
   function go(){
     var el=document.getElementById('notif'); if(el&&el.scrollIntoView) el.scrollIntoView({block:'start'});
@@ -1006,11 +1016,13 @@ function phMsg(t,ok){ var m=document.getElementById('phMsg'); if(!m) return; m.s
 
 /* تعديل الاسم واسم المستخدم — نفس دالة التطبيق update_my_profile */
 function nmMsg(t,ok){ var m=document.getElementById('nmMsg'); if(!m) return; m.style.color=ok?'#1B7A3D':'#C0390F'; m.textContent=t||''; }
+function nmDone(t){ var d=document.getElementById('nmDone'); if(!d) return; d.style.color='#1B7A3D'; d.textContent=t||''; if(t){ try{ clearTimeout(d.__t); d.__t=setTimeout(function(){ d.textContent=''; },8000); }catch(e){} } }
 (function(){
   var b=document.getElementById('btnNm'); if(!b) return;
   b.onclick=function(){
     var f=document.getElementById('nmFlow');
     f.style.display=f.style.display==='none'?'block':'none';
+    nmDone('');
     if(f.style.display==='block'){
       var n=document.getElementById('pName').textContent, u=document.getElementById('pUser').textContent;
       var i1=document.getElementById('nmName'); if(i1 && !i1.value) i1.value=(n&&n!=='—')?n:'';
@@ -1032,6 +1044,7 @@ function nmMsg(t,ok){ var m=document.getElementById('nmMsg'); if(!m) return; m.s
     try{
       await AUTH.rpc('update_my_profile',body);
       nmMsg('تم ✓ اتحدّثت بياناتك — نفس البيانات ظاهرة في التطبيق.',true);
+      nmDone('✓ تم حفظ الاسم واسم المستخدم');
       try{ await AUTH.refreshUser(); }catch(e){}
       var i1=document.getElementById('nmName'); if(i1) i1.value='';
       var i2=document.getElementById('nmUser'); if(i2) i2.value='';
