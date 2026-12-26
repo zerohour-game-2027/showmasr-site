@@ -66,7 +66,9 @@ async function api(path){
   if(!r.ok) throw new Error('HTTP '+r.status); return r.json();
 }
 const img=(p)=>{ if(!p) return null; p=String(p); return p.indexOf('http')===0? p : IMG_BASE+p; };
-const cover=(g)=>COVERS[g]? (COVER_BASE+g+'.jpg') : null;
+const GROUP_COVERS={};
+const setCovers=(gs)=>{ try{ (gs||[]).forEach(function(x){ if(x&&x.id&&x.image_url) GROUP_COVERS[x.id]=x.image_url; }); }catch(e){} };
+const cover=(g)=>{ if(g&&typeof g==='object'){ if(g.image_url) return g.image_url; g=g.id; } return GROUP_COVERS[g]||(COVERS[g]? (COVER_BASE+g+'.jpg') : null); };
 const money=(n)=>(Math.round(Number(n||0)*100)/100).toLocaleString('en-US');
 /* اللغة الحالية + تنسيق تواريخ/أرقام بأرقام لاتينية دايمًا (مش عربية-هندية) */
 const curLang=()=>{ try{ return localStorage.getItem('sm_lang')||'ar'; }catch(e){ return 'ar'; } };
@@ -735,7 +737,7 @@ function apiCached(url,ttl){
     return v;
   });
 }
-window.SM={sb:sbClient,gName,apiCached,cartWaText,sizeSafe,priceLine,printLine,ltrRun,colorCount,colorBadge,swatchOf,fixSizes,orderText,waLink,qrInto,copyText,WA_ORDER_NUM,api,img,cover,money,cur,optLab,priceOf,hasPrice,perOf,arCount,minsLine,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
+window.SM={sb:sbClient,gName,apiCached,cartWaText,sizeSafe,priceLine,printLine,ltrRun,colorCount,colorBadge,swatchOf,fixSizes,orderText,waLink,qrInto,copyText,WA_ORDER_NUM,api,img,cover,setCovers,money,cur,optLab,priceOf,hasPrice,perOf,arCount,minsLine,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
 
 (function(){
   /* --- login dropdown --- */
