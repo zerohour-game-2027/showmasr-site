@@ -547,6 +547,7 @@ html[data-theme="dark"] .srch input{background:#221C18;color:#F3EDE7}
  .cartsec{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:22px;align-items:start}
  .cartsec>.hd{grid-column:1/-1}
  .cartsec>#lines{grid-column:1;min-width:0}
+ .cartsec>#cartAcc{grid-column:1;min-width:0}
  .cartsec>#checkout{grid-column:2;max-width:none;margin-top:0;position:sticky;top:14px}
  .cartsec>#done{grid-column:1/-1}
  .cartsec>#ct{grid-column:1/-1}

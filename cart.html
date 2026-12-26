@@ -7,6 +7,7 @@
  <div class="crumb"><a href="/">الرئيسية</a> / <b style="color:var(--ink)">السلة</b></div>
  <section class="sec cartsec" style="margin-top:10px"><div class="hd"><h2>السلة</h2><span id="cnt"></span></div>
   <div id="lines"></div>
+  <div id="cartAcc"></div>
   <div id="checkout" class="info" style="max-width:620px;margin-top:18px">
    <h1 style="font-size:18px">بيانات الطلب <span style="font-size:12px;color:var(--mut)">— خطوة ١ من ٢</span></h1>
    <label for="cName" class="min" style="font-size:12.5px">الاسم</label><input id="cName" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit">
@@ -236,6 +237,7 @@ function paint(){
     <button onclick="AUTH.removeLine('${l.lid||l.id}');paint()" style="border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-family:inherit;cursor:pointer">إلغاء</button></div></div>`).join('')
   :'<div class="empty">السلة فاضية. <a href="/" style="color:var(--or);font-weight:800">اتفرج على المنتجات</a></div>';
  document.getElementById('checkout').style.display=c.length?'':'none';
+ var _acc=document.getElementById('cartAcc'); if(_acc) _acc.style.display=c.length?'':'none';
  const wn=document.getElementById('waNote'); if(wn) wn.style.display=AUTH.sess()?'none':'';
  const t=document.getElementById('total'); if(t) t.textContent='';
  try{ if(c.length&&window.SM_FB) SM_FB.track('InitiateCheckout',{content_ids:c.map(function(l){return String(l.id);}),contents:c.map(function(l){return {id:String(l.id),quantity:Number(l.qty)||1};}),value:AUTH.cartTotal(),currency:'EGP',num_items:c.length}); }catch(e){}
@@ -410,6 +412,18 @@ document.getElementById('rvConfirm').onclick=function(){
   if(anyP&&!rvLogo){ var lm=document.getElementById('rvLogoMsg'); if(lm){ lm.style.color='#C0390F'; lm.textContent='اختار حالة اللوجو الأول: «دي أول مرة أطلب» أو «هو هو» أو «غيرته».'; } try{ document.getElementById('rvLogoCard').scrollIntoView({block:'center'}); }catch(e){} return; }
   if(rvMode==='wa'){ waOrder(); } else { submitSend(); }
 };
+
+/* بلوكات «الدفع» و«سياسة الاستبدال والعيوب» على صفحة السلة: نفس نص خطوة المراجعة بالحرف، مطوية افتراضيًا */
+(function mountCartAcc(){
+ try{
+  var host=document.getElementById('cartAcc'), rv=document.getElementById('reviewStep');
+  if(!host||!rv) return;
+  Array.prototype.slice.call(rv.querySelectorAll('details.smacc')).forEach(function(d){
+   var c=d.cloneNode(true); c.open=false; host.appendChild(c);
+  });
+ }catch(e){}
+})();
+
 paint();
 (async()=>{
  try{
