@@ -3,11 +3,11 @@
  "versionName": "1.14.38",
  "versionCode": 253,
  "vc": 253,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.38.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.38.apk",
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.38b.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.38b.apk",
  "apkSha256": "3457a24dcc9023a8191c3c85e676aebcdfe97c340dc6564a9bda20bb2b59ae4c",
  "sha256": "3457a24dcc9023a8191c3c85e676aebcdfe97c340dc6564a9bda20bb2b59ae4c",
  "size": 5792325,
- "notes": "• إصلاح التحديث: التطبيق بقى يثبّت النسخة الجديدة بدل ما يرفضها",
- "lastModified": "2026-12-26T18:13:28Z"
+ "notes": "• إصلاح التحديث: التطبيق كان بيرفض التثبيت وبيقول «النسخة اللي نزّلتها مش أحدث» — بقى يثبّت عادي",
+ "lastModified": "2026-12-26T18:05:50Z"
 }
