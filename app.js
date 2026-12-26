@@ -1175,7 +1175,7 @@ function mountAds(el,list){
   try{ window.SM=window.SM||{}; window.SM.notifInto=function(el){ return fill(el,{bar:false}); }; }catch(e){}
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('#smNotifBtn');
-    if(b){ e.preventDefault(); location.href='/account.html#notif'; return; }
+    if(b){ e.preventDefault(); location.href='/notifications.html'; return; }
     var w2=wrap(); if(w2&&!e.target.closest('#smNotif')) close();
   });
 })();

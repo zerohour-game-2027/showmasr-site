@@ -33,10 +33,10 @@
    <div class="info" style="max-width:760px;padding:0;overflow:hidden">
     <div id="msgs" data-notr style="padding:18px;max-height:56vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px;min-height:220px"><div class="min" style="padding:6px 0;font-size:13px">جارٍ التحميل…</div></div>
     <div style="border-top:1px solid var(--line);padding:12px;display:flex;gap:8px;align-items:flex-end">
-     <button type="button" id="attach" aria-label="إرفاق صورة أو ملف" title="إرفاق صورة أو ملف" style="border:1px solid var(--line);background:var(--card);color:var(--or);width:44px;height:44px;border-radius:14px;cursor:pointer;display:none;align-items:center;justify-content:center;flex:0 0 auto"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.1l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9"/></svg></button>
+     <button type="button" id="attach" aria-label="إرفاق صورة أو ملف" title="الرفع مقفول في المحادثة دي — فريق شومصر هو اللي يفتحه" aria-disabled="true" disabled style="border:1px dashed var(--line);background:var(--card);color:var(--or);width:44px;height:44px;border-radius:14px;cursor:not-allowed;display:flex;align-items:center;justify-content:center;flex:0 0 auto;opacity:.45"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.1l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9"/></svg></button>
      <input type="file" id="file" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.zip" hidden>
      <div style="flex:1;min-width:0">
-      <div id="attNote" class="min" style="display:block;font-size:12px;line-height:1.6;margin-bottom:6px;background:rgba(255,138,61,.10);border:1px solid rgba(255,138,61,.35);border-radius:10px;padding:8px 10px">رفع الصور مقفول في المحادثة دي — فريق شومصر هو اللي يفتحه. تقدر تكتب رسالتك عادي.</div>
+      <div id="attNote" class="min" style="display:block;font-size:12px;line-height:1.6;margin-bottom:6px;background:rgba(255,138,61,.10);border:1px solid rgba(255,138,61,.35);border-radius:10px;padding:8px 10px">رفع الصور مقفول في المحادثة دي — فريق شومصر هو اللي يفتحه. اكتب رسالتك عادي، والزرار هيتفتح لوحده أول ما يسمحوا من غير ما تعمل تحديث.</div>
       <div id="pend" class="min" style="display:none;font-size:12px;margin-bottom:6px"></div>
       <textarea id="txt" rows="1" placeholder="اكتب رسالتك…" style="flex:1;resize:none;padding:12px 14px;border-radius:14px;border:1px solid var(--line);font-family:inherit;font-size:14px;line-height:1.6;max-height:120px"></textarea>
      </div>
@@ -129,7 +129,7 @@
 </main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="/src.js?v=1"></script><script src="/ordertext.js?v=20261227a"></script><script src="app.js?v=20261229b"></script><script src="auth.js?v=20261227a"></script><script src="i18n.js?v=20261225b"></script>
+<script src="/src.js?v=1"></script><script src="/ordertext.js?v=20261227a"></script><script src="app.js?v=20261229c"></script><script src="auth.js?v=20261227a"></script><script src="i18n.js?v=20261225b"></script>
 <script>
 (function(){var st=document.createElement('style');st.textContent='.rst{font-size:26px;line-height:1;background:none;border:0;cursor:pointer;color:var(--line);padding:2px 4px;font-family:inherit}.rst.on{color:#F0A024}';document.head.appendChild(st);})();
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
@@ -387,7 +387,15 @@ async function syncLang(){
 function setAllow(v){
   ALLOW_ATT=!!v;
   var a=document.getElementById('attach');
-  if(a) a.style.display=ALLOW_ATT?'flex':'none';
+  if(a){
+    a.style.display='flex';
+    a.disabled=!ALLOW_ATT;
+    a.setAttribute('aria-disabled',ALLOW_ATT?'false':'true');
+    a.title=ALLOW_ATT?'إرفاق صورة أو ملف':'الرفع مقفول في المحادثة دي — فريق شومصر هو اللي يفتحه';
+    a.style.opacity=ALLOW_ATT?'1':'.45';
+    a.style.cursor=ALLOW_ATT?'pointer':'not-allowed';
+    a.style.borderStyle=ALLOW_ATT?'solid':'dashed';
+  }
   var n=document.getElementById('attNote');
   if(n) n.style.display=ALLOW_ATT?'none':'block';
   if(!ALLOW_ATT){ PEND=null; try{ paintPend(); }catch(e){} var fi=document.getElementById('file'); if(fi) fi.value=''; }
@@ -580,14 +588,14 @@ async function smBoot(){
   setTimeout(bottomSoon,600);
   /* fallback: a slow sweep in case the live socket drops, and a token refresh that re-arms the socket */
   timer=setInterval(loadNew,15000);
-  setInterval(refreshAllow,20000);
+  setInterval(refreshAllow,10000);
   tokTimer=setInterval(function(){
     AUTH.ensure().then(function(x){
       try{ if(x&&rt&&rt.realtime&&rt.realtime.setAuth) rt.realtime.setAuth(x.access_token); }catch(e){}
     });
   },1200000);
-  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'){ stick=atBottom(); loadNew(); } });
-  window.addEventListener('focus',loadNew);
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'){ stick=atBottom(); loadNew(); try{ refreshAllow(); }catch(e){} } });
+  window.addEventListener('focus',function(){ loadNew(); try{ refreshAllow(); }catch(e){} });
   try{ localStorage.setItem('sm_sup_seen',new Date().toISOString()); }catch(e){}
   if(window.SM&&SM.setHelpBadge) SM.setHelpBadge(0);
   try{ await rpc('support_mark_read',{p_session:SID}); }catch(e){}

@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><script src="/errlog.js?v=3"></script><meta name="robots" content="noindex,follow"><script src="/ga.js?v=1" async></script><script src="/fbpixel.js?v=1" async></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+<title>الإشعارات — شومصر</title><meta name="description" content="إشعاراتك في شومصر — ردود الدعم وتحديثات طلباتك."><link rel="stylesheet" href="styles.css?v=20261228a"><link rel="canonical" href="https://showmasr.com/notifications.html"><meta name="theme-color" content="#FF8A3D"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256"><link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<style>
+.acct{max-width:760px;margin:0 auto}
+.acct-h{text-align:center;margin:6px 0 4px}
+.acct-h h1{font-size:24px;margin:0}
+.acct-h span{display:block;font-size:12.5px;color:var(--mut);margin-top:4px}
+.acct-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px;margin-top:14px;box-shadow:0 10px 26px rgba(31,25,18,.06)}
+.acct-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.acct-top b{font-size:16px}
+.acct-act{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.acct-act a,.acct-act button{border:0;background:transparent;color:var(--or);font-weight:900;font-size:12.5px;cursor:pointer;font-family:inherit;text-decoration:none;padding:0}
+#notifRows{margin-top:12px}
+html[data-theme="dark"] .acct-card{background:var(--card)}
+</style></head>
+<body><div id="hd"></div>
+<main class="wrap">
+ <div class="crumb"><a href="/">الرئيسية</a> / <a href="/account.html">حسابي</a> / <b style="color:var(--ink)">الإشعارات</b></div>
+ <section class="sec acct">
+  <div class="acct-h"><h1>الإشعارات</h1><span>ردود الدعم وتحديثات طلباتك — اضغط على الإشعار يفتح المحادثة أو الطلب.</span></div>
+  <div class="acct-card">
+   <div class="acct-top">
+    <b>آخر التحديثات</b>
+    <div class="acct-act">
+     <a href="/account.html#notifPrefs">تفضيلات الإشعارات</a>
+     <button type="button" id="notifAll">تحديد الكل كمقروء</button>
+    </div>
+   </div>
+   <div id="notifRows"><div class="min" style="font-size:12.5px">جارٍ التحميل…</div></div>
+  </div>
+  <div class="acct-card">
+   <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+    <div><b style="font-size:15px">محتاج تكلم حد؟</b><div class="min" style="font-size:12.5px;margin-top:4px">الدعم بيرد في نفس المحادثة اللي بتفتحها من هنا.</div></div>
+    <a class="order" href="/support.html#chat" style="text-decoration:none;text-align:center;margin:0;padding:12px 18px">افتح المحادثة</a>
+   </div>
+  </div>
+ </section>
+ <div id="ct"></div>
+</main><div id="ft"></div><div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
+<script src="ordertext.js?v=20261227a"></script><script src="/src.js?v=1"></script><script src="app.js?v=20261229c"></script><script src="auth.js?v=20261227a"></script><script src="i18n.js?v=20261225b"></script><script>(async function(){ if(!(await AUTH.ensure())){ location.replace('gate.html'); return; } window.__ready=1; })();</script><script>
+document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
+function paint(){
+  var box=document.getElementById('notifRows');
+  if(!box) return;
+  if(window.SM&&SM.notifInto){ try{ SM.notifInto(box); return; }catch(e){} }
+  box.innerHTML='<div class="min" style="font-size:12.5px">تعذر تحميل الإشعارات — حدّث الصفحة.</div>';
+}
+var all=document.getElementById('notifAll');
+if(all) all.onclick=function(){ try{ if(window.SM&&SM.markNotifRead) SM.markNotifRead(); }catch(e){} setTimeout(paint,600); };
+(async function(){
+  try{ await AUTH.me(); }catch(e){}
+  paint();
+})();
+</script></body></html>
