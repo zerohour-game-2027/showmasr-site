@@ -862,7 +862,7 @@ function mountAds(el,list){
     var poster=String(a.poster_path||'').trim();
     var pAttr=poster? ' poster="'+esc(adMedia(poster))+'" data-chain="'+esc(adMediaChain(poster))+'" onerror="smAdErr(this)"' : '';
     var media = adKind(a)==='video'
-      ? '<video src="'+esc(u)+'" data-chain="'+chain+'" onerror="smAdErr(this)"'+pAttr+' muted autoplay loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>'
+      ? '<video src="'+esc(u)+'" data-chain="'+chain+'" onerror="smAdErr(this)"'+pAttr+' muted autoplay loop playsinline preload="'+((i===0)?'auto':'none')+'" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>'
       : '<img src="'+esc(OPTIMG(u,900))+'" data-o="'+esc(u)+'" data-chain="'+chain+'" onerror="smImgErr(this)" alt="'+esc(a.title||'إعلان')+'" loading="'+((i===0)?'eager':'lazy')+'" decoding="async">';
     var inner = media + (href?'<span class="adcta">اعرف أكثر</span>':'');
     var cls='ads'+(i===0?' on':'');
