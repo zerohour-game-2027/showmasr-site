@@ -530,15 +530,20 @@ def sync_sitemap(products, groups, cats):
         if not pid: continue
         u = '%s/p/%s.html' % (BASE, pid)
         blocks.append((u, _maxd(old.get(u), _d(p.get('updated_at')), _d(p.get('created_at')), today), 'weekly', '0.8'))
+    # أي رابط ملفه مش موجود على الديسك ميتحطش في الخريطة (صفحات ممسوحة أو أقسام فاضية)
+    blocks = [b for b in blocks if os.path.exists(SITE + b[0][len(BASE):])]
     body = ''.join('\n  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>%s</changefreq>\n    <priority>%s</priority>\n  </url>' % b for b in blocks)
     sm = sm.replace('</urlset>', body + '\n</urlset>')
     io.open(path, 'w', encoding='utf-8').write(sm)
     return len(blocks)
 
 
-def prune(active_products, active_groups):
+def prune(active_products, active_groups, all_product_ids=None):
     """Products/groups that went inactive or were deleted: turn their page into a redirect to the group (no 404s)."""
     keep_p = {str(p.get('id') or '').strip() for p in active_products}
+    # منتجات موجودة في الداتا بس متوقفة (مش ظاهرة للمفتاح العام): صفحاتها تفضل «المنتج مش متاح» ومتتمسحش
+    KEEP_STUBS = {'p-straw-250'}
+    exists_p = {str(x) for x in (all_product_ids or [])} | keep_p | KEEP_STUBS
     keep_c = {str(g.get('id') or '').strip() for g in active_groups}
     live_ids = {str(p.get('group_id') or '') for p in active_products if not p.get('parent_id')}
     gone = []
@@ -566,6 +571,14 @@ def prune(active_products, active_groups):
                 '<p><a href="%s" style="color:#F06A24;font-weight:800">شوف باقي المنتجات</a> · '
                 '<a href="/groups.html" style="color:#F06A24;font-weight:800">كل الأقسام</a></p>'
                 '</body></html>' % (BASE, target, target))
+        if exists_p and pid not in exists_p:
+            # المنتج نفسه متمسوح من الداتا: الصفحة تتمسح وترجع 404 بدل صفحة 200 فاضية
+            try:
+                os.remove(f)
+            except OSError:
+                pass
+            gone.append('p/' + pid + ' -> 404')
+            continue
         io.open(f, 'w', encoding='utf-8').write(stub)
         gone.append('p/' + pid + ' -> ' + target)
     for f in glob.glob(SITE + '/c/*.html'):
@@ -729,7 +742,11 @@ def build():
     print('sitemap: %d product/category urls' % n_sm)
     build_feed(products)
     # صفحات منتجات/أقسام اتشالت أو اتقفلت: تتحوّل لصفحة القسم بدل ما تفضل شغالة بمنتج مش موجود
-    gone = prune(products, groups)
+    try:
+        all_ids = [str(r.get('id')) for r in (api('products?select=id') or [])]
+    except Exception:
+        all_ids = None
+    gone = prune(products, groups, all_ids)
     if gone:
         print('pruned %d pages: %s' % (len(gone), ' | '.join(gone[:6])))
 
