@@ -38,7 +38,15 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
  </section>
  <div id="ct"></div>
 </main><div id="ft"></div><div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="ordertext.js?v=20261226ot"></script><script src="/src.js?v=1"></script><script src="app.js?v=20261226menu2"></script><script src="auth.js?v=20261227b"></script><script src="i18n.js?v=20261227d"></script><script>(async function(){ if(!(await AUTH.ensure())){ location.replace('gate.html'); return; } window.__ready=1; })();</script><script>
+<script src="ordertext.js?v=20261226ot"></script><script src="/src.js?v=1"></script><script src="app.js?v=20261226menu2"></script><script src="auth.js?v=20261227b"></script><script src="i18n.js?v=20261227d"></script><script>(async function(){ var ok=false; try{ ok=!!(await AUTH.ensure()); }catch(e){}
+ if(ok){ window.__ready=1; return; }
+ window.__guest=1;
+ function gate(){ var b=document.getElementById('list'); if(!b) return;
+  b.innerHTML='<div style="text-align:center;padding:20px 6px">'
+   +'<div style="font-size:15.5px;font-weight:900;margin-bottom:6px">سجّل دخول عشان تشوف طلباتك</div>'
+   +'<div class="min" style="font-size:13px;margin-bottom:14px">طلباتك وحالتها بتظهر على حسابك بس.</div>'
+   +'<a href="/gate.html#login" style="display:inline-block;background:linear-gradient(180deg,var(--or2),var(--or));color:#fff;border-radius:12px;padding:11px 22px;font-weight:900;text-decoration:none;font-family:inherit">تسجيل الدخول</a></div>'; }
+ gate(); setTimeout(gate,700); setTimeout(gate,1800); })();</script><script>
 const ST={sent:['تم الإرسال','#9AA0A6'],confirmed:['تم التأكيد','#9AA0A6'],progress:['قيد التنفيذ','#9AA0A6'],ready:['جاهز للتسليم','#FFB27A'],shipping:['قيد الشحن','#5BA8FF'],shipped:['تم الشحن','#5BA8FF'],done:['تم التسليم','#38C172'],canceled:['ملغي','#FF6B6B'],
  in_production:['قيد التنفيذ','#9AA0A6'],delivered:['تم التسليم','#38C172'],cancelled:['ملغي','#FF6B6B'],new:['جديد','#9AA0A6'],pending:['قيد المتابعة','#9AA0A6'],returned:['مرتجع','#FF6B6B'],archived:['مؤرشف','#9AA0A6']};
 const LAB={}; Object.keys(ST).forEach(k=>{LAB[k]=ST[k][0];});
