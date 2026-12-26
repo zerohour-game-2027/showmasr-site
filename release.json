@@ -1,13 +1,13 @@
 {
- "version": "1.14.32",
- "versionName": "1.14.32",
- "versionCode": 248,
- "vc": 248,
+ "version": "1.14.33",
+ "versionName": "1.14.33",
+ "versionCode": 249,
+ "vc": 249,
  "apkUrl": "https://showmasr.com/apk/showmasr-customer-latest.apk",
  "apk": "https://showmasr.com/apk/showmasr-customer-latest.apk",
- "apkSha256": "c61a2cf5e8cb0f8956604c5b875670aaef599433f17473274e49a9ee510e5c16",
- "sha256": "c61a2cf5e8cb0f8956604c5b875670aaef599433f17473274e49a9ee510e5c16",
+ "apkSha256": "0ca13db7cbe34a38e8e5e91f746c8c40d0f6a742076741383991425d87ebe13b",
+ "sha256": "0ca13db7cbe34a38e8e5e91f746c8c40d0f6a742076741383991425d87ebe13b",
  "size": 5661189,
- "notes": "نسخة العملاء 1.14.32 — إصلاح مسار رسائل الدعم لما الجلسة تكون من غير user.",
- "lastModified": "2026-12-26T01:09:20Z"
+ "notes": "نسخة العملاء 1.14.33 — صندوق اللوجو مخفي أول تحميل، عداد سلة صغير، بلوكات السلة بتتفتح وتتقفل، قسم اللوجو للبند المطبوع بس، وواتساب بيفتح لوحده بعد تسجيل الطلب.",
+ "lastModified": "2026-12-26T02:15:00Z"
 }
