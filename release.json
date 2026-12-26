@@ -1,13 +1,13 @@
 {
- "version": "1.14.34",
- "versionName": "1.14.34",
- "versionCode": 250,
- "vc": 250,
+ "version": "1.14.35",
+ "versionName": "1.14.35",
+ "versionCode": 251,
+ "vc": 251,
  "apkUrl": "https://showmasr.com/apk/showmasr-customer-latest.apk",
  "apk": "https://showmasr.com/apk/showmasr-customer-latest.apk",
- "apkSha256": "68953075077f1f47577d394bd11dadc270431d8bcf71b1c7156f9a451367e91d",
- "sha256": "68953075077f1f47577d394bd11dadc270431d8bcf71b1c7156f9a451367e91d",
+ "apkSha256": "d0d64bf20cb84e8afdf4cad45f90e757d67e48f046a75471eca967c4aa13020a",
+ "sha256": "d0d64bf20cb84e8afdf4cad45f90e757d67e48f046a75471eca967c4aa13020a",
  "size": 5718533,
- "notes": "نسخة العملاء 1.14.34 — سعر الوحدة بقى متسجل صح في الطلبات (للفاتورة)، وزرار إرسال ملف أو صورة جوه الدردشة — يفتحه الموظف ويظهرلك على طول",
- "lastModified": "2026-12-26T02:55:00Z"
+ "notes": "نسخة العملاء 1.14.35 — تحديث جديد من شومصر.",
+ "lastModified": "2026-12-26T13:05:00Z"
 }
