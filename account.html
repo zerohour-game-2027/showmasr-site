@@ -713,6 +713,8 @@ document.getElementById('btnUp').onclick=async()=>{ msg('');
   if(all) all.onclick=async function(){
     var b=this; if(b.disabled) return; var old=b.textContent; b.disabled=true; b.textContent='بيتعلّم…'; nMsg('');
     try{
+      var ss=null; try{ ss=AUTH.sess(); }catch(e){}
+      if(!ss||!ss.user){ nMsg('سجّل دخول الأول عشان تتعلّم إشعاراتك كمقروءة',false); return; }
       if(window.SM&&SM.markNotifRead) await SM.markNotifRead();
       nMsg('✓ اتعلّم كل الإشعارات كمقروءة',true);
     }catch(e){ nMsg('مش قادر أعلّمها كمقروءة دلوقتي — جرّب تاني',false); }
