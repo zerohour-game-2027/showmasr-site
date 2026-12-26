@@ -1,13 +1,13 @@
 {
- "version": "1.14.48",
- "versionName": "1.14.48",
- "versionCode": 263,
- "vc": 263,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.48.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.48.apk",
- "apkSha256": "38998066d5ec336ce276d3a62b233f0f5a9b480a3e3a5aad8fc87316d9a88695",
- "sha256": "38998066d5ec336ce276d3a62b233f0f5a9b480a3e3a5aad8fc87316d9a88695",
+ "version": "1.14.49",
+ "versionName": "1.14.49",
+ "versionCode": 264,
+ "vc": 264,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.49.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.49.apk",
+ "apkSha256": "11358a7a5fc1df1ef54844e0616dc7bad8a95b7499d9decfe514de3ca79de4d6",
+ "sha256": "11358a7a5fc1df1ef54844e0616dc7bad8a95b7499d9decfe514de3ca79de4d6",
  "size": 5702213,
- "notes": "• الأقسام بتفتح أسرع (الكتالوج بقى بيتحمّل بالتوازي)\n• صور المنتجات بقت نسخة مصغّرة WebP بدل الأصل (أخف ~8 مرات)\n• طلب واحد أقل للبروفايل عند الفتح",
- "lastModified": "2026-12-26T21:57:00Z"
+ "notes": "• كل صور المنتجات بقت النسخة المصغّرة (أخف بكتير على النت)\n• التطبيق مابقاش ينزّل طلباتك قبل ما تفتح «طلباتي»\n• فتح أسرع: 6 طلبات أقل و13 كيلو JSON أقل عند الفتح",
+ "lastModified": "2026-12-26T22:05:00Z"
 }
