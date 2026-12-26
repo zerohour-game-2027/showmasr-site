@@ -8,7 +8,8 @@
 
   <div class="dl" id="dlAndroid">
    <div><b>أندرويد</b>
-    <p><!--rel:start-->الإصدار <span id="ver">1.14.35</span> · نزل بتاريخ <span id="relDate">26 ديسمبر 2026</span> · حجم الملف <span id="apkSize">5.5 ميجا</span>.<br>بصمة الملف (SHA-256): <span id="apkSha" style="font-family:ui-monospace,Menlo,monospace;direction:ltr;display:inline-block;word-break:break-all">d0d64bf20cb84e8afdf4cad45f90e757d67e48f046a75471eca967c4aa13020a</span><!--rel:end--></p><p class="min" style="font-size:12.5px;margin-top:6px">متوافق مع أندرويد ٧ وأحدث.</p>
+    <p><!--rel:start-->الإصدار <span id="ver">1.14.35</span> · نزل بتاريخ <span id="relDate">26 ديسمبر 2026</span> · حجم الملف <span id="apkSize">5.5 ميجا</span>.<br>بصمة الملف (SHA-256): <span id="apkSha" style="font-family:ui-monospace,Menlo,monospace;direction:ltr;display:inline-block;word-break:break-all">d0d64bf20cb84e8afdf4cad45f90e757d67e48f046a75471eca967c4aa13020a</span><!--rel:end--></p>
+  <div id="relNotesWrap" hidden style="margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)"><b style="font-size:13.5px">الجديد في النسخة</b><ul id="relNotes" style="margin:6px 0 0;padding-inline-start:18px;font-size:13px;line-height:1.95"></ul></div><p class="min" style="font-size:12.5px;margin-top:6px">متوافق مع أندرويد ٧ وأحدث.</p>
     </div>
    <a id="apkBtn" href="https://showmasr.com/apk/showmasr-customer-latest.apk" rel="noopener">حمّل للأندرويد (APK)</a>
   </div>
@@ -73,13 +74,15 @@ document.getElementById('hd').innerHTML=SM.header('');document.getElementById('f
  var st=document.getElementById('installSteps'); if(st) st.style.display='none';
  var h=document.querySelector('.sec .hd h2'); if(h) h.textContent='تطبيق شومصر';
 })();
-/* أحدث إصدار: settings.release_customer مباشرة، ولو القراءة فشلت /release.json (نسخة عامة بتتحدث مع كل دورة)، وإلا القيم المكتوبة في الصفحة */
+/* أحدث إصدار: /release.json أولًا (نفس الدومين، مستقل عن الصلاحيات)، وبعده settings.release_customer
+   بس لو فيه إصدار أحدث. القيم المكتوبة في الـHTML هي الاحتياطي الأخير لو الاتنين فشلوا. */
 (async function(){
  const SB='https://lxurfcqzxcszkodlatls.supabase.co',KEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
  const H={apikey:KEY,Authorization:'Bearer '+KEY};
  const verEl=document.getElementById('ver'), btn=document.getElementById('apkBtn'),
        dateEl=document.getElementById('relDate'), sizeEl=document.getElementById('apkSize'),
-       shaEl=document.getElementById('apkSha');
+       shaEl=document.getElementById('apkSha'),
+       notesWrap=document.getElementById('relNotesWrap'), notesEl=document.getElementById('relNotes');
  const AR_MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
  function lang(){ try{ return (window.SM_I18N&&SM_I18N.lang)?SM_I18N.lang():(localStorage.getItem('sm_lang')||'ar'); }catch(e){ return 'ar'; } }
  function arDate(iso){ var d=new Date(iso); if(isNaN(d)) return '';
@@ -87,6 +90,13 @@ document.getElementById('hd').innerHTML=SM.header('');document.getElementById('f
   if(LG!=='ar'){ try{ return d.toLocaleDateString(LG==='de'?'de-DE':(LG==='fr'?'fr-FR':'en-GB'),{day:'numeric',month:'long',year:'numeric'}); }catch(e){} }
   return d.getDate()+' '+AR_MONTHS[d.getMonth()]+' '+d.getFullYear(); }
  function mb(n){ var LG=lang(); var u=LG==='ar'?'ميجا':(LG==='fr'?'Mo':'MB'); return (Number(n)/1048576).toFixed(1)+' '+u; }
+ function paintNotes(txt){
+  if(!notesWrap||!notesEl) return;
+  var lines=String(txt||'').split(/\r?\n/).map(function(x){ return x.replace(/^\s*[•\-\*]\s*/,'').trim(); }).filter(Boolean);
+  if(!lines.length){ notesWrap.hidden=true; notesEl.innerHTML=''; return; }
+  notesEl.innerHTML=lines.map(function(x){ return '<li>'+String(x).replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c];})+'</li>'; }).join('');
+  notesWrap.hidden=false;
+ }
  function paint(v,info){
   if(!v) return;
   if(v.version&&verEl) verEl.textContent=v.version;
@@ -94,27 +104,28 @@ document.getElementById('hd').innerHTML=SM.header('');document.getElementById('f
   if(v.apkSha256&&shaEl) shaEl.textContent=v.apkSha256;
   if(info&&info.last_modified&&dateEl) dateEl.textContent=arDate(info.last_modified);
   if(info&&info.size&&sizeEl) sizeEl.textContent=mb(info.size);
+  if(v.notes) paintNotes(v.notes);
  }
  async function infoOf(url){
   try{ var f=String(url||'').split('/object/public/')[1]; if(!f) return null;
     var ir=await fetch(SB+'/storage/v1/object/info/public/'+f,{headers:H}); return await ir.json(); }catch(e){ return null; }
  }
+ function vcOf(v){ return Number((v&&(v.versionCode||v.vc))||0); }
+ var pub=null;
+ /* ١) النسخة العامة على نفس الدومين — دي المرجع، وبتتحدّث مع كل إصدار */
+ try{
+  var rr=await fetch('/release.json?t='+Date.now(),{cache:'no-store'});
+  if(rr.ok){ var j=await rr.json(); if(j&&j.version){ pub=j; paint(j,{size:j.size,last_modified:j.lastModified}); } }
+ }catch(e){}
+ /* ٢) الداتابيز: بس لو فيها إصدار أحدث من اللي ظهر */
  try{
   const r=await fetch(SB+'/rest/v1/settings?key=eq.release_customer&select=value',{headers:H});
   const j=await r.json();
   const v=(j&&j[0]&&j[0].value)||null;
-  if(!v) throw new Error('empty');
-  var info=await infoOf(v.apkUrl);
-  if(!info || !info.size){ try{ var rj=await fetch('/release.json?t='+Date.now()); var jj=await rj.json();
-      info=Object.assign({}, info||{}, {size: jj.size || null, last_modified: jj.lastModified || null}); }catch(e){} }
-  paint(v, info);
- }catch(e){
-  /* الداتابيز مش متاحة → النسخة العامة المخصصة للقراءة فقط */
-  try{
-   const rr=await fetch('/release.json?t='+Date.now());
-   const v=await rr.json();
-   paint(v, v&&v.size?{size:v.size,last_modified:v.lastModified}:await infoOf(v&&v.apkUrl));
-  }catch(e2){ /* القيم المكتوبة في الصفحة هي الاحتياطي الأخير */ }
- }
+  if(v&&v.version&&(!pub||vcOf(v)>vcOf(pub))){
+   var info=await infoOf(v.apkUrl);
+   paint(v, (info&&info.size)?info:{size:v.size,last_modified:v.lastModified});
+  }
+ }catch(e){ /* الصفحة فضلت على اللي في release.json أو على القيم الثابتة */ }
 })();
 </script></body></html>
