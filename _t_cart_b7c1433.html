@@ -5314,8 +5314,8 @@ html[data-theme="dark"] .topbar img[src="logo.png"]{background:#FBF3E6;border-ra
     /* the logo upload belongs to the لوجو choice: hidden below the threshold and while سادة is picked */
     /* 1.13.29: الملف بيظهر بعد اختيار «مطبوع» بس. قبل كده مفيش أي صندوق ملف، حتى لو الكمية عدّت الحد. */
     var showUp=!!state.print.on;
-    var ub=document.getElementById('upBtn'); if(ub) ub.style.display=showUp?'':'none';
-    var un2=document.getElementById('upNote'); if(un2) un2.style.display=showUp?'':'none';
+    /* 1.14.33: زرار الملف وسطر الملف بيتحكموا من smUpGate وحده — مفيش أي مكان تاني بيظهرهم */
+    if(window.smUpGate) smUpGate(p);
     if(!showUp){
       state.file=null; state.fileObj=null;
       if(state.files&&state.files.length){ state.files=[]; if(window.paintFiles) window.paintFiles(); }
@@ -5635,7 +5635,10 @@ html[data-theme="dark"] .topbar img[src="logo.png"]{background:#FBF3E6;border-ra
     var pn=document.getElementById('smPriceNote'); if(pn) pn.style.display=hide?'none':'';
     var st=document.querySelector('#product .sticky'); if(st) st.style.display=hide?'none':'';
     var pw=document.getElementById('smPrintWrap'); if(pw) pw.style.display=hide?'none':'';
-    var up=document.getElementById('upBtn'); if(up) up.style.display=hide?'none':'';
+    /* 1.14.33: كان بيعيد إظهار صندوق اللوجو على أي منتج بسعر أول ما الصفحة تفتح.
+       دلوقتي بيخفي بس، والإظهار قرار smUpGate (مطبوع + الكمية عدّت الحد). */
+    var up=document.getElementById('upBtn'); if(up&&hide) up.style.display='none';
+    if(window.smUpGate) smUpGate(p);
   }
   window.smHideNoPrice=hideNoPrice;
   /* الزرار بس: المقاس المخصوص بقى فورمه في شاشة لوحدها */
