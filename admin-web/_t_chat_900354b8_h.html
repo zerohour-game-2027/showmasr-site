@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>chat layout check</title>
+<style>
+  body{margin:0;background:#151515;color:#eee;font:13px/1.4 system-ui,sans-serif}
+  .row{display:flex;gap:14px;padding:12px;align-items:flex-start}
+  .col{display:flex;flex-direction:column;gap:6px}
+  .lbl{font-weight:700;color:#9ad}
+  iframe{border:2px solid #444;border-radius:6px;background:#fff}
+  #out{white-space:pre-wrap;font:12px/1.5 ui-monospace,monospace;color:#cfc;padding:0 12px 14px}
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="col"><div class="lbl">keyboard closed — 390 x 844</div><iframe id="a" src="_p.html" width="390" height="844"></iframe></div>
+  <div class="col"><div class="lbl">keyboard open (viewport shrinks) — 390 x 654</div><iframe id="b" src="_p.html" width="390" height="654"></iframe></div>
+</div>
+<div id="out">measuring…</div>
+<script>
+function prep(f){
+  const d = f.contentDocument, w = f.contentWindow;
+  d.body.classList.add('chatlock');
+  d.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
+  const t = d.getElementById('thread'); if (t) t.classList.add('on');
+  const app = d.getElementById('app'); if (app) app.style.display = 'flex';
+  const lg = d.getElementById('login'); if (lg) lg.style.display = 'none';
+  const c = d.getElementById('thChat');
+  if (c) {
+    c.innerHTML = '';
+    for (let i = 0; i < 14; i++) {
+      const div = d.createElement('div');
+      div.className = 'msg';
+      div.style.cssText = 'padding:8px 10px;border-radius:10px;background:#f4eef7;margin:2px 0;font-size:13px';
+      div.textContent = 'رسالة تجريبية رقم ' + (i + 1) + ' — نص للتأكد من التمرير والمسافات';
+      c.appendChild(div);
+    }
+  }
+  try { w.dispatchEvent(new Event('resize')); } catch (e) {}
+  try { w.document.documentElement.style.setProperty('--appvh', f.clientHeight + 'px'); } catch (e) {}
+  return w;
+}
+function measure(f, label){
+  const d = f.contentDocument;
+  const bar = d.querySelector('#thread .chatbar');
+  const chat = d.getElementById('thChat');
+  const H = f.clientHeight;
+  const r = bar ? bar.getBoundingClientRect() : null;
+  const cr = chat ? chat.getBoundingClientRect() : null;
+  return {
+    label,
+    viewport: H,
+    chatbar_top: r ? Math.round(r.top) : null,
+    chatbar_bottom: r ? Math.round(r.bottom) : null,
+    gap_below_chatbar: r ? Math.round(H - r.bottom) : null,
+    gap_chat_to_chatbar: (r && cr) ? Math.round(r.top - cr.bottom) : null,
+    chat_scrolls: chat ? (chat.scrollHeight > chat.clientHeight + 1) : null,
+    chat_client: chat ? chat.clientHeight : null,
+    chat_scroll: chat ? chat.scrollHeight : null,
+  };
+}
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const a = document.getElementById('a'), b = document.getElementById('b');
+    prep(a); prep(b);
+    setTimeout(() => {
+      const res = [measure(a, 'closed'), measure(b, 'keyboard-open')];
+      document.getElementById('out').textContent = JSON.stringify(res, null, 1);
+      window.__RESULT__ = res;
+    }, 900);
+  }, 1800);
+});
+</script>
+</body>
+</html>
