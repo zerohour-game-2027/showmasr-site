@@ -238,6 +238,31 @@ function cachePut(m,lang){
 function fnText(){
   try{ return (document.title||'').trim(); }catch(e){ return ''; }
 }
+/* عنوان الصفحة بيتغيّر بعد كده من سكربتات الصفحات (منتج/قسم/بحث)، فبنعيد ترجمته كل ما يتغيّر
+   بدل ما نترجمه مرة واحدة ونفقد الترجمة. لو الصفحة قالت trTitle=1 بنسيبها في حالها. */
+async function trTitle(L0){
+  try{
+    var L=L0||getLang();
+    if(L==='ar') return;
+    if(document.documentElement.dataset.trTitle==='1') return;
+    var tt=fnText();
+    if(!tt||!AR.test(tt)) return;
+    if(document.documentElement.dataset.trTitleSrc===tt) return;
+    document.documentElement.dataset.trTitleSrc=tt;
+    var dT=dictGet(tt,L)||patGet(tt,L);
+    if(dT){ document.title=dT; document.documentElement.dataset.trTitleSrc=fnText(); return; }
+    var m=await pageTr([tt],L).catch(function(){return {};});
+    var translated=pageTranslation(tt,m[tt]);
+    if(translated&&translated!==tt){ document.title=translated; document.documentElement.dataset.trTitleSrc=fnText(); }
+  }catch(e){}
+}
+function watchTitle(){
+  try{
+    var el=document.querySelector('title'); if(!el||el.__smTW) return; el.__smTW=1;
+    var t=null;
+    new MutationObserver(function(){ clearTimeout(t); t=setTimeout(function(){ trTitle(); },250); }).observe(el,{childList:true,characterData:true,subtree:true});
+  }catch(e){}
+}
 async function tr(texts,target){
   const r=await fetch(FN,{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},
     body:JSON.stringify({texts:texts,target:target})});
@@ -383,16 +408,8 @@ async function pass(){
       if(!again) break;
     }
     /* page title */
-    const tt=fnText();
-    if(tt&&AR.test(tt)&&!document.documentElement.dataset.trTitle){
-      const dT=dictGet(tt,L)||patGet(tt,L);
-      if(dT){ document.title=dT; document.documentElement.dataset.trTitle='1'; }
-      else {
-      const m=await pageTr([tt],L).catch(function(){return {};});
-      const translated=pageTranslation(tt,m[tt]);
-      if(translated){ document.title=translated; document.documentElement.dataset.trTitle='1'; }
-      }
-    }
+    await trTitle(L);
+    watchTitle();
   }finally{ busy=false; }
 }
 

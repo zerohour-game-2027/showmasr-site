@@ -65,7 +65,7 @@ body.sm-bars-fixed .gate{min-height:calc(100vh - var(--smbars,152px))}
  </div>
  <div class="gmsg" id="msg"></div>
 </div></div>
-<script src="/src.js?v=1"></script><script src="/ordertext.js?v=20261226ot"></script><script src="app.js?v=20261226menu2"></script><script src="auth.js?v=20261227a"></script><script src="i18n.js?v=20261225b"></script><script>
+<script src="/src.js?v=1"></script><script src="/ordertext.js?v=20261226ot"></script><script src="app.js?v=20261226menu2"></script><script src="auth.js?v=20261227b"></script><script src="i18n.js?v=20261227c"></script><script>
 const msg=t=>document.getElementById('msg').textContent=t||'';
 document.getElementById('bIn').onclick=()=>{document.getElementById('fIn').style.display='block';document.getElementById('fUp').style.display='none';};
 document.getElementById('bUp').onclick=()=>{document.getElementById('fUp').style.display='block';document.getElementById('fIn').style.display='none';};
@@ -137,7 +137,7 @@ document.getElementById('doFg').onclick=async function(){ msg('');
    const w=t.match(/RATE_WAIT:(\d+)/);
    if(/NO_EMAIL_ON_ACCOUNT/.test(t)) msg('حسابك مش مربوط ببريد — كلّم الدعم');
    else if(/EMAIL_REQUIRED/.test(t)) msg('اكتب البريد الإلكتروني — الاستعادة بالبريد بس.');
-   else if(w) msg('طلبنا كود للبريد ده حالًا — استنى '+w[1]+' ثانية وجرّب تاني.');
+   else if(w){ msg('الكود اتبعت خلاص على بريدك — بنوديك على خطوة الكود، استخدم آخر كود وصلك.'); location.href='/reset.html?e='+encodeURIComponent(m.toLowerCase()); }
    else if(/RATE_HOUR/.test(t)) msg('حد إرسال الرسائل خلص دلوقتي — جرّب تاني بعد ساعة، أو كلّمنا على واتساب 01270203871 ونبعتلك الكود.');
    else msg('مفيش رسالة اتبعتت دلوقتي — ممكن البريد مش مسجل عندنا، أو الإرسال متوقف مؤقتًا، جرّب بعد شوية.');
  }

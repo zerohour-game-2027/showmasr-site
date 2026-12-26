@@ -18,13 +18,15 @@
  <div id="ct"></div>
 </main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="ordertext.js?v=20261226ot"></script><script src="/src.js?v=1"></script><script src="app.js?v=20261226menu2"></script><script src="auth.js?v=20261227a"></script><script src="i18n.js?v=20261225b"></script><script>
+<script src="ordertext.js?v=20261226ot"></script><script src="/src.js?v=1"></script><script src="app.js?v=20261226menu2"></script><script src="auth.js?v=20261227b"></script><script src="i18n.js?v=20261227c"></script><script>
 /* خريطة الحالات بالعربي + لون لكل حالة. مفيش كود إنجليزي بيطلع للعميل، وأي حالة مش معروفة بتظهر «قيد المتابعة». */
 const ST={sent:['تم الإرسال','#9AA0A6'],confirmed:['تم التأكيد','#9AA0A6'],progress:['قيد التنفيذ','#9AA0A6'],ready:['جاهز للتسليم','#FFB27A'],shipping:['قيد الشحن','#5BA8FF'],shipped:['تم الشحن','#5BA8FF'],done:['تم التسليم','#38C172'],canceled:['ملغي','#FF6B6B'],
  in_production:['قيد التنفيذ','#9AA0A6'],delivered:['تم التسليم','#38C172'],cancelled:['ملغي','#FF6B6B'],new:['جديد','#9AA0A6'],pending:['قيد المتابعة','#9AA0A6'],returned:['مرتجع','#FF6B6B'],archived:['مؤرشف','#9AA0A6']};
 function stLabel(s){var v=ST[String(s||'').trim().toLowerCase()];return v?v[0]:'قيد المتابعة';}
 function stColor(s){var v=ST[String(s||'').trim().toLowerCase()];return v?v[1]:'#9AA0A6';}
 function esc(s){return String(s==null?'':s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));}
+/* لو جاي من صفحة الطلب: رقم الطلب بيتحط لوحده في الخانة */
+try{ var _q=new URLSearchParams(location.search); var _o=_q.get('oid')||_q.get('order')||''; if(_o){ var _f=document.getElementById('oid'); if(_f){ _f.value=_o; var _p=document.getElementById('phn'); if(_p&&!_p.value) _p.focus(); } } }catch(e){}
 async function track(){
  const oid=document.getElementById('oid').value.trim(), phn=document.getElementById('phn').value.trim();
  const out=document.getElementById('out');
