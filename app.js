@@ -285,7 +285,7 @@ function cartCount(){
 }
 function updateCartBadge(){
   const n=cartCount();
-  document.querySelectorAll('.cn-cart .cn-badge').forEach(function(b){ b.textContent=n>99?'99+':String(n); b.hidden=!n; });
+  document.querySelectorAll('.cn-cart .cn-badge').forEach(function(b){ b.textContent=n>99?'99':String(n); b.hidden=!n; });
 }
 function header(active){
   return `<header class="top"><div class="wrap bar">
@@ -965,7 +965,7 @@ function mountAds(el,list){
   function badge(){
     var n=cartCount();
     document.querySelectorAll('.cn-cart .cn-badge').forEach(function(b){
-      var v=n>99?'99+':String(n);
+      var v=n>99?'99':String(n);
       if(b.textContent!==v) b.textContent=v;
       if(b.hidden===!!n) b.hidden=!n;
     });
