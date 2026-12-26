@@ -129,9 +129,13 @@ def build_index(posts):
     head=page_head('المدونة — شومصر','مقالات شومصر عن التغليف والطباعة: مقاسات وخامات وأفكار للعرض والتغليف.',canon,BASE+'/og-image.jpg',ogtype='website')
     return head+body+shell_js()
 
+def _cat_g(gid):
+    """القسم ليه صفحة ثابتة /c/<id>.html؟ لو لأ نسيب رابط category.html?g= زي ما هو (ما نعملش لينك 404)."""
+    return ('/c/%s.html' % gid) if os.path.exists(SITE + '/c/' + gid + '.html') else ('/category.html?g=' + gid)
+
 def fix_links(t):
     """روابط المنتجات/الأقسام تروح على الصفحات الثابتة بس (مفيش ?g= ولا ?c=)"""
-    t=re.sub(r'href="(?:https://showmasr\.com)?/?category\.html\?g=([A-Za-z0-9_-]+)"', r'href="/c/\1.html"', t)
+    t=re.sub(r'href="(?:https://showmasr\.com)?/?category\.html\?g=([A-Za-z0-9_-]+)"', lambda m: 'href="'+_cat_g(m.group(1))+'"', t)
     t=re.sub(r'href="(?:https://showmasr\.com)?/?groups\.html\?c=%D8%AA%D8%BA%D9%84%D9%8A%D9%81"', 'href="/cat/packaging.html"', t)
     t=re.sub(r'href="(?:https://showmasr\.com)?/?groups\.html\?c=%D8%B7%D8%A8%D8%A7%D8%B9%D8%A9"', 'href="/cat/printing.html"', t)
     t=re.sub(r'href="(?:https://showmasr\.com)?/?groups\.html\?c=%D8%AF%D8%B9%D8%A7%D9%8A%D8%A9"', 'href="/cat/ads.html"', t)
