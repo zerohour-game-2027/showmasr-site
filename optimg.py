@@ -8,7 +8,10 @@ root = 'img'
 made = skipped = 0
 for dp, dn, fs in os.walk(root):
     for f in fs:
-        if not f.lower().endswith(('.jpg', '.jpeg', '.png')):
+        low = f.lower()
+        if not low.endswith(('.jpg', '.jpeg', '.png', '.webp')):
+            continue
+        if low.endswith(('-w400.webp', '-w900.webp')):
             continue
         src = os.path.join(dp, f)
         base = os.path.splitext(src)[0]
