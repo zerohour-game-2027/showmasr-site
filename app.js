@@ -92,6 +92,41 @@ function hasPrice(p){ return Number(priceOf(p))>0; }
 /* السعر بيتكتب «price ج.م / per وحدة» — يعني 290 ج.م / 100 كارت */
 function unitLabel(p){ var per=perOf(p), u=(p&&p.qty_unit)||'قطعة'; return per>1?(money(per)+' '+u):u; }
 /* إجمالي البند = price × الكمية ÷ per */
+/* 2026-12-27: شرائح الأسعار — الشريحة معناها «الكمية دي بسعر إجمالي ده» {q:500,t:850} */
+function tiersNorm(list){
+  if(!Array.isArray(list)) return [];
+  return list.map(function(x){
+    if(!x||typeof x!=='object') return null;
+    var q=Number(x.q!=null?x.q:(x.min_qty!=null?x.min_qty:(x.qty!=null?x.qty:x.min)));
+    var t=Number(x.t!=null?x.t:(x.price!=null?x.price:x.unit_price));
+    return (q>0&&t>0)?{q:q,t:t}:null;
+  }).filter(Boolean).sort(function(a,b){ return a.q-b.q; });
+}
+/* إجمالي بند بالشرائح: كل شريحة سعرها إجمالي للكمية بتاعتها (100=290 · 500=850 · 1000=1350).
+   بنفكّ الكمية من أكبر شريحة لتحت (سعر الشريحة × عدد الشرائح)، وأي باقي أصغر من أصغر شريحة بالسعر المفرد.
+   1500 = 1000 + 500 = 1350 + 850 = 2200 · 2000 = 2×1000 = 2700 */
+function tierTotal(price,per,qty,tiers){
+  var q=Math.round(Number(qty)||0), pz=Number(per)>0?Number(per):1, base=Number(price)||0;
+  var list=tiersNorm(tiers);
+  if(!list.length||q<=0) return lotTotal(base,pz,q);
+  var rem=q, total=0;
+  for(var i=list.length-1;i>=0;i--){ var n=Math.floor(rem/list[i].q); if(n>0){ total+=n*list[i].t; rem-=n*list[i].q; } }
+  if(rem>0) total+=base*rem/pz;
+  return Math.round(total*100)/100;
+}
+/* الشريحة اللي الكمية وصلتلها (أو null) */
+function tierHit(qty,tiers){
+  var q=Number(qty)||0, list=tiersNorm(tiers), t=null;
+  for(var i=0;i<list.length;i++){ if(q>=list[i].q) t=list[i]; }
+  return t;
+}
+/* إجمالي سطر في السلة: بالشرائح لو البند حافظ عليها، وإلا السعر العادي */
+function lineTotalOf(l){
+  if(!l) return 0;
+  var q=Number(l.qty)||0, p=Number(l.price)||0, per=Number(l.per)>0?Number(l.per):1;
+  if(Array.isArray(l.tiers)&&l.tiers.length) return tierTotal(p,per,q,l.tiers);
+  return lotTotal(p,per,q);
+}
 function lotTotal(price,per,qty){ var pt=Number(price)||0, pz=Number(per); if(!isFinite(pz)||pz<=0) pz=1; return pt*(Number(qty)||0)/pz; }
 function bdi(s){ return String(s==null?'':s).replace(/(\d+(?:\.\d+)?(?:\s*×\s*\d+(?:\.\d+)?)+)/g,'<bdi dir="ltr">$1</bdi>'); }
 function sizeSort(list){
@@ -604,7 +639,9 @@ function priceLine(l){
   const unit=String(l.unit||'قطعة').trim();
   const head=ltrRun(qty)+' '+unit;
   if(!(price>0)) return head+' — السعر مش متسجل على البند ده، المبيعات هتأكده';
-  const tot=lotTotal(price,per,qty);
+  const tot=lineTotalOf(l);
+  const th=(Array.isArray(l.tiers)&&l.tiers.length)?tierHit(qty,l.tiers):null;
+  if(th) return head+' — شرائح: '+ltrRun(th.q)+' = '+money(th.t)+' ج.م · الإجمالي '+money(tot)+' ج.م';
   if(per>1) return head+' — '+money(price)+' ج.م لكل '+ltrRun(per)+' '+unit+' = '+money(tot)+' ج.م';
   return head+' × '+money(price)+' = '+money(tot)+' ج.م';
 }
@@ -659,7 +696,7 @@ function cartWaText(o){
   var sum=0, ask=false, anyPrint=false;
   its.forEach(function(l,i){
     var qty=Number(l.qty)||0, price=Number(l.price)||0, per=Number(l.per)>0?Number(l.per):1;
-    var lineTotal=price>0?lotTotal(price,per,qty):(Number(l.line_total||l.total)||0);
+    var lineTotal=price>0?lineTotalOf(l):(Number(l.line_total||l.total)||0);
     L.push((i+1)+') '+sizeSafe(l.custom?l.name:(l.name+(l.material_name?(' — '+l.material_name):''))));
     if(l.custom){
       L.push('مقاس مخصوص: '+ltrRun(l.custom_size||''));
@@ -741,7 +778,7 @@ function apiCached(url,ttl){
     return v;
   });
 }
-window.SM={sb:sbClient,gName,apiCached,cartWaText,sizeSafe,priceLine,printLine,ltrRun,colorCount,colorBadge,swatchOf,fixSizes,orderText,waLink,qrInto,copyText,WA_ORDER_NUM,api,img,cover,setCovers,money,cur,optLab,priceOf,hasPrice,perOf,arCount,minsLine,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
+window.SM={sb:sbClient,tiersNorm,tierTotal,tierHit,lineTotalOf,lotTotal,gName,apiCached,cartWaText,sizeSafe,priceLine,printLine,ltrRun,colorCount,colorBadge,swatchOf,fixSizes,orderText,waLink,qrInto,copyText,WA_ORDER_NUM,api,img,cover,setCovers,money,cur,optLab,priceOf,hasPrice,perOf,arCount,minsLine,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
 
 (function(){
   /* --- login dropdown --- */

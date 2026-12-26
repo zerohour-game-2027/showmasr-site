@@ -6,7 +6,7 @@
 <body><div id="hd"></div>
 <main class="wrap"><div class="crumb" id="crumb"></div><div id="backRow" style="display:flex;gap:8px;margin:8px 0 12px;flex-wrap:wrap"><a href="/" style="text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:800;color:var(--ink)">الرئيسية</a><a href="/groups.html" style="text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:800;color:var(--ink)">كل الأقسام</a></div><div class="pd" id="pd"><div class="empty">جارٍ التحميل…</div></div><div class="pmedia" id="pmedia" style="display:none"><div class="vid" id="vid"></div><div class="vdesc" id="vdesc"></div></div><div class="desc" id="desc" style="display:none"></div><div class="revs" id="revs"><h3>التقييمات</h3><div class="stars" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.2-4.1 5.8-.8z"/></svg></div><p class="none">مفيش تقييمات لسه</p><p class="hint">أول ما أول طلب يتسلّم، تقييم العميل هيظهر هنا بالنجوم. بنكتب تقييمات العملاء اللي اشتروا المنتج فعلًا بس.</p></div><div id="simWrap" style="display:none"></div><div id="ct"></div></main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="/src.js?v=1"></script><script src="/ordertext.js?v=20261226ot"></script><script src="app.js?v=20261227img3"></script><script src="auth.js?v=20261227b"></script><script src="i18n.js?v=20261227d"></script><script>
+<script src="/src.js?v=1"></script><script src="/ordertext.js?v=20261226ot"></script><script src="app.js?v=20261227tier1"></script><script src="auth.js?v=20261227tier1"></script><script src="i18n.js?v=20261227d"></script><script>
 (async function(){
  const _q=new URLSearchParams(location.search); const id=_q.get('p')||_q.get('id')||window.__PID||'';
  function ytId(u){ u=String(u||'').trim(); if(!u) return ''; var m=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/); return m?m[1]:(/^[A-Za-z0-9_-]{11}$/.test(u)?u:''); }
@@ -43,7 +43,8 @@
   function tierPrice(q){
     var base=matBase(), best=null;
     var list=[];
-    if(Array.isArray(p.tiers)) list=list.concat(p.tiers.map(t=>({min:Number(t.min_qty||t.min||t.qty||0),price:Number(t.price||t.unit_price||0)})));
+    /* شرائح الداتا شكلها {q:500,t:850} = الكمية دي بإجمالي 850 — بنقبل الشكلين */
+    if(Array.isArray(p.tiers)) list=list.concat(p.tiers.map(t=>({min:Number(t.q!=null?t.q:(t.min_qty||t.min||t.qty||0)),price:Number(t.t!=null?t.t:(t.price||t.unit_price||0))})));
     if(p.qty_discounts&&typeof p.qty_discounts==='object'&&!Array.isArray(p.qty_discounts)){
       Object.keys(p.qty_discounts).forEach(function(k){ var v=p.qty_discounts[k]; var n=Number(k)||0;
         if(typeof v==='number'){ list.push({min:n,price:v}); } else if(v&&typeof v==='object'){ list.push({min:n,price:Number(v.price||v.unit_price||0)}); } });
@@ -51,6 +52,9 @@
     list.filter(x=>x.min>0&&x.price>0).sort((a,b)=>a.min-b.min).forEach(function(t){ if(q>=t.min) best=t.price; });
     return best||base;
   }
+  /* الإجمالي الصح للكمية: أكبر شريحة + الباقي بالسعر المفرد */
+  function totalFor(q){ return SM.tierTotal(matBase(),SM.perOf(p),q,p.tiers); }
+  function tierUnit(q){ var t=SM.tierHit(q,p.tiers); return (t?t.q:SM.perOf(p)); }
   function money(n){ return SM.money(n); }
   window.waLogo=function(){
     var q=normQ(document.getElementById('qty').value);
@@ -210,8 +214,10 @@
       say('الطباعة بتبدأ من '+PMIN+' '+unit+' — لو عايز كمية أقل اختار «سادة».');
     }
     if(HASP){
-      pv.textContent=money(tierPrice(q))+' ج.م';
-      hintEl.innerHTML='الإجمالي التقديري: <b style="color:var(--or);font-size:14px">'+SM.bdi(money(SM.lotTotal(tierPrice(q),SM.perOf(p),q))+' ج.م')+'</b> <span style="opacity:.72">لـ '+SM.bdi(q)+' '+unit+'</span>';
+      var _th=SM.tierHit(q,p.tiers);
+      pv.textContent=money(_th?_th.t:tierPrice(q))+' ج.م';
+      var _pu=document.getElementById('priceUnit'); if(_pu) _pu.textContent='/ '+SM.bdi(_th?_th.q:SM.perOf(p))+' '+unit;
+      hintEl.innerHTML='الإجمالي التقديري: <b style="color:var(--or);font-size:14px">'+SM.bdi(money(totalFor(q))+' ج.م')+'</b> <span style="opacity:.72">لـ '+SM.bdi(q)+' '+unit+'</span>';
     } else {
       pv.textContent='حسب المقاس';
       hintEl.textContent='الكمية '+q+' '+unit+' — السعر بيتحدد بعد مراجعة المقاس، اطلب عرض سعر';
@@ -485,7 +491,7 @@
     }
     const _q=normQ(qEl.value);
     if(PRINT.on && PMIN && _q<PMIN){ say('الطباعة بتبدأ من '+PMIN+' '+unit+' — زوّد الكمية أو اختار سادة.'); return; }
-    try{ if(window.SM_FB) SM_FB.track('AddToCart',{content_type:'product',content_ids:[String(p.id)],content_name:p.name,value:SM.lotTotal(tierPrice(_q),SM.perOf(p),_q),currency:'EGP',num_items:1}); }catch(e){}
+    try{ if(window.SM_FB) SM_FB.track('AddToCart',{content_type:'product',content_ids:[String(p.id)],content_name:p.name,value:totalFor(_q),currency:'EGP',num_items:1}); }catch(e){}
     const n=AUTH.addToCart(p,_q,extra);
     this.textContent='اتضاف للسلة ('+n+') — افتح السلة';
     this.onclick=function(){ location.href='/cart.html'; };
@@ -493,7 +499,7 @@
   };
   paintQty();
   renderPrint();
-  try{ if(window.SM_FB) SM_FB.track('ViewContent',{content_type:'product',content_ids:[String(p.id)],content_name:p.name,content_category:(_gname||p.cat||''),value:SM.lotTotal(tierPrice(MIN),SM.perOf(p),MIN),currency:'EGP'}); }catch(e){}
+  try{ if(window.SM_FB) SM_FB.track('ViewContent',{content_type:'product',content_ids:[String(p.id)],content_name:p.name,content_category:(_gname||p.cat||''),value:totalFor(MIN),currency:'EGP'}); }catch(e){}
 
   /* ---- منتجات مشابهة: نفس القسم الأول، وبعدين أقسام قريبة ---- */
   (async function(){
