@@ -1,13 +1,13 @@
 {
- "version": "1.14.39",
- "versionName": "1.14.39",
- "versionCode": 253,
- "vc": 253,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.39.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.39.apk",
- "apkSha256": "708243a3124232a186b8651c4b3680945f0bdcb133214bdacfb4df6954be0d14",
- "sha256": "708243a3124232a186b8651c4b3680945f0bdcb133214bdacfb4df6954be0d14",
+ "version": "1.14.40",
+ "versionName": "1.14.40",
+ "versionCode": 255,
+ "vc": 255,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.40.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.40.apk",
+ "apkSha256": "3ca88142f30a539d108c56007c6ed606f4f135f4e0646e38f4cea2e90e085058",
+ "sha256": "3ca88142f30a539d108c56007c6ed606f4f135f4e0646e38f4cea2e90e085058",
  "size": 5792325,
- "notes": "• إصلاح التحديث: النسخة بتنزل وتتثبّت من غير رسالة خطأ\n• رقم النسخة بقى يظهر صح في «حسابي»",
- "lastModified": "2026-12-26T18:20:00Z"
+ "notes": "• إشعار التحديث مبقى يظهر بعد ما تحدّث",
+ "lastModified": "2026-12-26T18:24:30Z"
 }
