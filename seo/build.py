@@ -10,6 +10,7 @@ BASE = 'https://showmasr.com'
 IMG = BASE + '/img/'
 COVER_BASE = BASE + '/img/'
 COVERS = {'g-box','g-bags','g-couche','g-cards','g-sticker','g-zipper','g-brochure'}
+GROUP_IMG = {}   # gid -> image_url من جدول product_groups (نفس اللي التطبيق بيعرضه)
 STORAGE = SB + '/storage/v1/object/public/product-images/'
 
 def storage_url(v):
@@ -155,7 +156,13 @@ def img_of(p):
     return storage_url(p) or None
 
 def cover_of(g):
-    return (COVER_BASE + str(g) + '.jpg') if g in COVERS else None
+    g = str(g or '').strip()
+    u = GROUP_IMG.get(g)
+    if u:
+        return storage_url(u)
+    if g in COVERS and os.path.exists(os.path.join(SITE, 'img', g + '.jpg')):
+        return COVER_BASE + g + '.jpg'
+    return None
 
 AR_ONE = {'group': 'قسم واحد', 'product': 'منتج واحد'}
 AR_TWO = {'group': 'قسمان', 'product': 'منتجين'}
@@ -747,6 +754,7 @@ def build():
     cat_tpl = io.open(SITE + '/category.html', encoding='utf-8').read()
     products = api('products?select=*,product_materials(name,prices,active)&active=eq.true&order=sort.asc,created_at.desc')
     groups = api('product_groups?select=*&active=eq.true&order=sort.asc')
+    GROUP_IMG.update({str(g.get('id') or ''): (g.get('image_url') or '') for g in groups})
     gname = {g['id']: (g.get('name') or '') for g in groups}
 
     n_p = n_c = 0
@@ -822,7 +830,7 @@ def build():
         cat = str(g.get('cat') or '').strip()
         desc = (name + ' — مقاسات وأسعار وحد أدنى واضح للكمية من شومصر' + ((' — ' + cat) if cat else '') + '.')
         title = name + ' — مقاسات وأسعار | شومصر'
-        cover = (COVER_BASE + gid + '.jpg') if gid in COVERS else None
+        cover = cover_of(gid)
         t = set_head(cat_tpl, CAT_HEAD_REPL, title, desc[:158], url, cover)
         t = t.replace('<meta charset="utf-8">',
                       '<meta charset="utf-8"><script>window.__GID=%s;</script>' % json.dumps(gid), 1)
