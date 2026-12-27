@@ -750,3 +750,13 @@ html[data-theme="dark"] .smrev{background:var(--card);box-shadow:none}
   .smrev-rec{font-size:10.5px}
   .smrev-rail .smrev-item p,.smrev-list .smrev-item p{-webkit-line-clamp:5}
 }
+
+/* 2026-12-27: على الموبايل الاسم بياخد سطر كامل تحت الأفاتار — كان بيتزاحم مع التاريخ وبيتقص */
+@media(max-width:520px){
+  .smrev-top{flex-wrap:wrap;gap:6px;align-items:center}
+  .smrev-who{flex:1 1 100%;min-width:0}
+  .smrev-who b{font-size:11.5px;line-height:1.45;overflow-wrap:anywhere;white-space:normal}
+  .smrev-who span{font-size:10px}
+  .smrev-fb{display:none}
+  .smrev-rec{font-size:10.5px;margin-top:4px}
+}
