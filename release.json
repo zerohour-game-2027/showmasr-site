@@ -1,13 +1,13 @@
 {
- "version": "1.14.71",
- "versionName": "1.14.71",
- "versionCode": 286,
- "vc": 286,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.71.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.71.apk",
- "apkSha256": "ec3a2fbce417a9e422f3cbf67ceaf4233b396bd51152fdd794258b60b336ce30",
- "sha256": "ec3a2fbce417a9e422f3cbf67ceaf4233b396bd51152fdd794258b60b336ce30",
- "size": 5714501,
- "notes": "• شيل الصندوق القديم اللي كان بيقول «ارفع الملف هنا» — بقى في مكانه جملة واحدة إن التصميم على واتساب\n• خانة «اللون اللي هيطبع» في المنتجات المطبوعة بسعر بسيط\n• اسم اللون بيدخل رسالة الواتساب",
- "lastModified": "2026-12-27T15:16:00Z"
+ "version": "1.14.73",
+ "versionName": "1.14.73",
+ "versionCode": 288,
+ "vc": 288,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.73.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.73.apk",
+ "apkSha256": "7e210851d5cc6b08a0e1e7aead60a4cc02dfce91df268eb871c6c74e2a4f5308",
+ "sha256": "7e210851d5cc6b08a0e1e7aead60a4cc02dfce91df268eb871c6c74e2a4f5308",
+ "size": 5718597,
+ "notes": "• شاشة «تم استلام طلبك» للزائر: مفيش وعد ب«طلباتي» — بدلها «احتفظ بكود الطلب» + زرار «تتبع الطلب»\n• رسالة الواتساب: البند الساده من غير أي سطر طباعة، والمطبوع فيه نوع الطباعة واللون وجملة الملف\n• منع خطأ P is not defined من أصله بتعريف عام\n• رسالة واضحة قبل الانتقال لبياناتي لو مفيش عنوان",
+ "lastModified": "2026-12-27T15:22:00Z"
 }
