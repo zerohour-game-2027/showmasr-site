@@ -1,13 +1,13 @@
 {
- "version": "1.14.81",
- "versionName": "1.14.81",
- "versionCode": 296,
- "vc": 296,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.81.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.81.apk",
- "apkSha256": "8f551d2e9137caf1c4169bc58b592f90a166d85b1361b9d4e52ba430db7be82c",
- "sha256": "8f551d2e9137caf1c4169bc58b592f90a166d85b1361b9d4e52ba430db7be82c",
+ "version": "1.14.82",
+ "versionName": "1.14.82",
+ "versionCode": 297,
+ "vc": 297,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.82.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.82.apk",
+ "apkSha256": "192fbc648f43aeacd0429fd14eb72862063642d124a0766277443c0b88fc7c32",
+ "sha256": "192fbc648f43aeacd0429fd14eb72862063642d124a0766277443c0b88fc7c32",
  "size": 5718597,
- "notes": "• اختيار اللوجو بيظهر في تفاصيل الطلب لكل بند\n• اختيار اللوجو لكل بند مطبوع في السلة لوحده\n• دوس «الرئيسية» بيرجّع الرئيسية الحقيقية\n• اسم اللون مش إجباري في اللون الواحد والوجه الواحد",
- "lastModified": "2026-12-27T16:58:00Z"
+ "notes": "• إصلاح عاجل: الطلب اللي فيه أكتر من صنف كان بيرجع خطأ من السيرفر ومش بيتسجل\n• اختيار اللوجو بيظهر في تفاصيل الطلب لكل بند\n• اختيار اللوجو لكل بند مطبوع في السلة لوحده\n• «الرئيسية» بترجّع الرئيسية الحقيقية",
+ "lastModified": "2026-12-27T17:02:00Z"
 }
