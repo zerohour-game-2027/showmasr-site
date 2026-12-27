@@ -57,13 +57,24 @@ try{
    عشان صورة الفئة تظهر من أول رسم مش بعد إعادة رسم */
 var _catsReadyResolve=function(){};
 window.__catsReady=new Promise(function(r){ _catsReadyResolve=r; });
+/* لينك أي فئة في التنقل لازم يبقى له ملف /cat/<slug>.html مولّد.
+   cats.json بيتكتب وقت البناء، فأي فئة لسه مالهاش صفحة مش بتدخل التنقل (مفيش لينك ميت). */
+function filterCats(rows){
+  try{
+    return fetch('/cats.json',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }).then(function(j){
+      if(!j||!j.cats||!j.cats.length) return rows;
+      var ok={}; j.cats.forEach(function(c){ if(c&&c.slug) ok[c.slug]=1; });
+      return rows.filter(function(c){ return !!ok[catSlug(String(c.name||c.id||'').trim(), c.name_en||'')]; });
+    });
+  }catch(e){ return Promise.resolve(rows); }
+}
 (function loadCats(){
   try{
     fetch(SB_URL+'/rest/v1/categories?select=id,name,name_en,image_url,visible,sort&visible=eq.true&order=sort.asc',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}})
       .then(function(r){ return r.ok?r.json():[]; })
+      .then(function(rows){ return filterCats(rows||[]); })
       .then(function(rows){
-        rows=rows||[];
-        if(!rows.length) return;
+        if(!rows||!rows.length) return;
         try{ localStorage.setItem('sm_cats',JSON.stringify({t:Date.now(),v:rows})); }catch(e){}
         var changed=applyCats(rows);
         if(changed||_catImgDirty){ _catImgDirty=false;

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Prerender static product (/p/<id>.html) and category (/c/<g>.html) pages."""
-import io, json, os, sys, html, re, glob, datetime, urllib.request
+import io, json, os, sys, html, re, glob, datetime, time, urllib.request
 from urllib.parse import quote
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -92,8 +92,11 @@ def storage_url(v):
     return STORAGE + v
 
 def api(path):
-    req = urllib.request.Request(SB + '/rest/v1/' + path,
-                                 headers={'apikey': KEY, 'Authorization': 'Bearer ' + KEY})
+    # 2026-12-27: من غير cache-buster الـCDN بيرجّع رد قديم لنفس الـURL،
+    # فالصفحات كانت بتتولّد من داتا مش مطابقة للحالي (منتج/قسم جديد مش بيظهر).
+    url = SB + '/rest/v1/' + path
+    req = urllib.request.Request(url, headers={'apikey': KEY, 'Authorization': 'Bearer ' + KEY,
+                                               'Cache-Control': 'no-cache', 'Pragma': 'no-cache'})
     return json.loads(urllib.request.urlopen(req, timeout=60).read().decode())
 
 def esc(s):
@@ -592,6 +595,8 @@ CAT_META = {
 CAT_FALLBACK = {}
 
 
+_all_cats = []
+
 def build_cat_pages(groups, products):
     """Static /cat/<slug>.html per category so no page needs a ?c= query URL. Empty categories fall back to their sub-groups, else redirect."""
     tpl = io.open(SITE + '/groups.html', encoding='utf-8').read()
@@ -614,6 +619,7 @@ def build_cat_pages(groups, products):
     for cn, sl in CAT_SLUG.items():
         if cn not in [x[0] for x in catlist]:
             catlist.append((cn, sl))
+    _all_cats[:] = list(catlist)
     for cat, slug in catlist:
         url = '%s/cat/%s.html' % (BASE, slug)
         # 2026-12-27: فئة جديدة عندها أقسام لكن لسه من غير منتجات لازم يبقى لها صفحة
@@ -979,6 +985,38 @@ def is_test_row(pid, name=''):
     n = str(name or '').strip().lower()
     return n.startswith('qa ') or n.startswith('test ')
 
+
+def write_cats_json():
+    """cats.json = الفئات اللي ليها صفحة فعلًا. الـnav في app.js بيقراه فمايحطش لينك ميت."""
+    rows = [{'name': n, 'slug': s, 'url': '/cat/%s.html' % s} for n, s in _all_cats]
+    io.open(SITE + '/cats.json', 'w', encoding='utf-8').write(
+        json.dumps({'built': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'), 'cats': rows},
+                   ensure_ascii=False, indent=1) + '\n')
+    print('cats.json: %d categories' % len(rows))
+
+
+def link_check(groups, products):
+    """فحص بعد البناء: كل لينك في التنقل لازم يبقى له ملف. أي 404 = البناء يفشل."""
+    missing = []
+    for n, s in _all_cats:
+        f = SITE + '/cat/%s.html' % s
+        if not os.path.exists(f):
+            missing.append('/cat/%s.html' % s)
+    for g in groups:
+        gid = str(g.get('id') or '').strip()
+        if not gid or is_test_row(gid, g.get('name')): continue
+        if not os.path.exists(SITE + '/c/%s.html' % gid):
+            missing.append('/c/%s.html' % gid)
+    for p in products:
+        pid = str(p.get('id') or '').strip()
+        if not pid or is_test_row(pid, p.get('name')): continue
+        if not os.path.exists(SITE + '/p/%s.html' % pid):
+            missing.append('/p/%s.html' % pid)
+    if missing:
+        print('LINK-CHECK FAIL: %d links without a page: %s' % (len(missing), ', '.join(missing[:12])))
+        sys.exit(1)
+    print('link-check: ok (%d cat + %d groups + %d products)' % (len(_all_cats), len(groups), len(products)))
+
 def build():
     global REVIEWS
     prod_tpl = io.open(SITE + '/product.html', encoding='utf-8').read()
@@ -1123,6 +1161,8 @@ def build():
     home(groups, products)
     sync_release()
     cats = build_cat_pages(groups, products)
+    write_cats_json()
+    link_check(groups, products)
     print('category pages: %d' % len(cats))
     REVIEWS = fetch_reviews()
     print('reviews: %d products have reviews (%d total)' % (len(REVIEWS), sum(len(v) for v in REVIEWS.values())))

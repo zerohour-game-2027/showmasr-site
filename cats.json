@@ -1,0 +1,20 @@
+{
+ "built": "2026-12-27T14:54:14Z",
+ "cats": [
+  {
+   "name": "تغليف",
+   "slug": "packaging",
+   "url": "/cat/packaging.html"
+  },
+  {
+   "name": "طباعة",
+   "slug": "printing",
+   "url": "/cat/printing.html"
+  },
+  {
+   "name": "دعاية",
+   "slug": "ads",
+   "url": "/cat/ads.html"
+  }
+ ]
+}
