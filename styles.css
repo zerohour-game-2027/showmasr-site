@@ -722,3 +722,20 @@ html[data-theme="dark"] .smrev-rail .smrev-item{box-shadow:0 6px 18px rgba(0,0,0
 #simWrap .simbox{margin-top:34px}
 @media(max-width:520px){.smrev{margin-top:26px;padding:12px 12px 10px}.smrev .smrev-head h3{font-size:15px}#simWrap .simbox{margin-top:26px}}
 html[data-theme="dark"] .smrev{background:var(--card);box-shadow:none}
+
+/* 2026-12-27: آراء العملاء بقت جريد — كل الآراء ظاهرة من غير سحب أفقي، على الموبايل والديسكتوب */
+.smrev-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;overflow:visible;padding:0;margin:14px 0 0;scroll-snap-type:none}
+.smrev-rail .smrev-item{flex:none;width:auto;scroll-snap-align:none;border:1px solid var(--line);border-radius:18px;padding:14px 15px 13px;background:var(--card);box-shadow:0 8px 22px rgba(31,25,18,.06);align-self:stretch}
+.smrev-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 0}
+.smrev-list .smrev-item{border:1px solid var(--line);border-radius:18px;padding:14px 15px 13px;background:var(--card);border-bottom:0}
+.smrev-list .smrev-item:last-child{border-bottom:1px solid var(--line);padding-bottom:13px}
+@media(max-width:980px){
+  .smrev-rail,.smrev-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+  .smrev-rail,.smrev-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .smrev-rail .smrev-item,.smrev-list .smrev-item{padding:11px 11px 10px;border-radius:14px}
+  .smrev-item p{font-size:12px;line-height:1.75}
+  .smrev-who b{font-size:12px}
+  .smrev-who span{font-size:10.5px}
+}
