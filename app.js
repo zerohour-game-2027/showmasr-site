@@ -761,7 +761,7 @@ function leadMsg(o){
   var L=['طلب من الموقع — شومصر'];
   L.push('الاسم: '+o.name);
   L.push('الموبايل: '+o.phone);
-  L.push('عايز: '+o.want);
+  L.push('الطلب: '+o.want);
   if(o.no) L.push('رقم الطلب: '+o.no);
   try{ L.push('الصفحة: '+location.href); }catch(e){}
   return L.join('\n');
@@ -771,16 +771,16 @@ function leadOpen(ownText){
   var ov=document.createElement('div');
   ov.id='smLead';
   ov.innerHTML='<div class="sml-bg"></div><div class="sml-card" role="dialog" aria-modal="true" aria-label="بياناتك">'
-   +'<div class="sml-h">قبل ما نفتح واتساب</div>'
-   +'<div class="sml-s">اكتب بياناتك مرة واحدة — بنسجّل طلبك ونبعت نفس البيانات لفريق المبيعات على واتساب، فمفيش حاجة بتضيع.</div>'
+   +'<div class="sml-h">طلب جديد</div>'
+   +'<div class="sml-s">يرجى إدخال بياناتك لتسجيل طلبك، ثم إرسال نفس البيانات إلى فريق المبيعات عبر واتساب.</div>'
    +'<label class="sml-l" for="smlName">الاسم</label><input id="smlName" class="sml-i" autocomplete="name">'
    +'<div class="sml-e" id="smlEName"></div>'
-   +'<label class="sml-l" for="smlPhone">رقم الموبايل (واتساب)</label><input id="smlPhone" class="sml-i" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx">'
+   +'<label class="sml-l" for="smlPhone">رقم الهاتف (واتساب)</label><input id="smlPhone" class="sml-i" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx">'
    +'<div class="sml-e" id="smlEPhone"></div>'
-   +'<label class="sml-l" for="smlWant">عايز إيه؟</label><textarea id="smlWant" class="sml-i" rows="3" placeholder="مثال: عايز أعرف سعر بوكسات كرافت ١٠٠٠ قطعة، أو تصميم لوجو">'+(ownText?('') : '')+'</textarea>'
+   +'<label class="sml-l" for="smlWant">كيف يمكننا مساعدتك؟</label><textarea id="smlWant" class="sml-i" rows="3" placeholder="اكتب تفاصيل طلبك هنا">'+(ownText?('') : '')+'</textarea>'
    +'<div class="sml-e" id="smlEWant"></div>'
-   +'<div class="sml-b"><button type="button" id="smlGo" class="sml-y">سجّل وافتح واتساب</button><button type="button" id="smlX" class="sml-n">إلغاء</button></div>'
-   +'<div class="sml-note">بنستخدم بياناتك للرد على طلبك فقط.</div>'
+   +'<div class="sml-b"><button type="button" id="smlGo" class="sml-y">إرسال الطلب</button><button type="button" id="smlX" class="sml-n">إلغاء</button></div>'
+   +'<div class="sml-note">تُستخدم بياناتك للرد على طلبك فقط.</div>'
    +'</div>'
    +'<style>'
    +'#smLead{position:fixed;inset:0;z-index:10000;font-family:inherit;direction:rtl}'
@@ -811,11 +811,11 @@ function leadOpen(ownText){
     var want=(ov.querySelector('#smlWant').value||'').trim();
     err('smlName','smlEName',''); err('smlPhone','smlEPhone',''); err('smlWant','smlEWant','');
     var bad=null;
-    if(name.length<3){ err('smlName','smlEName','اكتب اسمك.'); bad=bad||'smlName'; }
-    if(!leadPhoneOk(phone)){ err('smlPhone','smlEPhone','رقم الموبايل لازم 11 رقم ويبدأ بـ010 أو 011 أو 012 أو 015.'); bad=bad||'smlPhone'; }
-    if(want.length<3){ err('smlWant','smlEWant','اكتب عايز إيه في سطر.'); bad=bad||'smlWant'; }
+    if(name.length<3){ err('smlName','smlEName','يرجى إدخال الاسم.'); bad=bad||'smlName'; }
+    if(!leadPhoneOk(phone)){ err('smlPhone','smlEPhone','يرجى إدخال رقم هاتف صحيح (11 رقمًا يبدأ بـ010 أو 011 أو 012 أو 015).'); bad=bad||'smlPhone'; }
+    if(want.length<3){ err('smlWant','smlEWant','يرجى كتابة تفاصيل الطلب.'); bad=bad||'smlWant'; }
     if(bad){ try{ ov.querySelector('#'+bad).focus(); }catch(e){} return; }
-    var btn=this, lbl=btn.textContent; btn.disabled=true; btn.textContent='بنسجّل…';
+    var btn=this, lbl=btn.textContent; btn.disabled=true; btn.textContent='جارٍ التسجيل…';
     var no='', errCode='';
     try{
       var r=await fetch(SB_URL+'/rest/v1/rpc/'+LEAD_RPC,{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_name:name,p_phone:phone,p_want:want,p_page:location.href,p_src:'site'})});
@@ -831,19 +831,19 @@ function leadOpen(ownText){
     try{ if(window.SM_FB) SM_FB.track('Lead',{content_category:'site_form'}); }catch(e){}
     if(!no){
       btn.disabled=false; btn.textContent=lbl;
-      if(/NAME_TOO_SHORT/.test(errCode)){ err('smlName','smlEName','اكتب اسمك بالكامل.'); return; }
-      if(/PHONE_INVALID/.test(errCode)){ err('smlPhone','smlEPhone','رقم الموبايل لازم 11 رقم ويبدأ بـ010 أو 011 أو 012 أو 015.'); return; }
+      if(/NAME_TOO_SHORT/.test(errCode)){ err('smlName','smlEName','يرجى إدخال الاسم بالكامل.'); return; }
+      if(/PHONE_INVALID/.test(errCode)){ err('smlPhone','smlEPhone','يرجى إدخال رقم هاتف صحيح (11 رقمًا يبدأ بـ010 أو 011 أو 012 أو 015).'); return; }
       /* لو التسجيل وقع، منمنعش العميل: بنكمّل واتساب بالبيانات ونقول إن فريق المبيعات هيسجّل الطلب */
     }
     var url='https://wa.me/'+WA+'?text='+encodeURIComponent(leadMsg({name:name,phone:phone,want:want,no:no}));
     /* كود الطلب بيظهر للعميل الأول، وبعدها بيدوس يفتح واتساب */
     var card=ov.querySelector('.sml-card');
     if(card){
-      card.innerHTML='<div class="sml-h">'+(no?'تم تسجيل طلبك ✓':'جاري تحويلك')+'</div>'
-        +(no?('<div class="sml-no" dir="ltr">'+no+'</div><div class="sml-s">ده رقم طلبك — فريق المبيعات شايف الطلب في الداتا. دوس الزرار الأخضر تبعت نفس البيانات على واتساب.</div>')
-            :'<div class="sml-s">هنفتح واتساب ببياناتك. لو الطلب ما اتسجلش عندنا، فريق المبيعات هيسجّله من المحادثة.</div>')
-        +'<div class="sml-b"><button type="button" id="smlWa" class="sml-y">افتح واتساب وابعت الطلب</button><button type="button" id="smlX2" class="sml-n">إغلاق</button></div>'
-        +'<div class="sml-note">لو واتساب مش متاح، بياناتك محفوظة عندنا والكود اللي فوق كفاية للمتابعة.</div>'
+      card.innerHTML='<div class="sml-h">'+(no?'تم تسجيل طلبك بنجاح':'جارٍ التحويل')+'</div>'
+        +(no?('<div class="sml-no" dir="ltr">'+no+'</div><div class="sml-s">رقم الطلب أعلاه. تلقّى فريق المبيعات طلبك، ويمكنك إرسال نفس البيانات عبر واتساب بالزر الأخضر.</div>')
+            :'<div class="sml-s">سيتم فتح واتساب ببياناتك. وإذا لم يُسجَّل الطلب، فسيسجّله فريق المبيعات من المحادثة.</div>')
+        +'<div class="sml-b"><button type="button" id="smlWa" class="sml-y">متابعة الطلب عبر واتساب</button><button type="button" id="smlX2" class="sml-n">إغلاق</button></div>'
+        +'<div class="sml-note">إذا تعذّر فتح واتساب، فطلبك محفوظ لدينا ورقم الطلب أعلاه كافٍ للمتابعة.</div>'
         +'<style>.sml-no{font-weight:900;font-size:26px;letter-spacing:1.5px;margin:6px 0 8px;color:var(--or,#F26522)}</style>';
       card.querySelector('#smlWa').onclick=function(){ try{ window.open(url,'_blank','noopener'); }catch(e){ location.href=url; } close(); };
       card.querySelector('#smlX2').onclick=close;
