@@ -1,13 +1,13 @@
 {
- "version": "1.14.59",
- "versionName": "1.14.59",
- "versionCode": 274,
- "vc": 274,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.59.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.59.apk",
- "apkSha256": "693a5cc191b91e7f415a8192310cf2a8fe56d4d1cb6c4ce06a174c33a5421c40",
- "sha256": "693a5cc191b91e7f415a8192310cf2a8fe56d4d1cb6c4ce06a174c33a5421c40",
+ "version": "1.14.60",
+ "versionName": "1.14.60",
+ "versionCode": 275,
+ "vc": 275,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.60.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.60.apk",
+ "apkSha256": "86703721589f31475696614e0d65ef8d460f6d5e9876cf2de7ddbce7dbc49959",
+ "sha256": "86703721589f31475696614e0d65ef8d460f6d5e9876cf2de7ddbce7dbc49959",
  "size": 5710405,
- "notes": "• كارت الفئة بقى يعرض صورة الفئة اللي الإدارة رفعتها (كانت بتتجاب من السيرفر وبتتجاهل، والكارت كان بيرسم من صور المنتجات بس) — وبعدها صورة القسم وبعدها البديل",
- "lastModified": "2026-12-27T03:02:00Z"
+ "notes": "• الطلب المطبوع مابقاش يتبعت ناقص اسم لون — التطبيق بيوقفك ويكمّل الأسماء الأول\n• سجل الأخطاء بقى يكتب نسخة التطبيق والـURL الكامل وحالة الرد ونص رد السيرفر",
+ "lastModified": "2026-12-27T08:50:00Z"
 }
