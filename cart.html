@@ -348,7 +348,7 @@ function rvLineBody(l,li){
     var _opts=[['first','دي أول مرة أطلب'],['same','هو هو'],['changed','غيرته']];
     r+='<div style="padding:8px 0;border-bottom:1px dashed var(--line)"><div class="min" style="font-size:12.5px;margin-bottom:7px">اللوجو على البند ده</div><div style="display:flex;gap:8px;flex-wrap:wrap">'
       +_opts.map(function(o){var on=(rvLogoBy[_k]===o[0]);
-        return '<button type="button" onclick="rvLogoPick(\''+_k+'\',\''+o[0]+'\')" style="flex:1;min-width:104px;padding:9px 10px;border-radius:11px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;border:1.5px solid '+(on?'var(--or)':'var(--line)')+';background:'+(on?'rgba(255,138,61,.12)':'var(--card)')+';color:'+(on?'var(--or)':'var(--ink)')+'">'+o[1]+'</button>';}).join('')
+        return '<button type="button" data-logo="'+_k+'" data-k="'+o[0]+'" onclick="rvLogoPick(\''+_k+'\',\''+o[0]+'\')" style="flex:1;min-width:104px;padding:9px 10px;border-radius:11px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;border:1.5px solid '+(on?'var(--or)':'var(--line)')+';background:'+(on?'rgba(255,138,61,.12)':'var(--card)')+';color:'+(on?'var(--or)':'var(--ink)')+'">'+o[1]+'</button>';}).join('')
       +'</div><div class="min" id="rvLogoMsg_'+_k+'" style="margin-top:6px;font-size:11.5px;color:#C0390F"></div></div>';
   }
   r+=rvKv('سعر الكمية', Number(l.price)>0 ? (SM.money(SM.lineTotalOf(l))+' ج.م') : 'حسب المقاس');
@@ -396,10 +396,9 @@ function hideReview(){
 window.rvLogoPick=function(li,k){
   rvLogoBy[String(li)]=k;
   var lm=document.getElementById('rvLogoMsg_'+li); if(lm) lm.textContent='';
-  var box=document.getElementById('rvLines'); if(!box) return;
-  var btns=box.querySelectorAll('button[onclick^="rvLogoPick(\\''+li+'\\'"]');
+  var btns=document.querySelectorAll('#rvLines button[data-logo="'+li+'"]');
   [].forEach.call(btns,function(b){
-    var on=/\\''+k+'\\'\)/.test(b.getAttribute('onclick')||'');
+    var on=(b.getAttribute('data-k')===k);
     b.style.borderColor=on?'var(--or)':'var(--line)';
     b.style.background=on?'rgba(255,138,61,.12)':'var(--card)';
     b.style.color=on?'var(--or)':'var(--ink)';
