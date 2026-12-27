@@ -12,6 +12,59 @@ COVER_BASE = BASE + '/img/'
 COVERS = {'g-box','g-bags','g-couche','g-cards','g-sticker','g-zipper','g-brochure'}
 GROUP_IMG = {}   # gid -> image_url من جدول product_groups (نفس اللي التطبيق بيعرضه)
 
+# ---------- التقييمات (قراءة عامة من view، عرض بس — مفيش أي كتابة من الموقع) ----------
+REVIEWS = {}   # product_id -> list of {rating, body, created_at, customer_name}
+STAR_PATH = 'M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.2-4.1 5.8-.8z'
+
+def fetch_reviews():
+    """sm_reviews_public = العرض العام المتفق عليه. صفر صفوف = منتج من غير تقييمات."""
+    out = {}
+    try:
+        url = SB + '/rest/v1/sm_reviews_public?select=id,product_id,rating,body,created_at,customer_name&order=created_at.desc'
+        req = urllib.request.Request(url, headers={'apikey': KEY, 'Authorization': 'Bearer ' + KEY})
+        rows = json.loads(urllib.request.urlopen(req, timeout=60).read().decode())
+    except Exception as e:
+        print('reviews fetch failed: ' + str(e), file=sys.stderr)
+        return out
+    for r in rows:
+        pid = str(r.get('product_id') or '').strip()
+        try:
+            rt = float(r.get('rating') or 0)
+        except Exception:
+            rt = 0.0
+        if not pid or rt <= 0:
+            continue
+        out.setdefault(pid, []).append({'rating': rt,
+                                        'body': str(r.get('body') or '').strip(),
+                                        'at': str(r.get('created_at') or '')[:10],
+                                        'name': str(r.get('customer_name') or '').strip()})
+    return out
+
+def _stars(value):
+    """5 نجوم، الممتلئ على حسب القيمة (الكسور مش بتتحسب — بنعرض النجوم الكاملة بس)."""
+    import math
+    full = int(math.floor(float(value or 0) + 0.001))
+    out = ''
+    for i in range(1, 6):
+        on = ' class="on"' if i <= full else ''
+        out += '<svg viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"%s><path d="%s"/></svg>' % (on, STAR_PATH)
+    return '<div class="stars" aria-hidden="true">%s</div>' % out
+
+def reviews_html(revs):
+    """بلوك التقييمات: المتوسط + العدد + آخر ٥. بيرجع '' لو مفيش تقييمات (نسيب الحالة الفاضية زي ما هي)."""
+    if not revs:
+        return ''
+    n = len(revs)
+    avg = round(sum(x['rating'] for x in revs) / n, 1)
+    items = ''
+    for r in revs[:5]:
+        items += ('<div class="rit"><div class="rh"><b>%s</b><span>%s</span></div>%s%s</div>'
+                  % (esc(r['name'] or 'عميل شومصر'), esc(r['at']), _stars(r['rating']),
+                     ('<p>%s</p>' % esc(r['body'])) if r['body'] else ''))
+    return ('<div class="revs" id="revs" data-reviews="1"><h3>التقييمات</h3>'
+            '<div class="rsum"><b class="ravg">%s</b>%s<span class="rcnt">%d تقييم</span></div>'
+            '<div class="rlist">%s</div></div>' % (money_loc(avg), _stars(avg), n, items))
+
 def opt_img(u, w=400):
     """رابط نسخة الـWebP المولّدة (-w400/-w900) لنفس الصورة، مع سيب الأصل لو مش قابل للتحويل."""
     import re as _re
@@ -918,6 +971,7 @@ def static_product_block(p, name, price, unit, mn, gname_s, gid):
 
 
 def build():
+    global REVIEWS
     prod_tpl = io.open(SITE + '/product.html', encoding='utf-8').read()
     cat_tpl = io.open(SITE + '/category.html', encoding='utf-8').read()
     products = api('products?select=*,product_materials(name,prices,active)&active=eq.true&order=sort.asc,created_at.desc')
@@ -977,6 +1031,16 @@ def build():
                           "item": '%s/c/%s.html' % (BASE, gid)})
         items.append({"@type": "ListItem", "position": len(items) + 1, "name": name, "item": url})
         bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
+        _rv = REVIEWS.get(pid) or []
+        if _rv:
+            _n = len(_rv); _avg = round(sum(x['rating'] for x in _rv) / _n, 1)
+            prod_ld['aggregateRating'] = {"@type": "AggregateRating", "ratingValue": _avg,
+                                          "reviewCount": _n, "bestRating": 5, "worstRating": 1}
+            prod_ld['review'] = [{"@type": "Review",
+                                  "author": {"@type": "Person", "name": (x['name'] or 'عميل شومصر')},
+                                  "reviewRating": {"@type": "Rating", "ratingValue": x['rating'], "bestRating": 5},
+                                  "reviewBody": x['body'],
+                                  "datePublished": x['at']} for x in _rv[:5] if x['rating'] > 0]
         static_ld = ld(prod_ld, 'static') + ld(bc, 'static')
         if '</head>' in t:
             t = t.replace('</head>', static_ld + '</head>', 1)
@@ -987,6 +1051,14 @@ def build():
                  % (esc(str(gid or '')), esc(gname_s), esc(name)))
         t = t.replace('<div class="crumb" id="crumb"></div>', '<div class="crumb" id="crumb">%s</div>' % crumb, 1)
         t = t.replace('<div class="pd" id="pd"><div class="empty">جارٍ التحميل…</div></div>', '<div class="pd" id="pd">%s</div>' % block, 1)
+        # 2026-12-27: بلوك التقييمات من sm_reviews_public — بيتولّد مع كل بناء، ولو مفيش تقييمات بنسيب الحالة الفاضية زي ما هي
+        rv = REVIEWS.get(pid) or []
+        if rv:
+            rb = reviews_html(rv)
+            _i = t.find('<div class="revs" id="revs">')
+            _j = t.find('<div id="simWrap"', _i)
+            if _i > 0 and _j > _i:
+                t = t[:_i] + rb + t[_j:]
         write(SITE + '/p/%s.html' % pid, absolutize(t))
         n_p += 1
 
@@ -1042,6 +1114,8 @@ def build():
     sync_release()
     cats = build_cat_pages(groups, products)
     print('category pages: %d' % len(cats))
+    REVIEWS = fetch_reviews()
+    print('reviews: %d products have reviews (%d total)' % (len(REVIEWS), sum(len(v) for v in REVIEWS.values())))
     n_sm = sync_sitemap(products, groups, cats)
     print('sitemap: %d product/category urls' % n_sm)
     build_feed(products)

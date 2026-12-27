@@ -1587,3 +1587,46 @@ function smApplyRemote(v){
   window.SM.liveCatalog=start;
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 })();
+
+/* ---------- تقييمات المنتج (عرض بس) ----------
+   2026-12-27: الصفحات الثابتة /p/<id>.html بتجيلها التقييمات من البناء (data-reviews="1").
+   الصفحة الديناميكية product.html بتجيبها هنا من نفس العرض العام sm_reviews_public.
+   مفيش أي كتابة تقييم من الموقع. */
+(function(){
+  var STAR='M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.2-4.1 5.8-.8z';
+  function pid(){
+    try{
+      var m=location.pathname.match(/\/p\/([^\/]+)\.html/);
+      if(m) return decodeURIComponent(m[1]);
+      var q=new URLSearchParams(location.search);
+      return q.get('id')||q.get('pid')||q.get('p')||null;
+    }catch(e){ return null; }
+  }
+  function esc(x){ return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function stars(v){ var full=Math.floor(Number(v||0)+0.001),o=''; for(var i=1;i<=5;i++){ o+='<svg viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"'+(i<=full?' class="on"':'')+'><path d="'+STAR+'"/></svg>'; } return '<div class="stars" aria-hidden="true">'+o+'</div>'; }
+  function render(revs){
+    var box=document.getElementById('revs'); if(!box||!revs.length) return;
+    var n=revs.length, sum=0; revs.forEach(function(r){ sum+=Number(r.rating||0); });
+    var avg=Math.round(sum/n*10)/10;
+    var items='';
+    revs.slice(0,5).forEach(function(r){
+      items+='<div class="rit"><div class="rh"><b>'+esc(r.customer_name||'عميل شومصر')+'</b><span>'+esc(String(r.created_at||'').slice(0,10))+'</span></div>'
+        + stars(r.rating) + (r.body?'<p>'+esc(r.body)+'</p>':'') + '</div>';
+    });
+    box.innerHTML='<h3>التقييمات</h3><div class="rsum"><b class="ravg">'+avg+'</b>'+stars(avg)
+      +'<span class="rcnt">'+n+' تقييم</span></div><div class="rlist">'+items+'</div>';
+    box.setAttribute('data-reviews','1');
+    try{ if(window.SM_I18N&&SM_I18N.refresh) SM_I18N.refresh(); }catch(e){}
+  }
+  function start(){
+    var box=document.getElementById('revs');
+    if(!box||box.getAttribute('data-reviews')==='1') return;
+    var id=pid(); if(!id) return;
+    fetch(SB_URL+'/rest/v1/sm_reviews_public?select=id,product_id,rating,body,created_at,customer_name&product_id=eq.'+encodeURIComponent(id)+'&order=created_at.desc',
+          {headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}})
+      .then(function(r){ return r.ok?r.json():[]; })
+      .then(function(rows){ if(rows&&rows.length) render(rows); })
+      .catch(function(){});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+})();
