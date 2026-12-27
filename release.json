@@ -1,13 +1,13 @@
 {
- "version": "1.14.60",
- "versionName": "1.14.60",
- "versionCode": 275,
- "vc": 275,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.60.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.60.apk",
- "apkSha256": "97fe64dd983b4f2457284da96ddc8266647f6032e391ae032dcf7891145a9e0e",
- "sha256": "97fe64dd983b4f2457284da96ddc8266647f6032e391ae032dcf7891145a9e0e",
+ "version": "1.14.61",
+ "versionName": "1.14.61",
+ "versionCode": 276,
+ "vc": 276,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.61.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.61.apk",
+ "apkSha256": "bd514ac6f15d04953bb439351d7ba0f45c8b13c8069ab2dc279a92b608a38703",
+ "sha256": "bd514ac6f15d04953bb439351d7ba0f45c8b13c8069ab2dc279a92b608a38703",
  "size": 5710405,
- "notes": "• الطلب المطبوع مابقاش يتبعت ناقص اسم لون — التطبيق بيوقفك ويكمّل الأسماء الأول\n• سجل الأخطاء بقى يكتب نسخة التطبيق والـURL الكامل وحالة الرد ونص رد السيرفر",
- "lastModified": "2026-12-27T08:50:00Z"
+ "notes": "• شاشة «تتبع الطلب» جوه التطبيق بكود الطلب ورقم الموبايل — نفس نتيجة الموقع (الحالة والمراحل)\n• موافقة صريحة على الشروط والأحكام قبل إنشاء الحساب\n• شيلنا زرار اللغة المخفي اللي كان مكتوب عليه «قريبًا» من الهيدر",
+ "lastModified": "2026-12-27T10:38:00Z"
 }
