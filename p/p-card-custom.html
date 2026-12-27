@@ -210,13 +210,24 @@ window.__SM_PAINT = async function(){
    <a id="waBtn" class="order" style="background:var(--card);color:var(--or);border:1px solid var(--or);box-shadow:none" href="https://wa.me/${SM.WA}" target="_blank" rel="noopener">اطلب على واتساب</a></div>`;
 
   
-/* 2026-12-27: نقل بلوك الوصف بس جوه جريد صفحة المنتج عشان يبقى تحت الصورة */
+/* 2026-12-27: نقل بلوك الوصف جوه جريد صفحة المنتج عشان يبقى تحت الصورة */
 (function(){
   var pd=document.getElementById('pd'); if(!pd) return;
   var gal=document.getElementById('galWrap'), d=document.getElementById('desc');
   if(!gal||!d) return;
   var col=document.createElement('div'); col.className='pdcol';
   pd.insertBefore(col, gal); col.appendChild(gal); col.appendChild(d);
+})();
+/* 2026-12-27: ترتيب صفحة المنتج زي التطبيق بالحرف:
+   الصورة ← الاسم ← السعر ← المواصفات ← الكمية ← الطباعة ← اللون ← الملاحظات ← تشيك بوكس تأكيد التصميم ← أضف للسلة */
+(function(){
+  var info=document.querySelector('#pd .info'); if(!info) return;
+  var seq=['#pName','.price','#pSpecs','.qty','#smPrintWrap','#matChips','#clrDots','#printedMeta','#custWrap','#upBtn','#upNote','#upCheck','#addc','#waBtn','#leadTimes','#smrev','#pMsg','#printFile','#upFile'];
+  seq.forEach(function(sel){
+    var el=info.querySelector(sel); if(!el) return;
+    if(sel==='#clrDots' && el.parentElement && el.parentElement.parentElement===info) el=el.parentElement;
+    info.appendChild(el);
+  });
 })();
 /* --- quantity stepper: same rules as the app (min_qty + step) --- */
   const qEl=document.getElementById('qty'), hintEl=document.getElementById('qtyHint'), pv=document.getElementById('priceVal'), waBtn=document.getElementById('waBtn');
@@ -424,7 +435,7 @@ window.__SM_PAINT = async function(){
     var show=!!PRINT.on && FILE_MODE==='upload';
     upBtn.style.display=show?'':'none';
     upNote.style.display=show?'':'none';
-    upCheck.style.display=(show&&picked.length)?'':'none';
+    upCheck.style.display=((show&&picked.length)||PRINT.on)?'':'none';
     upFilesEl.innerHTML=picked.map(function(f){ return '✓ '+SM.esc(f.name); }).join('<br>');
     upTitle.textContent=picked.length?(picked.length===1?picked[0].name:picked.length+' ملفات جاهزة'):'ارفع ملف التصميم';
   }
@@ -528,6 +539,9 @@ window.__SM_PAINT = async function(){
 
   document.getElementById('addc').onclick=async function(){
     say('');
+    /* تشيك بوكس تأكيد التصميم: لازم يتعلّم قبل الإضافة (زي التطبيق) */
+    var _uc=document.getElementById('upCheck'), _ua=document.getElementById('upAccept');
+    if(_uc && _uc.style.display!=='none' && !(_ua&&_ua.checked)){ say('يرجى تأكيد مطابقة ملف التصميم للمواصفات قبل الإضافة.'); return; }
     /* سادة دايمًا متاح: الطباعة اختيار العميل، مش شرط */
     /* اسم اللون اختياري (شوف الملاحظة فوق) */
     if(REQ && !PRINT.on){ say('المنتج ده بيتطلب مطبوع — اختار الطباعة الأول.'); return; }
