@@ -30,6 +30,9 @@
     if(dc==='logo') return 'تصميم لوجو';
     if(dc==='layout'||dc==='design') return 'تصميم';
     if(dc) return 'تصميم';
+    /* طلبات قديمة: «معايا التصميم» كانت بتتسجل null — لو على البند ملف من العميل يبقى معاه تصميم */
+    var f=(l&&(l.file_name||l.file_path||(Array.isArray(l.files)&&l.files[0]&&(l.files[0].name||l.files[0].path))));
+    if(f) return 'معايا التصميم';
     return 'لسه ما اتحددش';
   };
   /* الرابط الموقّع: العمود order_items.file_path جوه bucket order-files، والتوقيع وقت بناء الرسالة
