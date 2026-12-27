@@ -1,13 +1,13 @@
 {
- "version": "1.14.76",
- "versionName": "1.14.76",
- "versionCode": 291,
- "vc": 291,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.76.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.76.apk",
- "apkSha256": "542518adf7529e4b556dcd5f5f29bf84d3a731e3c9dd3edf190999464c38177f",
- "sha256": "542518adf7529e4b556dcd5f5f29bf84d3a731e3c9dd3edf190999464c38177f",
+ "version": "1.14.79",
+ "versionName": "1.14.79",
+ "versionCode": 294,
+ "vc": 294,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.79.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.79.apk",
+ "apkSha256": "30fa01171180d2d9c5a4e1e32e47e077a53149691ef3d35e67824a14b90d9231",
+ "sha256": "30fa01171180d2d9c5a4e1e32e47e077a53149691ef3d35e67824a14b90d9231",
  "size": 5718597,
- "notes": "• تقرير القفلة بقى فيه ستاك JS كامل + آخر ٨ أخطاء محفوظة على الجهاز\n• كسر كاش رابط التحديث\n• خانة اللون في البساطة + تتبع الزائر",
- "lastModified": "2026-12-27T16:02:00Z"
+ "notes": "• صور أخف: الذاكرة اللي الصور واخداها نزلت من 30.2 لـ20.8 ميجا\n• تأكيد إجباري إن التصميم هيتبعت على واتساب قبل إرسال أي طلب مطبوع\n• خانة اللون ظاهرة في كل طلب مطبوع، واللون بيظهر في رسالة الواتساب\n• بند اللوجو للطلب المطبوع بس",
+ "lastModified": "2026-12-27T16:40:00Z"
 }
