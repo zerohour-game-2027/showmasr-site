@@ -377,7 +377,10 @@ window.__SM_PAINT = async function(){
            + '<div class="chips" style="margin-top:6px">'+PRINT_OPTS.map(function(o){ return '<button type="button" class="pchip'+(PRINT_OPT===o.id?' on':'')+'" data-po="'+SM.esc(o.id)+'">'+SM.esc(pickT(o,'name'))+'</button>'; }).join('')+'</div>'
            + (printOpt()&&printOpt().note?'<div class="min" style="margin-top:6px">'+SM.esc(printOpt().note)+'</div>':'');
         }
-        h+='<div class="min" style="margin-top:8px">'+'تكلفة الطباعة والتصميم بيحددها فريق المبيعات وتتضاف على الفاتورة.'+'</div>';
+        /* 2026-12-27: في منتجات الطباعة بس السعر شامل الطباعة — فالسطر بيتكلم عن التصميم بس */
+        h+='<div class="min" style="margin-top:8px">'+(MODE==='print_only'
+          ? 'تُحدَّد تكلفة التصميم — عند الحاجة إلى تصميم جديد أو إنشاء شعار — من قِبَل فريق المبيعات، وتُضاف إلى قيمة الفاتورة.'
+          : 'السعر المعروض للمنتج سادة. تُحتسب تكلفة الطباعة والتصميم من قِبَل فريق المبيعات، وتُضاف إلى الفاتورة وفقًا للشكل المطلوب.')+'</div>';
         if(FACES_OK){
           h+='<div class="min" style="margin-top:10px;font-weight:800">عدد الأوجه</div>'
            + '<div class="chips" style="margin-top:6px"><button type="button" class="pchip'+(PRINT_FACES===1?' on':'')+'" data-faces="1">وجه واحد</button>'
