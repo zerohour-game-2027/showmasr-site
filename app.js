@@ -70,8 +70,8 @@ function filterCats(rows){
 }
 (function loadCats(){
   try{
-    fetch(SB_URL+'/rest/v1/categories?select=id,name,name_en,image_url,visible,sort&visible=eq.true&order=sort.asc',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}})
-      .then(function(r){ return r.ok?r.json():[]; })
+    apiCat('categories?select=id,name,name_en,image_url,visible,sort&visible=eq.true&order=sort.asc')
+      .then(function(rows){ return rows||[]; })
       .then(function(rows){ return filterCats(rows||[]); })
       .then(function(rows){
         if(!rows||!rows.length) return;
@@ -510,7 +510,7 @@ function smApplySettings(v){
 function smLoadSettings(){
   var c=null; try{ c=JSON.parse(localStorage.getItem('sm_set')||sessionStorage.getItem('sm_set')||'null'); }catch(e){}
   if(c && (Date.now()-c.t)<60000){ SITE_SET={v:c.v||{},t:c.t}; smApplySettings(c.v); return; }
-  apiCached('settings?select=value&key=eq.store',60000).then(function(rows){
+  apiCat('settings?select=value&key=eq.store').then(function(rows){
     var v=(rows&&rows[0]&&rows[0].value)||{};
     SITE_SET={v:v,t:Date.now()};
     try{ localStorage.setItem('sm_set',JSON.stringify({v:v,t:SITE_SET.t})); }catch(e){}
@@ -1712,8 +1712,8 @@ function smApplyRemote(v){
   }
   function load(){
     try{
-      fetch(SB_URL+'/rest/v1/platforms?select=id,name,url,icon,sort,visible&order=sort.asc',{cache:'no-store',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}})
-        .then(function(r){ return r.ok?r.json():null; })
+      apiCat('platforms?select=id,name,url,icon,sort,visible&order=sort.asc')
+        .then(function(rows){ return rows||null; })
         .then(function(rows){ paint(rows); })
         .catch(function(){});
     }catch(e){}
