@@ -1,13 +1,13 @@
 {
- "version": "1.14.66",
- "versionName": "1.14.66",
- "versionCode": 281,
- "vc": 281,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.66.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.66.apk",
- "apkSha256": "97a491f2bd41936b802cc3e70b1dd8b7e2c5f8905bad57dbaf72faf4721513fc",
- "sha256": "97a491f2bd41936b802cc3e70b1dd8b7e2c5f8905bad57dbaf72faf4721513fc",
- "notes": "• دوسة «هبعت التصميم على واتساب» كانت بترمي P is not defined فمكانش الاختيار بيتطبق — اتصلحت\n• اختيار واتساب بقى يعفي العميل من أسماء الألوان وبيانات الطباعة\n• رسالة واضحة لو مفيش عنوان توصيل قبل إرسال الطلب",
+ "version": "1.14.70",
+ "versionName": "1.14.70",
+ "versionCode": 285,
+ "vc": 285,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.70.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.70.apk",
+ "apkSha256": "0d7a001bd5d26074cbf935a3841ec9d526a02dfb0cfbcbab7e4fc0a4adaf578d",
+ "sha256": "0d7a001bd5d26074cbf935a3841ec9d526a02dfb0cfbcbab7e4fc0a4adaf578d",
  "size": 5714501,
- "lastModified": "2026-12-27T14:58:28"
+ "notes": "• خانة «اللون اللي هيطبع» ظهرت في المنتجات المطبوعة بسعر بسيط (البوكسات) — كانت ناقصة خالص\n• مكان خانة رفع الملف بقيت جملة: «ملف التصميم هيتبعت على واتساب» — مفيش رفع ملف في الطلب العادي\n• اسم اللون بيدخل رسالة الواتساب\n• ديجيتال/أوفست: مفيش خانة لون\n• الديجيتال والأوفست: الخانة مش بتظهر",
+ "lastModified": "2026-12-27T15:12:00Z"
 }
