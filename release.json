@@ -1,13 +1,13 @@
 {
- "version": "1.14.70",
- "versionName": "1.14.70",
- "versionCode": 285,
- "vc": 285,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.70.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.70.apk",
- "apkSha256": "0d7a001bd5d26074cbf935a3841ec9d526a02dfb0cfbcbab7e4fc0a4adaf578d",
- "sha256": "0d7a001bd5d26074cbf935a3841ec9d526a02dfb0cfbcbab7e4fc0a4adaf578d",
+ "version": "1.14.71",
+ "versionName": "1.14.71",
+ "versionCode": 286,
+ "vc": 286,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.71.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.71.apk",
+ "apkSha256": "ec3a2fbce417a9e422f3cbf67ceaf4233b396bd51152fdd794258b60b336ce30",
+ "sha256": "ec3a2fbce417a9e422f3cbf67ceaf4233b396bd51152fdd794258b60b336ce30",
  "size": 5714501,
- "notes": "• خانة «اللون اللي هيطبع» ظهرت في المنتجات المطبوعة بسعر بسيط (البوكسات) — كانت ناقصة خالص\n• مكان خانة رفع الملف بقيت جملة: «ملف التصميم هيتبعت على واتساب» — مفيش رفع ملف في الطلب العادي\n• اسم اللون بيدخل رسالة الواتساب\n• ديجيتال/أوفست: مفيش خانة لون\n• الديجيتال والأوفست: الخانة مش بتظهر",
- "lastModified": "2026-12-27T15:12:00Z"
+ "notes": "• شيل الصندوق القديم اللي كان بيقول «ارفع الملف هنا» — بقى في مكانه جملة واحدة إن التصميم على واتساب\n• خانة «اللون اللي هيطبع» في المنتجات المطبوعة بسعر بسيط\n• اسم اللون بيدخل رسالة الواتساب",
+ "lastModified": "2026-12-27T15:16:00Z"
 }
