@@ -1738,7 +1738,7 @@ function smApplyRemote(v){
     if(!changed && stable()){ if(++quiet>=2){ stopped=true; try{ if(mo) mo.disconnect(); }catch(e){} } }
     else { quiet=0; }
   }
-  window.SM_placeReviews=tick;
+  window.SM_placeReviews=function(){ stopped=false; quiet=0; tick(); };
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',tick); else tick();
   try{ mo=new MutationObserver(tick); mo.observe(document.body,{childList:true,subtree:true}); }catch(e){}
   window.addEventListener('load',function(){ quiet=0; stopped=false; tick(); });
