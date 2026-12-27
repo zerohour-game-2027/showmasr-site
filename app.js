@@ -53,6 +53,10 @@ try{
   var _cc=JSON.parse(localStorage.getItem('sm_cats')||'null');
   if(_cc&&_cc.v&&_cc.v.length) applyCats(_cc.v);
 }catch(e){}
+/* وعد بيتحل لما الفئات (وصورها) توصل — الصفحة الرئيسية بتستناه قبل ما ترسم كروت الأقسام
+   عشان صورة الفئة تظهر من أول رسم مش بعد إعادة رسم */
+var _catsReadyResolve=function(){};
+window.__catsReady=new Promise(function(r){ _catsReadyResolve=r; });
 (function loadCats(){
   try{
     fetch(SB_URL+'/rest/v1/categories?select=id,name,name_en,image_url,visible,sort&visible=eq.true&order=sort.asc',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}})
@@ -66,8 +70,9 @@ try{
           try{ var hd=document.getElementById('hd'); if(hd) hd.innerHTML=header(window.__HDPAGE||''); }catch(e){}
           try{ var ft=document.getElementById('ft'); if(ft) ft.innerHTML=footer(); }catch(e){}
         }
-      },function(){});
-  }catch(e){}
+        try{ _catsReadyResolve(); }catch(e){}
+      },function(){ try{ _catsReadyResolve(); }catch(e){} });
+  }catch(e){ try{ _catsReadyResolve(); }catch(_e){} }
 })();
 function catHref(cat){ var sl=CAT_SLUG[cat]; return sl?('/cat/'+sl+'.html'):'/groups.html'; }
 const IMG_BASE='https://showmasr.com/img/';
