@@ -77,11 +77,17 @@ async function setSource(source,code){
   }
   return false;
 }
+/* 2026-12-27: نسخة الشروط والأحكام المعتمدة (تاريخ «آخر تحديث» في terms.html).
+   بتتخزّن مع كل تسجيل جديد في user_metadata كإثبات موافقة: terms_version + terms_at + terms_url.
+   لو terms.html اتحدّث، غيّر التاريخ هنا — النسخة القديمة بتفضل متسجّلة على الحسابات القديمة. */
+const TERMS_VER='2026-12-23', TERMS_URL='https://showmasr.com/terms.html';
 async function signUp(mail,pw,name,phone,username,extra){
   if(!isRealMail(mail)) throw new Error('EMAIL_REQUIRED');
   /* username بيتبعت في الميتاداتا وtrigger sm_new_user بيكتبه في sm_profiles — نفس شكل حساب التطبيق */
   const un=String(username||'').trim().toLowerCase();
   const data={name:name,phone:phone};
+  /* إثبات الموافقة على الشروط: النسخة + الوقت + اللينك، مع التسجيل نفسه */
+  data.terms_version=TERMS_VER; data.terms_at=new Date().toISOString(); data.terms_url=TERMS_URL;
   if(un) data.username=un;
   if(extra&&typeof extra==='object'){ Object.keys(extra).forEach(function(k){ if(extra[k]!=='' && extra[k]!=null) data[k]=extra[k]; }); }
   const j=await call('/auth/v1/signup',{auth:false,method:'POST',body:JSON.stringify({email:mail,password:pw,data:data})});
