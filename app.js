@@ -1797,7 +1797,7 @@ function smApplyRemote(v){
   }
   function pid(){
     try{
-      var m=location.pathname.match(/\/p\/([^\/]+)\.html/);
+      var m=location.pathname.match(/\/p\/([^\/]+?)(?:\.html)?$/);
       if(m) return decodeURIComponent(m[1]);
       var q=new URLSearchParams(location.search);
       return q.get('id')||q.get('pid')||q.get('p')||null;
