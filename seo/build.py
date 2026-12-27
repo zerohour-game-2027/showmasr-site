@@ -557,6 +557,12 @@ def build_cat_pages(groups, products):
         t = re.sub(r'<title>[^<]*</title>', '<title>%s</title>' % esc(title), t, count=1)
         t = re.sub(r'<meta name="description" content="[^"]*"',
                    '<meta name="description" content="%s"' % esc(desc), t, count=1)
+        # صفحة القسم متولّدة من الداتا => تتفهرس: شيل noindex اللي جاي من قالب groups
+        t = re.sub(r'<meta name="robots" content="noindex[^"]*">', '', t, count=1)
+        t = re.sub(r'<meta property="og:title" content="[^"]*"',
+                   '<meta property="og:title" content="%s"' % esc(title), t, count=1)
+        t = re.sub(r'<meta property="og:description" content="[^"]*"',
+                   '<meta property="og:description" content="%s"' % esc(desc), t, count=1)
         inject = '<script>window.__CAT=%s;' % json.dumps(cat, ensure_ascii=False)
         if not has_own and fb:
             inject += 'window.__CAT_GROUPS=%s;' % json.dumps(fb)
