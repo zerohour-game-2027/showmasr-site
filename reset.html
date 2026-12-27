@@ -61,7 +61,7 @@ html[data-theme="dark"] .rzcard{background:var(--card)}
  <div id="ct"></div>
 </main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="/src.js?v=1"></script><script src="/ordertext.js?v=20261227wa1"></script><script src="app.js?v=20261227fa1"></script><script src="auth.js?v=20261227req1"></script><script src="i18n.js?v=20261227step1"></script><script>
+<script src="/src.js?v=1"></script><script src="/ordertext.js?v=20261227fa2"></script><script src="app.js?v=20261227fa2"></script><script src="auth.js?v=20261227req1"></script><script src="i18n.js?v=20261227fa2"></script><script>
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();var ctEl=document.getElementById('ct');if(ctEl)ctEl.innerHTML=SM.contact();
 const q=id=>document.getElementById(id);
 const AR=['١','٢','٣'];
@@ -82,8 +82,8 @@ function errCode(e){
  const m=String((e&&e.message)||e||'');
  const w=m.match(/RATE_WAIT:(\d+)/);
  if(w) return 'لسه طالبين كود للبريد ده قبل ثواني — الكود اللي وصلك لسه صالح، استخدمه. لو محتاج كود جديد استنى '+w[1]+' ثانية.';
- if(/RATE_HOUR/.test(m)) return 'حد إرسال الرسائل خلص دلوقتي — جرّب تاني بعد ساعة، أو كلّمنا على واتساب 01270203871.';
- if(/rate limit|too many|over_/i.test(m)) return 'محاولات كتير — استنى دقيقة وجرّب تاني.';
+ if(/RATE_HOUR/.test(m)) return 'حد إرسال الرسائل خلص دلوقتي — يرجى المحاولة مرة أخرى بعد ساعة، أو كلّمنا على واتساب 01270203871.';
+ if(/rate limit|too many|over_/i.test(m)) return 'محاولات كتير — استنى دقيقة ويرجى المحاولة مرة أخرى.';
  if(/expired|invalid|token|مش صحيح/i.test(m)) return 'الكود غلط أو انتهت صلاحيته. استخدم آخر كود وصلك — أي طلب جديد بيلغي الكود اللي قبله — أو ابعت كود جديد من تحت.';
  return 'مفيش رسالة اتبعتت دلوقتي — ممكن البريد مش مسجل عندنا، أو الإرسال متوقف مؤقتًا، جرّب بعد شوية.';
 }
@@ -206,7 +206,7 @@ q('go').onclick=async()=>{
   if(/SAME_PASSWORD/.test(t)) msg('الكلمة دي هي نفس كلمة السر القديمة — اكتب واحدة جديدة مختلفة.');
   else if(/NO_SESSION/.test(t)){ msg('الكود انتهى، ابدأ من الأول واطلب كود جديد.'); q('p1').value=''; q('p2').value=''; q('code').value=''; step(1); }
   else if(/WEAK_PASSWORD/.test(t)) msg('لازم ٦ حروف أو أكتر.');
-  else msg('حصلت مشكلة عندنا — جرّب تاني أو كلّمنا على واتساب.'); }
+  else msg('حصلت مشكلة عندنا — يرجى المحاولة مرة أخرى أو كلّمنا على واتساب.'); }
  finally{ b.disabled=false; b.textContent='حفظ كلمة السر'; }
 };
 </script></body></html>

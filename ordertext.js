@@ -26,14 +26,14 @@
   };
   var designShort=function(l){
     var dc=(l&&(l.design_choice||l.design_service||l.design))||'';
-    if(dc==='ready') return 'معايا التصميم';
+    if(dc==='ready') return 'لديّ التصميم';
     if(dc==='logo') return 'تصميم لوجو';
     if(dc==='layout'||dc==='design') return 'تصميم';
     if(dc) return 'تصميم';
-    /* طلبات قديمة: «معايا التصميم» كانت بتتسجل null — لو على البند ملف من العميل يبقى معاه تصميم */
+    /* طلبات قديمة: «لديّ التصميم» كانت بتتسجل null — لو على البند ملف من العميل يبقى معاه تصميم */
     var f=(l&&(l.file_name||l.file_path||(Array.isArray(l.files)&&l.files[0]&&(l.files[0].name||l.files[0].path))));
-    if(f) return 'معايا التصميم';
-    return 'لسه ما اتحددش';
+    if(f) return 'لديّ التصميم';
+    return 'لم يُحدَّد بعد';
   };
   /* الرابط الموقّع: العمود order_items.file_path جوه bucket order-files، والتوقيع وقت بناء الرسالة
      (نفس طريقة التطبيقين: POST /storage/v1/object/sign/order-files/<path> {expiresIn:604800}) */
@@ -74,19 +74,19 @@
     return Promise.all(jobs).then(function(){ return items; });
   };
   var designLine=function(l){
-    /* design_choice = اللي العميل اختاره في السلة (معايا التصميم / تصميم / تصميم لوجو)
-       design_service = اللي متسجل في الطلب — «معايا التصميم» بيتسجل null زي النسخة القديمة */
+    /* design_choice = اللي العميل اختاره في السلة (لديّ التصميم / تصميم / تصميم لوجو)
+       design_service = اللي متسجل في الطلب — «لديّ التصميم» بيتسجل null زي النسخة القديمة */
     var dc=(l&&l.design_choice)||(l&&l.design_service)||(l&&l.design)||'';
-    if(dc==='ready') return 'معايا التصميم';
+    if(dc==='ready') return 'لديّ التصميم';
     if(dc==='logo') return 'مطلوب تصميم لوجو من شومصر';
     if(dc==='design') return 'مطلوب تصميم من شومصر';
     if(dc) return 'مطلوب تصميم من شومصر';
-    /* طلبات قديمة: «معايا التصميم» كانت بتتسجل null — لو البند عليه ملف من العميل
-       يبقى التصميم معاه، بدل ما نكتب «لسه ما اتحددش» وهي غلط */
+    /* طلبات قديمة: «لديّ التصميم» كانت بتتسجل null — لو البند عليه ملف من العميل
+       يبقى التصميم معاه، بدل ما نكتب «لم يُحدَّد بعد» وهي غلط */
     var hasFile=(l&&(l.file_name||l.file_path||(l.file_url&&!/^https?:\/\//i.test(String(l.file_url)))||(Array.isArray(l.files)&&l.files[0]&&(l.files[0].name||l.files[0].path))));
-    if(hasFile) return 'معايا التصميم';
-    /* مفيش اختيار = مفيش ادّعاء: ما نكتبش «معايا التصميم» من غير ما العميل يقولها */
-    return 'لسه ما اتحددش';
+    if(hasFile) return 'لديّ التصميم';
+    /* مفيش اختيار = مفيش ادّعاء: ما نكتبش «لديّ التصميم» من غير ما العميل يقولها */
+    return 'لم يُحدَّد بعد';
   };
   /* لغة نص الطلب: بتتبع لغة الواجهة (sm_lang) — العربي هو الأصل وبيفضل زي ما هو بالحرف */
   function curLang(){
@@ -97,38 +97,38 @@
     }catch(e){ return 'ar'; }
   }
   var TBL={
-    'en':{'تكلفة الطباعة والتصميم: تُحدد من فريق المبيعات حسب الشكل المطلوب، وتُضاف على الفاتورة.':'Printing and design cost: set by our sales team according to the required look, and added to the invoice.','الشحن: شركة شحن — التكلفة تُحدد مع فريق المبيعات حسب الحجم والوزن والكمية، وتُدفع للمندوب عند الاستلام.':'Shipping: courier — the cost is set with our sales team according to size, weight and quantity, and is paid to the courier on delivery.','السعر النهائي: يُعتمد مع فريق المبيعات على واتساب قبل التنفيذ.':'Final price: confirmed with our sales team on WhatsApp before production.','ملف التصميم هيتبعت على الواتساب مع الطلب.':'The design file will be sent on WhatsApp with the order.','العربون المطلوب: ٥٠٪ من قيمة الطلب — يُدفع لتأكيد التنفيذ':'Deposit: 50% of the order value — paid to confirm production','اللوجو: لسه ما اتبعتش':'Logo: not sent yet','الملف: لسه ما اتبعتش':'File: not sent yet', 'لسه ما اتبعتش':'not sent yet','طلب جديد من شومصر':'New order from ShowMasr','الاسم: ':'Name: ','الموبايل: ':'Phone: ','التوصيل: ':'Delivery: ',
-      'عدد البنود: ':'Items: ','اللوجو: ':'Logo: ','مش مطلوب':'not required','مع الطلب':'attached','لسه ما اتبعتش':'not sent yet',
+    'en':{'اللوجو: مع الطلب':'Logo: attached','اللوجو: لم يُرسَل بعد':'Logo: not sent yet','اللوجو: غير مطلوب':'Logo: not required','تكلفة الطباعة والتصميم: تُحدد من فريق المبيعات حسب الشكل المطلوب، وتُضاف على الفاتورة.':'Printing and design cost: set by our sales team according to the required look, and added to the invoice.','الشحن: شركة شحن — التكلفة تُحدد مع فريق المبيعات حسب الحجم والوزن والكمية، وتُدفع للمندوب عند الاستلام.':'Shipping: courier — the cost is set with our sales team according to size, weight and quantity, and is paid to the courier on delivery.','السعر النهائي: يُعتمد مع فريق المبيعات على واتساب قبل التنفيذ.':'Final price: confirmed with our sales team on WhatsApp before production.','يُرسَل ملف التصميم عبر واتساب مع الطلب.':'The design file will be sent on WhatsApp with the order.','العربون المطلوب: ٥٠٪ من قيمة الطلب — يُدفع لتأكيد التنفيذ':'Deposit: 50% of the order value — paid to confirm production','الشعار: لم يُرسَل بعد':'Logo: not sent yet','الملف: لم يُرسَل بعد':'File: not sent yet', 'لم يُرسَل بعد':'not sent yet','طلب جديد من شومصر':'New order from ShowMasr','الاسم: ':'Name: ','الموبايل: ':'Phone: ','التوصيل: ':'Delivery: ',
+      'عدد البنود: ':'Items: ','اللوجو: ':'Logo: ','غير مطلوب':'not required','مع الطلب':'attached','لم يُرسَل بعد':'not sent yet',
       'مقاس مخصوص: ':'Custom size: ','المواصفات: ':'Specs: ','الكمية: ':'Qty: ','المقاس: ':'Size: ','الطباعة: ':'Print: ',
-      'التصميم: ':'Design: ','الملف: ':'File: ','اللوجو: ':'Logo: ','هيتعمل':'made by ShowMasr','هيتبعت على واتساب':'sent on WhatsApp','معايا التصميم':'I have the design','مطلوب تصميم من شومصر':'design by ShowMasr','مطلوب تصميم لوجو من شومصر':'logo design by ShowMasr','لسه ما اتحددش':'not set yet',
+      'التصميم: ':'Design: ','الملف: ':'File: ','اللوجو: ':'Logo: ','هيتعمل':'made by ShowMasr','يُرسَل عبر واتساب':'sent on WhatsApp','لديّ التصميم':'I have the design','مطلوب تصميم من شومصر':'design by ShowMasr','مطلوب تصميم لوجو من شومصر':'logo design by ShowMasr','لم يُحدَّد بعد':'not set yet',
       'ملاحظات: ':'Notes: ','سعر البند: ':'Line price: ','المنتجات: ':'Products: ','الإجمالي المبدئي: ':'Estimated total: ',' ج.م':' EGP',
-      'سعر البند: المبيعات هتبلغك بيه على حسب المقاس':'Line price: sales will confirm it for the custom size',
-      'سعر البند: السعر مش متسجل على البند ده، المبيعات هتأكده':'Line price: not recorded on this line, sales will confirm',
-      'في بنود حسب المقاس — سعرها بيتحدد بعرض سعر.':'Some lines are custom size — priced by quotation.',
+      'سعر البند: يحدّده فريق المبيعات حسب المقاس':'Line price: sales will confirm it for the custom size',
+      'سعر البند: غير مسجّل، ويؤكّده فريق المبيعات':'Line price: not recorded on this line, sales will confirm',
+      'توجد بنود بمقاس خاص تُسعَّر بعرض سعر.':'Some lines are custom size — priced by quotation.',
       'السعر النهائي بيتأكد مع فريق شومصر قبل التنفيذ.':'The final price is confirmed by the ShowMasr team before production.',
-      'السعر ده سادة، وتكلفة الطباعة بتتحسب من فريق المبيعات وبتتضاف على الفاتورة.':'This price is plain; printing cost is calculated by the sales team and added to the invoice.','في حال تنفيذ التصميم من شومصر، تُحتسب تكلفة التصميم بشكل منفصل. وتُحتسب تكلفة تصميم اللوجو بتكلفة مختلفة. ويحدد فريق المبيعات قيمة كل منهما وفقًا للمطلوب في التصميم أو اللوجو، وتُضاف إلى الفاتورة.':'If ShowMasr does the design, the design cost is charged separately, and logo design at a different cost. Our sales team sets each according to what the design or logo needs, and adds it to the invoice.'},
-    'fr':{'تكلفة الطباعة والتصميم: تُحدد من فريق المبيعات حسب الشكل المطلوب، وتُضاف على الفاتورة.':'Coût d’impression et de design : fixé par notre service commercial selon le rendu demandé, et ajouté à la facture.','الشحن: شركة شحن — التكلفة تُحدد مع فريق المبيعات حسب الحجم والوزن والكمية، وتُدفع للمندوب عند الاستلام.':'Livraison : par transporteur — le coût est fixé avec notre service commercial selon le volume, le poids et la quantité, et se règle au livreur à la réception.','السعر النهائي: يُعتمد مع فريق المبيعات على واتساب قبل التنفيذ.':'Prix final : confirmé avec notre service commercial sur WhatsApp avant la production.','ملف التصميم هيتبعت على الواتساب مع الطلب.':'Le fichier de design sera envoyé sur WhatsApp avec la commande.','العربون المطلوب: ٥٠٪ من قيمة الطلب — يُدفع لتأكيد التنفيذ':'Acompte : 50 % de la valeur de la commande — versé pour confirmer la production','اللوجو: لسه ما اتبعتش':'Logo : pas encore envoyé','الملف: لسه ما اتبعتش':'Fichier : pas encore envoyé', 'لسه ما اتبعتش':'pas encore envoyé','طلب جديد من شومصر':'Nouvelle commande ShowMasr','الاسم: ':'Nom : ','الموبايل: ':'Téléphone : ','التوصيل: ':'Livraison : ',
-      'عدد البنود: ':'Articles : ','اللوجو: ':'Logo : ','مش مطلوب':'non requis','مع الطلب':'joint','لسه ما اتبعتش':'pas encore envoyé',
+      'السعر المذكور للمنتج سادة، وتُحسب تكلفة الطباعة من فريق المبيعات وتُضاف إلى الفاتورة.':'This price is plain; printing cost is calculated by the sales team and added to the invoice.','في حال تنفيذ التصميم من شومصر، تُحتسب تكلفة التصميم بشكل منفصل. وتُحتسب تكلفة تصميم اللوجو بتكلفة مختلفة. ويحدد فريق المبيعات قيمة كل منهما وفقًا للمطلوب في التصميم أو اللوجو، وتُضاف إلى الفاتورة.':'If ShowMasr does the design, the design cost is charged separately, and logo design at a different cost. Our sales team sets each according to what the design or logo needs, and adds it to the invoice.'},
+    'fr':{'اللوجو: مع الطلب':'Logo : joint','اللوجو: لم يُرسَل بعد':'Logo : pas encore envoyé','اللوجو: غير مطلوب':'Logo : non requis','تكلفة الطباعة والتصميم: تُحدد من فريق المبيعات حسب الشكل المطلوب، وتُضاف على الفاتورة.':'Coût d’impression et de design : fixé par notre service commercial selon le rendu demandé, et ajouté à la facture.','الشحن: شركة شحن — التكلفة تُحدد مع فريق المبيعات حسب الحجم والوزن والكمية، وتُدفع للمندوب عند الاستلام.':'Livraison : par transporteur — le coût est fixé avec notre service commercial selon le volume, le poids et la quantité, et se règle au livreur à la réception.','السعر النهائي: يُعتمد مع فريق المبيعات على واتساب قبل التنفيذ.':'Prix final : confirmé avec notre service commercial sur WhatsApp avant la production.','يُرسَل ملف التصميم عبر واتساب مع الطلب.':'Le fichier de design sera envoyé sur WhatsApp avec la commande.','العربون المطلوب: ٥٠٪ من قيمة الطلب — يُدفع لتأكيد التنفيذ':'Acompte : 50 % de la valeur de la commande — versé pour confirmer la production','الشعار: لم يُرسَل بعد':'Logo : pas encore envoyé','الملف: لم يُرسَل بعد':'Fichier : pas encore envoyé', 'لم يُرسَل بعد':'pas encore envoyé','طلب جديد من شومصر':'Nouvelle commande ShowMasr','الاسم: ':'Nom : ','الموبايل: ':'Téléphone : ','التوصيل: ':'Livraison : ',
+      'عدد البنود: ':'Articles : ','اللوجو: ':'Logo : ','غير مطلوب':'non requis','مع الطلب':'joint','لم يُرسَل بعد':'pas encore envoyé',
       'مقاس مخصوص: ':'Taille sur mesure : ','المواصفات: ':'Spécifications : ','الكمية: ':'Quantité : ','المقاس: ':'Taille : ','الطباعة: ':'Impression : ',
-      'التصميم: ':'Design : ','الملف: ':'Fichier : ','اللوجو: ':'Logo : ','هيتعمل':'réalisé par ShowMasr','هيتبعت على واتساب':'envoyé sur WhatsApp','معايا التصميم':'j’ai le design','مطلوب تصميم من شومصر':'design par ShowMasr','مطلوب تصميم لوجو من شومصر':'design du logo par ShowMasr','لسه ما اتحددش':'pas encore défini',
+      'التصميم: ':'Design : ','الملف: ':'Fichier : ','اللوجو: ':'Logo : ','هيتعمل':'réalisé par ShowMasr','يُرسَل عبر واتساب':'envoyé sur WhatsApp','لديّ التصميم':'j’ai le design','مطلوب تصميم من شومصر':'design par ShowMasr','مطلوب تصميم لوجو من شومصر':'design du logo par ShowMasr','لم يُحدَّد بعد':'pas encore défini',
       'ملاحظات: ':'Remarques : ','سعر البند: ':'Prix de la ligne : ','المنتجات: ':'Produits : ','الإجمالي المبدئي: ':'Total estimé : ',' ج.م':' EGP',
-      'سعر البند: المبيعات هتبلغك بيه على حسب المقاس':'Prix de la ligne : le service commercial le confirmera pour la taille sur mesure',
-      'سعر البند: السعر مش متسجل على البند ده، المبيعات هتأكده':'Prix de la ligne : non enregistré, le service commercial le confirmera',
-      'في بنود حسب المقاس — سعرها بيتحدد بعرض سعر.':'Certaines lignes sont sur mesure — prix sur devis.',
+      'سعر البند: يحدّده فريق المبيعات حسب المقاس':'Prix de la ligne : le service commercial le confirmera pour la taille sur mesure',
+      'سعر البند: غير مسجّل، ويؤكّده فريق المبيعات':'Prix de la ligne : non enregistré, le service commercial le confirmera',
+      'توجد بنود بمقاس خاص تُسعَّر بعرض سعر.':'Certaines lignes sont sur mesure — prix sur devis.',
       'السعر النهائي بيتأكد مع فريق شومصر قبل التنفيذ.':"Le prix final est confirmé par l'équipe ShowMasr avant production.",
       'السعر ده سادة. تكلفة الطباعة والتصميم بتتحسب من فريق المبيعات وبتتضاف على فاتورتك حسب الشكل المطلوب.':"Ce prix est uni. L'impression et le design sont facturés par le service commercial."},
-    'de':{'تكلفة الطباعة والتصميم: تُحدد من فريق المبيعات حسب الشكل المطلوب، وتُضاف على الفاتورة.':'Druck- und Designkosten: werden vom Vertrieb je nach gewünschter Ausführung festgelegt und der Rechnung hinzugefügt.','الشحن: شركة شحن — التكلفة تُحدد مع فريق المبيعات حسب الحجم والوزن والكمية، وتُدفع للمندوب عند الاستلام.':'Versand: per Kurier — die Kosten werden mit dem Vertrieb nach Größe, Gewicht und Menge festgelegt und bei Lieferung an den Kurier bezahlt.','السعر النهائي: يُعتمد مع فريق المبيعات على واتساب قبل التنفيذ.':'Endpreis: wird vor der Produktion per WhatsApp mit dem Vertrieb bestätigt.','ملف التصميم هيتبعت على الواتساب مع الطلب.':'Die Designdatei wird per WhatsApp mit der Bestellung gesendet.','العربون المطلوب: ٥٠٪ من قيمة الطلب — يُدفع لتأكيد التنفيذ':'Anzahlung: 50 % des Bestellwerts — zahlbar zur Bestätigung der Produktion','اللوجو: لسه ما اتبعتش':'Logo: noch nicht gesendet','الملف: لسه ما اتبعتش':'Datei: noch nicht gesendet', 'لسه ما اتبعتش':'noch nicht gesendet','طلب جديد من شومصر':'Neue Bestellung von ShowMasr','الاسم: ':'Name: ','الموبايل: ':'Telefon: ','التوصيل: ':'Lieferung: ',
-      'عدد البنود: ':'Positionen: ','اللوجو: ':'Logo: ','مش مطلوب':'nicht erforderlich','مع الطلب':'beigefügt','لسه ما اتبعتش':'noch nicht gesendet',
+    'de':{'اللوجو: مع الطلب':'Logo: beigefügt','اللوجو: لم يُرسَل بعد':'Logo: noch nicht gesendet','اللوجو: غير مطلوب':'Logo: nicht erforderlich','تكلفة الطباعة والتصميم: تُحدد من فريق المبيعات حسب الشكل المطلوب، وتُضاف على الفاتورة.':'Druck- und Designkosten: werden vom Vertrieb je nach gewünschter Ausführung festgelegt und der Rechnung hinzugefügt.','الشحن: شركة شحن — التكلفة تُحدد مع فريق المبيعات حسب الحجم والوزن والكمية، وتُدفع للمندوب عند الاستلام.':'Versand: per Kurier — die Kosten werden mit dem Vertrieb nach Größe, Gewicht und Menge festgelegt und bei Lieferung an den Kurier bezahlt.','السعر النهائي: يُعتمد مع فريق المبيعات على واتساب قبل التنفيذ.':'Endpreis: wird vor der Produktion per WhatsApp mit dem Vertrieb bestätigt.','يُرسَل ملف التصميم عبر واتساب مع الطلب.':'Die Designdatei wird per WhatsApp mit der Bestellung gesendet.','العربون المطلوب: ٥٠٪ من قيمة الطلب — يُدفع لتأكيد التنفيذ':'Anzahlung: 50 % des Bestellwerts — zahlbar zur Bestätigung der Produktion','الشعار: لم يُرسَل بعد':'Logo: noch nicht gesendet','الملف: لم يُرسَل بعد':'Datei: noch nicht gesendet', 'لم يُرسَل بعد':'noch nicht gesendet','طلب جديد من شومصر':'Neue Bestellung von ShowMasr','الاسم: ':'Name: ','الموبايل: ':'Telefon: ','التوصيل: ':'Lieferung: ',
+      'عدد البنود: ':'Positionen: ','اللوجو: ':'Logo: ','غير مطلوب':'nicht erforderlich','مع الطلب':'beigefügt','لم يُرسَل بعد':'noch nicht gesendet',
       'مقاس مخصوص: ':'Sondermaß: ','المواصفات: ':'Spezifikationen: ','الكمية: ':'Menge: ','المقاس: ':'Maß: ','الطباعة: ':'Druck: ',
-      'التصميم: ':'Design: ','الملف: ':'Datei: ','اللوجو: ':'Logo: ','هيتعمل':'von ShowMasr erstellt','هيتبعت على واتساب':'per WhatsApp gesendet','معايا التصميم':'Design liegt vor','مطلوب تصميم من شومصر':'Design von ShowMasr','مطلوب تصميم لوجو من شومصر':'Logo-Design von ShowMasr','لسه ما اتحددش':'noch nicht festgelegt',
+      'التصميم: ':'Design: ','الملف: ':'Datei: ','اللوجو: ':'Logo: ','هيتعمل':'von ShowMasr erstellt','يُرسَل عبر واتساب':'per WhatsApp gesendet','لديّ التصميم':'Design liegt vor','مطلوب تصميم من شومصر':'Design von ShowMasr','مطلوب تصميم لوجو من شومصر':'Logo-Design von ShowMasr','لم يُحدَّد بعد':'noch nicht festgelegt',
       'ملاحظات: ':'Notizen: ','سعر البند: ':'Positionspreis: ','المنتجات: ':'Produkte: ','الإجمالي المبدئي: ':'Geschätzte Summe: ',' ج.م':' EGP',
-      'سعر البند: المبيعات هتبلغك بيه على حسب المقاس':'Positionspreis: wird vom Vertrieb für das Sondermaß bestätigt',
-      'سعر البند: السعر مش متسجل على البند ده، المبيعات هتأكده':'Positionspreis: nicht erfasst, der Vertrieb bestätigt ihn',
-      'في بنود حسب المقاس — سعرها بيتحدد بعرض سعر.':'Einige Positionen sind Sondermaß — Preis auf Anfrage.',
+      'سعر البند: يحدّده فريق المبيعات حسب المقاس':'Positionspreis: wird vom Vertrieb für das Sondermaß bestätigt',
+      'سعر البند: غير مسجّل، ويؤكّده فريق المبيعات':'Positionspreis: nicht erfasst, der Vertrieb bestätigt ihn',
+      'توجد بنود بمقاس خاص تُسعَّر بعرض سعر.':'Einige Positionen sind Sondermaß — Preis auf Anfrage.',
       'السعر النهائي بيتأكد مع فريق شومصر قبل التنفيذ.':'Der Endpreis wird vom ShowMasr-Team vor der Produktion bestätigt.',
       'السعر ده سادة. تكلفة الطباعة والتصميم بتتحسب من فريق المبيعات وبتتضاف على فاتورتك حسب الشكل المطلوب.':'Dieser Preis ist unbedruckt. Druck und Design werden vom Vertrieb berechnet.'}
   };
-  var EXTRA={"قيمة العربون: ": {"en": "Deposit amount: ", "fr": "Montant de l’acompte : ", "de": "Anzahlungsbetrag: "}, "العربون المطلوب: ٥٠٪ من قيمة الطلب — يُدفع لتأكيد التنفيذ": {"en": "Deposit: 50% of the order value — paid to confirm production", "fr": "Acompte : 50 % de la valeur de la commande — versé pour confirmer la production", "de": "Anzahlung: 50 % des Bestellwerts — zahlbar zur Bestätigung der Produktion"}, "الطباعة: مطبوع": {"en": "Print: printed", "fr": "Impression : imprimé", "de": "Druck: bedruckt"}, "الملف: ": {"en": "File: ", "fr": "Fichier : ", "de": "Datei: "}, "اللوجو: ": {"en": "Logo: ", "fr": "Logo : ", "de": "Logo: "}, "التصميم: معايا التصميم": {"en": "Design: I have the design", "fr": "Design : j’ai le design", "de": "Design: Design liegt vor"}, "التصميم: تصميم لوجو": {"en": "Design: logo design", "fr": "Design : création de logo", "de": "Design: Logo-Design"}, "التصميم: تصميم": {"en": "Design: design", "fr": "Design : création", "de": "Design: Design"}, "التصميم: لسه ما اتحددش": {"en": "Design: not set yet", "fr": "Design : pas encore défini", "de": "Design: noch nicht festgelegt"}, "السعر ده سادة. تكلفة الطباعة والتصميم بتتحسب من فريق المبيعات وبتتضاف على فاتورتك حسب الشكل المطلوب.": {"en": "This price is plain. Printing and design are calculated by the sales team and added to your invoice according to what is needed.", "fr": "Ce prix est uni. L’impression et le design sont calculés par le service commercial et ajoutés à votre facture selon le besoin.", "de": "Dieser Preis ist unbedruckt. Druck und Design werden vom Vertrieb berechnet und Ihrer Rechnung hinzugefügt."}};
+  var EXTRA={"قيمة العربون: ": {"en": "Deposit amount: ", "fr": "Montant de l’acompte : ", "de": "Anzahlungsbetrag: "}, "العربون المطلوب: ٥٠٪ من قيمة الطلب — يُدفع لتأكيد التنفيذ": {"en": "Deposit: 50% of the order value — paid to confirm production", "fr": "Acompte : 50 % de la valeur de la commande — versé pour confirmer la production", "de": "Anzahlung: 50 % des Bestellwerts — zahlbar zur Bestätigung der Produktion"}, "الطباعة: مطبوع": {"en": "Print: printed", "fr": "Impression : imprimé", "de": "Druck: bedruckt"}, "الملف: ": {"en": "File: ", "fr": "Fichier : ", "de": "Datei: "}, "اللوجو: ": {"en": "Logo: ", "fr": "Logo : ", "de": "Logo: "}, "التصميم: لديّ التصميم": {"en": "Design: I have the design", "fr": "Design : j’ai le design", "de": "Design: Design liegt vor"}, "التصميم: تصميم لوجو": {"en": "Design: logo design", "fr": "Design : création de logo", "de": "Design: Logo-Design"}, "التصميم: تصميم": {"en": "Design: design", "fr": "Design : création", "de": "Design: Design"}, "التصميم: لم يُحدَّد بعد": {"en": "Design: not set yet", "fr": "Design : pas encore défini", "de": "Design: noch nicht festgelegt"}, "السعر ده سادة. تكلفة الطباعة والتصميم بتتحسب من فريق المبيعات وبتتضاف على فاتورتك حسب الشكل المطلوب.": {"en": "This price is plain. Printing and design are calculated by the sales team and added to your invoice according to what is needed.", "fr": "Ce prix est uni. L’impression et le design sont calculés par le service commercial et ajoutés à votre facture selon le besoin.", "de": "Dieser Preis ist unbedruckt. Druck und Design werden vom Vertrieb berechnet und Ihrer Rechnung hinzugefügt."}};
   function locLine(line,L){
     if(!L||L==='ar') return line;
     var t=TBL[L]; if(!t) return line;
@@ -162,7 +162,7 @@
   var printed=function(l){ return canPrint(l)||((_pm(l)==='print_only'||_pm(l)==='printed_only')&&l.print_enabled!==false)||(l&&l.print_required===true&&_pm(l)!=='plain_only'); };
   var anyPrintHdr=its.some(printed);
   var anyFileHdr=its.some(function(l){ return canPrint(l)&&(l.file||(l.files&&l.files.length)); });
-  L.push('اللوجو: '+(anyPrintHdr?(anyFileHdr?'مع الطلب':'لسه ما اتبعتش'):'مش مطلوب'));
+  L.push(anyPrintHdr ? (anyFileHdr ? 'اللوجو: مع الطلب' : 'اللوجو: لم يُرسَل بعد') : 'اللوجو: غير مطلوب');
   L.push(sepLine());
   var sum=0, ask=false, anyPrint=false;
   its.forEach(function(l,i){
@@ -193,21 +193,21 @@
          بنسيب سطر الملف بس لو البند قديم وعليه ملف فعلًا. */
       var fns=(l.files&&l.files.length)?l.files.map(function(x){ return x.name; }).join('، '):(l.file||'');
       if(fns) L.push('الملف: '+fns);
-      else L.push('ملف التصميم هيتبعت على الواتساب مع الطلب.');
+      else L.push('يُرسَل ملف التصميم عبر واتساب مع الطلب.');
       var furl=String(l.file_url||signedCache[l.file_path]||l.signed_url||'').trim();
       if(/^https?:\/\//i.test(furl)) L.push(furl);
     }
     /* الساده: مفيش سطر طباعة ولا لون ولا ملف ولا تصميم — البند بيتكتب زي ما العميل طلبه */
     if(l.notes) L.push('ملاحظات: '+String(l.notes).slice(0,300));
     if(price>0||lineTotal>0) L.push('سعر البند: '+money(lineTotal)+' ج.م');
-    else { L.push('سعر البند: السعر مش متسجل على البند ده، المبيعات هتأكده'); ask=true; }
+    else { L.push('سعر البند: غير مسجّل، ويؤكّده فريق المبيعات'); ask=true; }
     if(price>0) sum+=lineTotal;
     L.push(sepLine());
   });
   var total=sum>0?sum:((o.total!=null&&Number(o.total)>0)?Number(o.total):0);
   L.push('المنتجات: '+money(total)+' ج.م');
   L.push('الإجمالي المبدئي: '+money(total)+' ج.م');
-  if(ask) L.push('في بنود حسب المقاس — سعرها بيتحدد بعرض سعر.');
+  if(ask) L.push('توجد بنود بمقاس خاص تُسعَّر بعرض سعر.');
   /* ٢٧ ديسمبر: استكمال القالب — تكلفة الطباعة والتصميم، الشحن وطريقته، السعر النهائي، والعربون */
   if(anyPrint || its.some(function(l){ return !!l.custom; })) L.push('تكلفة الطباعة والتصميم: تُحدد من فريق المبيعات حسب الشكل المطلوب، وتُضاف على الفاتورة.');
   L.push('الشحن: شركة شحن — التكلفة تُحدد مع فريق المبيعات حسب الحجم والوزن والكمية، وتُدفع للمندوب عند الاستلام.');

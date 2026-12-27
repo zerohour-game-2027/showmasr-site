@@ -437,7 +437,7 @@ function mustPw(){
       try{ location.reload(); }catch(e){}
     }catch(e){
       m.style.color='#C0390F';
-      m.textContent=String((e&&e.message)||'')||'مش قادرين نحفظ كلمة السر دلوقتي — جرّب تاني.';
+      m.textContent=String((e&&e.message)||'')||'مش قادرين نحفظ كلمة السر دلوقتي — يرجى المحاولة مرة أخرى.';
       btn.disabled=false; btn.textContent=lbl;
     }
   };
@@ -448,7 +448,7 @@ window.mustPw=mustPw;
 
 </script>
 <div id="ft"></div><div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="/src.js?v=1"></script><script src="/ordertext.js?v=20261227wa1"></script><script src="app.js?v=20261227fa1"></script><script src="auth.js?v=20261227req1"></script><script src="i18n.js?v=20261227step1"></script><script>(async function(){ try{ await AUTH.ensure(); }catch(e){} window.__ready=1; })();</script><script>
+<script src="/src.js?v=1"></script><script src="/ordertext.js?v=20261227fa2"></script><script src="app.js?v=20261227fa2"></script><script src="auth.js?v=20261227req1"></script><script src="i18n.js?v=20261227fa2"></script><script>(async function(){ try{ await AUTH.ensure(); }catch(e){} window.__ready=1; })();</script><script>
 const LAB={sent:'اتسجل ووصل لفريق شومصر',confirmed:'تم تأكيد السعر',progress:'تحت التنفيذ',ready:'جاهز للتسليم',shipping:'قيد الشحن',done:'تم التسليم',canceled:'ملغي',cancelled:'ملغي',in_production:'تحت التنفيذ',shipped:'اتشحن',delivered:'اتسلّم'};
 const SHIP={pickup:'استلام من المكتب',carrier:'شركة الشحن',transport:'عربية نقل'};
 const statusLab=(s,lab)=>lab||LAB[s]||s||'قيد المتابعة';
@@ -520,7 +520,7 @@ async function paint(){
   const box=document.getElementById('ordRows');
   if(!box) throw 0;
   const LBL={sent:'اتسجل ووصل لفريق شومصر',confirmed:'تم تأكيد السعر',progress:'تحت التنفيذ',ready:'جاهز للتسليم',shipping:'قيد الشحن',done:'تم التسليم',canceled:'ملغي',cancelled:'ملغي',in_production:'تحت التنفيذ',shipped:'اتشحن',delivered:'اتسلّم'};
-  if(!olist||!olist.length){ box.innerHTML='<div class="min">مفيش طلبات لسه — <a href="/" style="color:var(--or);font-weight:800;text-decoration:none">ابدأ من المنتجات</a></div>'; }
+  if(!olist||!olist.length){ box.innerHTML='<div class="min">لا توجد طلبات بعد — <a href="/" style="color:var(--or);font-weight:800;text-decoration:none">ابدأ من المنتجات</a></div>'; }
   else{
    /* المدفوع من نفس مصدر التطبيق والصفحة الكاملة: sm_my_order_money() */
    let PAID={};
@@ -628,7 +628,7 @@ document.getElementById('btnUp').onclick=async()=>{ msg('');
  }
  catch(e){ const t2=String((e&&e.message)||'');
    if(/duplicate|already|unique|username_uq|phone_uq|email_uq/i.test(t2)) msg('البيانات دي مسجلة قبل كده — جرّب تدخل، أو غيّر الإيميل/الموبايل.');
-   else msg(t2||'الحساب مش اتسجل دلوقتي — جرّب تاني بعد لحظة.'); }
+   else msg(t2||'الحساب مش اتسجل دلوقتي — يرجى المحاولة بعد قليل.'); }
  finally{ btn.disabled=false; btn.textContent=old; } };
 /* صورة البروفايل — نفس مسار التطبيق: sm_new_avatar_key ← رفع في bucket avatars ← sm_avatar_done */
 (function(){
@@ -700,7 +700,7 @@ document.getElementById('btnUp').onclick=async()=>{ msg('');
         var r2=await fetch('https://lxurfcqzxcszkodlatls.supabase.co/rest/v1/sm_notify_prefs?user_id=eq.'+s.user.id,{method:'PATCH',headers:Object.assign({Prefer:'return=minimal'},H),body:JSON.stringify({orders:row.orders,support:row.support,updated_at:row.updated_at})});
         if(!r2.ok) throw new Error('HTTP '+r2.status);
         msg('اتحفظ ✓',true);
-      }catch(e2){ msg('الاختيار ماتحفظش — جرّب تاني ('+String(e2&&e2.message||e).slice(0,60)+')',false); }
+      }catch(e2){ msg('الاختيار ماتحفظش — يرجى المحاولة مرة أخرى ('+String(e2&&e2.message||e).slice(0,60)+')',false); }
     }
   }
   function wire(id,key){
@@ -730,7 +730,7 @@ document.getElementById('btnUp').onclick=async()=>{ msg('');
       if(!ss||!ss.user){ nMsg('سجّل دخول الأول عشان تتعلّم إشعاراتك كمقروءة',false); return; }
       if(window.SM&&SM.markNotifRead) await SM.markNotifRead();
       nMsg('✓ اتعلّم كل الإشعارات كمقروءة',true);
-    }catch(e){ nMsg('مش قادر أعلّمها كمقروءة دلوقتي — جرّب تاني',false); }
+    }catch(e){ nMsg('مش قادر أعلّمها كمقروءة دلوقتي — يرجى المحاولة مرة أخرى',false); }
     finally{ b.disabled=false; b.textContent=old; try{ render(); }catch(e){} }
   };
   window.__notifScreen=render;
@@ -858,7 +858,7 @@ fetch('/release.json?cb='+Date.now()).then(function(r){ return r.ok?r.json():nul
           headers:Object.assign({Prefer:'return=minimal'},H),body:JSON.stringify({reply_lang:v,updated_at:new Date().toISOString()})});
         if(!r2.ok) throw new Error('HTTP '+r2.status);
         rmsg('اتحفظ ✓',true);
-      }catch(e2){ rmsg('ماتحفظش — جرّب تاني',false); }
+      }catch(e2){ rmsg('ماتحفظش — يرجى المحاولة مرة أخرى',false); }
     }
   }
   each('#replylang .srow',function(b){ b.onclick=function(){ RL=b.getAttribute('data-reply'); rpaint(); rsave(RL); }; });
@@ -886,7 +886,7 @@ document.getElementById('btnAd').onclick=async function(){
     var m=document.getElementById('mnuMsg');
     var code='';
     try{ code=await AUTH.myInviteCode(); }catch(e){}
-    if(!code && m){ m.style.color='#B3541E'; m.textContent='كود الدعوة بتاعك لسه مش متولّد على السيرفر — جرّب تاني بعد شوية.'; }
+    if(!code && m){ m.style.color='#B3541E'; m.textContent='كود الدعوة بتاعك لسه مش متولّد على السيرفر — يرجى المحاولة مرة أخرى بعد شوية.'; }
     var link='https://showmasr.com/gate.html'+(code?('?inv='+encodeURIComponent(code)):'');
     var t='جرّب شومصر — تغليف وطباعة ودعاية: '+link+(code?('\nكود الدعوة: '+code):'');
     if(code && m){ m.style.color='#1B7A3D'; m.innerHTML='كود الدعوة بتاعك: <b dir="ltr">'+code+'</b> — اللينك فيه الكود جاهز.'; }
@@ -903,7 +903,7 @@ document.getElementById('btnAd').onclick=async function(){
       m.style.color='#1B7A3D';
       m.innerHTML='آخر نسخة للعملاء: '+String(j.version||'—')+(j.size?(' · '+(Math.round(j.size/1024/1024*10)/10)+' م.ب'):'')
         +' · <a href="/download.html" style="font-weight:900;color:#0072A8;text-decoration:underline">نزّل التطبيق</a>';
-    }catch(e){ m.style.color='#C0390F'; m.textContent='مش قادر أتحقق دلوقتي، جرّب تاني.'; }
+    }catch(e){ m.style.color='#C0390F'; m.textContent='مش قادر أتحقق دلوقتي، يرجى المحاولة مرة أخرى.'; }
   };
 })();
 document.getElementById('btnOut').onclick=async()=>{ await AUTH.signOut(); paint(); };
@@ -925,8 +925,8 @@ document.getElementById('doFg').onclick=async function(){
    else if(/EMAIL_REQUIRED/.test(t)){ out.style.color='#C0390F'; out.textContent='اكتب بريد حسابك الأول'; }
    /* 429 = الطلب التاني اترفض، لكن الكود الأول اتبعت فعلًا — مش فشل */
    else if(w||/RATE_HOUR/.test(t)){ out.style.color='#8A5A00';
-     out.textContent='الكود اتبعت خلاص على بريدك — استخدم آخر كود وصلك'+(w?('، أو استنى '+w[1]+' ثانية لو محتاج كود جديد.'):'، أو جرّب تاني بعد شوية لو محتاج كود جديد.'); cd(w?Math.max(30,Number(w[1])):60); }
-   else { out.style.color='#C0390F'; out.textContent='مفيش كود اتبعت دلوقتي — جرّب تاني بعد لحظة أو كلّمنا على واتساب.'; } } };
+     out.textContent='الكود اتبعت خلاص على بريدك — استخدم آخر كود وصلك'+(w?('، أو استنى '+w[1]+' ثانية لو محتاج كود جديد.'):'، أو يرجى المحاولة مرة أخرى بعد شوية لو محتاج كود جديد.'); cd(w?Math.max(30,Number(w[1])):60); }
+   else { out.style.color='#C0390F'; out.textContent='مفيش كود اتبعت دلوقتي — يرجى المحاولة بعد قليل أو كلّمنا على واتساب.'; } } };
 /* إضافة/تغيير بريد الحساب */
 function mMsg(t,ok){ var m=document.getElementById('mailMsg'); if(!m) return; m.style.color=ok?'#1B7A3D':'#C0390F'; m.textContent=t||''; }
 document.getElementById('btnAddMail').onclick=function(){
@@ -941,7 +941,7 @@ document.getElementById('btnSendCode').onclick=async function(){
   var b=this, old=b.textContent; b.disabled=true; b.textContent='بيبعت…';
   try{ await AUTH.requestEmailChange(mail); document.getElementById('codeBox').style.display='block';
        mMsg('بعتنالك رسالة على '+mail+' — افتحها واضغط لينك التأكيد، وبعدها ارجع هنا واضغط «تحققت».',true); }
-  catch(e){ mMsg((e&&e.message)||'مش قادر أبعت الكود دلوقتي — جرّب تاني'); }
+  catch(e){ mMsg((e&&e.message)||'مش قادر أبعت الكود دلوقتي — يرجى المحاولة مرة أخرى'); }
   finally{ b.disabled=false; b.textContent=old; }
 };
 document.getElementById('btnCheck').onclick=async function(){
@@ -954,7 +954,7 @@ document.getElementById('btnCheck').onclick=async function(){
     else { mMsg('تم ✓ البريد '+mail+' اتربط بحسابك.',true);
            document.getElementById('codeBox').style.display='none'; document.getElementById('mailFlow').style.display='none';
            document.getElementById('newMail').value=''; await paint(); }
-  }catch(e){ mMsg('مش قادر أقرأ حالة الحساب دلوقتي — جرّب تاني'); }
+  }catch(e){ mMsg('مش قادر أقرأ حالة الحساب دلوقتي — يرجى المحاولة مرة أخرى'); }
   finally{ b.disabled=false; b.textContent=old; }
 };
 document.getElementById('btnVerifyCode').onclick=async function(){
@@ -967,7 +967,7 @@ document.getElementById('btnVerifyCode').onclick=async function(){
        document.getElementById('codeBox').style.display='none'; document.getElementById('mailFlow').style.display='none';
        document.getElementById('newMail').value=''; document.getElementById('mailCode').value='';
        await paint(); }
-  catch(e){ var t=String((e&&e.message)||''); mMsg(/expire|invalid|otp/i.test(t)?'الكود غلط أو انتهت صلاحيته — ابعت كود جديد':'مش قادر أأكد الكود دلوقتي — جرّب تاني'); }
+  catch(e){ var t=String((e&&e.message)||''); mMsg(/expire|invalid|otp/i.test(t)?'الكود غلط أو انتهت صلاحيته — ابعت كود جديد':'مش قادر أأكد الكود دلوقتي — يرجى المحاولة مرة أخرى'); }
   finally{ b.disabled=false; b.textContent=old; }
 };
 /* تغيير كلمة السر من «بياناتي» */
@@ -988,7 +988,7 @@ function pwMsg(t,ok){ var m=document.getElementById('pwMsg'); if(!m) return; m.s
     try{ await AUTH.changePassword(p1);
       document.getElementById('pwNew').value=''; document.getElementById('pwNew2').value='';
       pwMsg('تم ✓ كلمة السر اتغيّرت — استخدمها في الدخول الجاي.',true);
-    }catch(e){ var t=String((e&&e.message)||''); pwMsg(t||'مش قادر أغيّر كلمة السر دلوقتي — جرّب تاني'); }
+    }catch(e){ var t=String((e&&e.message)||''); pwMsg(t||'مش قادر أغيّر كلمة السر دلوقتي — يرجى المحاولة مرة أخرى'); }
     finally{ btn.disabled=false; btn.textContent=old; }
   };
 })();
@@ -1030,7 +1030,7 @@ function phMsg(t,ok){ var m=document.getElementById('phMsg'); if(!m) return; m.s
       else if(/phone taken/i.test(t)) phMsg('الرقم ده مستخدم بالفعل — جرّب رقم تاني');
       else if(/banned/i.test(t)) phMsg('الحساب ده موقوف — كلّم الدعم');
       else if(/not signed in/i.test(t)) phMsg('سجّل دخول تاني وأعد المحاولة');
-      else phMsg('مش قادر أبعت الطلب دلوقتي — جرّب تاني أو كلّم الدعم على واتساب');
+      else phMsg('مش قادر أبعت الطلب دلوقتي — يرجى المحاولة مرة أخرى أو كلّم الدعم على واتساب');
     }finally{ btn.disabled=false; btn.textContent=old; }
   };
 })();
@@ -1077,7 +1077,7 @@ function nmDone(t){ var d=document.getElementById('nmDone'); if(!d) return; d.st
       else if(/name required/i.test(t)) nmMsg('اكتب اسمك (٦٠ حرف كحد أقصى)');
       else if(/banned/i.test(t)) nmMsg('الحساب ده موقوف — كلّم الدعم');
       else if(/not signed in/i.test(t)) nmMsg('سجّل دخول تاني وأعد المحاولة');
-      else nmMsg('مش قادر أحفظ دلوقتي — جرّب تاني.');
+      else nmMsg('مش قادر أحفظ دلوقتي — يرجى المحاولة مرة أخرى.');
     }finally{ btn.disabled=false; btn.textContent=old; }
   };
 })();

@@ -107,7 +107,7 @@
 .cup .csub{display:block;font-size:11.5px;opacity:.72;line-height:1.7;margin-top:2px}
 .cerr{color:#C0390F;font-size:11.5px;line-height:1.7;margin-top:5px;min-height:0}
 </style>
-<script src="/src.js?v=1"></script><script src="/ordertext.js?v=20261227wa1"></script><script src="app.js?v=20261227fa1"></script><script src="auth.js?v=20261227req1"></script><script src="i18n.js?v=20261227step1"></script>
+<script src="/src.js?v=1"></script><script src="/ordertext.js?v=20261227fa2"></script><script src="app.js?v=20261227fa2"></script><script src="auth.js?v=20261227req1"></script><script src="i18n.js?v=20261227fa2"></script>
 <script>
 (function(){
  const SB=SM.SB_URL, KEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
@@ -144,7 +144,7 @@
    sel.dataset.ready='1';
   }catch(e){
    sel.innerHTML='<option value="">تعذر تحميل المنتجات — حدّث الصفحة</option>';
-   err('eProduct','تعذر تحميل قايمة المنتجات. حدّث الصفحة وجرّب تاني.');
+   err('eProduct','تعذر تحميل قايمة المنتجات. حدّث الصفحة ويرجى المحاولة مرة أخرى.');
   }
  })();
 
@@ -155,7 +155,7 @@
    const f=(input.files||[])[0]; if(!f) return;
    const nm=(kind==='design')?$('csDesignName'):$('csMockName');
    const sub=(kind==='design')?$('csDesignSub'):$('csMockSub');
-   if(f.size>MAX){ err(kind==='design'?'eDesign':'eMock','الملف أكبر من 20 ميجا — صغّره وجرّب تاني'); input.value=''; return; }
+   if(f.size>MAX){ err(kind==='design'?'eDesign':'eMock','الملف أكبر من 20 ميجا — صغّره ويرجى المحاولة مرة أخرى'); input.value=''; return; }
    if(kind==='design'){ designFile=f; err('eDesign',''); }
    else { mockFile=f; err('eMock',''); }
    nm.textContent=f.name;
@@ -254,7 +254,7 @@
    busy=false; btn.disabled=false; btn.textContent='إرسال الطلب';
    const m=String(e&&e.message||'');
    if(/اسم|تليفون|الإيميل|الكمية|المقاس|المنتج|الملف/.test(m)) say(m);
-   else say('حصلت مشكلة وإحنا بنبعت الطلب. جرّب تاني، ولو كررت نفس المشكلة كلّمنا على واتساب.');
+   else say('حصلت مشكلة وإحنا بنبعت الطلب. يرجى المحاولة مرة أخرى، ولو كررت نفس المشكلة كلّمنا على واتساب.');
   }
  });
 

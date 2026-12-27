@@ -396,7 +396,7 @@ function catGroups(cat,groups,prods){
 function panelHTML(cat,groups,prods){
   /* الأقسام اللي ملهاش منتجات مبتظهرش خالص في التنقل — والدعاية بتتملي من أقسامها الفرعية */
   const gsAll=catGroups(cat,groups,prods); const gs=gsAll.filter(function(g){ return prods.some(function(p){ return p.group_id===g.id; }); });
-  if(!gs.length) return '<div class="cn-hold">مفيش أقسام في القسم ده لسه.</div>';
+  if(!gs.length) return '<div class="cn-hold">لا توجد أقسام في هذا القسم بعد.</div>';
   const secs=gs.map(function(g,i){
     const n=prods.filter(function(p){ return p.group_id===g.id; }).length;
     return `<a class="cn-sec${i===0?' sel':''}" href="/c/${encodeURIComponent(g.id)}.html" data-g="${esc(g.id)}"><b data-notr>${bdi(esc(gName(g)))}</b><i>${arCount(n,'product')}</i></a>`;
@@ -412,8 +412,8 @@ function sizesHTML(gid,groups,prods){
   const label=sizes.some(function(s){ return s.indexOf('×')>=0||/\d/.test(s); })?'اختار المقاس':'اختار الخيار';
   const chips=sizes.map(function(s){ return `<a class="cn-chip" href="/c/${encodeURIComponent(gid)}.html?size=${encodeURIComponent(s)}">${bdi(esc(s))}</a>`; }).join('');
   return `<div class="cn-ttl">${sizes.length?label:'المقاسات'}</div>
-    ${sizes.length?`<div class="cn-chips">${chips}</div>`:'<div class="cn-none">مفيش مقاسات متسجلة في القسم ده لسه.</div>'}
-    <a class="cn-all" href="/c/${encodeURIComponent(gid)}.html">شوف كل اللي في ${esc(gName(g)||'القسم')} — بالأسعار</a>`;
+    ${sizes.length?`<div class="cn-chips">${chips}</div>`:'<div class="cn-none">لا توجد مقاسات مسجّلة في هذا القسم بعد.</div>'}
+    <a class="cn-all" href="/c/${encodeURIComponent(gid)}.html">عرض الكل في ${esc(gName(g)||'القسم')} — بالأسعار</a>`;
 }
 function cartCount(){
   try{
@@ -720,7 +720,7 @@ function search(q){
 function resultHTML(res){
   if(!res.q) return '';
   if(!res.total){
-    return '<div class="sres-empty"><b>مفيش منتجات بالكلمة دي</b><span>جرّب: علبة، شنطة، كارت، استيكر، فلاير، رول أب</span></div>';
+    return '<div class="sres-empty"><b>لا توجد منتجات مطابقة</b><span>جرّب: علبة، حقيبة، كارت، استيكر، فلاير، رول أب</span></div>';
   }
   const rows=res.items.slice(0,6).map(function(it){
     const u=img((it.p.images||[])[0])||cover(it.p.group_id);
@@ -901,7 +901,7 @@ function printLine(l){
   if(Number(l.print_faces)===2 && !/وجه/.test(String(l.print_note||''))) t+=' — وجهين';
   if(String(l.print_color_name||'').trim()) t+=' — اللون: '+String(l.print_color_name).trim();
   if(l.file) t+=' — الملف: '+l.file;
-  else t+=' — '+(l.file_mode==='whatsapp'?'التصميم هيتبعت على واتساب':'هبعت ملف اللوجو في نفس المحادثة');
+  else t+=' — '+(l.file_mode==='whatsapp'?'التصميم يُرسَل عبر واتساب':'هبعت ملف اللوجو في نفس المحادثة');
   /* السعر المكتوب هو سعر السادة — تكلفة الطباعة والتصميم بتتحدد مع المبيعات */
   if(l.print_mode==='plain_and_print') t+=' — تكلفة الطباعة والتصميم بتتحدد مع المبيعات وتتضاف على الفاتورة';
   return t;
@@ -924,9 +924,9 @@ function canPrint(l){
   return !!l.print_on;
 }
 function designLine(l){
-  if(l.design_service==='ready'||l.design==='ready'||l.design_choice==='ready') return 'معايا التصميم';
+  if(l.design_service==='ready'||l.design==='ready'||l.design_choice==='ready') return 'لديّ التصميم';
   if(l.design_service||l.design) return 'مطلوب تصميم من شومصر';
-  return 'معايا التصميم';
+  return 'لديّ التصميم';
 }
 function cartWaText(o){
   /* المصدر الموحّد للنص المعتمد: ordertext.js (نفس الملف بيستخدمه الموقع واللوحة) */
@@ -940,7 +940,7 @@ function cartWaText(o){
   /* اللوجو: من البنود اللي منتجها بيقبل طباعة فعلاً */
   var anyPrintPre=its.some(function(l){ return canPrint(l); });
   var anyFile=its.some(function(l){ return canPrint(l)&&l.file; });
-  L.push('اللوجو: '+(anyPrintPre?(anyFile?'مع الطلب':'لسه ما اتبعتش'):'مش مطلوب'));
+  L.push('اللوجو: '+(anyPrintPre?(anyFile?'مع الطلب':'لم يُرسَل بعد'):'غير مطلوب'));
   L.push(sepLine());
   var sum=0, ask=false, anyPrint=false;
   its.forEach(function(l,i){
@@ -951,7 +951,7 @@ function cartWaText(o){
       L.push('مقاس مخصوص: '+ltrRun(l.custom_size||''));
       if(l.custom_specs) L.push('المواصفات: '+l.custom_specs);
       L.push('الكمية: '+ltrRun(qty)+' '+String(l.unit||'قطعة').trim());
-      L.push('سعر البند: المبيعات هتبلغك بيه على حسب المقاس');
+      L.push('سعر البند: يحدّده فريق المبيعات حسب المقاس');
       ask=true;
     } else {
       var sz=sizeOf(l);
@@ -961,10 +961,10 @@ function cartWaText(o){
         anyPrint=true;
         L.push('الطباعة: '+(l.print_note||'لوجو لون واحد وجه واحد'));
         L.push('التصميم: '+designLine(l));
-        L.push('الملف: '+(l.file?String(l.file):'لسه ما اتبعتش'));
+        L.push('الملف: '+(l.file?String(l.file):'لم يُرسَل بعد'));
       }
       if(price>0||lineTotal>0) L.push('سعر البند: '+money(lineTotal)+' ج.م');
-      else { L.push('سعر البند: السعر مش متسجل على البند ده، المبيعات هتأكده'); ask=true; }
+      else { L.push('سعر البند: غير مسجّل، ويؤكّده فريق المبيعات'); ask=true; }
       if(price>0) sum+=lineTotal;
     }
     L.push(sepLine());
@@ -974,7 +974,7 @@ function cartWaText(o){
   L.push('المنتجات: '+money(total)+' ج.م');
   L.push('الإجمالي المبدئي: '+money(total)+' ج.م');
   /* بند من غير سعر (مقاس مخصوص أو منتج لسه مسعّرش): الطلب لازم يبان إن فيه بند مستني عرض سعر */
-  if(ask) L.push('في بنود حسب المقاس — سعرها بيتحدد بعرض سعر.');
+  if(ask) L.push('توجد بنود بمقاس خاص تُسعَّر بعرض سعر.');
   L.push('السعر النهائي بيتأكد مع فريق شومصر قبل التنفيذ.');
   if(anyPrint) L.push('السعر ده سادة. تكلفة الطباعة والتصميم بتتحسب من فريق المبيعات وبتتضاف على فاتورتك حسب الشكل المطلوب.');
   return L.join('\n');
@@ -990,7 +990,7 @@ function orderText(o){
     else if(it.total!=null&&_q>0) _p=Number(it.total)/_q;
     return {name:it.name||it.product_name,qty:it.qty,unit:it.unit||it.qty_unit,price:_p,per:(it.per!=null?it.per:1),print_on:!!it.print_on,print_note:(it.print_note!=null?it.print_note:it.print_option_name),print_faces:it.print_faces,print_color_name:(it.print_color_name||(Array.isArray(it.print_color_names)?it.print_color_names[0]:null)),file:(it.file||it.file_name),file_mode:it.file_mode,material_name:it.material_name,custom:!!it.custom,custom_size:it.custom_size,custom_specs:it.custom_specs,
       /* 2026-12-27: المسار/الرابط الموقّع واختيار التصميم والملاحظات لازم يعدّوا من هنا —
-         قبل كده كانوا بيتشالوا فيطلع سطر الملف بالاسم بس والتصميم «لسه ما اتحددش» */
+         قبل كده كانوا بيتشالوا فيطلع سطر الملف بالاسم بس والتصميم «لم يُحدَّد بعد» */
       file_url:(it.file_url||it.signed_url||''),file_path:(it.file_path||''),signed_url:it.signed_url,
       design_choice:(it.design_choice||it.design),design_service:it.design_service,
       notes:(it.notes!=null?it.notes:it.note)};
@@ -1066,7 +1066,7 @@ window.SM={sb:sbClient,tiersNorm,tierTotal,tierHit,lineTotalOf,lotTotal,gName,ap
         if(q.value.trim()!==v) return;
         if(document.activeElement!==q) return;
         show(resultHTML(res));
-      }).catch(function(){ if(document.activeElement===q) show('<div class="sres-empty"><b>مش قادر أحمّل المنتجات دلوقتي</b><span>جرّب تاني بعد لحظة</span></div>'); });
+      }).catch(function(){ if(document.activeElement===q) show('<div class="sres-empty"><b>تعذّر تحميل المنتجات حاليًا</b><span>يرجى المحاولة بعد قليل</span></div>'); });
     }
     q.addEventListener('input',function(){ clearTimeout(timer); timer=setTimeout(function(){run();},120); });
     q.addEventListener('focus',function(){ last=''; if(q.value.trim()) run(true); });
@@ -1446,16 +1446,16 @@ function mountAds(el,list){
     var d='';
     try{ d=updated?dtDate(updated):''; }catch(e){}
     if(st==='done'||st==='delivered') return 'تم التوصيل'+(d?(' — '+d):'')+'. شكراً لثقتك فينا.';
-    if(st==='canceled'||st==='cancelled') return 'الطلب ملغي. لو مش متوقع ده ابعتلنا من «الدعم والمساعدة».';
+    if(st==='canceled'||st==='cancelled') return 'الطلب ملغي. إذا لم يكن ذلك متوقعًا فيرجى مراسلتنا من «الدعم والمساعدة».';
     if(st==='ready') return 'طلبك جاهز للتسليم.';
     if(st==='confirmed') return 'تم تأكيد السعر وبنبدأ التنفيذ.';
     if(st==='shipped') return 'طلبك اتشحن وبيوصل خلال أيام.';
     if(st==='shipping') return 'طلبك اتجهّز وبيتشحن — بنتابعه معاك.';
-    if(st==='progress'||st==='in_production') return 'طلبك تحت التنفيذ دلوقتي.';
+    if(st==='progress'||st==='in_production') return 'طلبك قيد التنفيذ حاليًا.';
     if(st==='pending'||st==='new') return 'طلبك قيد المتابعة مع فريقنا.';
     if(st==='returned') return 'الطلب رجع لنا — فريقنا هيتواصل معاك.';
     if(st==='archived') return 'الطلب اتأرشف.';
-    return 'وصلنا طلبك وبنراجعه دلوقتي.';
+    return 'تم استلام طلبك وجارٍ مراجعته.';
   }
   function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function when(ts){ return dtFull(ts); }
@@ -1506,7 +1506,7 @@ function mountAds(el,list){
     var p=target||document.getElementById('smNotifPanel'); if(!p) return;
     var s=await liveSess();
     if(!s||!s.access_token){
-      p.innerHTML='<div style="font-size:13px;line-height:1.9">سجّل دخول عشان تشوف ردود الدعم وحالة طلباتك.<div style="margin-top:10px"><a href="/gate.html#login" style="display:inline-block;background:linear-gradient(180deg,var(--or2),var(--or));color:#fff;border-radius:11px;padding:9px 16px;font-weight:800;font-size:13px">تسجيل الدخول</a></div></div>';
+      p.innerHTML='<div style="font-size:13px;line-height:1.9">يرجى تسجيل الدخول لعرض ردود الدعم وحالة طلباتك.<div style="margin-top:10px"><a href="/gate.html#login" style="display:inline-block;background:linear-gradient(180deg,var(--or2),var(--or));color:#fff;border-radius:11px;padding:9px 16px;font-weight:800;font-size:13px">تسجيل الدخول</a></div></div>';
       return;
     }
     p.innerHTML='<div class="min" style="font-size:12.5px">جارٍ التحميل…</div>';
@@ -1516,9 +1516,9 @@ function mountAds(el,list){
     try{ var r2=await fetch(SB_URL+'/rest/v1/orders?select=id,status,created_at,updated_at&user_id=eq.'+s.user.id+'&order=created_at.desc&limit=5',{headers:h}); if(r2.ok) ord=await r2.json(); }catch(e){}
     var bar='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px"><b style="font-size:13px">الإشعارات</b><span style="display:flex;gap:10px;align-items:center"><a href="/notifications.html" style="font-size:12px;font-weight:800;color:var(--mut);text-decoration:none">كل الإشعارات</a><a href="/account.html#notifPrefs" style="font-size:12px;font-weight:800;color:var(--mut);text-decoration:none">تفضيلات</a><button type="button" id="smNotifAll" style="border:0;background:transparent;color:var(--or);font-weight:900;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 0">تحديد الكل كمقروء</button></div>';
     var h1='<div style="font-size:12px;font-weight:900;color:var(--mut);margin:2px 0 8px">ردود الدعم</div>';
-    var b1=rep.length?rep.map(function(m){ return '<a href="/support.html#chat" style="display:block;padding:9px 10px;border-radius:11px;border:1px solid var(--line);margin-bottom:7px;text-decoration:none;color:inherit"><div style="font-size:13px;line-height:1.8">'+esc(String(m.body||'').slice(0,120))+'</div><div style="font-size:11px;color:var(--mut);margin-top:3px">'+ago(m.created_at)+'</div></a>'; }).join(''):'<div style="font-size:12.5px;color:var(--mut);margin-bottom:10px">مفيش ردود جديدة.</div>';
+    var b1=rep.length?rep.map(function(m){ return '<a href="/support.html#chat" style="display:block;padding:9px 10px;border-radius:11px;border:1px solid var(--line);margin-bottom:7px;text-decoration:none;color:inherit"><div style="font-size:13px;line-height:1.8">'+esc(String(m.body||'').slice(0,120))+'</div><div style="font-size:11px;color:var(--mut);margin-top:3px">'+ago(m.created_at)+'</div></a>'; }).join(''):'<div style="font-size:12.5px;color:var(--mut);margin-bottom:10px">لا توجد ردود جديدة.</div>';
     var h2='<div style="font-size:12px;font-weight:900;color:var(--mut);margin:12px 0 8px">طلباتك</div>';
-    var b2=ord.length?ord.map(function(d){ return '<a href="/orders.html#'+encodeURIComponent(d.id)+'" style="display:block;padding:9px 10px;border-radius:11px;border:1px solid var(--line);margin-bottom:7px;text-decoration:none;color:inherit"><div style="display:flex;justify-content:space-between;gap:10px"><b style="font-size:13px">'+esc(d.id)+'</b><span style="font-size:12px;color:var(--or);font-weight:800">'+esc(d.status_label||LAB[String(d.status||'').trim().toLowerCase()]||'قيد المتابعة')+'</span></div><div style="font-size:12.5px;line-height:1.8;margin-top:3px">'+esc(orderBody(d.status,d.updated_at))+'</div></a>'; }).join(''):'<div style="font-size:12.5px;color:var(--mut)">مفيش طلبات لسه.</div>';
+    var b2=ord.length?ord.map(function(d){ return '<a href="/orders.html#'+encodeURIComponent(d.id)+'" style="display:block;padding:9px 10px;border-radius:11px;border:1px solid var(--line);margin-bottom:7px;text-decoration:none;color:inherit"><div style="display:flex;justify-content:space-between;gap:10px"><b style="font-size:13px">'+esc(d.id)+'</b><span style="font-size:12px;color:var(--or);font-weight:800">'+esc(d.status_label||LAB[String(d.status||'').trim().toLowerCase()]||'قيد المتابعة')+'</span></div><div style="font-size:12.5px;line-height:1.8;margin-top:3px">'+esc(orderBody(d.status,d.updated_at))+'</div></a>'; }).join(''):'<div style="font-size:12.5px;color:var(--mut)">لا توجد طلبات بعد.</div>';
     p.innerHTML=((opts&&opts.bar===false)?'':bar)+h1+b1+h2+b2;
     var all=document.getElementById('smNotifAll');
     if(all) all.onclick=function(){ try{ if(window.SM&&window.SM.markNotifRead) window.SM.markNotifRead(); }catch(e){} fill(); };
@@ -1831,7 +1831,7 @@ function smApplyRemote(v){
     if(!PICKED){ msg('اختر عدد النجوم الأول.'); return; }
     var bodyEl=document.getElementById('revBody');
     var body=bodyEl?String(bodyEl.value||'').trim():'';
-    var id=pid(); if(!id){ msg('مش قادرين نحدد المنتج — حدّث الصفحة وجرّب تاني.'); return; }
+    var id=pid(); if(!id){ msg('مش قادرين نحدد المنتج — حدّث الصفحة ويرجى المحاولة مرة أخرى.'); return; }
     SENDING=true;
     var btn=document.getElementById('revSend'); if(btn){ btn.disabled=true; btn.style.opacity='.6'; }
     try{
@@ -1844,8 +1844,8 @@ function smApplyRemote(v){
     }catch(e){
       var t=String((e&&e.message)||'');
       /* 2026-12-27: التقييم مالوش علاقة بالطلب — أي عميل مسجّل يقيّم أي منتج */
-      if(/سجّل|session|NOT_SIGNED|jwt/i.test(t)) msg('لازم تسجّل دخول الأول عشان تكتب تقييم.');
-      else msg('مش قادرين نسجّل التقييم دلوقتي — جرّب تاني بعد شوية.');
+      if(/سجّل|session|NOT_SIGNED|jwt/i.test(t)) msg('يرجى تسجيل الدخول لكتابة تقييم.');
+      else msg('تعذّر تسجيل التقييم حاليًا — يرجى المحاولة بعد قليل.');
     }finally{
       SENDING=false;
       if(btn){ btn.disabled=false; btn.style.opacity='1'; }
@@ -1863,7 +1863,7 @@ function smApplyRemote(v){
     });
     box.innerHTML='<h3>تقييمات المنتج</h3>'
       +(n?('<div class="rsum"><b class="ravg">'+avg+'</b>'+stars(avg)+'<span class="rcnt">'+n+' تقييم</span></div><div class="rlist">'+items+'</div>')
-           :'<div class="min" style="font-size:13px;color:var(--mut)">لسه مفيش تقييمات على المنتج ده — كن أول واحد يقيّمه.</div>')
+           :'<div class="min" style="font-size:13px;color:var(--mut)">لا توجد تقييمات لهذا المنتج بعد — كن أول من يقيّمه.</div>')
       +(signedIn()?formHtml():'');
     bindForm();
     box.setAttribute('data-reviews','1');

@@ -125,7 +125,7 @@
 .fchip button{border:0;background:transparent;color:#C0390F;font-weight:900;cursor:pointer;font-family:inherit;font-size:14px;line-height:1}
 @media(max-width:560px){ #adForm>div[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr !important} }
 </style>
-<script src="/src.js?v=1"></script><script src="/ordertext.js?v=20261227wa1"></script><script src="app.js?v=20261227fa1"></script><script src="auth.js?v=20261227req1"></script><script src="i18n.js?v=20261227step1"></script>
+<script src="/src.js?v=1"></script><script src="/ordertext.js?v=20261227fa2"></script><script src="app.js?v=20261227fa2"></script><script src="auth.js?v=20261227req1"></script><script src="i18n.js?v=20261227fa2"></script>
 <script>
 (function(){
  const SB=SM.SB_URL, KEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
@@ -166,7 +166,7 @@
   const list=Array.prototype.slice.call(fileInput.files||[]);
   err('eFiles','');
   list.forEach(function(f){
-   if(f.size>MAX){ err('eFiles','الملف أكبر من 20 ميجا — صغّره وجرّب تاني'); return; }
+   if(f.size>MAX){ err('eFiles','الملف أكبر من 20 ميجا — صغّره ويرجى المحاولة مرة أخرى'); return; }
    if(picked.length>=MAXFILES){ err('eFiles','أقصى عدد ملفات 5'); return; }
    picked.push(f);
   });
@@ -248,7 +248,7 @@
    let paths=[];
    if(picked.length){
     try{ paths=await Promise.all(picked.map(upload)); }
-    catch(e){ throw new Error('مشكلة في رفع الملفات — جرّب تاني'); }
+    catch(e){ throw new Error('مشكلة في رفع الملفات — يرجى المحاولة مرة أخرى'); }
    }
    const qtyRaw=$('csQty').value.trim();
    const res=await rpc('sm_ad_request_create',{p:{
@@ -276,7 +276,7 @@
    busy=false; btn.disabled=false; btn.textContent='إرسال الطلب';
    const m=String(e&&e.message||'');
    if(/اسم|تليفون|الإيميل|الكمية|نوع الإعلان|تفاصيل|الملف|المقاس|الميزانية/.test(m)) say(m);
-   else say('حصلت مشكلة وإحنا بنبعت الطلب. جرّب تاني، ولو كررت نفس المشكلة كلّمنا على واتساب.');
+   else say('حصلت مشكلة وإحنا بنبعت الطلب. يرجى المحاولة مرة أخرى، ولو كررت نفس المشكلة كلّمنا على واتساب.');
   }
  });
 
