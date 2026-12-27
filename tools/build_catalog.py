@@ -53,6 +53,9 @@ def main():
         if k in ('release_customer', 'release_admin'):
             rel[k] = row.get('value')
     out['products'] = [p for p in (out.get('products') or []) if not is_test_row(p.get('id'), p.get('name'))]
+    # مفاتيح داخلية مش للعرض — الملف عام، فالفلاج بتاع البناء مايدخلش
+    HIDDEN = {'site_build_request'}
+    out['settings'] = [r for r in (out.get('settings') or []) if str(r.get('key')) not in HIDDEN]
     out['release_customer'] = rel.get('release_customer')
     out['release_admin'] = rel.get('release_admin')
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
