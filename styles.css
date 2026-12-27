@@ -705,3 +705,8 @@ html[data-theme="dark"] .smrev-rail .smrev-item{box-shadow:0 6px 18px rgba(0,0,0
  .smrev{padding:15px 16px 17px;border-radius:16px;margin-top:18px}
  .smrev-sum .pct{font-size:24px}
 }
+
+/* تقييمات المنتج (من sm_reviews) جوه كارت المنتج — فوق قسم فيسبوك، بنفس ألوان الصفحة وبفاصل شعري */
+.info .revs{margin:18px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none;padding:16px 0 0}
+.info .revs h3{font-size:14px;margin:0 0 8px}
+.info .revs .rit + .rit{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}

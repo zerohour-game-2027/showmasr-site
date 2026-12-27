@@ -1659,9 +1659,10 @@ function smApplyRemote(v){
       items+='<div class="rit"><div class="rh"><b>'+esc(r.customer_name||'عميل شومصر')+'</b><span>'+esc(String(r.created_at||'').slice(0,10))+'</span></div>'
         + stars(r.rating) + (r.body?'<p>'+esc(r.body)+'</p>':'') + '</div>';
     });
-    box.innerHTML='<h3>التقييمات</h3><div class="rsum"><b class="ravg">'+avg+'</b>'+stars(avg)
+    box.innerHTML='<h3>تقييمات المنتج</h3><div class="rsum"><b class="ravg">'+avg+'</b>'+stars(avg)
       +'<span class="rcnt">'+n+' تقييم</span></div><div class="rlist">'+items+'</div>';
     box.setAttribute('data-reviews','1');
+    box.hidden=false;
     try{ if(window.SM_I18N&&SM_I18N.refresh) SM_I18N.refresh(); }catch(e){}
   }
   function start(){
@@ -1694,23 +1695,35 @@ function smApplyRemote(v){
   window.addEventListener('orientationchange',syncHdr);
 })();
 
-/* 2026-12-27: قسم «آراء عملائنا» لازم يقعد جوه كارت المنتج تحت التفاصيل وقبل زرار «أضف للسلة».
-   الفورم بتاع الطلب بيرسمه السكربت جوه .info، فبننقل القسم قبله أول ما يظهر. */
+/* 2026-12-27: ترتيب بلوكات التقييمات جوه كارت المنتج: تقييمات المنتج (sm_reviews) الأول،
+   بعدين قسم فيسبوك، وبعدين زرار «أضف للسلة». الفورم بيرسمه السكربت جوه .info، فبننقلهم قبله أول ما يظهر. */
 (function(){
-  var mo=null, done=false;
+  var mo=null, quiet=0, stopped=false;
   function place(){
-    if(done) return true;
-    var sm=document.getElementById('smrev'), addc=document.getElementById('addc');
-    if(!sm||!addc||!addc.parentElement) return false;
-    var host=addc.parentElement;
-    if(sm.parentElement===host && sm.nextElementSibling===addc){ done=true; return true; }
-    try{ host.insertBefore(sm, addc); }catch(e){ return false; }
-    done=true; return true;
+    var addc=document.getElementById('addc');
+    var sm=document.getElementById('smrev');
+    var rv=document.getElementById('revs');
+    if(!addc||!addc.parentElement) return false;
+    var info=addc.parentElement, changed=false;
+    if(sm && !(sm.parentElement===info && sm.nextElementSibling===addc)){
+      try{ info.insertBefore(sm, addc); changed=true; }catch(e){}
+    }
+    if(rv && rv.getAttribute('data-reviews')==='1'){
+      rv.hidden=false;
+      if(sm && !(rv.parentElement===info && rv.nextElementSibling===sm)){
+        try{ info.insertBefore(rv, sm); changed=true; }catch(e){}
+      }
+    }
+    return changed;
   }
   function tick(){
-    if(place()){ try{ if(mo) mo.disconnect(); }catch(e){} }
+    if(stopped) return;
+    var changed=place();
+    if(!changed){
+      if(++quiet>=2){ stopped=true; try{ if(mo) mo.disconnect(); }catch(e){} }
+    } else { quiet=0; }
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',tick); else tick();
   try{ mo=new MutationObserver(tick); mo.observe(document.body,{childList:true,subtree:true}); }catch(e){}
-  window.addEventListener('load',function(){ done=false; tick(); });
+  window.addEventListener('load',function(){ quiet=0; stopped=false; tick(); });
 })();
