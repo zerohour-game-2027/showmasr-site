@@ -1,13 +1,13 @@
 {
- "version": "1.14.63",
- "versionName": "1.14.63",
- "versionCode": 278,
- "vc": 278,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.63.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.63.apk",
- "apkSha256": "97a491f2bd41936b802cc3e70b1dd8b7e2c5f8905bad57dbaf72faf4721513fc",
- "sha256": "97a491f2bd41936b802cc3e70b1dd8b7e2c5f8905bad57dbaf72faf4721513fc",
- "notes": "• شاشة التتبع وموافقة الشروط بقوا مترجمين EN/FR/DE\n• حماية من سقوط أي شاشة بتقرا حالة الطباعة لو الحالة اتبنت من جديد",
+ "version": "1.14.64",
+ "versionName": "1.14.64",
+ "versionCode": 279,
+ "vc": 279,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.64.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.64.apk",
+ "apkSha256": "e645458376d16965fca963ed64af8f13225d32393e7b3b504203ae7fddcc0180",
+ "sha256": "e645458376d16965fca963ed64af8f13225d32393e7b3b504203ae7fddcc0180",
  "size": 5714501,
- "lastModified": "2026-12-27T13:46:00Z"
+ "notes": "• الدعم: تذكرة فاضية (اتفتحت من غير رسالة) مبقتش تظهر للعميل كتذكرة مفتوحة\n• سجل الأخطاء: قفل التطبيق أثناء التحديث مبيلزمش يتبلّغ كإنه كراش + تفاصيل أكتر (ذاكرة ومدة الجلسة)",
+ "lastModified": "2026-12-27T14:30:00Z"
 }
