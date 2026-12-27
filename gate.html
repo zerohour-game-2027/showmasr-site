@@ -108,27 +108,27 @@ document.getElementById('doUp').onclick=async()=>{msg('');
  if(!dob){msg('اكتب تاريخ الميلاد');return;}
  if(dob>'2013-12-31'){msg('لازم يكون السن 13 سنة على الأقل');return;}
  if(!terms){msg('لازم توافق على الشروط والأحكام وسياسة الخصوصية');return;}
- if(!mail){msg('لازم بريد إلكتروني حقيقي — الحساب مش بيتعمل من غير بريد.');return;}
- if(!AUTH.isRealMail(mail)){msg('لازم بريد إلكتروني حقيقي — الحساب مش بيتعمل من غير بريد.');return;}
+ if(!mail){msg('يلزم بريد إلكتروني حقيقي — لا يُنشأ الحساب دون بريد.');return;}
+ if(!AUTH.isRealMail(mail)){msg('يلزم بريد إلكتروني حقيقي — لا يُنشأ الحساب دون بريد.');return;}
  try{
    await AUTH.signUp(mail,pw,name,phone,un,{gender:gd,dob:dob,source:src||'غير محدد',invite_code:inv});
    if(AUTH.sess()){
      try{ await AUTH.rpc('sm_complete_signup',{p_gender:gd,p_dob:dob}); }catch(e){ try{ console.warn('complete_signup',e&&e.message); }catch(_e){} }
      if((src||inv)&&!window.__smSourceSet){ await AUTH.setSource(src,inv); }
      location.replace(gateNext());
-   } else { msg('الحساب اتعمل — أكّد الإيميل بعدين سجّل دخول.'); }
+   } else { msg('تم إنشاء الحساب — أكّد البريد ثم سجّل الدخول.'); }
  }
  catch(e){ const m=String(e.message||'');
-   if(/duplicate|profiles_phone_key|already registered|already exists/i.test(m)){ msg('الرقم أو الإيميل ده مسجل قبل كده — سجّل دخول من ناحية «تسجيل الدخول».'); }
+   if(/duplicate|profiles_phone_key|already registered|already exists/i.test(m)){ msg('هذا الرقم أو البريد مسجّل من قبل — سجّل الدخول من «تسجيل الدخول».'); }
    else { msg(arSignup(m)); } } };
 function arSignup(m){
   m=String(m||'');
-  if(/invalid format|validate email|email address/i.test(m)) return 'الإيميل مش مكتوب صح — اكتبه بالشكل name@example.com';
+  if(/invalid format|validate email|email address/i.test(m)) return 'البريد غير مكتوب بشكل صحيح — اكتبه بالشكل name@example.com';
   if(/password/i.test(m)&&/least|short|weak/i.test(m)) return 'كلمة السر قصيرة — 6 حروف أو أكتر';
-  if(/rate limit|too many|over_/i.test(m)) return 'محاولات كتير — استنى دقيقة ويرجى المحاولة مرة أخرى';
-  if(/signups? (not allowed|disabled)|signup_disabled/i.test(m)) return 'التسجيل مقفول دلوقتي — كلم الدعم على واتساب';
-  if(/invalid phone|phone/i.test(m)) return 'رقم الموبايل مش مكتوب صح — اكتبه 11 رقم';
-  return 'مش قادر أعمل الحساب دلوقتي — يرجى المحاولة مرة أخرى بعد شوية، ولو كرر معاك كلم الدعم';
+  if(/rate limit|too many|over_/i.test(m)) return 'محاولات كثيرة — انتظر دقيقة ثم يرجى المحاولة مرة أخرى';
+  if(/signups? (not allowed|disabled)|signup_disabled/i.test(m)) return 'التسجيل مغلق الآن — تواصل مع الدعم على واتساب';
+  if(/invalid phone|phone/i.test(m)) return 'رقم الهاتف غير مكتوب بشكل صحيح — اكتبه ١١ رقمًا';
+  return 'تعذّر إنشاء الحساب الآن — يرجى المحاولة مرة أخرى بعد قليل، وإذا تكرر ذلك تواصل مع الدعم';
 }
 document.getElementById('forgot').onclick=function(e){ e.preventDefault();
  var b=document.getElementById('fgBox'); b.style.display=b.style.display==='none'?'block':'none'; };
@@ -144,11 +144,11 @@ document.getElementById('doFg').onclick=async function(){ msg('');
  }catch(e){
    const t=String(e.message||'');
    const w=t.match(/RATE_WAIT:(\d+)/);
-   if(/NO_EMAIL_ON_ACCOUNT/.test(t)) msg('حسابك مش مربوط ببريد — كلّم الدعم');
+   if(/NO_EMAIL_ON_ACCOUNT/.test(t)) msg('حسابك غير مرتبط ببريد — تواصل مع الدعم');
    else if(/EMAIL_REQUIRED/.test(t)) msg('اكتب البريد الإلكتروني — الاستعادة بالبريد بس.');
    else if(w){ msg('الكود اتبعت خلاص على بريدك — بنوديك على خطوة الكود، استخدم آخر كود وصلك.'); location.href='/reset.html?e='+encodeURIComponent(m.toLowerCase()); }
-   else if(/RATE_HOUR/.test(t)) msg('حد إرسال الرسائل خلص دلوقتي — يرجى المحاولة مرة أخرى بعد ساعة، أو كلّمنا على واتساب 01270203871 ونبعتلك الكود.');
-   else msg('مفيش رسالة اتبعتت دلوقتي — ممكن البريد مش مسجل عندنا، أو الإرسال متوقف مؤقتًا، جرّب بعد شوية.');
+   else if(/RATE_HOUR/.test(t)) msg('تم بلوغ حد إرسال الرسائل — يرجى المحاولة بعد ساعة، أو تواصل معنا على واتساب 01270203871 وسنرسل إليك الكود.');
+   else msg('لم تُرسل رسالة الآن — قد لا يكون البريد مسجّلًا لدينا، أو أن الإرسال متوقف مؤقتًا، جرّب بعد قليل.');
  }
  finally{ btn.disabled=false; }
 };

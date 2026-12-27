@@ -10,7 +10,7 @@
   <p class="min" style="font-size:13px;line-height:1.9;margin:-8px 0 14px">رول أب، بنر، لوحة إعلانية، ستاند، أو حملة — بنسعّرهالك ونرد على بريدك</p>
 
   <div class="info" style="max-width:760px;margin-bottom:14px">
-   <p class="min" style="font-size:13px;line-height:1.95">املأ البيانات واكتب تفاصيل الإعلان اللي في دماغك — فريق الدعاية بيشوف الطلب ويبعتلك الرد على بريدك، فتابع بريدك بعد الإرسال.</p>
+   <p class="min" style="font-size:13px;line-height:1.95">املأ البيانات واكتب تفاصيل الإعلان الذي تريده — يطّلع فريق الدعاية على الطلب ويرسل إليك الرد على بريدك، فتابع بريدك بعد الإرسال.</p>
   </div>
 
   <form id="adForm" novalidate autocomplete="on" style="max-width:760px;display:grid;gap:14px">
@@ -93,7 +93,7 @@
 
    <div id="csMsg" class="min" style="color:#C0390F;font-size:12.5px"></div>
    <button type="submit" id="csSend" class="order" style="border:0;width:100%;cursor:pointer;font-family:inherit">إرسال الطلب</button>
-   <p class="min" style="font-size:11.5px;line-height:1.8;margin:0">بالضغط على «إرسال الطلب» إنت موافق إننا نستخدم بياناتك عشان نرد على طلبك ده. <a href="/privacy.html" style="color:var(--or);font-weight:800">الخصوصية</a></p>
+   <p class="min" style="font-size:11.5px;line-height:1.8;margin:0">بالضغط على «إرسال الطلب» أنت موافق على استخدام بياناتك للرد على هذا الطلب. <a href="/privacy.html" style="color:var(--or);font-weight:800">الخصوصية</a></p>
   </form>
 
   <div id="csDone" class="info" style="max-width:760px;display:none">
@@ -105,7 +105,7 @@
    <p class="min" style="font-size:12px;line-height:1.9" id="csDoneMeta"><span>رقم الطلب:</span> <b id="csDoneCode" dir="ltr"></b></p>
    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
     <a class="order" href="/" style="text-decoration:none;text-align:center">رجوع للمتجر</a>
-    <a class="order" href="/cat/ads.html" style="text-decoration:none;text-align:center;background:var(--card);color:var(--or);border:1px solid var(--or);box-shadow:none">شوف قسم الدعاية</a>
+    <a class="order" href="/cat/ads.html" style="text-decoration:none;text-align:center;background:var(--card);color:var(--or);border:1px solid var(--or);box-shadow:none">انظر قسم الدعاية</a>
     <button type="button" class="order" id="csAgain" style="background:var(--card);color:var(--or);border:1px solid var(--or);box-shadow:none;cursor:pointer;font-family:inherit">طلب تاني</button>
    </div>
   </div>
@@ -184,7 +184,7 @@
  }
  function nameParts(v){ return String(v||'').trim().split(/\s+/).filter(Boolean).length; }
  function checkName(){ const v=$('csName').value.trim(); if(nameParts(v)<3){ err('eName','اكتب الاسم ثلاثي — تلات مقاطع على الأقل'); return false; } err('eName',''); return true; }
- function checkPhone(){ const d=normPhone($('csPhone').value); if(!/^01[0125][0-9]{8}$/.test(d)){ err('ePhone','رقم مش صحيح — اكتب رقم مصري زي 01012345678'); return false; } err('ePhone',''); return true; }
+ function checkPhone(){ const d=normPhone($('csPhone').value); if(!/^01[0125][0-9]{8}$/.test(d)){ err('ePhone','رقم غير صحيح — اكتب رقمًا مصريًا مثل 01012345678'); return false; } err('ePhone',''); return true; }
  function checkMail(){ const v=$('csMail').value.trim(); if(!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(v)){ err('eMail','اكتب بريد إلكتروني صحيح'); return false; } err('eMail',''); return true; }
  function serviceValue(){
   const v=$('csService').value;
@@ -242,7 +242,7 @@
   if(busy) return;
   say('');
   const ok=[checkName(),checkPhone(),checkMail(),checkService(),checkDetails(),checkQty()].every(Boolean);
-  if(!ok){ say('راجع الخانات اللي فوق الأول'); const first=document.querySelector('.cerr:not(:empty)'); if(first&&first.scrollIntoView) first.scrollIntoView({block:'center',behavior:'smooth'}); return; }
+  if(!ok){ say('راجع الحقول أعلاه أولًا'); const first=document.querySelector('.cerr:not(:empty)'); if(first&&first.scrollIntoView) first.scrollIntoView({block:'center',behavior:'smooth'}); return; }
   const btn=$('csSend'); busy=true; btn.disabled=true; btn.textContent='بيبعت…';
   try{
    let paths=[];
@@ -276,7 +276,7 @@
    busy=false; btn.disabled=false; btn.textContent='إرسال الطلب';
    const m=String(e&&e.message||'');
    if(/اسم|تليفون|الإيميل|الكمية|نوع الإعلان|تفاصيل|الملف|المقاس|الميزانية/.test(m)) say(m);
-   else say('حصلت مشكلة وإحنا بنبعت الطلب. يرجى المحاولة مرة أخرى، ولو كررت نفس المشكلة كلّمنا على واتساب.');
+   else say('حدثت مشكلة أثناء إرسال الطلب. يرجى المحاولة مرة أخرى، وإذا تكررت المشكلة تواصل معنا على واتساب.');
   }
  });
 

@@ -30,11 +30,11 @@ html[data-theme="dark"] .rzcard{background:var(--card)}
 
   <div class="rzcard" id="s2" style="display:none">
    <h1>اكتب الكود</h1>
-   <p class="min">اكتب الكود اللي وصلك على <b id="mailShow" dir="ltr" style="display:inline-block"></b> — راجع صندوق الوارد والسبام.</p>
+   <p class="min">اكتب الكود الذي وصلك على <b id="mailShow" dir="ltr" style="display:inline-block"></b> — راجع صندوق الوارد والسبام.</p>
    <label for="code">الكود (8 أرقام)</label>
    <input id="code" inputmode="numeric" maxlength="8" autocomplete="one-time-code" style="letter-spacing:3px;text-align:center;font-size:18px;font-weight:800">
    <button id="b2" class="order">التالي</button>
-   <button id="resend" class="rzlink" type="button">ابعت كود جديد</button>
+   <button id="resend" class="rzlink" type="button">أرسل كودًا جديدًا</button>
    <button id="back1" class="rzlink" type="button">تغيير البريد</button>
   </div>
 
@@ -70,7 +70,7 @@ let IDENT='';
 let SUPPORT=false;
 function msg(t,ok){ const e=q('msg'); e.textContent=t||''; e.style.color=ok?'#1E7A46':'#C0390F'; }
 function step(n){
- if(n===3 && !SUPPORT){ try{ if(!AUTH.sess()){ msg('مفيش جلسة استعادة صالحة — ابدأ من صفحة الدخول واطلب كود جديد.'); n=1; } }catch(e){} }
+ if(n===3 && !SUPPORT){ try{ if(!AUTH.sess()){ msg('لا توجد جلسة استعادة صالحة — ابدأ من صفحة الدخول واطلب كودًا جديدًا.'); n=1; } }catch(e){} }
  q('rzStep').textContent='الخطوة '+AR[n-1]+' من ٣';
  q('s1').style.display=(n===1)?'':'none';
  q('s2').style.display=(n===2)?'':'none';
@@ -81,11 +81,11 @@ function step(n){
 function errCode(e){
  const m=String((e&&e.message)||e||'');
  const w=m.match(/RATE_WAIT:(\d+)/);
- if(w) return 'لسه طالبين كود للبريد ده قبل ثواني — الكود اللي وصلك لسه صالح، استخدمه. لو محتاج كود جديد استنى '+w[1]+' ثانية.';
- if(/RATE_HOUR/.test(m)) return 'حد إرسال الرسائل خلص دلوقتي — يرجى المحاولة مرة أخرى بعد ساعة، أو كلّمنا على واتساب 01270203871.';
- if(/rate limit|too many|over_/i.test(m)) return 'محاولات كتير — استنى دقيقة ويرجى المحاولة مرة أخرى.';
- if(/expired|invalid|token|مش صحيح/i.test(m)) return 'الكود غلط أو انتهت صلاحيته. استخدم آخر كود وصلك — أي طلب جديد بيلغي الكود اللي قبله — أو ابعت كود جديد من تحت.';
- return 'مفيش رسالة اتبعتت دلوقتي — ممكن البريد مش مسجل عندنا، أو الإرسال متوقف مؤقتًا، جرّب بعد شوية.';
+ if(w) return 'طُلب كود لهذا البريد قبل ثوانٍ — الكود الذي وصلك لا يزال صالحًا، استخدمه. وإن كنت تحتاج كودًا جديدًا فانتظر '+w[1]+' ثانية.';
+ if(/RATE_HOUR/.test(m)) return 'تم بلوغ حد إرسال الرسائل — يرجى المحاولة بعد ساعة، أو تواصل معنا على واتساب 01270203871.';
+ if(/rate limit|too many|over_/i.test(m)) return 'محاولات كثيرة — انتظر دقيقة ثم يرجى المحاولة مرة أخرى.';
+ if(/expired|invalid|token|مش صحيح/i.test(m)) return 'الكود غير صحيح أو انتهت صلاحيته. استخدم آخر كود وصلك — فأي طلب جديد يُلغي الكود السابق — أو أرسل كودًا جديدًا من الأسفل.';
+ return 'لم تُرسل رسالة الآن — قد لا يكون البريد مسجّلًا لدينا، أو أن الإرسال متوقف مؤقتًا، جرّب بعد قليل.';
 }
 /* رابط قديم فيه access_token؟ نروح على طول للخطوة ٣ */
 (function(){ try{
@@ -108,11 +108,11 @@ function errCode(e){
     q('code').value='';
     if(!(e && e.indexOf('@')>-1)){
       step(1);
-      msg('اكتب بريد حسابك الأول — بعدها هتقدر تحط الكود اللي وصلك من غير ما نطلب واحد جديد.', true);
+      msg('اكتب بريد حسابك أولًا — ثم يمكنك إدخال الكود الذي وصلك دون طلب كود جديد.', true);
       return;
     }
     step(2);
-    msg('اكتب الكود اللي وصلك على '+EMAIL+' — من غير ما نطلب كود جديد.', true);
+    msg('اكتب الكود الذي وصلك على '+EMAIL+' — دون طلب كود جديد.', true);
     return;
   }
 }catch(e){} })();
@@ -120,7 +120,7 @@ function errCode(e){
 /* جاي من صفحة الدخول؟ البريد جاهز والكود اتبعت — نبدأ من خطوة الكود */
 (function(){ try{ const sp=new URLSearchParams(location.search); if(sp.get('have')==='1') return; const e=sp.get('e');
   if(e){ EMAIL=String(e).toLowerCase(); q('ident').value=EMAIL; q('mailShow').textContent=EMAIL; step(2);
-         msg('اكتب الكود اللي وصلك على '+EMAIL+' — اكتبه تحت. راجع السبام كمان.',true); }
+         msg('اكتب الكود الذي وصلك على '+EMAIL+' — اكتبه بالأسفل. راجع مجلد البريد غير المرغوب فيه أيضًا.',true); }
 }catch(e){} })();
 
 q('b1').onclick=async()=>{
@@ -137,20 +137,20 @@ q('b1').onclick=async()=>{
  }
  if(mail.indexOf('@')<0 || /@showmasr\.(app|test)$/.test(mail)){
   IDENT=raw; SUPPORT=true; q('code').value=''; step(2);
-  msg('الحساب ده مش مربوط ببريد — الكود بييجي من الدعم. كلّمنا على واتساب 01270203871 أو اكتب بريدك لو عندك واحد مربوط بالحساب.',true); return; }
+  msg('هذا الحساب غير مرتبط ببريد — الكود يأتي من الدعم. تواصل معنا على واتساب 01270203871 أو اكتب بريدك إن كان لديك بريد مرتبط بالحساب.',true); return; }
  const b=q('b1'); b.disabled=true; b.textContent='بيبعت…';
  try{
   await AUTH.requestResetEmail(mail);
   EMAIL=mail; q('mailShow').textContent=mail; q('code').value='';
   step(2);
-  msg('لو البريد ده مسجل عندنا، هيوصلك كود عليه خلال دقيقة. راجع السبام كمان.',true);
+  msg('إذا كان هذا البريد مسجّلًا لدينا فسيصلك كود عليه خلال دقيقة. راجع مجلد البريد غير المرغوب فيه أيضًا.',true);
  }catch(e){
   const t=String((e&&e.message)||e||'');
   if(/RATE_WAIT:(\d+)/.test(t)){
     EMAIL=mail; q('mailShow').textContent=mail; q('code').value=''; step(2);
-    msg(errCode(e)+' لو الكود اللي وصلك قبل كده لسه معاك، اكتبه تحت على طول.',true);
+    msg(errCode(e)+' إذا كان الكود الذي وصلك سابقًا لا يزال معك، فاكتبه بالأسفل مباشرة.',true);
   }
-  else if(/NO_EMAIL_ON_ACCOUNT/.test(t)) msg('حسابك مش مربوط ببريد — كلّم الدعم');
+  else if(/NO_EMAIL_ON_ACCOUNT/.test(t)) msg('حسابك غير مرتبط ببريد — تواصل مع الدعم');
   else if(/EMAIL_REQUIRED/.test(t)) msg('الاستعادة بالبريد بس — اكتب بريد حسابك.');
   else msg(errCode(e));
  }
@@ -160,9 +160,9 @@ q('b1').onclick=async()=>{
 q('b2').onclick=async()=>{
  msg('');
  const code=q('code').value.replace(/[^0-9]/g,'');
- if(code.length<6){ msg(SUPPORT?'اكتب الكود اللي جالك من الدعم (٦ أرقام)':'اكتب الكود اللي وصلك على البريد'); return; }
+ if(code.length<6){ msg(SUPPORT?'اكتب الكود الذي وصلك من الدعم (٦ أرقام)':'اكتب الكود الذي وصلك على البريد'); return; }
  if(SUPPORT){ step(3); msg('اكتب كلمة السر الجديدة.',true); return; }
- if(!EMAIL){ msg('اكتب بريد حسابك الأول (خطوة ١) عشان نتأكد من الكود.'); step(1); return; }
+ if(!EMAIL){ msg('اكتب بريد حسابك أولًا (الخطوة ١) للتأكد من الكود.'); step(1); return; }
  const b=q('b2'); b.disabled=true; b.textContent='بيتأكد…';
  try{
   await AUTH.verifyRecoveryCode(EMAIL,code);
@@ -177,9 +177,9 @@ q('resend').onclick=async()=>{
  const b=q('resend'); b.disabled=true; b.textContent='بيبعت…';
  try{
   await AUTH.requestResetEmail(EMAIL);
-  msg('بعتنالك كود جديد على '+EMAIL+' — استخدم آخر كود بس، أي كود جديد بيلغي اللي قبله.',true);
+  msg('بعتنالك كود جديد على '+EMAIL+' — استخدم آخر كود فقط، فأي كود جديد يُلغي ما قبله.',true);
  }catch(e){ msg(errCode(e)); }
- finally{ b.disabled=false; b.textContent='ابعت كود جديد'; }
+ finally{ b.disabled=false; b.textContent='أرسل كودًا جديدًا'; }
 };
 
 q('back1').onclick=()=>{ msg(''); q('code').value=''; step(1); };
@@ -188,8 +188,8 @@ q('go').onclick=async()=>{
  msg('');
  const a=q('p1').value, b2=q('p2').value;
  if(a.length<6){ msg('كلمة السر 6 حروف أو أكتر'); return; }
- if(a!==b2){ msg('كلمتين السر مش زي بعض'); return; }
- const b=q('go'); b.disabled=true; b.textContent='بيتحفظ…';
+ if(a!==b2){ msg('كلمتا السر غير متطابقتين'); return; }
+ const b=q('go'); b.disabled=true; b.textContent='يُحفظ…';
  try{
   if(SUPPORT){
    await AUTH.redeemResetCode(IDENT, q('code').value.replace(/[^0-9]/g,''), a);
@@ -206,7 +206,7 @@ q('go').onclick=async()=>{
   if(/SAME_PASSWORD/.test(t)) msg('الكلمة دي هي نفس كلمة السر القديمة — اكتب واحدة جديدة مختلفة.');
   else if(/NO_SESSION/.test(t)){ msg('الكود انتهى، ابدأ من الأول واطلب كود جديد.'); q('p1').value=''; q('p2').value=''; q('code').value=''; step(1); }
   else if(/WEAK_PASSWORD/.test(t)) msg('لازم ٦ حروف أو أكتر.');
-  else msg('حصلت مشكلة عندنا — يرجى المحاولة مرة أخرى أو كلّمنا على واتساب.'); }
+  else msg('حدثت مشكلة لدينا — يرجى المحاولة مرة أخرى أو تواصل معنا على واتساب.'); }
  finally{ b.disabled=false; b.textContent='حفظ كلمة السر'; }
 };
 </script></body></html>

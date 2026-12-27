@@ -128,12 +128,12 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
     <label for="inPass">كلمة السر</label>
     <input id="inPass" name="password" type="password" autocomplete="current-password">
     <button id="btnIn" class="order">دخول</button>
-    <p class="min" style="margin-top:12px">معندكش حساب؟ <a href="#" id="toUp" style="color:var(--or);font-weight:800">اعمل حساب جديد</a></p>
+    <p class="min" style="margin-top:12px">ليس لديك حساب؟ <a href="#" id="toUp" style="color:var(--or);font-weight:800">إنشاء حساب جديد</a></p>
     <p class="min" style="margin-top:6px"><a href="#fgBox" id="forgot" style="color:var(--or);font-weight:800">نسيت كلمة السر؟</a></p>
     <div id="fgBox" style="display:none;margin-top:8px">
      <div class="min" style="margin-bottom:6px">اكتب بريد حسابك وهنبعتلك كود استعادة.</div>
      <input id="fgIdent" type="text" inputmode="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="إيميل أو موبايل أو اسم مستخدم">
-     <button id="doFg" type="button" class="order" style="background:var(--card);color:var(--or);border:1.5px solid var(--or)">ابعتلي كود الاستعادة</button>
+     <button id="doFg" type="button" class="order" style="background:var(--card);color:var(--or);border:1.5px solid var(--or)">أرسل إليّ كود الاستعادة</button>
      <div id="fgMsg" class="min" style="margin-top:8px"></div>
      <a href="reset.html?have=1" id="haveCode" style="display:block;margin-top:8px;font-size:12.5px;color:var(--or);font-weight:800">عندي كود — أحدد كلمة سر جديدة</a>
     </div>
@@ -144,7 +144,7 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
     <input id="upName" name="name" autocomplete="name">
     <label for="upUser">اسم المستخدم</label>
     <input id="upUser" dir="ltr" autocapitalize="none" spellcheck="false" placeholder="ahmed.ali">
-    <p class="min" style="margin:-4px 0 10px">حروف إنجليزي وأرقام، من ٣ لـ٢٠، يبدأ بحرف. بيشتغل في الموقع والتطبيق. لو سيبته فاضي هنعملك واحد تلقائي.</p>
+    <p class="min" style="margin:-4px 0 10px">حروف إنجليزية وأرقام، من ٣ إلى ٢٠ حرفًا، ويبدأ بحرف. يُستخدم في الموقع والتطبيق، وإذا تُرك فارغًا يُنشأ تلقائيًا.</p>
     <label for="upMail">الإيميل (إجباري — عليه استعادة كلمة السر)</label>
     <input id="upMail" name="email" type="email" autocomplete="email">
     <label for="upPhone">الموبايل</label>
@@ -171,12 +171,12 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
       <option value="جوجل">جوجل</option>
       <option value="تاني">تاني</option>
     </select>
-    <label for="invCode">كود الدعوة (لو معاك)</label>
+    <label for="invCode">كود الدعوة (إن وُجد)</label>
     <input id="invCode" dir="ltr" autocapitalize="characters" spellcheck="false" placeholder="مثال: A7K2Q9">
     <label for="upPass">كلمة السر (6 حروف أو أكتر)</label>
     <input id="upPass" name="new-password" type="password" autocomplete="new-password">
     <button id="btnUp" class="order">إنشاء الحساب</button>
-    <p class="min" style="margin-top:12px">عندك حساب؟ <a href="#" id="toIn" style="color:var(--or);font-weight:800">دخول</a></p>
+    <p class="min" style="margin-top:12px">لديك حساب؟ <a href="#" id="toIn" style="color:var(--or);font-weight:800">دخول</a></p>
     <p class="min" style="margin-top:10px">بالتسجيل أنت موافق على <a href="/terms.html" target="_blank" rel="noopener" style="color:var(--or);font-weight:800">الشروط والأحكام</a> و<a href="/privacy.html" target="_blank" rel="noopener" style="color:var(--or);font-weight:800">سياسة الخصوصية</a>.</p>
    </div>
    <div id="msg" class="min" style="margin-top:10px;color:#C0390F"></div>
@@ -185,9 +185,9 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
   <div id="guestInfo" class="acct-card" style="display:none">
    <h2>ليه تسجّل دخول؟</h2>
    <div class="acct-kv"><span>طلباتك</span><b style="color:var(--mut);font-weight:700;font-size:12.5px">رقم كل طلب وحالته وتفاصيله</b></div>
-   <div class="acct-kv"><span>عنوانك</span><b style="color:var(--mut);font-weight:700;font-size:12.5px">محفوظ عشان تطلب أسرع</b></div>
+   <div class="acct-kv"><span>عنوانك</span><b style="color:var(--mut);font-weight:700;font-size:12.5px">محفوظ لطلب أسرع</b></div>
    <div class="acct-kv"><span>بريدك</span><b style="color:var(--mut);font-weight:700;font-size:12.5px">تربطه بالحساب وتستعيد كلمة السر بنفسك</b></div>
-   <p class="min" style="margin-top:12px">مش عندك حساب؟ <a href="gate.html#signup" style="color:var(--or);font-weight:800;text-decoration:none">اعمل حساب في دقيقة</a></p>
+   <p class="min" style="margin-top:12px">ليس لديك حساب؟ <a href="gate.html#signup" style="color:var(--or);font-weight:800;text-decoration:none">أنشئ حسابًا في دقيقة</a></p>
   </div>
 
   <div id="logged" style="display:none">
@@ -232,7 +232,7 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
     <div class="sech">الحساب</div>
     <a class="srow" href="#editprof"><span class="si" style="background:#E6F6FD;color:#0072A8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.4"/><path d="M4.8 19.6c1-3.2 3.6-4.8 7.2-4.8s6.2 1.6 7.2 4.8"/></svg></span><span class="srt"><span class="s1">تعديل الملف الشخصي</span><span class="s2">الصورة والاسم واسم المستخدم</span></span><span class="sc">&#8249;</span></a>
     <a class="srow" href="#priv"><span class="si" style="background:#FDE8F3;color:#A50062"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 19 6v5.4c0 4.2-2.8 7.4-7 9.4-4.2-2-7-5.2-7-9.4V6z"/><path d="m9.2 12.2 2 2 3.6-3.8"/></svg></span><span class="srt"><span class="s1">الخصوصية والأمان</span><span class="s2">رقم الموبايل وكلمة السر</span></span><span class="sc">&#8249;</span></a>
-    <a class="srow" href="#datapriv"><span class="si" style="background:#E7F1FB;color:#1B3A8C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><ellipse cx="12" cy="6.4" rx="7" ry="2.8"/><path d="M5 6.4v11.2c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6.4"/><path d="M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><span class="srt"><span class="s1">البيانات والخصوصية</span><span class="s2">اللي بنحفظه ومين بيشوفه</span></span><span class="sc">&#8249;</span></a>
+    <a class="srow" href="#datapriv"><span class="si" style="background:#E7F1FB;color:#1B3A8C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><ellipse cx="12" cy="6.4" rx="7" ry="2.8"/><path d="M5 6.4v11.2c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6.4"/><path d="M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><span class="srt"><span class="s1">البيانات والخصوصية</span><span class="s2">ما نحفظه ومن يطّلع عليه</span></span><span class="sc">&#8249;</span></a>
     <div class="sech">التطبيق</div>
     <a class="srow" href="#themepick"><span class="si" style="background:#FFF6D6;color:#8A6A00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg></span><span class="srt"><span class="s1">السمة</span><span class="s2">فاتح · غامق · تلقائي</span></span><span class="sc">&#8249;</span></a>
     <a class="srow" href="#langpick"><span class="si" style="background:#E6F6FD;color:#0072A8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8M12 3.6c2.4 2.3 3.6 5.1 3.6 8.4s-1.2 6.1-3.6 8.4c-2.4-2.3-3.6-5.1-3.6-8.4S9.6 5.9 12 3.6z"/></svg></span><span class="srt"><span class="s1">لغة التطبيق</span><span class="s2">لغة الواجهة والأزرار</span></span><span class="sc">&#8249;</span></a>
@@ -240,7 +240,7 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
     <a class="srow" href="/ad-request.html"><span class="si" style="background:#FFF1E6;color:#C64B12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 10.5v3l3.2.8 2.4 5 2.2-1-1.9-4.2 8.9-2.6V6.1L5.5 9.7z"/><path d="M18.4 9.6a2.6 2.6 0 0 1 0 4.8"/></svg></span><span class="srt"><span class="s1">اطلب إعلان</span><span class="s2">بنر · رول أب · طباعة إعلانية · حملة</span></span><span class="sc">&#8249;</span></a>
     <a class="srow" href="#notifPrefs"><span class="si" style="background:#FFF1E6;color:#C64B12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.5a6 6 0 1 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14.5 18 8.5z"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg></span><span class="srt"><span class="s1">تفضيلات الإشعارات</span><span class="s2">الطلبات وردود الدعم</span></span><span class="sc">&#8249;</span></a>
     <div class="sech">قانوني</div>
-    <a class="srow" href="/privacy.html"><span class="si" style="background:#E7F1FB;color:#1B3A8C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h7.2l4.3 4.3v12.7H6.5z"/><path d="M13.4 3.7v4.4h4.4M9 13h6M9 16.4h4.4"/></svg></span><span class="srt"><span class="s1">سياسة الخصوصية</span><span class="s2">إيه البيانات اللي بنجمعها ومين بيشوفها</span></span><span class="sc">&#8249;</span></a>
+    <a class="srow" href="/privacy.html"><span class="si" style="background:#E7F1FB;color:#1B3A8C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h7.2l4.3 4.3v12.7H6.5z"/><path d="M13.4 3.7v4.4h4.4M9 13h6M9 16.4h4.4"/></svg></span><span class="srt"><span class="s1">سياسة الخصوصية</span><span class="s2">ما البيانات التي نجمعها ومن يطّلع عليها</span></span><span class="sc">&#8249;</span></a>
     <a class="srow" href="/terms.html"><span class="si" style="background:#FFF6D6;color:#8A6A00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7.5 6.5h6.8a2.6 2.6 0 0 1 0 5.2H9.7a2.6 2.6 0 0 0 0 5.2h6.8"/></svg></span><span class="srt"><span class="s1">الشروط والأحكام</span><span class="s2">شروط الطلب والدفع والاستبدال</span></span><span class="sc">&#8249;</span></a>
    </div>
 
@@ -429,7 +429,7 @@ function mustPw(){
     var a=document.getElementById('mpNew').value||'', b=document.getElementById('mpNew2').value||'', m=document.getElementById('mpMsg');
     m.style.color='#C0390F'; m.textContent='';
     if(a.length<6){ m.textContent='كلمة السر لازم 6 حروف أو أكتر.'; return; }
-    if(a!==b){ m.textContent='كلمتين السر مش زي بعض.'; return; }
+    if(a!==b){ m.textContent='كلمتا السر غير متطابقتين.'; return; }
     var btn=this, lbl=btn.textContent; btn.disabled=true; btn.textContent='بنحفظ…';
     try{
       await AUTH.changePassword(a);
@@ -437,7 +437,7 @@ function mustPw(){
       try{ location.reload(); }catch(e){}
     }catch(e){
       m.style.color='#C0390F';
-      m.textContent=String((e&&e.message)||'')||'مش قادرين نحفظ كلمة السر دلوقتي — يرجى المحاولة مرة أخرى.';
+      m.textContent=String((e&&e.message)||'')||'تعذّر حفظ كلمة السر الآن — يرجى المحاولة مرة أخرى.';
       btn.disabled=false; btn.textContent=lbl;
     }
   };
@@ -543,7 +543,7 @@ async function paint(){
        +'<span style="font-size:12px;font-weight:900;color:var(--or);white-space:nowrap">'+escH(LBL[o.status]||'قيد المتابعة')+'</span></a>';
    }).join('');
   }
- }catch(e){ const box=document.getElementById('ordRows'); if(box) box.innerHTML='<div class="min">مش قادرين نجيب الطلبات دلوقتي — <a href="orders.html" style="color:var(--or);font-weight:800;text-decoration:none">افتح صفحة الطلبات</a></div>'; }
+ }catch(e){ const box=document.getElementById('ordRows'); if(box) box.innerHTML='<div class="min">تعذّر جلب الطلبات الآن — <a href="orders.html" style="color:var(--or);font-weight:800;text-decoration:none">افتح صفحة الطلبات</a></div>'; }
 }
 document.getElementById('btnIn').onclick=async()=>{ msg('');
  const iEl=document.getElementById('inMail');
@@ -593,7 +593,7 @@ document.getElementById('btnUp').onclick=async()=>{ msg('');
  const pw=document.getElementById('upPass').value;
  let un=((document.getElementById('upUser')||{}).value||'').trim().toLowerCase();
  if(!name){ msg('اكتب اسمك'); return; }
- if(un && !/^[a-z][a-z0-9_.]{2,19}$/.test(un)){ msg('اسم المستخدم إنجليزي وأرقام (من 3 إلى 20) ويبدأ بحرف'); return; }
+ if(un && !/^[a-z][a-z0-9_.]{2,19}$/.test(un)){ msg('اسم المستخدم حروف إنجليزية وأرقام (من ٣ إلى ٢٠) ويبدأ بحرف'); return; }
  if(!/^01[0125]\d{8}$/.test(phone)){ msg('اكتب رقم موبايل مصري صحيح (11 رقم يبدأ بـ010 أو 011 أو 012 أو 015)'); return; }
  if(!mail){ msg('الإيميل إجباري — اكتب إيميل صحيح'); return; }
  if(!AUTH.isRealMail(mail)){ msg('الإيميل إجباري — اكتب إيميل صحيح'); return; }
@@ -607,7 +607,7 @@ document.getElementById('btnUp').onclick=async()=>{ msg('');
    var t=null;
    try{ t=await AUTH.rpc('check_signup',{un:un,ph:phone,em:mail}); }catch(e){ t=null; }
    if(typeof t==='string' && t){
-     if(t==='banned'){ msg('البيانات دي مش متاحة للتسجيل. لو البيانات صح ابعتلنا من «الدعم والمساعدة» جوه التطبيق.'); return; }
+     if(t==='banned'){ msg('هذه البيانات غير متاحة للتسجيل. وإذا كانت صحيحة، تواصل معنا من «الدعم والمساعدة» داخل التطبيق.'); return; }
      if(t==='username'){ msg('اسم المستخدم ده مستخدم، اختار غيره'); return; }
      if(t==='phone'){ msg('رقم الموبايل ده مسجل قبل كده، ادخل بدل ما تسجل'); return; }
      if(t==='email'){ msg('الإيميل ده مسجل قبل كده، ادخل بدل ما تسجل'); return; }
@@ -617,7 +617,7 @@ document.getElementById('btnUp').onclick=async()=>{ msg('');
    var _sv0=(document.getElementById('srcSel')||{}).value||'';
    var _cv0=((document.getElementById('invCode')||{}).value||'').trim().toUpperCase();
    const j=await AUTH.signUp(mail,pw,name,phone,un,{gender:GENDER,dob:dob,source:_sv0||'دعوة',invite_code:_cv0||undefined});
-   if(!AUTH.sess()){ msg('الحساب اتعمل — راجع إيميلك لتأكيد الحساب بعدين سجّل دخول. اسم المستخدم بتاعك: '+un); return; }
+   if(!AUTH.sess()){ msg('تم إنشاء الحساب — راجع بريدك لتأكيد الحساب ثم سجّل الدخول. اسم المستخدم الخاص بك: '+un); return; }
    /* النوع وتاريخ الميلاد والمصدر — نفس نداءات التطبيق، عشان الحساب مايطلعش ناقص */
    try{ await AUTH.rpc('sm_complete_signup',{p_gender:GENDER,p_dob:dob}); }catch(e){}
    var sv=(document.getElementById('srcSel')||{}).value||'';
@@ -627,8 +627,8 @@ document.getElementById('btnUp').onclick=async()=>{ msg('');
    paint(); try{ if(window.SM_AUTHPAINT) SM_AUTHPAINT(); }catch(e){}
  }
  catch(e){ const t2=String((e&&e.message)||'');
-   if(/duplicate|already|unique|username_uq|phone_uq|email_uq/i.test(t2)) msg('البيانات دي مسجلة قبل كده — جرّب تدخل، أو غيّر الإيميل/الموبايل.');
-   else msg(t2||'الحساب مش اتسجل دلوقتي — يرجى المحاولة بعد قليل.'); }
+   if(/duplicate|already|unique|username_uq|phone_uq|email_uq/i.test(t2)) msg('هذه البيانات مسجّلة من قبل — جرّب تسجيل الدخول، أو غيّر البريد أو رقم الهاتف.');
+   else msg(t2||'لم يُسجَّل الحساب الآن — يرجى المحاولة بعد قليل.'); }
  finally{ btn.disabled=false; btn.textContent=old; } };
 /* صورة البروفايل — نفس مسار التطبيق: sm_new_avatar_key ← رفع في bucket avatars ← sm_avatar_done */
 (function(){
@@ -644,7 +644,7 @@ document.getElementById('btnUp').onclick=async()=>{ msg('');
       var x=c.getContext('2d'); var mn=Math.min(img.width,img.height);
       x.drawImage(img,(img.width-mn)/2,(img.height-mn)/2,mn,mn,0,0,128,128);
       c.toBlob(async function(blob){
-        if(!blob){ m('الصورة مش مقروءة'); return; }
+        if(!blob){ m('تعذّرت قراءة الصورة'); return; }
         m('بيرفع…',true);
         try{
           var key=await AUTH.rpc('sm_new_avatar_key');
@@ -659,10 +659,10 @@ document.getElementById('btnUp').onclick=async()=>{ msg('');
           var w=document.getElementById('avaWrap'), i=document.getElementById('avaImg');
           if(w&&i&&av){ i.draggable=false; i.oncontextmenu=function(){return false;}; i.src='https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/avatars/'+encodeURIComponent(String(av))+'.jpg'; w.style.display='flex'; }
           m('اتحفظت صورتك ✓',true);
-        }catch(e){ m((e&&e.message)||'مش قادر أرفع الصورة دلوقتي'); }
+        }catch(e){ m((e&&e.message)||'تعذّر رفع الصورة الآن'); }
       },'image/jpeg',0.8);
     };
-    img.onerror=function(){ m('الصورة مش مقروءة'); };
+    img.onerror=function(){ m('تعذّرت قراءة الصورة'); };
     img.src=URL.createObjectURL(file);
   };
 })();
@@ -687,8 +687,8 @@ document.getElementById('btnUp').onclick=async()=>{ msg('');
     loaded=true; paint();
   }
   async function save(){
-    var s=AUTH.sess(); if(!s||!s.user){ msg('سجّل دخول عشان يتحفظ اختيارك',false); return; }
-    msg('بيتحفظ…',true);
+    var s=AUTH.sess(); if(!s||!s.user){ msg('سجّل الدخول ليُحفظ اختيارك',false); return; }
+    msg('يُحفظ…',true);
     var row={user_id:s.user.id,orders:!!NP.orders,support:!!NP.support,updated_at:new Date().toISOString()};
     var H={apikey:'sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6',Authorization:'Bearer '+s.access_token,'Content-Type':'application/json'};
     try{
@@ -719,7 +719,7 @@ document.getElementById('btnUp').onclick=async()=>{ msg('');
   function render(){
     var box=document.getElementById('notifRows'); if(!box) return;
     if(window.SM&&SM.notifInto){ try{ SM.notifInto(box); return; }catch(e){} }
-    box.innerHTML='<div class="min" style="font-size:12.5px">مش قادرين نجيب الإشعارات دلوقتي — <a href="/support.html" style="color:var(--or);font-weight:800;text-decoration:none">افتح الدعم</a></div>';
+    box.innerHTML='<div class="min" style="font-size:12.5px">تعذّر جلب الإشعارات الآن — <a href="/support.html" style="color:var(--or);font-weight:800;text-decoration:none">افتح الدعم</a></div>';
   }
   var all=document.getElementById('notifAll');
   function nMsg(t,ok){ var m=document.getElementById('notifAllMsg'); if(!m) return; m.style.color=ok?'#1B7A3D':'#C0390F'; m.textContent=t||''; if(t&&ok){ try{ clearTimeout(m.__t); m.__t=setTimeout(function(){ m.textContent=''; },6000); }catch(e){} } }
@@ -727,10 +727,10 @@ document.getElementById('btnUp').onclick=async()=>{ msg('');
     var b=this; if(b.disabled) return; var old=b.textContent; b.disabled=true; b.textContent='بيتعلّم…'; nMsg('');
     try{
       var ss=null; try{ ss=AUTH.sess(); }catch(e){}
-      if(!ss||!ss.user){ nMsg('سجّل دخول الأول عشان تتعلّم إشعاراتك كمقروءة',false); return; }
+      if(!ss||!ss.user){ nMsg('سجّل الدخول أولًا لتعليم إشعاراتك كمقروءة',false); return; }
       if(window.SM&&SM.markNotifRead) await SM.markNotifRead();
       nMsg('✓ اتعلّم كل الإشعارات كمقروءة',true);
-    }catch(e){ nMsg('مش قادر أعلّمها كمقروءة دلوقتي — يرجى المحاولة مرة أخرى',false); }
+    }catch(e){ nMsg('تعذّر تعليمها كمقروءة الآن — يرجى المحاولة مرة أخرى',false); }
     finally{ b.disabled=false; b.textContent=old; try{ render(); }catch(e){} }
   };
   window.__notifScreen=render;
@@ -843,8 +843,8 @@ fetch('/release.json?cb='+Date.now()).then(function(r){ return r.ok?r.json():nul
     rpaint();
   }
   async function rsave(v){
-    var s=sess(); if(!s){ rmsg('سجّل دخول عشان يتحفظ اختيارك',false); return; }
-    rmsg('بيتحفظ…',true);
+    var s=sess(); if(!s){ rmsg('سجّل الدخول ليُحفظ اختيارك',false); return; }
+    rmsg('يُحفظ…',true);
     var H={apikey:KEY,Authorization:'Bearer '+s.access_token,'Content-Type':'application/json'};
     try{
       var r=await fetch(SB+'/rest/v1/sm_notify_prefs',{method:'POST',
@@ -872,24 +872,24 @@ document.getElementById('btnAd').onclick=async function(){
     floor:document.getElementById('adFloor').value.trim(),apartment:document.getElementById('adApt').value.trim(),
     landmark:document.getElementById('adMark').value.trim()};
   if(!ad.governorate||!ad.street){ m.textContent='اكتب المحافظة والشارع على الأقل'; return; }
-  var old=this.textContent; this.disabled=true; this.textContent='بيتحفظ…';
+  var old=this.textContent; this.disabled=true; this.textContent='يُحفظ…';
   try{ await AUTH.saveAddress(ad); m.style.color='#1B7A3D'; m.textContent='تم ✓ العنوان اتحفظ.'; }
-  catch(e){ m.textContent=(e&&e.message)||'مش قادر أحفظ العنوان دلوقتي'; }
+  catch(e){ m.textContent=(e&&e.message)||'تعذّر حفظ العنوان الآن'; }
   finally{ this.disabled=false; this.textContent=old; }
 };
 /* قائمة «حسابي»: دعوة صديق · واتساب المبيعات · التحقق من التحديث */
 (function(){
   var wa=document.getElementById('mnuWa');
-  if(wa) wa.href='https://wa.me/201270203871?text='+encodeURIComponent('مرحباً شومصر، عايز أستفسر عن طلب');
+  if(wa) wa.href='https://wa.me/201270203871?text='+encodeURIComponent('مرحبًا شومصر، أرغب في الاستفسار عن طلب');
   var inv=document.getElementById('mnuInvite');
   if(inv) inv.onclick=async function(){
     var m=document.getElementById('mnuMsg');
     var code='';
     try{ code=await AUTH.myInviteCode(); }catch(e){}
-    if(!code && m){ m.style.color='#B3541E'; m.textContent='كود الدعوة بتاعك لسه مش متولّد على السيرفر — يرجى المحاولة مرة أخرى بعد شوية.'; }
+    if(!code && m){ m.style.color='#B3541E'; m.textContent='لم يُنشأ كود الدعوة الخاص بك بعد — يرجى المحاولة مرة أخرى بعد قليل.'; }
     var link='https://showmasr.com/gate.html'+(code?('?inv='+encodeURIComponent(code)):'');
     var t='جرّب شومصر — تغليف وطباعة ودعاية: '+link+(code?('\nكود الدعوة: '+code):'');
-    if(code && m){ m.style.color='#1B7A3D'; m.innerHTML='كود الدعوة بتاعك: <b dir="ltr">'+code+'</b> — اللينك فيه الكود جاهز.'; }
+    if(code && m){ m.style.color='#1B7A3D'; m.innerHTML='كود الدعوة الخاص بك: <b dir="ltr">'+code+'</b> — والرابط يتضمّن الكود جاهزًا.'; }
     if(navigator.share){ navigator.share({title:'شومصر',text:t,url:link}).catch(function(){}); return; }
     window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');
   };
@@ -903,7 +903,7 @@ document.getElementById('btnAd').onclick=async function(){
       m.style.color='#1B7A3D';
       m.innerHTML='آخر نسخة للعملاء: '+String(j.version||'—')+(j.size?(' · '+(Math.round(j.size/1024/1024*10)/10)+' م.ب'):'')
         +' · <a href="/download.html" style="font-weight:900;color:#0072A8;text-decoration:underline">نزّل التطبيق</a>';
-    }catch(e){ m.style.color='#C0390F'; m.textContent='مش قادر أتحقق دلوقتي، يرجى المحاولة مرة أخرى.'; }
+    }catch(e){ m.style.color='#C0390F'; m.textContent='تعذّر التحقق الآن، يرجى المحاولة مرة أخرى.'; }
   };
 })();
 document.getElementById('btnOut').onclick=async()=>{ await AUTH.signOut(); paint(); };
@@ -916,17 +916,17 @@ document.getElementById('doFg').onclick=async function(){
  if(!ident){ out.style.color='#C0390F'; out.textContent='اكتب بريد حسابك الأول'; if(fEl) fEl.focus(); return; }
  if(ident.indexOf('@')<0){ out.style.color='#C0390F'; out.textContent='الاستعادة بالبريد بس — اكتب بريد حسابك.'; return; }
  const btn=this;
- function cd(sec){ try{ var until=Date.now()+sec*1000; btn.disabled=true; var old=btn.textContent; var iv=setInterval(function(){ var left=Math.ceil((until-Date.now())/1000); if(left<=0){ clearInterval(iv); btn.disabled=false; btn.textContent=old; } else { btn.textContent='استنى '+left+' ثانية'; } },500); }catch(e){} }
+ function cd(sec){ try{ var until=Date.now()+sec*1000; btn.disabled=true; var old=btn.textContent; var iv=setInterval(function(){ var left=Math.ceil((until-Date.now())/1000); if(left<=0){ clearInterval(iv); btn.disabled=false; btn.textContent=old; } else { btn.textContent='انتظر '+left+' ثانية'; } },500); }catch(e){} }
  try{ await AUTH.requestResetEmail(ident);
-   out.style.color='#1B7A3D'; out.textContent='✓ بعتنالك كود على بريدك — استخدم آخر كود بس. راجع السبام كمان.'; cd(60); }
+   out.style.color='#1B7A3D'; out.textContent='✓ أرسلنا إليك كودًا على بريدك — استخدم آخر كود فقط. راجع مجلد البريد غير المرغوب فيه أيضًا.'; cd(60); }
  catch(e){ const t=String(e.message||'');
    const w=t.match(/RATE_WAIT:(\d+)/);
-   if(/NO_EMAIL_ON_ACCOUNT/.test(t)){ out.style.color='#C0390F'; out.textContent='حسابك مش مربوط ببريد — كلّم الدعم'; }
+   if(/NO_EMAIL_ON_ACCOUNT/.test(t)){ out.style.color='#C0390F'; out.textContent='حسابك غير مرتبط ببريد — تواصل مع الدعم'; }
    else if(/EMAIL_REQUIRED/.test(t)){ out.style.color='#C0390F'; out.textContent='اكتب بريد حسابك الأول'; }
    /* 429 = الطلب التاني اترفض، لكن الكود الأول اتبعت فعلًا — مش فشل */
    else if(w||/RATE_HOUR/.test(t)){ out.style.color='#8A5A00';
-     out.textContent='الكود اتبعت خلاص على بريدك — استخدم آخر كود وصلك'+(w?('، أو استنى '+w[1]+' ثانية لو محتاج كود جديد.'):'، أو يرجى المحاولة مرة أخرى بعد شوية لو محتاج كود جديد.'); cd(w?Math.max(30,Number(w[1])):60); }
-   else { out.style.color='#C0390F'; out.textContent='مفيش كود اتبعت دلوقتي — يرجى المحاولة بعد قليل أو كلّمنا على واتساب.'; } } };
+     out.textContent='الكود اتبعت خلاص على بريدك — استخدم آخر كود وصلك'+(w?('، أو انتظر '+w[1]+' ثانية لو محتاج كود جديد.'):'، أو يرجى المحاولة مرة أخرى بعد شوية لو محتاج كود جديد.'); cd(w?Math.max(30,Number(w[1])):60); }
+   else { out.style.color='#C0390F'; out.textContent='لم يُرسل كود الآن — يرجى المحاولة بعد قليل أو تواصل معنا على واتساب.'; } } };
 /* إضافة/تغيير بريد الحساب */
 function mMsg(t,ok){ var m=document.getElementById('mailMsg'); if(!m) return; m.style.color=ok?'#1B7A3D':'#C0390F'; m.textContent=t||''; }
 document.getElementById('btnAddMail').onclick=function(){
@@ -937,11 +937,11 @@ document.getElementById('btnAddMail').onclick=function(){
 document.getElementById('btnSendCode').onclick=async function(){
   var mail=(document.getElementById('newMail').value||'').trim().toLowerCase();
   mMsg('');
-  if(!AUTH.isRealMail(mail)){ mMsg('اكتب بريد إلكتروني حقيقي — مش بريد شكلي.'); return; }
+  if(!AUTH.isRealMail(mail)){ mMsg('اكتب بريدًا إلكترونيًا حقيقيًا — لا بريدًا صوريًا.'); return; }
   var b=this, old=b.textContent; b.disabled=true; b.textContent='بيبعت…';
   try{ await AUTH.requestEmailChange(mail); document.getElementById('codeBox').style.display='block';
        mMsg('بعتنالك رسالة على '+mail+' — افتحها واضغط لينك التأكيد، وبعدها ارجع هنا واضغط «تحققت».',true); }
-  catch(e){ mMsg((e&&e.message)||'مش قادر أبعت الكود دلوقتي — يرجى المحاولة مرة أخرى'); }
+  catch(e){ mMsg((e&&e.message)||'تعذّر إرسال الكود الآن — يرجى المحاولة مرة أخرى'); }
   finally{ b.disabled=false; b.textContent=old; }
 };
 document.getElementById('btnCheck').onclick=async function(){
@@ -950,24 +950,24 @@ document.getElementById('btnCheck').onclick=async function(){
   try{
     var u=await AUTH.refreshUser();
     var mail=(u&&u.email)||'';
-    if(!mail || AUTH.isSyntheticMail(mail)){ mMsg('لسه مش متأكد — افتح الرسالة واضغط لينك التأكيد، وبعدها اضغط «تحققت» تاني.'); }
+    if(!mail || AUTH.isSyntheticMail(mail)){ mMsg('إن لم تكن متأكدًا بعد — افتح الرسالة واضغط رابط التأكيد، ثم اضغط «تحققت» مرة أخرى.'); }
     else { mMsg('تم ✓ البريد '+mail+' اتربط بحسابك.',true);
            document.getElementById('codeBox').style.display='none'; document.getElementById('mailFlow').style.display='none';
            document.getElementById('newMail').value=''; await paint(); }
-  }catch(e){ mMsg('مش قادر أقرأ حالة الحساب دلوقتي — يرجى المحاولة مرة أخرى'); }
+  }catch(e){ mMsg('تعذّرت قراءة حالة الحساب الآن — يرجى المحاولة مرة أخرى'); }
   finally{ b.disabled=false; b.textContent=old; }
 };
 document.getElementById('btnVerifyCode').onclick=async function(){
   var mail=(document.getElementById('newMail').value||'').trim().toLowerCase();
   var code=(document.getElementById('mailCode').value||'').trim();
   mMsg('');
-  if(!code){ mMsg('اكتب الكود اللي وصلك على البريد'); return; }
+  if(!code){ mMsg('اكتب الكود الذي وصلك على البريد'); return; }
   var b=this, old=b.textContent; b.disabled=true; b.textContent='بيتأكد…';
   try{ await AUTH.verifyEmailChange(mail,code); mMsg('تم ✓ البريد اتربط بحسابك.',true);
        document.getElementById('codeBox').style.display='none'; document.getElementById('mailFlow').style.display='none';
        document.getElementById('newMail').value=''; document.getElementById('mailCode').value='';
        await paint(); }
-  catch(e){ var t=String((e&&e.message)||''); mMsg(/expire|invalid|otp/i.test(t)?'الكود غلط أو انتهت صلاحيته — ابعت كود جديد':'مش قادر أأكد الكود دلوقتي — يرجى المحاولة مرة أخرى'); }
+  catch(e){ var t=String((e&&e.message)||''); mMsg(/expire|invalid|otp/i.test(t)?'الكود غلط أو انتهت صلاحيته — أرسل كودًا جديدًا':'تعذّر تأكيد الكود الآن — يرجى المحاولة مرة أخرى'); }
   finally{ b.disabled=false; b.textContent=old; }
 };
 /* تغيير كلمة السر من «بياناتي» */
@@ -983,7 +983,7 @@ function pwMsg(t,ok){ var m=document.getElementById('pwMsg'); if(!m) return; m.s
     var p1=(document.getElementById('pwNew').value||''), p2=(document.getElementById('pwNew2').value||'');
     pwMsg('');
     if(p1.length<6){ pwMsg('كلمة السر 6 حروف أو أكتر'); return; }
-    if(p1!==p2){ pwMsg('كلمتين السر مش زي بعض'); return; }
+    if(p1!==p2){ pwMsg('كلمتا السر غير متطابقتين'); return; }
     var btn=this, old=btn.textContent; btn.disabled=true; btn.textContent='بيحفظ…';
     try{ await AUTH.changePassword(p1);
       document.getElementById('pwNew').value=''; document.getElementById('pwNew2').value='';
@@ -1004,7 +1004,7 @@ function phMsg(t,ok){ var m=document.getElementById('phMsg'); if(!m) return; m.s
       var mp=await AUTH.rpc('my_profile'); if(Array.isArray(mp)) mp=mp[0];
       if(!mp) return;
       if(mp.pending_phone){ note('طلبك على الرقم '+mp.pending_phone+' مستني موافقة الإدارة.'); }
-      else if(String(mp.last_phone_status||'')==='rejected'){ note('الطلب السابق اترفض — جرّب رقم تاني أو كلّم الدعم.'); }
+      else if(String(mp.last_phone_status||'')==='rejected'){ note('رُفض الطلب السابق — جرّب رقمًا آخر أو تواصل مع الدعم.'); }
     }catch(e){}
   }
   b.onclick=function(){
@@ -1027,10 +1027,10 @@ function phMsg(t,ok){ var m=document.getElementById('phMsg'); if(!m) return; m.s
       var t=String((e&&e.message)||'');
       if(/bad phone/i.test(t)) phMsg('اكتب رقم صحيح من ١١ رقم يبدأ بـ01');
       else if(/same phone/i.test(t)) phMsg('الرقم ده هو رقمك الحالي');
-      else if(/phone taken/i.test(t)) phMsg('الرقم ده مستخدم بالفعل — جرّب رقم تاني');
+      else if(/phone taken/i.test(t)) phMsg('هذا الرقم مستخدم بالفعل — جرّب رقمًا آخر');
       else if(/banned/i.test(t)) phMsg('الحساب ده موقوف — كلّم الدعم');
       else if(/not signed in/i.test(t)) phMsg('سجّل دخول تاني وأعد المحاولة');
-      else phMsg('مش قادر أبعت الطلب دلوقتي — يرجى المحاولة مرة أخرى أو كلّم الدعم على واتساب');
+      else phMsg('تعذّر إرسال الطلب الآن — يرجى المحاولة مرة أخرى أو كلّم الدعم على واتساب');
     }finally{ btn.disabled=false; btn.textContent=old; }
   };
 })();
@@ -1072,12 +1072,12 @@ function nmDone(t){ var d=document.getElementById('nmDone'); if(!d) return; d.st
       try{ await paint(); }catch(e){}
     }catch(e){
       var t=String((e&&e.message)||'');
-      if(/username taken/i.test(t)) nmMsg('اسم المستخدم ده محجوز — جرّب غيره');
+      if(/username taken/i.test(t)) nmMsg('اسم المستخدم محجوز — جرّب غيره');
       else if(/bad username/i.test(t)) nmMsg('اسم المستخدم لازم يبدأ بحرف إنجليزي، ٣ حروف على الأقل، وحروف صغيرة وأرقام و_ و. بس');
       else if(/name required/i.test(t)) nmMsg('اكتب اسمك (٦٠ حرف كحد أقصى)');
       else if(/banned/i.test(t)) nmMsg('الحساب ده موقوف — كلّم الدعم');
       else if(/not signed in/i.test(t)) nmMsg('سجّل دخول تاني وأعد المحاولة');
-      else nmMsg('مش قادر أحفظ دلوقتي — يرجى المحاولة مرة أخرى.');
+      else nmMsg('تعذّر الحفظ الآن — يرجى المحاولة مرة أخرى.');
     }finally{ btn.disabled=false; btn.textContent=old; }
   };
 })();
