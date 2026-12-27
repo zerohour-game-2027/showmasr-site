@@ -125,6 +125,7 @@ async function waOrder(){
  const addr=[gov,area,street,bld].filter(Boolean).join(' — ');
  const btn=document.getElementById('btnWa');
  if(!feValidate(name,phone,gov,area,street)){ msg('كمّل الخانات المعلّمة بالأحمر تحت.'); return; }
+ { const _rq=AUTH.cart().filter(function(l){ return l.print_required && !l.print_on; }); if(_rq.length){ msg('البند «'+(_rq[0].name||'')+'» لازم يكون مطبوع — شيله من السلة أو اختار الطباعة من صفحته.'); try{ document.getElementById('lines').scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} return; } }
  { const md=missingDesign(); if(md.length){ msg('حدد التصميم لكل بند مطبوع قبل الطلب: «معايا التصميم» أو «تصميم» أو «تصميم لوجو» — البند: '+md[0].name); try{ document.getElementById('lines').scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} return; } }
  if(btn&&btn.disabled) return;
  /* نفتح التاب بدري (جوه ضغطة الزرار) عشان المتصفح ما يمنعش واتساب بعد التسجيل */
@@ -422,6 +423,7 @@ function checkoutVals(){
  if(AUTH.cart().length>10){ msg('أقصى ١٠ بنود في الطلب — شيل بند أو اعمله طلب لوحده.'); return null; }
  const addr=[gov,area,street,bld].filter(Boolean).join(' — ');
  if(!feValidate(name,_ph,gov,area,street)){ msg('كمّل الخانات المعلّمة بالأحمر تحت.'); return null; }
+ { const _rq=AUTH.cart().filter(function(l){ return l.print_required && !l.print_on; }); if(_rq.length){ msg('البند «'+(_rq[0].name||'')+'» لازم يكون مطبوع — شيله من السلة أو اختار الطباعة من صفحته.'); try{ document.getElementById('lines').scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} return null; } }
  { const md=missingDesign(); if(md.length){ msg('حدد التصميم لكل بند مطبوع قبل الطلب: «معايا التصميم» أو «تصميم» أو «تصميم لوجو» — البند: '+md[0].name); try{ document.getElementById('lines').scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} return null; } }
  return {name:name,phone:phone,gov:gov,area:area,street:street,bld:bld,addr:addr};
 }
