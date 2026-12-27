@@ -210,26 +210,13 @@ window.__SM_PAINT = async function(){
    <a id="waBtn" class="order" style="background:var(--card);color:var(--or);border:1px solid var(--or);box-shadow:none" href="https://wa.me/${SM.WA}" target="_blank" rel="noopener">اطلب على واتساب</a></div>`;
 
   
-/* 2026-12-27: بلوك الوصف/المواصفات — سطح المكتب: تحت الصورة في نفس العمود (زي ما هو). الموبايل: تحت السعر قبل الكمية */
+/* 2026-12-27: نقل بلوك الوصف بس جوه جريد صفحة المنتج عشان يبقى تحت الصورة */
 (function(){
   var pd=document.getElementById('pd'); if(!pd) return;
   var gal=document.getElementById('galWrap'), d=document.getElementById('desc');
   if(!gal||!d) return;
   var col=document.createElement('div'); col.className='pdcol';
-  pd.insertBefore(col, gal); col.appendChild(gal);
-  function place(){
-    var info=document.querySelector('#pd .info'), mob=false;
-    try{ mob=window.matchMedia('(max-width:819px)').matches; }catch(e){ mob=window.innerWidth<=819; }
-    if(mob && info){
-      if(d.parentNode!==info){
-        var sp=document.getElementById('pSpecs'), pr=info.querySelector('.price');
-        var after=(sp&&sp.parentNode===info)?sp:pr;
-        if(after) info.insertBefore(d, after.nextSibling); else info.insertBefore(d, info.firstChild);
-      }
-    } else if(!mob && d.parentNode!==col){ col.appendChild(d); }
-  }
-  place();
-  try{ var mq=window.matchMedia('(max-width:819px)'); if(mq.addEventListener) mq.addEventListener('change',place); else if(mq.addListener) mq.addListener(place); }catch(e){}
+  pd.insertBefore(col, gal); col.appendChild(gal); col.appendChild(d);
 })();
 /* --- quantity stepper: same rules as the app (min_qty + step) --- */
   const qEl=document.getElementById('qty'), hintEl=document.getElementById('qtyHint'), pv=document.getElementById('priceVal'), waBtn=document.getElementById('waBtn');
