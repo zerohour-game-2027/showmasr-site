@@ -67,7 +67,9 @@ Deno.serve(async (req) => {
     let qs = rawQs || '';
     if (qs.startsWith('*&')) qs = qs.slice(2);
     const url = `${SB}/rest/v1/${table}${qs ? '?' + qs : ''}`;
-    const r = await fetch(url, { headers: { apikey: ANON, Authorization: `Bearer ${jwt}` } });
+    // بنقرا بمفتاح anon زي ما بيبني tools/build_catalog.py بالظبط: سياسات الصفوف بتخفي
+    // الإعدادات الداخلية والمنصات المخفية عن anon، ولو قرينا بجلسة الموظف الملف العام بيتلوّث
+    const r = await fetch(url, { headers: { apikey: ANON, Authorization: `Bearer ${ANON}` } });
     if (!r.ok) throw new Error(`${table}: ${r.status} ${(await r.text()).slice(0, 200)}`);
     return await r.json();
   };
@@ -102,6 +104,8 @@ Deno.serve(async (req) => {
     release_customer: rel['release_customer'] ?? null,
     release_admin: rel['release_admin'] ?? null,
   });
+
+  if (!cleanProducts.length) return out({ error: 'empty_catalog_refused' }, 500);
 
   const api = `https://api.github.com/repos/${REPO}/contents/data/catalog.json`;
   const H = { Authorization: `Bearer ${GH}`, Accept: 'application/vnd.github+json', 'User-Agent': 'showmasr-catalog' };
