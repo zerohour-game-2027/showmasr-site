@@ -1795,7 +1795,50 @@ function smApplyRemote(v){
   window.addEventListener('orientationchange',syncHdr);
 })();
 
-/* 2026-12-27: التقييمات بقت آخر حاجة في صفحة المنتج (قرار المالك) — مفيش نقل جوه كارت الشراء */
-window.SM_placeReviews=function(){
-  var rv=document.getElementById('revs'); if(rv) rv.hidden=false;
-};
+/* 2026-12-27: ترتيب بلوكات التقييمات جوه كارت المنتج: تقييمات المنتج (sm_reviews) الأول،
+   بعدين قسم فيسبوك، وبعدين زرار «أضف للسلة». الفورم بيرسمه السكربت جوه .info، فبننقلهم قبله أول ما يظهر. */
+(function(){
+  var mo=null, quiet=0, stopped=false;
+  function refs(){
+    var addc=document.getElementById('addc');
+    return {addc:addc, info:(addc&&addc.parentElement)||null,
+            sm:document.getElementById('smrev'), rv:document.getElementById('revs')};
+  }
+  function place(){
+    var r=refs(); if(!r.addc||!r.info) return false;
+    var changed=false;
+    if(r.rv && r.rv.getAttribute('data-reviews')==='1'){
+      if(r.rv.hidden) r.rv.hidden=false;
+      if(r.sm){
+        if(!(r.rv.parentElement===r.info && r.rv.nextElementSibling===r.sm)){
+          try{ r.info.insertBefore(r.rv, r.sm); changed=true; }catch(e){}
+        }
+      }else if(r.rv.parentElement!==r.info){
+        try{ r.info.appendChild(r.rv); changed=true; }catch(e){}
+      }
+    }
+    if(r.sm && !(r.sm.parentElement===r.info && r.sm.nextElementSibling===r.addc)){
+      try{ r.info.insertBefore(r.sm, r.addc); changed=true; }catch(e){}
+    }
+    return changed;
+  }
+  function stable(){
+    var r=refs(); if(!r.addc||!r.info||!r.sm) return false;
+    if(!(r.sm.parentElement===r.info && r.sm.nextElementSibling===r.addc)) return false;
+    if(r.rv && r.rv.getAttribute('data-reviews')==='1'){
+      if(r.rv.hidden) return false;
+      if(!(r.rv.parentElement===r.info && r.rv.nextElementSibling===r.sm)) return false;
+    }
+    return true;
+  }
+  function tick(){
+    if(stopped) return;
+    var changed=place();
+    if(!changed && stable()){ if(++quiet>=2){ stopped=true; try{ if(mo) mo.disconnect(); }catch(e){} } }
+    else { quiet=0; }
+  }
+  window.SM_placeReviews=function(){ stopped=false; quiet=0; tick(); };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',tick); else tick();
+  try{ mo=new MutationObserver(tick); mo.observe(document.body,{childList:true,subtree:true}); }catch(e){}
+  window.addEventListener('load',function(){ quiet=0; stopped=false; tick(); });
+})();
