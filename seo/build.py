@@ -543,20 +543,6 @@ def build_cat_pages(groups, products):
             io.open(SITE + '/cat/%s.html' % slug, 'w', encoding='utf-8').write(absolutize(t))
             made.append(url)
             continue
-        if not has_own and not fb:
-            stub = ('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
-                    '<meta name="viewport" content="width=device-width,initial-scale=1">'
-                    '<title>القسم ده لسه فاضي — شومصر</title>'
-                    '<link rel="canonical" href="%s/groups.html">'
-                    '<meta name="robots" content="noindex,follow">'
-                    '<meta http-equiv="refresh" content="0; url=/groups.html">'
-                    '<script>location.replace("/groups.html");</script></head>'
-                    '<body style="font-family:system-ui,sans-serif;padding:28px;text-align:center">'
-                    '<p>القسم ده لسه فاضي. <a href="/groups.html" style="color:#F06A24;font-weight:800">شوف كل الأقسام</a>.</p>'
-                    '</body></html>' % BASE)
-            os.makedirs(SITE + '/cat', exist_ok=True)
-            io.open(SITE + '/cat/%s.html' % slug, 'w', encoding='utf-8').write(stub)
-            continue
         _meta = CAT_META.get(cat)
         if _meta:
             title, desc = _meta
@@ -576,6 +562,14 @@ def build_cat_pages(groups, products):
             inject += 'window.__CAT_GROUPS=%s;' % json.dumps(fb)
         inject += '</script>'
         t = t.replace('<body>', '<body>' + inject, 1)
+        if not has_own and not fb:
+            # فئة ظاهرة لسه من غير أقسام/منتجات: صفحة حقيقية بعنوانها + رسالة تجهيز، مش redirect
+            banner = ('<section class="sec"><div class="info"><b style="font-size:16px">القسم ده لسه بيتم تجهيزه</b>'
+                      '<p class="min" style="font-size:12.5px;margin:4px 0 0">منتجات «%s» هتنزل هنا أول ما تتوفر. '
+                      'تقدر تشوف كل الأقسام، أو تكلمنا ونقولك المتاح دلوقتي.</p>'
+                      '<a class="order" href="/groups.html" style="text-decoration:none;display:inline-block;margin-top:8px">شوف كل الأقسام</a>'
+                      '</div></section>\n ' % esc(cat))
+            t = t.replace(' <div id="ct"></div></main>', banner + '<div id="ct"></div></main>', 1)
         if cat == 'دعاية':
             cta = ('<section class="sec"><div class="info" style="display:flex;gap:12px;align-items:center;'
                    'justify-content:space-between;flex-wrap:wrap">\n'
@@ -597,6 +591,15 @@ def build_cat_pages(groups, products):
         os.makedirs(SITE + '/cat', exist_ok=True)
         io.open(SITE + '/cat/%s.html' % slug, 'w', encoding='utf-8').write(absolutize(t))
         made.append(url)
+    # امسح صفحات الأقسام اللي فئتها اتشالت من الداتا (مفيش صف => مفيش صفحة)
+    _live = {m.rsplit('/', 1)[-1][:-5] for m in made}
+    try:
+        for _fn in sorted(os.listdir(SITE + '/cat')):
+            if _fn.endswith('.html') and _fn[:-5] not in _live:
+                os.remove(SITE + '/cat/' + _fn)
+                print('RM-STALE-CAT %s' % _fn)
+    except Exception:
+        pass
     # صفحات الأقسام الحقيقية لازم تتفهرس — بنشيل noindex اللي جاي من القالب
     for _slug in CAT_SLUG.values():
         _f = SITE + '/cat/%s.html' % _slug
