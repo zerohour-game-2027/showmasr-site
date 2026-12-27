@@ -970,6 +970,15 @@ def static_product_block(p, name, price, unit, mn, gname_s, gid):
 
 
 
+TEST_RE = re.compile(r'(^|[-_\s])(qa|test|del|delete|parity|zz)([-_\s]|$)', re.I)
+
+def is_test_row(pid, name=''):
+    """صفوف الفحص (qa / test / del / parity / zz) مالهاش صفحة على الموقع ولا تدخل sitemap."""
+    if TEST_RE.search(str(pid or '')) or TEST_RE.search(str(name or '')):
+        return True
+    n = str(name or '').strip().lower()
+    return n.startswith('qa ') or n.startswith('test ')
+
 def build():
     global REVIEWS
     prod_tpl = io.open(SITE + '/product.html', encoding='utf-8').read()
@@ -983,6 +992,7 @@ def build():
     for p in products:
         pid = str(p.get('id') or '').strip()
         if not pid: continue
+        if is_test_row(pid, p.get('name')): continue   # منتجات فحص: متنشرش ولا تدخل sitemap
         name = str(p.get('name') or '').strip() or pid
         url = '%s/p/%s.html' % (BASE, pid)
         desc = str(p.get('description') or '').strip().split('\n')[0] or \
