@@ -1,9 +1,13 @@
 {
- "version": "1.14.56",
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.56.apk",
- "apkSha256": "9270ce5501d4970b10d3129d3e6fe65e2beda5b722a5df384d909b616905dc9e",
- "notes": "• صور الأقسام والفئات بقت تجيب نفس المسار من باكت سوبابيز لو الموقع لسه ماحدّثش الصورة\\n• مفيش ◆ ولا مربع فاضي بدل الصورة",
- "versionCode": 271,
- "size": 5706309,
- "lastModified": "2026-12-27T01:45:00Z"
+ "version": "1.14.57",
+ "versionName": "1.14.57",
+ "versionCode": 272,
+ "vc": 272,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.57.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.57.apk",
+ "apkSha256": "0f2eadffef5e1b1eb21f359398efbcf1ea81fb1afcfce710a0766db2c7c8ff4a",
+ "sha256": "0f2eadffef5e1b1eb21f359398efbcf1ea81fb1afcfce710a0766db2c7c8ff4a",
+ "size": 5710405,
+ "notes": "• رسالة الطلب بقت فيها سطر «رابط الملف» للينك التصميم الموقّع جوه الرسالة نفسها\n• كارت التحديث مايظهرش إلا بإصدار ورابط وإصدار أحدث فعلًا",
+ "lastModified": "2026-12-27T02:10:00Z"
 }
