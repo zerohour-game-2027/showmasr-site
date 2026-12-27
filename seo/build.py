@@ -934,7 +934,7 @@ def static_product_block(p, name, price, unit, mn, gname_s, gid):
     unit_base = esc(p.get('qty_unit') or 'قطعة')
     per = per_of(p)
     price_html = ('<b>%s ج.م</b><span>/ %s</span>' % (money(price), unit_lab)) if price > 0 \
-                 else '<b>حسب المقاس</b><span>— اطلب عرض سعر</span>'
+                 else '<b>سعر خاص بالمقاس</b><span>— اطلب عرض سعر</span>'
     rows = []
     rows.append(('القسم', gname_s))
     if sizes:
@@ -1130,7 +1130,7 @@ def build():
         if '</head>' in t:
             t = t.replace('</head>', static_ld + '</head>', 1)
         price_html = ('<b>%s ج.م</b><span>/ %s</span>' % (money(price), unit_label(p))) if price > 0 \
-                     else '<b>حسب المقاس</b><span>— اطلب عرض سعر</span>'
+                     else '<b>سعر خاص بالمقاس</b><span>— اطلب عرض سعر</span>'
         block = static_product_block(p, name, price, unit, mn, gname_s, gid)
         crumb = ('<a href="/">الرئيسية</a> / <a href="/c/%s.html">%s</a> / <b data-notr="1" style="color:var(--ink)">%s</b>'
                  % (esc(str(gid or '')), esc(gname_s), esc(name)))
