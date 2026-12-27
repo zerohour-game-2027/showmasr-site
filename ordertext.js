@@ -73,6 +73,10 @@
     if(dc==='logo') return 'مطلوب تصميم لوجو من شومصر';
     if(dc==='design') return 'مطلوب تصميم من شومصر';
     if(dc) return 'مطلوب تصميم من شومصر';
+    /* طلبات قديمة: «معايا التصميم» كانت بتتسجل null — لو البند عليه ملف من العميل
+       يبقى التصميم معاه، بدل ما نكتب «لسه ما اتحددش» وهي غلط */
+    var hasFile=(l&&(l.file_name||l.file_path||(l.file_url&&!/^https?:\/\//i.test(String(l.file_url)))||(Array.isArray(l.files)&&l.files[0]&&(l.files[0].name||l.files[0].path))));
+    if(hasFile) return 'جاهز عندي';
     /* مفيش اختيار = مفيش ادّعاء: ما نكتبش «جاهز عندي» من غير ما العميل يقولها */
     return 'لسه ما اتحددش';
   };
