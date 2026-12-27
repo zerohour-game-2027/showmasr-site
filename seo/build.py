@@ -688,8 +688,9 @@ def sync_sitemap(products, groups, cats):
     today = datetime.date.today().isoformat()
     keep, old_mod = [], {}
     # الصفحات الثابتة + المدونة: قائمة صريحة، وكل رابط لازم ملفه يكون موجود
+    # 2026-12-27: groups.html وsearch.html عليهم/هياخدوا noindex → مينفعش يكونوا في الـsitemap
     static = ['', 'contact.html', 'support.html', 'download.html', 'privacy.html',
-              'terms.html', 'groups.html', 'search.html']
+              'terms.html']
     for rel in static:
         if os.path.exists(os.path.join(SITE, rel)) if rel else True:
             u = BASE + ('/' + rel if rel else '/')
@@ -697,6 +698,9 @@ def sync_sitemap(products, groups, cats):
     if os.path.isdir(os.path.join(SITE, 'blog')):
         keep.append(BASE + '/blog/'); old_mod[BASE + '/blog/'] = today
         for f in sorted(glob.glob(os.path.join(SITE, 'blog', '*.html'))):
+            # 2026-12-27: template.html (noindex) وindex.html (نسخة مكررة من /blog/) مش صفحات مفهرسة
+            if os.path.basename(f) in ('template.html', 'index.html'):
+                continue
             u = BASE + '/blog/' + os.path.basename(f)
             keep.append(u)
             old_mod[u] = datetime.date.fromtimestamp(os.path.getmtime(f)).isoformat()
