@@ -1,12 +1,22 @@
 # -*- coding: utf-8 -*-
 """يبني data/catalog.json من سوبابيز — الموقع بيقرا الكتالوج من الملف ده بدل /rest/v1/products.
 سوبابيز تفضل للكتابة بس (طلبات، حسابات، دعم، تقييمات). الملف بيتولّد في البناء."""
-import io, json, os, sys, time, urllib.request
+import io, json, os, re, sys, time, urllib.request
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SB = 'https://lxurfcqzxcszkodlatls.supabase.co'
 KEY = 'sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6'
 OUT = os.path.join(SITE, 'data', 'catalog.json')
+
+# صفوف الفحص (نفس قاعدة seo/build.py) مالهاش مكان في الكتالوج — التطبيقات بتقراه
+TEST_RE = re.compile(r'(^|[-_\s])(qa|test|del|delete|parity|zz)([-_\s]|$)', re.I)
+
+
+def is_test_row(pid, name=''):
+    if TEST_RE.search(str(pid or '')) or TEST_RE.search(str(name or '')):
+        return True
+    n = str(name or '').strip().lower()
+    return n.startswith('qa ') or n.startswith('test ')
 
 PRODUCT_FIELDS = ('id,name,name_en,name_fr,name_de,cat,group_id,base,per,opt1,images,min_qty,step,qty_unit,'
                   'print_min,print_mode,print_enabled,tiers,qty_discounts,print_color_names,description,'
@@ -42,6 +52,7 @@ def main():
         k = row.get('key')
         if k in ('release_customer', 'release_admin'):
             rel[k] = row.get('value')
+    out['products'] = [p for p in (out.get('products') or []) if not is_test_row(p.get('id'), p.get('name'))]
     out['release_customer'] = rel.get('release_customer')
     out['release_admin'] = rel.get('release_admin')
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
