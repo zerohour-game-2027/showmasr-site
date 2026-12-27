@@ -739,3 +739,14 @@ html[data-theme="dark"] .smrev{background:var(--card);box-shadow:none}
   .smrev-who b{font-size:12px}
   .smrev-who span{font-size:10.5px}
 }
+
+/* 2026-12-27: على الموبايل كارتين في الصف مع منع قطع الأسماء — الحروف الكبيرة كانت بتتقص */
+@media(max-width:520px){
+  .smrev-who b{white-space:normal;overflow:visible;text-overflow:clip;font-size:11.5px;line-height:1.45;display:block}
+  .smrev-who span{font-size:10px;white-space:nowrap}
+  .smrev-av{width:26px;height:26px;font-size:12px}
+  .smrev-top{gap:7px}
+  .smrev-fb{font-size:10px}
+  .smrev-rec{font-size:10.5px}
+  .smrev-rail .smrev-item p,.smrev-list .smrev-item p{-webkit-line-clamp:5}
+}
