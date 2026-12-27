@@ -3861,7 +3861,7 @@ function saveProduct(){
   p.description=(document.getElementById('peDesc').value||'').trim();
   var _ytv=document.getElementById('peYt'); p.youtubeUrl=_ytv?(_ytv.value||'').trim():'';
   /* 2026-12-27: لينك يوتيوب مش مفهوم = رسالة واضحة بدل ما الفيديو يختفي بصمت على الصفحة */
-  if(p.youtubeUrl && !/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/.test(p.youtubeUrl)){
+  if(p.youtubeUrl && !/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/.test(p.youtubeUrl) && !/^[A-Za-z0-9_-]{11}$/.test(p.youtubeUrl)){
     toast(smTr('لينك اليوتيوب مش مفهوم — الصق لينك زي https://youtu.be/xxxxxxxxxxx أو watch?v= أو shorts/'));
     try{ var _y0=document.getElementById('peYt'); if(_y0){ _y0.focus(); _y0.scrollIntoView({block:'center'}); } }catch(_e){}
     return;
