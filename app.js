@@ -785,7 +785,7 @@ function printLine(l){
   if(!l.print_on) return null; /* البند السادة مالوش أي سطر طباعة */
   var t='الطباعة: مطبوع — '+(l.print_note||'لوجو لون واحد وجه واحد');
   if(Number(l.print_faces)===2 && !/وجه/.test(String(l.print_note||''))) t+=' — وجهين';
-  if(l.print_color_name) t+=' — لون اللوجو: '+l.print_color_name;
+  if(String(l.print_color_name||'').trim()) t+=' — اللون: '+String(l.print_color_name).trim();
   if(l.file) t+=' — الملف: '+l.file;
   else t+=' — '+(l.file_mode==='whatsapp'?'التصميم هيتبعت على واتساب':'هبعت ملف اللوجو في نفس المحادثة');
   /* السعر المكتوب هو سعر السادة — تكلفة الطباعة والتصميم بتتحدد مع المبيعات */

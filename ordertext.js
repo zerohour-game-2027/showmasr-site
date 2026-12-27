@@ -182,10 +182,12 @@
       var note=String(l.print_note||'').trim();
       var pl='الطباعة: مطبوع';
       if(note) pl+=' — '+note;
-      else if(l.print_color_name) pl+=' — لون اللوجو: '+l.print_color_name;
-      else if(Number(l.print_colors)>0) pl+=' — '+(Number(l.print_colors)===1?'لون واحد':l.print_colors+' ألوان');
+      else if(!String(l.print_color_name||'').trim() && Number(l.print_colors)>0) pl+=' — '+(Number(l.print_colors)===1?'لون واحد':l.print_colors+' ألوان');
       if(Number(l.print_faces)===2&&!/وجه/.test(note)) pl+=' — وجهين';
       L.push(pl);
+      /* اللون سطر لوحده — وبيتكتب زي ما العميل كتبه، ولو مفيش لون مفيش سطر */
+      var _cn=String(l.print_color_name||'').trim();
+      if(_cn) L.push('اللون: '+_cn);
       var fns=(l.files&&l.files.length)?l.files.map(function(x){ return x.name; }).join('، '):(l.file||'');
       L.push('الملف: '+(fns||'لسه ما اتبعتش'));
       L.push('التصميم: '+designShort(l));
