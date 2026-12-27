@@ -1,13 +1,13 @@
 {
- "version": "1.14.73",
- "versionName": "1.14.73",
- "versionCode": 288,
- "vc": 288,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.73.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.73.apk",
- "apkSha256": "7e210851d5cc6b08a0e1e7aead60a4cc02dfce91df268eb871c6c74e2a4f5308",
- "sha256": "7e210851d5cc6b08a0e1e7aead60a4cc02dfce91df268eb871c6c74e2a4f5308",
+ "version": "1.14.74",
+ "versionName": "1.14.74",
+ "versionCode": 289,
+ "vc": 289,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.74.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.74.apk",
+ "apkSha256": "5722e216be4827c6d3e7bdfb243fbf6dadcfbf4dbef67b2eae8b94e90be68d0e",
+ "sha256": "5722e216be4827c6d3e7bdfb243fbf6dadcfbf4dbef67b2eae8b94e90be68d0e",
  "size": 5718597,
- "notes": "• شاشة «تم استلام طلبك» للزائر: مفيش وعد ب«طلباتي» — بدلها «احتفظ بكود الطلب» + زرار «تتبع الطلب»\n• رسالة الواتساب: البند الساده من غير أي سطر طباعة، والمطبوع فيه نوع الطباعة واللون وجملة الملف\n• منع خطأ P is not defined من أصله بتعريف عام\n• رسالة واضحة قبل الانتقال لبياناتي لو مفيش عنوان",
- "lastModified": "2026-12-27T15:22:00Z"
+ "notes": "• الكمية تحت حد الطباعة: خيار الطباعة مقفول، ولو نزّلت الكمية بعد ما اخترت مطبوع بترجع سادة تلقائي مع رسالة\n• شاشة الزائر: تتبع بالكود بدل «طلباتي»\n• رسالة الواتساب: الساده من غير سطر طباعة",
+ "lastModified": "2026-12-27T15:26:00Z"
 }
