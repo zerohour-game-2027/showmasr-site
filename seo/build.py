@@ -515,7 +515,10 @@ def build_cat_pages(groups, products):
             catlist.append((cn, sl))
     for cat, slug in catlist:
         url = '%s/cat/%s.html' % (BASE, slug)
-        has_own = any(str(g.get('id') or '') in live_ids for g in groups if g.get('cat') == cat)
+        # 2026-12-27: فئة جديدة عندها أقسام لكن لسه من غير منتجات لازم يبقى لها صفحة
+        # حقيقية (بأقسامها) مش صفحة «القسم فاضي»
+        has_own = any(str(g.get('id') or '') in live_ids for g in groups if g.get('cat') == cat) \
+                  or any(str(g.get('cat') or '') == cat for g in groups)
         fb = [gid for gid in CAT_FALLBACK.get(cat, []) if gid in live_ids]
         if not has_own and not fb and cat == 'دعاية':
             t = tpl
