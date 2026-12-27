@@ -4021,6 +4021,7 @@ function editProduct(id){
 }
 var PROD_SCROLL=0;
 var PE_OK_SIMPLE=false;
+var PE_LAST_SAVED=null;
 function peBack(){
   go('products');
   try{ renderProducts(); }catch(e){}
@@ -4198,7 +4199,7 @@ function saveProduct(){
       if(!Array.isArray(saved)||!saved.length||!saved[0]||saved[0].id!==row.id){
         throw new Error('السيرفر مكتبش الصف (صلاحية أو RLS)');
       }
-      var got=saved[0], bad=[];
+      var got=saved[0], bad=[]; PE_LAST_SAVED=got;
       function chk(f,label){ if(got[f]!==row[f]&&String(got[f])!==String(row[f])) bad.push(label||f); }
       chk('name'); chk('print_required'); chk('active'); chk('base'); chk('group_id');
       if(row.print_mode!==undefined) chk('print_mode');
@@ -4213,7 +4214,7 @@ function saveProduct(){
       toast(smTr('المنتج اتحفظ')); state.prod=p; PE_OK_SIMPLE=false;
       PROD_OPEN[((p.cat||'').trim()||'من غير تصنيف')]=true;
       /* 1.12.268: مفيش رجوع تلقائي — بنفضل في الشاشة وبنعرض القيم اللي رجعت من السيرفر */
-      try{ peSavedShow(got); }catch(e){}
+      try{ peSavedShow(PE_LAST_SAVED); }catch(e){ toast('محتاج أظهر القيم: '+e.message); }
       syncAll().then(function(){ if(state.scr==='products') renderProducts(); })
         .catch(function(e){ toast(smTr('اتحفظ — تحديث القايمة:')+((e&&e.smSrc)?(' ['+e.smSrc+']'):'')+' '+errTxt(e)); });
     })
