@@ -49,8 +49,15 @@ Deno.serve(async (req) => {
   const path = `av/${seg(2)}/${seg(2)}/${seg(40)}.jpg`;
   const H = { Authorization: `Bearer ${GH}`, Accept: 'application/vnd.github+json', 'User-Agent': 'showmasr-avatars', 'Content-Type': 'application/json' };
 
+  // عميل بجلسة صاحب الصورة: سياسات الصفوف بتسمح للعميل يعدّل صفه هو،
+  // ومفتاح الخدمة في المشروع ده مش متاح للدالة (مفاتيح publishable/secret الجديدة)
+  const sbUser = createClient(SB, Deno.env.get('SUPABASE_ANON_KEY') || Deno.env.get('SUPABASE_PUBLISHABLE_KEY') || SR, {
+    auth: { persistSession: false }, global: { headers: { Authorization: `Bearer ${jwt}` } },
+  });
+  const writer = target === u.user.id ? sbUser : sb;
+
   // المسار القديم (لو موجود) — بنمسحه بعد نجاح الجديد
-  const { data: before } = await sb.from('profiles').select('avatar_path').eq('id', target).maybeSingle();
+  const { data: before } = await writer.from('profiles').select('avatar_path').eq('id', target).maybeSingle();
   const oldPath = before?.avatar_path ? String(before.avatar_path).replace(/^\//, '') : null;
 
   const put = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, {
@@ -59,7 +66,8 @@ Deno.serve(async (req) => {
   });
   if (!put.ok) return json({ error: 'upload_failed', status: put.status, body: await put.text() }, 502);
 
-  await sb.from('profiles').update({ avatar_path: '/' + path, avatar: null }).eq('id', target);
+  const { error: upErr } = await writer.from('profiles').update({ avatar_path: '/' + path }).eq('id', target);
+  if (upErr) return json({ error: 'db_update_failed', detail: upErr.message }, 500);
 
   if (oldPath && oldPath !== path) {
     const g = await fetch(`https://api.github.com/repos/${REPO}/contents/${oldPath}?ref=main`, { headers: H });
