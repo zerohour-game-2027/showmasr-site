@@ -456,6 +456,18 @@ window.mustPw=mustPw;
 </script>
 <div id="ft"></div><div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
 <script src="/src.js?v=1"></script><script src="/ordertext.js?v=20261227fa2"></script><script src="app.js?v=20261227eg4"></script><script src="auth.js?v=20261227req1"></script><script src="i18n.js?v=20261227fa2"></script><script>(async function(){ try{ await AUTH.ensure(); }catch(e){} window.__ready=1; })();</script><script>
+/* صورة الحساب: الرابط الموقّع قصير الأجل — بيتولّد لصاحب الحساب بس عن طريق RPC sm_my_avatar
+   (صلاحية ١٠ دقايق). ولو الدالة لسه مش متاحة، بنرجع للمسار القديم مؤقتًا عشان الصفحة ما تبوظش. */
+function avatarUrl(key, cb){
+  var old=key?('https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/avatars/'+encodeURIComponent(String(key))+'.jpg'):null;
+  if(!key) return cb(null);
+  try{
+    Promise.resolve(AUTH.rpc('sm_my_avatar',{p_ttl:600})).then(function(r){
+      var u=(typeof r==='string')?r:(r&&(r.url||r.signed_url||r.signedUrl))||null;
+      cb(u||old);
+    }).catch(function(){ cb(old); });
+  }catch(e){ cb(old); }
+}
 const LAB={sent:'اتسجل ووصل لفريق شومصر',confirmed:'تم تأكيد السعر',progress:'تحت التنفيذ',ready:'جاهز للتسليم',shipping:'قيد الشحن',done:'تم التسليم',canceled:'ملغي',cancelled:'ملغي',in_production:'تحت التنفيذ',shipped:'اتشحن',delivered:'اتسلّم'};
 const SHIP={pickup:'استلام من المكتب',carrier:'شركة الشحن',transport:'عربية نقل'};
 const statusLab=(s,lab)=>lab||LAB[s]||s||'قيد المتابعة';
@@ -503,7 +515,7 @@ async function paint(){
    document.getElementById('pMail').textContent=synth?'مش مربوط ببريد':mail;
    const mb0=document.getElementById('btnAddMail'); if(mb0) mb0.textContent=synth?'إضافة بريد':'تغيير البريد';
    const w=document.getElementById('avaWrap'), i=document.getElementById('avaImg');
-   if(d.avatar&&w&&i){ i.src='https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/avatars/'+d.avatar+'.jpg'; i.onerror=function(){ w.style.display='none'; }; w.style.display='flex'; }
+   if(d.avatar&&w&&i){ avatarUrl(d.avatar,function(u){ if(!u){ w.style.display='none'; return; } i.onerror=function(){ w.style.display='none'; }; i.src=u; w.style.display='flex'; }); }
    if(d.addr){ try{ fillAd(d.addr); }catch(e){} }
  }
  try{ const c=JSON.parse(localStorage.getItem('sm_pcache')||'null'); if(c&&c.uid===uid) applyProfile(c); }catch(e){}
@@ -664,7 +676,7 @@ document.getElementById('btnUp').onclick=async()=>{ msg('');
           var done=await AUTH.rpc('sm_avatar_done',{p_ok:true});
           var av=(done&&(done.avatar||done.key))||key;
           var w=document.getElementById('avaWrap'), i=document.getElementById('avaImg');
-          if(w&&i&&av){ i.draggable=false; i.oncontextmenu=function(){return false;}; i.src='https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/avatars/'+encodeURIComponent(String(av))+'.jpg'; w.style.display='flex'; }
+          if(w&&i&&av){ i.draggable=false; i.oncontextmenu=function(){return false;}; avatarUrl(av,function(u){ if(u){ i.src=u; w.style.display='flex'; } }); }
           m('اتحفظت صورتك ✓',true);
         }catch(e){ m((e&&e.message)||'تعذّر رفع الصورة الآن'); }
       },'image/jpeg',0.8);
@@ -760,7 +772,7 @@ document.getElementById('btnUp').onclick=async()=>{ msg('');
     if(u) u.textContent=d.username?('@'+d.username):'';
     if(ph) ph.textContent=d.phone||'';
     if(av){
-      if(d.avatar){ av.innerHTML='<img alt="" draggable="false" oncontextmenu="return false" src="https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/avatars/'+encodeURIComponent(String(d.avatar))+'.jpg">'; }
+      if(d.avatar){ avatarUrl(d.avatar,function(u){ if(u){ av.innerHTML='<img alt="" draggable="false" oncontextmenu="return false" src="'+u+'">'; } else { av.textContent=String(d.name||'?').trim().charAt(0); } }); }
       else { av.textContent=String(d.name||'?').trim().charAt(0); }
     }
   }
