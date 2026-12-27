@@ -11,16 +11,16 @@
  "notes": "• الكتالوج وإعدادات المتجر وأوصاف المنتجات بتتخزن على الجهاز وبتتحدّث بس لما يحصل تغيير فعلي\n• في التقييمات بيظهر أول حرف من اسم العميل بدل صورته\n• كل نصوص التطبيق بالفصحى الرسمية\n• صفحة المنتج بتفتح من أولها، والمواصفات تحت السعر، وخانة تأكيد التصميم ظاهرة\n• زرار واتساب المستقل بفورم ورقم متابعة، والسلة على الحساب",
  "lastModified": "2026-12-27T19:40:00Z",
  "admin": {
-  "version": "1.12.272",
-  "versionName": "1.12.272",
-  "versionCode": 389,
-  "vc": 389,
-  "apkUrl": "https://showmasr.com/apk/showmasr-admin-1.12.272.apk",
-  "apk": "https://showmasr.com/apk/showmasr-admin-1.12.272.apk",
-  "apkSha256": "05670ea1bb08cdf770a2d04a0395f576e175a77614fd8faa900bcf38e4be9de0",
-  "sha256": "05670ea1bb08cdf770a2d04a0395f576e175a77614fd8faa900bcf38e4be9de0",
-  "size": 14724516,
-  "notes": "• إصلاح وضع الطباعة: وضعه وحقوله بيتبعتوا مع أي حفظ للمنتج",
-  "lastModified": "2026-12-27T19:20:00Z"
+  "version": "1.12.273",
+  "versionName": "1.12.273",
+  "versionCode": 390,
+  "vc": 390,
+  "apkUrl": "https://showmasr.com/apk/showmasr-admin-1.12.273.apk",
+  "apk": "https://showmasr.com/apk/showmasr-admin-1.12.273.apk",
+  "apkSha256": "f69fd4d7347f237381dc573b022e3e139864ea9fdb7f06e76ec62a98b25f4720",
+  "sha256": "f69fd4d7347f237381dc573b022e3e139864ea9fdb7f06e76ec62a98b25f4720",
+  "size": 14925220,
+  "notes": "• إصلاح: حفظ المنتج مبقاش يغيّر «مطلوب طباعة» من نفسه — الحقل بيتكتب بس لو اتغيّر فعلاً\n• وضع الطباعة وحقوله بتتبعت مع أي حفظ للمنتج",
+  "lastModified": "2026-12-27T19:45:00Z"
  }
 }
