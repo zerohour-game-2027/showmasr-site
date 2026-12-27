@@ -55,7 +55,7 @@
    document.getElementById('grid').innerHTML=cats.map(function(c){
      const gg=gs.filter(function(g){return g.cat===c[0];}); if(!gg.length) return '';
      return `<div class="hd" style="grid-column:1/-1;margin:14px 0 2px"><h2 style="font-size:19px">${SM.esc(c[1])}</h2><span>${SM.arCount(gg.length,'group')}</span></div>`+gg.map(cardHtml).join('');
-   }).join('') || '<div class="empty" style="grid-column:1/-1">مفيش أقسام متاحة دلوقتي.</div>';
+   }).join('') || '<div class="empty" style="grid-column:1/-1">لا توجد أقسام متاحة حاليًا.</div>';
   } else {
    document.getElementById('grid').innerHTML=gs.map(cardHtml).join('');
   }

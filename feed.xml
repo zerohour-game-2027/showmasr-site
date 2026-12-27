@@ -694,5 +694,20 @@
     <g:min_handling_time>2</g:min_handling_time>
     <g:max_handling_time>5</g:max_handling_time>
   </item>
+  <item>
+    <g:id>p-test-e2e</g:id>
+    <title>منتج اختبار — هيتمسح</title>
+    <description>منتج اختبار — هيتمسح — متوفر من شومصر بمقاسات وأسعار وحد أدنى واضح للكمية. أقل كمية للطلب 1 قطعة.</description>
+    <link>https://showmasr.com/p/p-test-e2e.html</link>
+    <g:image_link>https://showmasr.com/img/products/p-box-125/20261222-3tw3kg-w400.webp</g:image_link>
+    <g:price>12.50 EGP</g:price>
+    <g:availability>in_stock</g:availability>
+    <g:condition>new</g:condition>
+    <g:brand>ShowMasr</g:brand>
+    <g:identifier_exists>no</g:identifier_exists>
+    <g:google_product_category>Business &amp; Industrial &gt; Packaging &amp; Shipping Supplies</g:google_product_category>
+    <g:min_handling_time>2</g:min_handling_time>
+    <g:max_handling_time>5</g:max_handling_time>
+  </item>
  </channel>
 </rss>
