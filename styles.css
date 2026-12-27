@@ -610,6 +610,14 @@ h2[id],h3[id]{scroll-margin-top:96px}
 /* ≥1280px: شريط الأقسام كله في سطر واحد — Help/الجرس/السلة مش بينزلوا سطر لوحدهم */
 @media (min-width:1280px){
   .catbar .cati{gap:5px;flex-wrap:wrap;row-gap:4px}
+  /* 2026-12-27: اللغات الأجنبية نصوصها أطول من العربي — سطر واحد بمسافات وخط أصغر
+     + زرار «حمّل التطبيق» بيتشال بره العربي (التطبيق للعميل المصري) */
+  html:not([lang="ar"]) .catbar .cati{gap:3px;flex-wrap:nowrap}
+  html:not([lang="ar"]) .cn-app{display:none}
+  html:not([lang="ar"]) #smNav .cn-a,
+  html:not([lang="ar"]) .cend .cn-a,
+  html:not([lang="ar"]) .catbar .cn-a{font-size:12px;padding:6px 8px;gap:4px}
+  html:not([lang="ar"]) .catbar .cn-a i.cn-ch{margin-inline-start:1px}
   .catbar .cnav{gap:0;flex-wrap:nowrap;min-width:0}
   .catbar .cn-a{padding:7px 9px}
   .catbar .cn-ic{padding:0 8px}
