@@ -1824,6 +1824,12 @@ function smApplyRemote(v){
       +'<button type="button" id="revSend" style="margin-top:10px;background:var(--or);color:#fff;border:0;border-radius:12px;padding:11px 20px;font-family:inherit;font-weight:900;cursor:pointer">أرسل التقييم</button>'
       +'</div>';
   }
+  /* 2026-12-28: الزائر ميشوفش فورم التقييم — يشوف دعوة لتسجيل الدخول (الـRPC مفتوح للمسجّلين بس) */
+  function guestHtml(){
+    return '<div class="revguest" style="margin-top:12px;font-size:13px;color:var(--mut)">'
+      +'سجّل دخولك أولاً لتكتب تقييماً — '
+      +'<a href="/gate.html#login" style="color:var(--or);font-weight:800">تسجيل الدخول</a></div>';
+  }
   function bindForm(){
     var box=document.getElementById('revStars'), btn=document.getElementById('revSend');
     if(box&&!box.getAttribute('data-bound')){
@@ -1861,7 +1867,7 @@ function smApplyRemote(v){
     }catch(e){
       var t=String((e&&e.message)||'');
       /* 2026-12-27: التقييم مالوش علاقة بالطلب — أي عميل مسجّل يقيّم أي منتج */
-      if(/سجّل|session|NOT_SIGNED|jwt/i.test(t)) msg('يرجى تسجيل الدخول لكتابة تقييم.');
+      if(/42501|permission denied|سجّل|session|NOT_SIGNED|jwt|row-level security/i.test(t)) msg('سجّل دخولك أولاً لتكتب تقييماً — من صفحة تسجيل الدخول.');
       else msg('تعذّر تسجيل التقييم حاليًا — يرجى المحاولة بعد قليل.');
     }finally{
       SENDING=false;
@@ -1880,7 +1886,7 @@ function smApplyRemote(v){
     box.innerHTML='<h3>تقييمات المنتج</h3>'
       +(n?('<div class="rsum"><b class="ravg">'+avg+'</b>'+stars(avg)+'<span class="rcnt">'+n+' تقييم</span></div><div class="rlist">'+items+'</div>')
            :'<div class="min" style="font-size:13px;color:var(--mut)">لا توجد تقييمات لهذا المنتج بعد — كن أول من يقيّمه.</div>')
-      +(signedIn()?formHtml():'');
+      +(signedIn()?formHtml():guestHtml());
     bindForm();
     box.setAttribute('data-reviews','1');
     box.hidden=false;
