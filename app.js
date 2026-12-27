@@ -1687,17 +1687,79 @@ function smApplyRemote(v){
   }
   function esc(x){ return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
   function stars(v){ var full=Math.floor(Number(v||0)+0.001),o=''; for(var i=1;i<=5;i++){ o+='<svg viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"'+(i<=full?' class="on"':'')+'><path d="'+STAR+'"/></svg>'; } return '<div class="stars" aria-hidden="true">'+o+'</div>'; }
+  /* 2026-12-27: فورم «اكتب تقييمك» — للعميل المسجّل بس؛ الزائر بيشوف التقييمات من غير أي زرار */
+  function signedIn(){ try{ return !!(window.AUTH&&AUTH.sess&&AUTH.sess()); }catch(e){ return false; } }
+  var PICKED=0, SENDING=false;
+  function formHtml(){
+    return '<div class="revform" id="revForm">'
+      +'<h3 style="margin-top:18px">اكتب تقييمك</h3>'
+      +'<div id="revStars" style="display:flex;gap:6px;margin:8px 0 10px" role="radiogroup" aria-label="تقييم بالنجوم">'
+      +[1,2,3,4,5].map(function(i){ return '<button type="button" data-st="'+i+'" aria-label="'+i+' من ٥" style="background:none;border:0;padding:0;cursor:pointer;font-size:26px;line-height:1;color:'+(i<=PICKED?'#E85D04':'#D8D2C8')+'">★</button>'; }).join('')
+      +'</div>'
+      +'<textarea id="revBody" rows="3" maxlength="600" placeholder="اكتب تجربتك مع المنتج (اختياري)" style="width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:13px;background:var(--card);color:var(--ink);resize:vertical"></textarea>'
+      +'<div id="revMsg" style="font-size:12.5px;font-weight:800;margin-top:8px;display:none"></div>'
+      +'<button type="button" id="revSend" style="margin-top:10px;background:var(--or);color:#fff;border:0;border-radius:12px;padding:11px 20px;font-family:inherit;font-weight:900;cursor:pointer">أرسل التقييم</button>'
+      +'</div>';
+  }
+  function bindForm(){
+    var box=document.getElementById('revStars'), btn=document.getElementById('revSend');
+    if(box&&!box.getAttribute('data-bound')){
+      box.setAttribute('data-bound','1');
+      box.addEventListener('click',function(e){
+        var b=e.target.closest('[data-st]'); if(!b) return;
+        PICKED=Number(b.getAttribute('data-st'))||0;
+        [].forEach.call(box.children,function(c){ c.style.color=(Number(c.getAttribute('data-st'))<=PICKED)?'#E85D04':'#D8D2C8'; });
+      });
+    }
+    if(btn&&!btn.getAttribute('data-bound')){
+      btn.setAttribute('data-bound','1');
+      btn.addEventListener('click',submit);
+    }
+  }
+  function msg(t,ok){
+    var m=document.getElementById('revMsg'); if(!m) return;
+    m.style.display=''; m.style.color=ok?'#1B7A3D':'#C0390F'; m.textContent=t;
+  }
+  async function submit(){
+    if(SENDING) return;
+    if(!PICKED){ msg('اختر عدد النجوم الأول.'); return; }
+    var bodyEl=document.getElementById('revBody');
+    var body=bodyEl?String(bodyEl.value||'').trim():'';
+    var id=pid(); if(!id){ msg('مش قادرين نحدد المنتج — حدّث الصفحة وجرّب تاني.'); return; }
+    SENDING=true;
+    var btn=document.getElementById('revSend'); if(btn){ btn.disabled=true; btn.style.opacity='.6'; }
+    try{
+      await AUTH.rpc('sm_review_add',{p_product:id,p_stars:PICKED,p_body:body});
+      msg('تم تسجيل تقييمك — شكرًا لك.',true);
+      PICKED=0; if(bodyEl) bodyEl.value='';
+      var stars=document.getElementById('revStars');
+      if(stars) [].forEach.call(stars.children,function(c){ c.style.color='#D8D2C8'; });
+      setTimeout(function(){ try{ document.getElementById('revs').setAttribute('data-reviews',''); start(); }catch(e){} },600);
+    }catch(e){
+      var t=String((e&&e.message)||'');
+      if(/طلب|order/i.test(t)) msg('التقييم متاح للعملاء اللي عملوا طلب للمنتج ده من شومصر.');
+      else if(/سجّل|session|NOT_SIGNED|jwt/i.test(t)) msg('لازم تسجّل دخول الأول عشان تكتب تقييم.');
+      else msg('مش قادرين نسجّل التقييم دلوقتي — جرّب تاني بعد شوية.');
+    }finally{
+      SENDING=false;
+      if(btn){ btn.disabled=false; btn.style.opacity='1'; }
+    }
+  }
   function render(revs){
-    var box=document.getElementById('revs'); if(!box||!revs.length) return;
+    var box=document.getElementById('revs'); if(!box) return;
+    if(!revs.length && !signedIn()) return;
     var n=revs.length, sum=0; revs.forEach(function(r){ sum+=Number(r.rating||0); });
-    var avg=Math.round(sum/n*10)/10;
+    var avg=n?Math.round(sum/n*10)/10:0;
     var items='';
     revs.slice(0,5).forEach(function(r){
       items+='<div class="rit"><div class="rh"><b>'+esc(r.customer_name||'عميل شومصر')+'</b><span>'+esc(smDate(r.created_at))+'</span></div>'
         + stars(r.rating) + (r.body?'<p>'+esc(r.body)+'</p>':'') + '</div>';
     });
-    box.innerHTML='<h3>تقييمات المنتج</h3><div class="rsum"><b class="ravg">'+avg+'</b>'+stars(avg)
-      +'<span class="rcnt">'+n+' تقييم</span></div><div class="rlist">'+items+'</div>';
+    box.innerHTML='<h3>تقييمات المنتج</h3>'
+      +(n?('<div class="rsum"><b class="ravg">'+avg+'</b>'+stars(avg)+'<span class="rcnt">'+n+' تقييم</span></div><div class="rlist">'+items+'</div>')
+           :'<div class="min" style="font-size:13px;color:var(--mut)">لسه مفيش تقييمات على المنتج ده — كن أول واحد يقيّمه.</div>')
+      +(signedIn()?formHtml():'');
+    bindForm();
     box.setAttribute('data-reviews','1');
     box.hidden=false;
     try{ if(window.SM_placeReviews) window.SM_placeReviews(); }catch(e){}
@@ -1710,7 +1772,7 @@ function smApplyRemote(v){
     fetch(SB_URL+'/rest/v1/sm_reviews_public?select=id,product_id,rating,body,created_at,customer_name&product_id=eq.'+encodeURIComponent(id)+'&order=created_at.desc',
           {headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}})
       .then(function(r){ return r.ok?r.json():[]; })
-      .then(function(rows){ if(rows&&rows.length) render(rows); })
+      .then(function(rows){ render(rows||[]); })
       .catch(function(){});
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
