@@ -28,6 +28,7 @@ window.__SM_PAINT = async function(){
   const sizes=(p.opt1||[]); const mats=(p.product_materials||[]).filter(m=>m.active!==false&&m.name);
   const unit=p.qty_unit||'قطعة';
   const MODE=(p.print_mode||(p.print_enabled?'plain_and_print':'plain_only'));
+  const REQ=!!p.print_required;   /* الطباعة إجبارية؟ (من اللوحة) */
   const PMIN=Number(p.print_min||0);
   const MIN0=Number(p.min_qty||1);
   let MIN=(MODE==='print_only'&&PMIN)?Math.max(MIN0,PMIN):MIN0;
@@ -339,7 +340,7 @@ window.__SM_PAINT = async function(){
   function renderPrint(){
     var q=normQ(qEl.value);
     if(MODE==='plain_only'){ wrapEl.innerHTML=''; PRINT.on=false; lastSig=''; paintUpload(); return; }
-    if(MODE==='print_only'){ PRINT.on=true; }
+    if(MODE==='print_only'||REQ){ PRINT.on=true; }
     else if(!PMIN||q<PMIN){
       /* تحت حد الطباعة: مفيش اختيار، وبنقول الطباعة تبدأ من كام */
       PRINT.on=false; FILE_MODE='whatsapp'; picked.length=0;
@@ -363,7 +364,8 @@ window.__SM_PAINT = async function(){
         h+='<div class="min" style="margin-top:6px">الطلب مطبوع — '+SM.esc(printLabel())+'.</div>';
       } else {
         var _plabel=(PRINT_OPTS.length===1)?(' — '+SM.esc(printName())):((PRINT_OPTS.length>1)?'':(' — '+SM.esc(PRINT_NOTE)));
-        h+='<div class="chips" style="margin-top:8px"><button type="button" class="pchip'+(PRINT.on?'':' on')+'" data-on="0">سادة</button>'
+        /* لو الطباعة إجبارية (print_required) مفيش خيار «سادة» أصلًا */
+        h+='<div class="chips" style="margin-top:8px">'+(REQ?'':'<button type="button" class="pchip'+(PRINT.on?'':' on')+'" data-on="0">سادة</button>')
          + '<button type="button" class="pchip'+(PRINT.on?' on':'')+'" data-on="1">مطبوع'+_plabel+'</button></div>';
       }
       if(PRINT.on){
@@ -505,7 +507,8 @@ window.__SM_PAINT = async function(){
     say('');
     /* سادة دايمًا متاح: الطباعة اختيار العميل، مش شرط */
     /* اسم اللون اختياري (شوف الملاحظة فوق) */
-    var extra={material_id:(MATS[MATI]?MATS[MATI].id:null),material_name:(MATS[MATI]?MATS[MATI].name:null),print_on:!!PRINT.on,print_state:(PRINT.on?'on':'none'),file_mode:(PRINT.on?FILE_MODE:null),file:null,file_url:null,print_price:0,print_color_name:(PRINT.on&&NEEDS_COLOR?COLOR_NAME.trim():null),print_note:printLabel(),print_option_id:(PRINT.on&&PRINT_OPT?PRINT_OPT:null),print_faces:(PRINT.on?PRINT_FACES:1),print_mode:MODE};
+    if(REQ && !PRINT.on){ say('المنتج ده بيتطلب مطبوع — اختار الطباعة الأول.'); return; }
+    var extra={material_id:(MATS[MATI]?MATS[MATI].id:null),material_name:(MATS[MATI]?MATS[MATI].name:null),print_on:!!PRINT.on,print_state:(PRINT.on?'on':'none'),file_mode:(PRINT.on?FILE_MODE:null),file:null,file_url:null,print_price:0,print_color_name:(PRINT.on&&NEEDS_COLOR?COLOR_NAME.trim():null),print_note:printLabel(),print_option_id:(PRINT.on&&PRINT_OPT?PRINT_OPT:null),print_faces:(PRINT.on?PRINT_FACES:1),print_mode:MODE,print_required:REQ};
     if(PRINT.on && FILE_MODE==='upload' && picked.length){
       if(!AUTH.sess()){ say('سجّل دخول الأول عشان نرفع ملف اللوجو مع الطلب.'); return; }
       if(!document.getElementById('upAccept').checked){ say('أكد إن الملف مطابق للمواصفات الأول'); return; }
