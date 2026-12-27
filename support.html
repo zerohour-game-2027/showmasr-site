@@ -13,8 +13,8 @@
    <b style="font-size:16px">إيه نوع رسالتك؟</b>
    <p class="min" style="font-size:13px;margin-top:6px;line-height:1.9">الشكوى بتتسجل «شكوى» وبتاخد رقم، والطلب بيتسجل «طلب». رقم التذكرة بيفضل معاك للرجوع.</p>
    <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:12px">
-    <button type="button" class="order" id="tkComplaint" style="margin:0;flex:1 1 150px">شكوى</button>
-    <button type="button" class="order" id="tkRequest" style="margin:0;flex:1 1 150px;background:var(--card);color:var(--or);border:1px solid var(--or);box-shadow:none">طلب</button>
+    <button type="button" class="order tk-kind" id="tkComplaint" style="margin:0;flex:1 1 150px">شكوى</button>
+    <button type="button" class="order tk-kind" id="tkRequest" style="margin:0;flex:1 1 150px">طلب</button>
    </div>
    <div id="tkMsg" class="min" role="status" style="display:none;margin-top:10px;font-size:12.5px;font-weight:800;line-height:1.8;color:#C0390F"></div>
   </div>
@@ -508,9 +508,28 @@ async function trSupport(rows){
     if(got){ lastCount=-1; load(); }
   }catch(e){}
 }
+/* التذكرة بتتعمل هنا فقط: أول رسالة فعلية من العميل */
+async function ensureSession(){
+  if(SID) return true;
+  try{
+    const r=await rpc('sm_support_open_src',{p_kind:window.__SUPKIND||'request',p_source:'site'});
+    SID=pickId(r);
+    if(!SID) return false;
+    if(r&&typeof r.allow_attachments!=='undefined') setAllow(!!r.allow_attachments);
+    stEl.textContent='متصل'; paintTicket(); paintHistory(); syncLang(); wireRating();
+    try{ RPOLL=setInterval(checkClosed,15000); }catch(e){}
+    try{ timer=setInterval(loadNew,15000); }catch(e){}
+    realtime().catch(function(){});
+    return true;
+  }catch(e){ return false; }
+}
 async function send(){
   const el=document.getElementById('txt'); const body=el.value.trim();
-  if((!body&&!PEND)||!SID) return;
+  if(!body&&!PEND) return;
+  if(!SID){
+    const ok=await ensureSession();
+    if(!ok){ stEl.textContent='مش قادرين نفتح المحادثة دلوقتي — جرّب تاني أو كلّمنا على واتساب 01270203871'; return; }
+  }
   const btn=document.getElementById('send'); btn.disabled=true;
   let uploaded=null;
   if(PEND){
@@ -567,20 +586,37 @@ async function uploadSupportFile(f){
 document.getElementById('attach').onclick=function(){ document.getElementById('file').click(); };
 document.getElementById('file').onchange=function(){ const f=this.files&&this.files[0]; PEND=f||null; paintPend(); this.value=''; };
 document.addEventListener('click',function(e){ if(e.target&&e.target.id==='pendX'){ e.preventDefault(); PEND=null; paintPend(); } });
-function tkGo(kind,btn){
-  window.__SUPKIND=kind;
-  pickErr('');
-  var lbl=btn?btn.textContent:'';
-  if(btn){ btn.disabled=true; btn.textContent='بيفتح المحادثة…'; }
-  Promise.resolve(smBoot()).then(function(){
-    if(btn){ btn.disabled=false; btn.textContent=lbl; }
-  },function(e){
-    if(btn){ btn.disabled=false; btn.textContent=lbl; }
-    pickErr('حصلت مشكلة: '+((e&&e.message)||'جرّب تاني')+' — أو كلّمنا على واتساب 01270203871.');
+/* الاختيار: المختار برتقالي والتاني أبيض — عشان العميل يشوف هو اختار إيه */
+function paintKind(){
+  var k=window.__SUPKIND||'';
+  ['tkComplaint','tkRequest'].forEach(function(id){
+    var b=document.getElementById(id); if(!b) return;
+    var on=(id==='tkComplaint'&&k==='complaint')||(id==='tkRequest'&&k==='request');
+    b.classList.toggle('tk-on', on);
+    b.style.background=on?'linear-gradient(180deg,var(--or2),var(--or))':'var(--card)';
+    b.style.color=on?'#fff':'var(--or)';
+    b.style.border='1px solid var(--or)';
+    b.style.boxShadow=on?'':'none';
+    b.setAttribute('aria-pressed', on?'true':'false');
   });
 }
-document.getElementById('tkComplaint').onclick=function(){ tkGo('complaint',this); };
-document.getElementById('tkRequest').onclick=function(){ tkGo('request',this); };
+function tkGo(kind){
+  window.__SUPKIND=kind;
+  pickErr('');
+  paintKind();
+  /* مش داخل بحساب: نوديه تسجيل الدخول بدل ما نعرض خانة كتابة مش هتشتغل */
+  var _in=false; try{ _in=!!(window.AUTH&&AUTH.sess&&AUTH.sess()); }catch(e){}
+  if(!_in){ var _nl=document.getElementById('needLogin'); if(_nl) _nl.style.display=''; stEl.textContent='محتاج تسجيل دخول'; return; }
+  /* مفيش تذكرة بتتعمل هنا — بنعرض خانة الكتابة بس، والتذكرة بتتفتح أول ما يبعت */
+  var cb=document.getElementById('chatBox'); if(cb) cb.style.display='';
+  var msgs=document.getElementById('msgs');
+  if(msgs && !msgs.querySelector('[data-mid]')) msgs.innerHTML='<div class="min empty" style="padding:6px 0;font-size:13px">'+L().empty+'</div>';
+  stEl.textContent='اكتب رسالتك وابعت — التذكرة بتتفتح لما تبعت';
+  try{ var t=document.getElementById('txt'); if(t){ t.focus(); } }catch(e){}
+}
+document.getElementById('tkComplaint').onclick=function(){ tkGo('complaint'); };
+document.getElementById('tkRequest').onclick=function(){ tkGo('request'); };
+paintKind();
 document.getElementById('send').onclick=send;
 document.getElementById('txt').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); send(); } });
 document.getElementById('txt').addEventListener('input',function(){ this.style.height='auto'; this.style.height=Math.min(120,this.scrollHeight)+'px'; });
