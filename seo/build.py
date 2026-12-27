@@ -1278,5 +1278,16 @@ def build_feed(products):
     return len(items)
 
 
+def _build_catalog():
+    """بيولّد data/catalog.json اللي الموقع بيقرا منه بدل سوبابيز (best-effort)."""
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'tools'))
+        import build_catalog
+        build_catalog.main()
+    except Exception as e:
+        print('catalog build failed: %s' % e, file=sys.stderr)
+
+
 if __name__ == '__main__':
     build()
+    _build_catalog()
