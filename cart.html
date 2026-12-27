@@ -5,6 +5,9 @@
 <body><style>
 /* 2026-12-27: على الشاشات الكبيرة العمود كان ضيق وبيسيب فراغ كبير — بقى أوسع والخانات اتنين جنب بعض */
 @media(min-width:820px){
+  /* 2026-12-27: .cartsec كانت جريد بعمود ثابت 400px للفورمة — بقى نص ونص تقريبًا */
+  .cartsec{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) !important;column-gap:22px;align-items:start}
+  #reviewStep{grid-column:1/-1}
   #checkout,#reviewStep{max-width:860px !important}
   .fgrid{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:start}
   .fgrid .full{grid-column:1/-1}
