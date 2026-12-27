@@ -949,7 +949,7 @@ def static_product_block(p, name, price, unit, mn, gname_s, gid):
              + ('<li>حدّد حالة الطباعة: سادة من غير طباعة، أو مطبوع بلوجو/تصميم.</li>' if p.get('print_enabled') is not False else '') +
              '<li>راجع الطلب في السلة، واكتب اسمك ورقم واتساب والعنوان.</li>'
              '<li>بعد ما تبعت الطلب، السعر النهائي والتصميم والشحن بيتأكدوا مع فريق المبيعات على واتساب.</li>'
-             '</ol>') % (esc(size_lab), esc(money(p.get('step') or 1)), esc(unit_lab))
+             '</ol>') % (esc(size_lab), esc(money(p.get('step') or 1)), unit_base)
     print_block = '' if p.get('print_enabled') is False else ('<h2 style="font-size:17px;margin:22px 0 8px">الطباعة والتصميم</h2>'
                    '<p style="margin:0;line-height:2;font-size:13.5px">الطباعة على %s بتتم بعد تأكيد التصميم. '
                    'بنقبل ملفات PDF أو AI أو PSD أو CDR أو صورة بجودة عالية، ولو معندكش ملف جاهز فريق شومصر يقدر يعمل التصميم '
