@@ -793,3 +793,5 @@ html[data-theme="dark"] .cn-ic:hover{color:var(--or)}
 html[data-theme="dark"] .sz:hover,html[data-theme="dark"] .tk:hover{color:var(--or)}
 html[data-theme="dark"] footer,html[data-theme="dark"] .ftags{color:var(--mut)}
 html[data-theme="dark"] header.top,html[data-theme="dark"] .logo{color:var(--on-accent)}
+/* الشيب المختار: سطح برتقالي كامل ونص أسود زي باقي الاختيارات */
+.pchip.on{background:var(--or);border-color:var(--or);color:var(--on-accent)}
