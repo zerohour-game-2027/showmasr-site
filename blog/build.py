@@ -126,14 +126,20 @@ def _names_map():
             print('names fetch failed ('+path+'): '+str(e),file=sys.stderr)
     return out
 
+BLOGI18N={}   # slug -> {ar,en,fr,de} لعناوين المقالات (روابط «روابط مفيدة» بين المقالات)
+
 def rel_link(r, names):
     """رابط في «روابط مفيدة»: اللابل بيتترجم من الداتا (name_en/fr/de) أو من عنوان المقال، وبيرجع للعربي لو مفيش."""
     href=str(r.get('href') or ''); label=str(r.get('label') or '')
     ar,en,fr,de=label,'','',''
-    m=re.match(r'^/p/([^/]+)\.html$',href)
-    if m and m.group(1) in names:
-        n=names[m.group(1)]; ar=n['ar'] or label; en=n['en']; fr=n['fr']; de=n['de']
+    m=re.match(r'^/blog/([^/]+)\.html$',href)
+    if m and m.group(1) in BLOGI18N:
+        n=BLOGI18N[m.group(1)]; ar=n['ar'] or label; en=n['en']; fr=n['fr']; de=n['de']
     else:
+     m=re.match(r'^/p/([^/]+)\.html$',href)
+     if m and m.group(1) in names:
+        n=names[m.group(1)]; ar=n['ar'] or label; en=n['en']; fr=n['fr']; de=n['de']
+     else:
         m=re.match(r'^/c/([^/]+)\.html$',href)
         if m and m.group(1) in names:
             n=names[m.group(1)]
@@ -282,8 +288,9 @@ def main():
         posts=json.load(io.open(BLOG+'/posts.json',encoding='utf-8'))
     posts=apply_i18n(posts)
     posts=sorted(posts,key=lambda p:p['date'],reverse=True)
-    global NAMES
+    global NAMES, BLOGI18N
     NAMES=_names_map()
+    BLOGI18N={p['slug']:{'ar':p.get('title') or '','en':p.get('t_en') or '','fr':p.get('t_fr') or '','de':p.get('t_de') or ''} for p in posts}
     print('localized names:',len(NAMES))
     io.open(BLOG+'/index.html','w',encoding='utf-8').write(build_index(posts))
     for p in posts:
