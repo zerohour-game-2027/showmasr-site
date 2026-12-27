@@ -4092,7 +4092,8 @@ function saveProduct(){
     peLoadGroups().then(function(){ setGroupField(((document.getElementById('peCat')||{}).value||'').trim(),''); });
     return;
   }
-  p.groupId=_pgv||null;
+  /* 1.12.268: القسم مايتفضّاش بالغلط — لو الليست لسه ما اتحمّلتش بنحتفظ بالقسم القديم */
+  p.groupId=_pgv||((state.prod&&state.prod.groupId)||null);
   var _srv=Number((document.getElementById('peSort')||{}).value);
   if(_srv>0) p.sort=_srv;
   p.description=((document.getElementById('peDesc')||{value:''}).value||'').trim();
