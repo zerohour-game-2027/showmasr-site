@@ -657,21 +657,27 @@ window.__SM_REFRESH = async function(){
   }catch(e){}
 };
 window.__SM_PAINT();
-</script><script>
+</script>
+<script>
 /* 2026-12-28: شريط السعر التقديري الثابت أسفل صفحة المنتج + ترتيب التقييمات في آخر الصفحة */
 (function(){
   var bar=document.getElementById('pbar'); if(!bar) return;
-  var add=document.getElementById('addc');
   function sync(){
+    var add=document.getElementById('addc');
     var pv=document.getElementById('priceVal'), pu=document.getElementById('priceUnit');
     var b=document.getElementById('pbarPrice'), u=document.getElementById('pbarUnit');
-    if(!add || getComputedStyle(add).display==='none'){ bar.style.display='none'; document.body.style.paddingBottom=''; return; }
-    bar.style.display='flex'; document.body.style.paddingBottom='96px';
-    if(pv&&b) b.textContent=(pv.textContent||'').trim();
-    if(pu&&u) u.textContent=(pu.textContent||'').trim();
+    if(!add || getComputedStyle(add).display==='none'){
+      bar.style.display='none'; document.body.style.paddingBottom='';
+    } else {
+      bar.style.display='flex'; document.body.style.paddingBottom='96px';
+      if(pv&&b) b.textContent=(pv.textContent||'').trim();
+      if(pu&&u) u.textContent=(pu.textContent||'').trim();
+    }
+    var sm=document.getElementById('smrev'), sim=document.getElementById('simWrap');
+    if(sm&&sim&&sm.parentNode===sim.parentNode&&(sm.compareDocumentPosition(sim)&4)){
+      sm.parentNode.insertBefore(sm, sim.nextSibling);
+    }
   }
-  var sm=document.getElementById('smrev'), sim=document.getElementById('simWrap'), mn=document.querySelector('main');
-  if(sm&&sim&&mn&&sim.parentNode){ try{ sim.parentNode.insertBefore(sm, sim.nextSibling); }catch(_e){} }
   var pb=document.getElementById('pbarAdd');
   if(pb) pb.onclick=function(){ var a=document.getElementById('addc'); if(a) a.click(); };
   sync(); setInterval(sync, 700);
