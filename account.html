@@ -272,15 +272,22 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
     <div id="mailBox">
       <button id="btnAddMail" class="mailbtn" type="button">إضافة بريد</button>
       <div id="mailFlow" style="display:none">
-        <div class="min" id="mailHint">اكتب بريدك الحقيقي وهنبعتلك رسالة تأكيد عليه.</div>
+        <div class="min" id="mailHint">اكتب بريدك الحقيقي، وسنرسل إليه رسالة تأكيد من info@showmasr.com.</div>
         <input id="newMail" type="email" dir="ltr" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="name@example.com">
-        <button id="btnSendCode" class="order" type="button">ابعتلي رسالة التأكيد</button>
+        <button id="btnSendCode" class="order" type="button">إرسال رسالة التأكيد</button>
         <div id="codeBox" style="display:none">
-          <div class="min" style="margin-top:10px;line-height:1.7">وصلتك رسالة على بريدك — افتحها واضغط <b>لينك التأكيد</b>، وبعدها ارجع هنا واضغط «تحققت — حدّث الحالة».</div>
+          <div class="mailnote" style="margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);line-height:1.9;font-size:13px">
+            <b style="display:block;margin-bottom:4px">تم إرسال رسالة التأكيد إلى بريدك.</b>
+            <div>تصل الرسالة من info@showmasr.com عادةً خلال دقيقتين. افتحها واضغط رابط التأكيد، ثم عُد إلى هذه الصفحة واضغط «تحققت — حدّث الحالة».</div>
+            <div style="margin-top:6px">إذا لم تجد الرسالة: راجع مجلد «البريد غير المرغوب فيه» أو «العروض»، وتأكد من صحة البريد المكتوب، ثم أعد الإرسال.</div>
+          </div>
           <button id="btnCheck" class="order" type="button">تحققت — حدّث الحالة</button>
-          <div class="min" style="margin-top:12px">أو حط الكود اللي في الرسالة:</div>
+          <button id="btnResend" class="mailbtn" type="button">إعادة إرسال الرسالة</button>
+          <div class="min" id="resendNote" style="margin-top:8px"></div>
+          <div class="min" style="margin-top:12px">أو أدخل الكود الوارد في الرسالة:</div>
           <input id="mailCode" dir="ltr" inputmode="numeric" autocomplete="one-time-code" placeholder="123456">
           <button id="btnVerifyCode" class="order" type="button">تأكيد البريد</button>
+          <div class="min" style="margin-top:12px;line-height:1.9">إذا لم تصل الرسالة بعد كل المحاولات، تواصل مع الدعم على واتساب <a href="https://wa.me/201270203871" target="_blank" rel="noopener" style="color:var(--or);font-weight:800;text-decoration:none">01270203871</a> وسنساعدك في تأكيد البريد.</div>
         </div>
         <div id="mailMsg" class="min" style="margin-top:8px"></div>
       </div>
@@ -448,7 +455,7 @@ window.mustPw=mustPw;
 
 </script>
 <div id="ft"></div><div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="/src.js?v=1"></script><script src="/ordertext.js?v=20261227fa2"></script><script src="app.js?v=20261227fa3"></script><script src="auth.js?v=20261227req1"></script><script src="i18n.js?v=20261227fa5"></script><script>(async function(){ try{ await AUTH.ensure(); }catch(e){} window.__ready=1; })();</script><script>
+<script src="/src.js?v=1"></script><script src="/ordertext.js?v=20261227fa2"></script><script src="app.js?v=20261227fa3"></script><script src="auth.js?v=20261227req2"></script><script src="i18n.js?v=20261227fa7"></script><script>(async function(){ try{ await AUTH.ensure(); }catch(e){} window.__ready=1; })();</script><script>
 const LAB={sent:'اتسجل ووصل لفريق شومصر',confirmed:'تم تأكيد السعر',progress:'تحت التنفيذ',ready:'جاهز للتسليم',shipping:'قيد الشحن',done:'تم التسليم',canceled:'ملغي',cancelled:'ملغي',in_production:'تحت التنفيذ',shipped:'اتشحن',delivered:'اتسلّم'};
 const SHIP={pickup:'استلام من المكتب',carrier:'شركة الشحن',transport:'عربية نقل'};
 const statusLab=(s,lab)=>lab||LAB[s]||s||'قيد المتابعة';
@@ -934,24 +941,41 @@ document.getElementById('btnAddMail').onclick=function(){
   f.style.display=f.style.display==='none'?'block':'none';
   if(f.style.display==='block'){ var i=document.getElementById('newMail'); if(i) i.focus(); }
 };
-document.getElementById('btnSendCode').onclick=async function(){
+var RESEND_LEFT=0, RESEND_IV=null;
+function resendNote(){
+  var n=document.getElementById('resendNote'), b=document.getElementById('btnResend');
+  if(!n||!b) return;
+  if(RESEND_LEFT>0){ n.textContent='يمكن إعادة الإرسال بعد '+RESEND_LEFT+' ثانية.'; b.disabled=true; b.style.opacity='.55'; }
+  else { n.textContent=''; b.disabled=false; b.style.opacity=''; if(RESEND_IV){ clearInterval(RESEND_IV); RESEND_IV=null; } }
+}
+function startCooldown(sec){
+  RESEND_LEFT=sec; resendNote();
+  if(RESEND_IV) clearInterval(RESEND_IV);
+  RESEND_IV=setInterval(function(){ RESEND_LEFT--; if(RESEND_LEFT<=0){ RESEND_LEFT=0; } resendNote(); },1000);
+}
+async function sendConfirmMail(btn){
   var mail=(document.getElementById('newMail').value||'').trim().toLowerCase();
-  mMsg('');
   if(!AUTH.isRealMail(mail)){ mMsg('اكتب بريدًا إلكترونيًا حقيقيًا — لا بريدًا صوريًا.'); return; }
-  var b=this, old=b.textContent; b.disabled=true; b.textContent='بيبعت…';
-  try{ await AUTH.requestEmailChange(mail); document.getElementById('codeBox').style.display='block';
-       mMsg('بعتنالك رسالة على '+mail+' — افتحها واضغط لينك التأكيد، وبعدها ارجع هنا واضغط «تحققت».',true); }
-  catch(e){ mMsg((e&&e.message)||'تعذّر إرسال الكود الآن — يرجى المحاولة مرة أخرى'); }
-  finally{ b.disabled=false; b.textContent=old; }
-};
+  var old=btn.textContent; btn.disabled=true; btn.textContent='جارٍ الإرسال…';
+  try{
+    await AUTH.requestEmailChange(mail);
+    document.getElementById('codeBox').style.display='block';
+    startCooldown(60);
+    mMsg('أُرسلت رسالة التأكيد إلى '+mail+'. تصل من info@showmasr.com عادةً خلال دقيقتين — وإن لم تجدها فراجع مجلد البريد غير المرغوب فيه.',true);
+  }
+  catch(e){ mMsg((e&&e.message)||'تعذّر إرسال رسالة التأكيد الآن — يرجى المحاولة مرة أخرى، أو التواصل مع الدعم على واتساب.'); }
+  finally{ btn.disabled=false; btn.textContent=old; }
+}
+document.getElementById('btnSendCode').onclick=function(){ mMsg(''); sendConfirmMail(this); };
+document.getElementById('btnResend').onclick=function(){ if(RESEND_LEFT>0) return; mMsg(''); sendConfirmMail(this); };
 document.getElementById('btnCheck').onclick=async function(){
-  var b=this, old=b.textContent; b.disabled=true; b.textContent='بيتحقق…';
+  var b=this, old=b.textContent; b.disabled=true; b.textContent='جارٍ التحقق…';
   mMsg('');
   try{
     var u=await AUTH.refreshUser();
     var mail=(u&&u.email)||'';
     if(!mail || AUTH.isSyntheticMail(mail)){ mMsg('إن لم تكن متأكدًا بعد — افتح الرسالة واضغط رابط التأكيد، ثم اضغط «تحققت» مرة أخرى.'); }
-    else { mMsg('تم ✓ البريد '+mail+' اتربط بحسابك.',true);
+    else { mMsg('تم ✓ رُبط البريد '+mail+' بحسابك.',true);
            document.getElementById('codeBox').style.display='none'; document.getElementById('mailFlow').style.display='none';
            document.getElementById('newMail').value=''; await paint(); }
   }catch(e){ mMsg('تعذّرت قراءة حالة الحساب الآن — يرجى المحاولة مرة أخرى'); }
@@ -962,7 +986,7 @@ document.getElementById('btnVerifyCode').onclick=async function(){
   var code=(document.getElementById('mailCode').value||'').trim();
   mMsg('');
   if(!code){ mMsg('اكتب الكود الذي وصلك على البريد'); return; }
-  var b=this, old=b.textContent; b.disabled=true; b.textContent='بيتأكد…';
+  var b=this, old=b.textContent; b.disabled=true; b.textContent='جارٍ التأكيد…';
   try{ await AUTH.verifyEmailChange(mail,code); mMsg('تم ✓ البريد اتربط بحسابك.',true);
        document.getElementById('codeBox').style.display='none'; document.getElementById('mailFlow').style.display='none';
        document.getElementById('newMail').value=''; document.getElementById('mailCode').value='';
