@@ -97,7 +97,7 @@
     }catch(e){ return 'ar'; }
   }
   var TBL={
-    'en':{'طلب جديد من شومصر':'New order from ShowMasr','الاسم: ':'Name: ','الموبايل: ':'Phone: ','التوصيل: ':'Delivery: ',
+    'en':{'اللوجو: لسه ما اتبعتش':'Logo: not sent yet','الملف: لسه ما اتبعتش':'File: not sent yet', 'لسه ما اتبعتش':'not sent yet','طلب جديد من شومصر':'New order from ShowMasr','الاسم: ':'Name: ','الموبايل: ':'Phone: ','التوصيل: ':'Delivery: ',
       'عدد البنود: ':'Items: ','اللوجو: ':'Logo: ','مش مطلوب':'not required','مع الطلب':'attached','لسه ما اتبعتش':'not sent yet',
       'مقاس مخصوص: ':'Custom size: ','المواصفات: ':'Specs: ','الكمية: ':'Qty: ','المقاس: ':'Size: ','الطباعة: ':'Print: ',
       'التصميم: ':'Design: ','الملف: ':'File: ','اللوجو: ':'Logo: ','هيتعمل':'made by ShowMasr','هيتبعت على واتساب':'sent on WhatsApp','معايا التصميم':'I have the design','مطلوب تصميم من شومصر':'design by ShowMasr','مطلوب تصميم لوجو من شومصر':'logo design by ShowMasr','لسه ما اتحددش':'not set yet',
@@ -107,7 +107,7 @@
       'في بنود حسب المقاس — سعرها بيتحدد بعرض سعر.':'Some lines are custom size — priced by quotation.',
       'السعر النهائي بيتأكد مع فريق شومصر قبل التنفيذ.':'The final price is confirmed by the ShowMasr team before production.',
       'السعر ده سادة، وتكلفة الطباعة بتتحسب من فريق المبيعات وبتتضاف على الفاتورة.':'This price is plain; printing cost is calculated by the sales team and added to the invoice.','في حال تنفيذ التصميم من شومصر، تُحتسب تكلفة التصميم بشكل منفصل. وتُحتسب تكلفة تصميم اللوجو بتكلفة مختلفة. ويحدد فريق المبيعات قيمة كل منهما وفقًا للمطلوب في التصميم أو اللوجو، وتُضاف إلى الفاتورة.':'If ShowMasr does the design, the design cost is charged separately, and logo design at a different cost. Our sales team sets each according to what the design or logo needs, and adds it to the invoice.'},
-    'fr':{'طلب جديد من شومصر':'Nouvelle commande ShowMasr','الاسم: ':'Nom : ','الموبايل: ':'Téléphone : ','التوصيل: ':'Livraison : ',
+    'fr':{'اللوجو: لسه ما اتبعتش':'Logo : pas encore envoyé','الملف: لسه ما اتبعتش':'Fichier : pas encore envoyé', 'لسه ما اتبعتش':'pas encore envoyé','طلب جديد من شومصر':'Nouvelle commande ShowMasr','الاسم: ':'Nom : ','الموبايل: ':'Téléphone : ','التوصيل: ':'Livraison : ',
       'عدد البنود: ':'Articles : ','اللوجو: ':'Logo : ','مش مطلوب':'non requis','مع الطلب':'joint','لسه ما اتبعتش':'pas encore envoyé',
       'مقاس مخصوص: ':'Taille sur mesure : ','المواصفات: ':'Spécifications : ','الكمية: ':'Quantité : ','المقاس: ':'Taille : ','الطباعة: ':'Impression : ',
       'التصميم: ':'Design : ','الملف: ':'Fichier : ','اللوجو: ':'Logo : ','هيتعمل':'réalisé par ShowMasr','هيتبعت على واتساب':'envoyé sur WhatsApp','معايا التصميم':'j’ai le design','مطلوب تصميم من شومصر':'design par ShowMasr','مطلوب تصميم لوجو من شومصر':'design du logo par ShowMasr','لسه ما اتحددش':'pas encore défini',
@@ -117,7 +117,7 @@
       'في بنود حسب المقاس — سعرها بيتحدد بعرض سعر.':'Certaines lignes sont sur mesure — prix sur devis.',
       'السعر النهائي بيتأكد مع فريق شومصر قبل التنفيذ.':"Le prix final est confirmé par l'équipe ShowMasr avant production.",
       'السعر ده سادة. تكلفة الطباعة والتصميم بتتحسب من فريق المبيعات وبتتضاف على فاتورتك حسب الشكل المطلوب.':"Ce prix est uni. L'impression et le design sont facturés par le service commercial."},
-    'de':{'طلب جديد من شومصر':'Neue Bestellung von ShowMasr','الاسم: ':'Name: ','الموبايل: ':'Telefon: ','التوصيل: ':'Lieferung: ',
+    'de':{'اللوجو: لسه ما اتبعتش':'Logo: noch nicht gesendet','الملف: لسه ما اتبعتش':'Datei: noch nicht gesendet', 'لسه ما اتبعتش':'noch nicht gesendet','طلب جديد من شومصر':'Neue Bestellung von ShowMasr','الاسم: ':'Name: ','الموبايل: ':'Telefon: ','التوصيل: ':'Lieferung: ',
       'عدد البنود: ':'Positionen: ','اللوجو: ':'Logo: ','مش مطلوب':'nicht erforderlich','مع الطلب':'beigefügt','لسه ما اتبعتش':'noch nicht gesendet',
       'مقاس مخصوص: ':'Sondermaß: ','المواصفات: ':'Spezifikationen: ','الكمية: ':'Menge: ','المقاس: ':'Maß: ','الطباعة: ':'Druck: ',
       'التصميم: ':'Design: ','الملف: ':'Datei: ','اللوجو: ':'Logo: ','هيتعمل':'von ShowMasr erstellt','هيتبعت على واتساب':'per WhatsApp gesendet','معايا التصميم':'Design liegt vor','مطلوب تصميم من شومصر':'Design von ShowMasr','مطلوب تصميم لوجو من شومصر':'Logo-Design von ShowMasr','لسه ما اتحددش':'noch nicht festgelegt',
@@ -132,8 +132,8 @@
   function locLine(line,L){
     if(!L||L==='ar') return line;
     var t=TBL[L]; if(!t) return line;
-    for(var _k in EXTRA){ if(line.indexOf(_k)===0&&EXTRA[_k][L]){ return EXTRA[_k][L]+line.slice(_k.length); } }
     if(t[line]) return t[line];
+    for(var _k in EXTRA){ if(line.indexOf(_k)===0&&EXTRA[_k][L]){ return EXTRA[_k][L]+line.slice(_k.length); } }
     var UN={'بوكس':{en:'box',fr:'boîte',de:'Box'},'شنطة':{en:'bag',fr:'sac',de:'Tasche'},'كيس':{en:'bag',fr:'sachet',de:'Beutel'},
       'قطعة':{en:'piece',fr:'pièce',de:'Stück'},'استيكر':{en:'sticker',fr:'autocollant',de:'Aufkleber'},'تيكت':{en:'ticket',fr:'ticket',de:'Ticket'},
       'كارت':{en:'card',fr:'carte',de:'Karte'},'ورقة':{en:'sheet',fr:'feuille',de:'Blatt'},'فرخ':{en:'sheet',fr:'feuille',de:'Bogen'},

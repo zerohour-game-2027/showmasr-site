@@ -421,6 +421,15 @@ async function pass(){
           ['@title:','@aria-label:'].forEach(function(p){ if(out[p+t]) applyAttr(out[p+t],m[t]); });
         });
       }
+      /* 2026-12-27: لو نص لسه عربي بعد الجولة (الترجمة رجعت فاضية أو فيها عربي) بنعيد مرة تانية —
+         كان ذيل الصفحات الطويلة (آخر h2 + بلوك الروابط في المقالات) بيفضل عربي. بحد أقصى ٤ جولات. */
+      try{
+        if(need.length){
+          const chk={}; walk(document.body,chk);
+          for(let i2=0;i2<need.length;i2++){ if(chk[need[i2]]&&AR.test(need[i2])){ again=true; break; } }
+        }
+      }catch(e){}
+      if(again) await new Promise(function(r){ setTimeout(r,400); });
       if(!again) break;
     }
     /* page title */

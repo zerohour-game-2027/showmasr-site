@@ -609,7 +609,7 @@ h2[id],h3[id]{scroll-margin-top:96px}
 
 /* ≥1280px: شريط الأقسام كله في سطر واحد — Help/الجرس/السلة مش بينزلوا سطر لوحدهم */
 @media (min-width:1280px){
-  .catbar .cati{gap:5px;flex-wrap:nowrap}
+  .catbar .cati{gap:5px;flex-wrap:wrap;row-gap:4px}
   .catbar .cnav{gap:0;flex-wrap:nowrap;min-width:0}
   .catbar .cn-a{padding:7px 9px}
   .catbar .cn-ic{padding:0 8px}

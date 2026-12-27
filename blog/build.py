@@ -110,6 +110,38 @@ def shell_close(): return '</main><div id="ft"></div><div id="ct"></div>'
 def fmt_date(d):
     y,m,dd=d.split('-'); return f'{dd}/{m}/{y}'
 
+NAMES={}   # id -> {ar,en,fr,de} لأسماء المنتجات والأقسام (الداتا هي المصدر، مش ترجمة آلية)
+
+def _names_map():
+    """أسماء المنتجات والأقسام باللغات من سوبابيز — عشان بلوك «روابط مفيدة» يبقى مترجم بلا ترجمة آلية."""
+    out={}
+    for path,prefix in (('products','p-'),('product_groups','g-')):
+        try:
+            url=(SB+'/rest/v1/'+path+'?select=id,name,name_en,name_fr,name_de')
+            req=urllib.request.Request(url,headers={'apikey':KEY,'Authorization':'Bearer '+KEY})
+            for r in json.loads(urllib.request.urlopen(req,timeout=60).read().decode()):
+                i=str(r.get('id') or '').strip()
+                if i: out[i]={'ar':r.get('name') or '','en':r.get('name_en') or '','fr':r.get('name_fr') or '','de':r.get('name_de') or ''}
+        except Exception as e:
+            print('names fetch failed ('+path+'): '+str(e),file=sys.stderr)
+    return out
+
+def rel_link(r, names):
+    """رابط في «روابط مفيدة»: اللابل بيتترجم من الداتا (name_en/fr/de) أو من عنوان المقال، وبيرجع للعربي لو مفيش."""
+    href=str(r.get('href') or ''); label=str(r.get('label') or '')
+    ar,en,fr,de=label,'','',''
+    m=re.match(r'^/p/([^/]+)\.html$',href)
+    if m and m.group(1) in names:
+        n=names[m.group(1)]; ar=n['ar'] or label; en=n['en']; fr=n['fr']; de=n['de']
+    else:
+        m=re.match(r'^/c/([^/]+)\.html$',href)
+        if m and m.group(1) in names:
+            n=names[m.group(1)]
+            en=('All '+n['en']) if n['en'] else ''
+            fr=('Tous les '+n['fr']) if n['fr'] else ''
+            de=('Alle '+n['de']) if n['de'] else ''
+    return f'<a href="{esc(href)}"{lang_attrs(ar,en,fr,de)}>{esc(label)}</a>'
+
 def build_index(posts):
     canon=BASE+'/blog/'
     cards=''.join(
@@ -123,7 +155,11 @@ def build_index(posts):
       +'<div class="crumb"><a href="/">الرئيسية</a> / <b style="color:var(--ink)">المدونة</b></div>'
       +'<section class="sec" style="margin-top:14px"><div class="hd"><h1>المدونة</h1>'
       +f'<span>{article_count(len(posts))}</span></div>'
-      +'<p style="color:var(--mut);font-size:14px;line-height:1.9;margin:-6px 0 18px">مقالات عن التغليف والطباعة: مقاسات، خامات، وأفكار تخلي شغلك يبان أحسن.</p>'
+      +'<p'+lang_attrs('مقالات عن التغليف والطباعة: مقاسات، خامات، وأفكار تخلي شغلك يبان أحسن.',
+          'Articles on packaging and printing: sizes, materials, and ideas that make your work look better.',
+          'Articles sur l\'emballage et l\'impression : formats, matières et idées pour valoriser votre travail.',
+          'Artikel über Verpackung und Druck: Größen, Materialien und Ideen, die Ihre Arbeit besser aussehen lassen.')
+      +' style="color:var(--mut);font-size:14px;line-height:1.9;margin:-6px 0 18px">مقالات عن التغليف والطباعة: مقاسات، خامات، وأفكار تخلي شغلك يبان أحسن.</p>'
       +(f'<div class="bgrid">{cards}</div>' if posts else empty)
       +'</section>'+shell_close())
     head=page_head('المدونة — شومصر','مقالات شومصر عن التغليف والطباعة: مقاسات وخامات وأفكار للعرض والتغليف.',canon,BASE+'/og-image.jpg',ogtype='website')
@@ -148,7 +184,7 @@ def build_post(p):
     _card=SITE+'/blog/og/'+p['slug']+'.jpg'
     if os.path.exists(_card):
         og=BASE+'/blog/og/'+p['slug']+'.jpg'
-    rel=fix_links(''.join(f'<a href="{esc(str(r["href"]))}">{esc(r["label"])}</a>' for r in (p.get('related') or [])))
+    rel=fix_links(''.join(rel_link(r,NAMES) for r in (p.get('related') or [])))
     ld={"@context":"https://schema.org","@type":"Article","headline":p['title'],
         "description":p.get('desc',''),"datePublished":p['date'],"dateModified":p.get('date'),
         "inLanguage":"ar","mainEntityOfPage":{"@type":"WebPage","@id":canon},
@@ -165,7 +201,7 @@ def build_post(p):
       +f'<div class="ameta">{fmt_date(p["date"])} · شومصر</div>'
       +(f'<img class="ahero" src="{img}" alt="">' if img else '')
       +f'<div class="abody">{fix_links(p.get("body",""))}</div>'
-      +(f'<div class="arel"><b>روابط مفيدة</b>{rel}</div>' if rel else '')
+      +(f'<div class="arel"><b'+lang_attrs('روابط مفيدة','Useful links','Liens utiles','Nützliche Links')+'>روابط مفيدة</b>'+rel+'</div>' if rel else '')
       +'</article>'+shell_close())
     return head+body+shell_js()
 
@@ -230,6 +266,9 @@ def main():
         print('Supabase read failed ('+str(e)+'), falling back to posts.json',file=sys.stderr)
         posts=json.load(io.open(BLOG+'/posts.json',encoding='utf-8'))
     posts=sorted(posts,key=lambda p:p['date'],reverse=True)
+    global NAMES
+    NAMES=_names_map()
+    print('localized names:',len(NAMES))
     io.open(BLOG+'/index.html','w',encoding='utf-8').write(build_index(posts))
     for p in posts:
         io.open(f'{BLOG}/{p["slug"]}.html','w',encoding='utf-8').write(build_post(p))
