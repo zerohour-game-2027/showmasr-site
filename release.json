@@ -1,13 +1,13 @@
 {
- "version": "1.14.85",
- "versionName": "1.14.85",
- "versionCode": 300,
- "vc": 300,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.85.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.85.apk",
- "apkSha256": "9e236f00904498a1e150aac4977cf54783d96f06e439b02aa0da09a465b3d417",
- "sha256": "9e236f00904498a1e150aac4977cf54783d96f06e439b02aa0da09a465b3d417",
- "size": 5722693,
- "notes": "• ترتيب صفحة المنتج: الكمية والطباعة فوق، وبعدهم الوصف، والتقييمات آخر حاجة\n• سطر السعر حسب نوع المنتج\n• زرار رجوع الموبايل بيرجع خطوة لورا في كل الشاشات",
- "lastModified": "2026-12-27T17:30:00Z"
+ "version": "1.14.86",
+ "versionName": "1.14.86",
+ "versionCode": 301,
+ "vc": 301,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.86.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.86.apk",
+ "apkSha256": "a39fdeba59c7b3475aa99be778f2487fb6aca62a93aaf2845ddbf4681a0fa75a",
+ "sha256": "a39fdeba59c7b3475aa99be778f2487fb6aca62a93aaf2845ddbf4681a0fa75a",
+ "size": 5997125,
+ "notes": "• زرار الرجوع مبقاش يقع فوق عنوان الشاشة في الإنجليزي والفرنساوي والألماني\n• السلة بقت على الحساب — تبدأ الطلب على الموقع وتكمله في التطبيق\n• زرار الواتساب المستقل بقى يفتح فورم بالاسم والرقم والطلب، ويتسجل برقم متابعة قبل التحويل\n• إصلاحات صغيرة في نصوص الشاشات",
+ "lastModified": "2026-12-27T18:55:00Z"
 }
