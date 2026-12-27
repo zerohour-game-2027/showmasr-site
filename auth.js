@@ -85,9 +85,10 @@ async function signIn(mail,pw){
   try{ const pv=JSON.parse(localStorage.getItem(SK)||'{}'); prevUid=(pv&&pv.user&&pv.user.id)||null; }catch(e){}
   const j=await call('/auth/v1/token?grant_type=password',{auth:false,method:'POST',body:JSON.stringify({email:mail,password:pw})});
   save(j);
-  /* حساب جديد على نفس المتصفح: مانسيبش سلة أو بيانات حساب الحساب اللي قبله */
-  try{ localStorage.removeItem(CART); }catch(e){}
+  /* 2026-12-27: سلة الضيف بتفضل زي ما هي لما يدخل أو يخرج ويدخل تاني.
+     بنمسحها بس لو كان فيه حساب تاني داخل على نفس المتصفح (عشان ما تتسرّبش سلة حساب لحساب) */
   const nowUid=(j&&j.user&&j.user.id)||null;
+  if(prevUid && nowUid && prevUid!==nowUid){ try{ localStorage.removeItem(CART); }catch(e){} }
   try{
     if(/account|orders|track|support|chat/.test(location.pathname)){ location.reload(); return j; }
     if(prevUid && nowUid && prevUid!==nowUid){ location.reload(); }

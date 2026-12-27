@@ -148,7 +148,10 @@
   if(o.phone) L.push('الموبايل: '+ltrRun(o.phone));
   if(o.address) L.push('التوصيل: '+o.address);
   L.push('عدد البنود: '+ltrRun(its.length));
-  var anyPrintHdr=its.some(function(l){ return canPrint(l); });
+  /* منتج مطبوع-بس (print_mode=print_only) بيتطبع من غير ما العميل يختار طباعة،
+     فمينفعش يتعامل كسادة ونطبع سطر «السعر ده سادة» تحته */
+  var printed=function(l){ return canPrint(l)||(String((l&&l.print_mode)||'')==='print_only'&&l.print_enabled!==false); };
+  var anyPrintHdr=its.some(printed);
   var anyFileHdr=its.some(function(l){ return canPrint(l)&&(l.file||(l.files&&l.files.length)); });
   L.push('اللوجو: '+(anyPrintHdr?(anyFileHdr?'مع الطلب':'لسه ما اتبعتش'):'مش مطلوب'));
   L.push(sepLine());
@@ -197,7 +200,7 @@
   var dep=total>0?Math.round(total*0.5):0;
   L.push('العربون المطلوب: ٥٠٪'+(dep>0?(' = '+money(dep)+' ج.م'):' من إجمالي الطلب'));
   L.push('السعر النهائي بيتأكد مع فريق شومصر قبل التنفيذ.');
-  if(!anyPrint) L.push('السعر ده سادة. تكلفة الطباعة والتصميم بتتحسب من فريق المبيعات وبتتضاف على فاتورتك حسب الشكل المطلوب.');
+  if(!anyPrint && !its.some(printed)) L.push('السعر ده سادة. تكلفة الطباعة والتصميم بتتحسب من فريق المبيعات وبتتضاف على فاتورتك حسب الشكل المطلوب.');
   var _L=curLang();
   return (_L==='ar'?L:L.map(function(x){ return locLine(x,_L); })).join('\n');
 }

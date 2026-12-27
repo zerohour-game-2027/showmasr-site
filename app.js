@@ -842,7 +842,12 @@ function orderText(o){
     else if(it.unit_price!=null&&Number(it.unit_price)>0) _p=Number(it.unit_price);
     else if(it.tier_price!=null&&_q>0) _p=Number(it.tier_price)/_q;
     else if(it.total!=null&&_q>0) _p=Number(it.total)/_q;
-    return {name:it.name||it.product_name,qty:it.qty,unit:it.unit||it.qty_unit,price:_p,per:(it.per!=null?it.per:1),print_on:!!it.print_on,print_note:(it.print_note!=null?it.print_note:it.print_option_name),print_faces:it.print_faces,print_color_name:(it.print_color_name||(Array.isArray(it.print_color_names)?it.print_color_names[0]:null)),file:(it.file||it.file_name),file_mode:it.file_mode,material_name:it.material_name,custom:!!it.custom,custom_size:it.custom_size,custom_specs:it.custom_specs};
+    return {name:it.name||it.product_name,qty:it.qty,unit:it.unit||it.qty_unit,price:_p,per:(it.per!=null?it.per:1),print_on:!!it.print_on,print_note:(it.print_note!=null?it.print_note:it.print_option_name),print_faces:it.print_faces,print_color_name:(it.print_color_name||(Array.isArray(it.print_color_names)?it.print_color_names[0]:null)),file:(it.file||it.file_name),file_mode:it.file_mode,material_name:it.material_name,custom:!!it.custom,custom_size:it.custom_size,custom_specs:it.custom_specs,
+      /* 2026-12-27: المسار/الرابط الموقّع واختيار التصميم والملاحظات لازم يعدّوا من هنا —
+         قبل كده كانوا بيتشالوا فيطلع سطر الملف بالاسم بس والتصميم «لسه ما اتحددش» */
+      file_url:(it.file_url||it.signed_url||''),file_path:(it.file_path||''),signed_url:it.signed_url,
+      design_choice:(it.design_choice||it.design),design_service:it.design_service,
+      notes:(it.notes!=null?it.notes:it.note)};
   })});
 }
 function waLink(phone,text){
