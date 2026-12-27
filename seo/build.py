@@ -475,8 +475,11 @@ def cat_slug(name, name_en=''):
         return CAT_SLUG[name]
     base = re.sub(r'[^a-z0-9]+', '-', str(name_en or '').strip().lower()).strip('-')
     if not base:
-        import hashlib
-        base = 'cat-' + hashlib.sha1(name.encode('utf-8')).hexdigest()[:8]
+        # نفس دالة الهاش اللي في app.js بالحرف (djb2) — لازم يطلعوا نفس الـslug
+        h = 5381
+        for ch in name:
+            h = ((h * 33) ^ ord(ch)) & 0xFFFFFFFF
+        base = 'cat-' + format(h, 'x')[:8]
     return base[:48]
 CAT_META = {
     'تغليف': ('التغليف — بوكسات وشنط وأكياس | شومصر',

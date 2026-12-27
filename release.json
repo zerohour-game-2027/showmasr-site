@@ -1,13 +1,9 @@
 {
  "version": "1.14.56",
- "versionName": "1.14.56",
- "versionCode": 271,
- "vc": 271,
  "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.56.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.56.apk",
  "apkSha256": "9270ce5501d4970b10d3129d3e6fe65e2beda5b722a5df384d909b616905dc9e",
- "sha256": "9270ce5501d4970b10d3129d3e6fe65e2beda5b722a5df384d909b616905dc9e",
+ "notes": "• صور الأقسام والفئات بقت تجيب نفس المسار من باكت سوبابيز لو الموقع لسه ماحدّثش الصورة\\n• مفيش ◆ ولا مربع فاضي بدل الصورة",
+ "versionCode": 271,
  "size": 5706309,
- "notes": "• صور الأقسام والفئات بقت تجيب نفس المسار من باكت سوبابيز لو الموقع لسه ماحدّثش الصورة\n• مفيش ◆ ولا مربع فاضي بدل الصورة",
  "lastModified": "2026-12-27T01:45:00Z"
 }
