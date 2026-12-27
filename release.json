@@ -1,13 +1,13 @@
 {
- "version": "1.14.62",
- "versionName": "1.14.62",
- "versionCode": 277,
- "vc": 277,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.62.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.62.apk",
- "apkSha256": "18917a7acce855ba3ca7a685f7f29981ec5dffb4e4c480041db5726dadbce4a3",
- "sha256": "18917a7acce855ba3ca7a685f7f29981ec5dffb4e4c480041db5726dadbce4a3",
+ "version": "1.14.63",
+ "versionName": "1.14.63",
+ "versionCode": 278,
+ "vc": 278,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.63.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.63.apk",
+ "apkSha256": "97a491f2bd41936b802cc3e70b1dd8b7e2c5f8905bad57dbaf72faf4721513fc",
+ "sha256": "97a491f2bd41936b802cc3e70b1dd8b7e2c5f8905bad57dbaf72faf4721513fc",
  "size": 5714501,
- "notes": "• التطبيق بقى يسجل «قفل من غير خروج طبيعي» في أخطاء العملاء (كراش native/قفل فجائي) بالنسخة والطراز وآخر شاشة\n• سجل الأخطاء بقى يكتب طراز الجهاز نفسه (مثال: SM-A155F) بدل «Android 14» وبس",
- "lastModified": "2026-12-27T11:14:00Z"
+ "notes": "• شاشة التتبع وموافقة الشروط بقوا مترجمين EN/FR/DE (كانوا بيطلعوا عربي)\n• حماية من سقوط أي شاشة بتقرا حالة الطباعة لو الحالة اتبنت من جديد",
+ "lastModified": "2026-12-27T13:46:00Z"
 }
