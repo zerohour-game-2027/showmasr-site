@@ -4119,6 +4119,16 @@ function saveProduct(){
   row.price_unit=p.priceUnit||'piece';
   row.description=p.description;
   row.print_required=!!p.printRequired;
+  /* 1.12.265: وضع الطباعة من الأزرار (سادة ومطبوع / سادة بس / مطبوع بس) كان بيتحسب في الفرع
+     «سعر واحد» بس. المنتجات المتسعّرة بالخامات كانت بتختار «سادة بس» وتتحفظ بـplain_and_print.
+     دلوقتي الوضع والحقول المرتبطة بيه بتتبعت في الحالتين. */
+  if(simple || pePrintMode()==='plain_only'){
+    var _pm=pePrintMode();
+    row.print_mode=_pm;
+    row.print_required=(_pm==='plain_only')?false:!!p.printRequired;
+    row.print_enabled=(_pm!=='plain_only' && p.printMin!=null);
+    row.print_min=(_pm==='plain_only')?null:(p.printMin==null?null:Number(p.printMin));
+  }
   if(window.__hasWM){ row.watermark=(PE_WM!=='off'); row.images_clean=p.imagesClean; row.watermark_mode=PE_WM; }
   /* 1.12.264: مفيش «اتحفظ» من غير تأكيد. بنطلب الصف اللي رجع من السيرفر، ولو رجع فاضي
      (RLS رفض بصمت / مفيش صف اتكتب) بنقول فشل. وبعد كده بنعيد قراءة الصف ونقارن باللي كتبناه. */
@@ -4130,6 +4140,7 @@ function saveProduct(){
       var got=saved[0], bad=[];
       function chk(f,label){ if(got[f]!==row[f]&&String(got[f])!==String(row[f])) bad.push(label||f); }
       chk('name'); chk('print_required'); chk('active'); chk('base'); chk('group_id');
+      if(row.print_mode!==undefined) chk('print_mode');
       if(bad.length){ throw new Error('السيرفر رجع قيم مختلفة: '+bad.join(', ')); }
       return (simple||!keepMats)?null:peSaveMats(p.id,mats);
     })
@@ -6981,7 +6992,7 @@ window.__FX={"categories": [{"id": "QA قسم 27", "name": "QA قسم 27", "sort
     if(opts.method && opts.method!=='GET'){
       if(t==='products'){ window.__POSTS.push(JSON.parse(JSON.stringify(opts.json||{})));
         if(MODE==='fail') return J([]);
-        return J([Object.assign({},opts.json,{id:(opts.json||{}).id})]); }
+        return J([Object.assign({},opts.json)]); }
       return J([]);
     }
     if(t==='profiles') return J([{id:'u-review',email:'review@local',name:'مراجعة',role:'owner',permissions:[]}]);
@@ -6991,7 +7002,7 @@ window.__FX={"categories": [{"id": "QA قسم 27", "name": "QA قسم 27", "sort
     return J([]);
   };
   window.onerror=function(m,s,l){ window.__RES.push('JSERR '+m+' @'+l); return false; };
-  window.toast=function(m){ window.__TOASTS.push(String(m).slice(0,70)); };
+  window.toast=function(m){ window.__TOASTS.push(String(m).slice(0,80)); };
   setTimeout(function(){
     var e=document.getElementById('lEmail'), p=document.getElementById('lPass'), b=document.getElementById('lBtn');
     if(e&&p&&b){ e.value='review@local'; p.value='x'; b.click(); }
@@ -6999,16 +7010,16 @@ window.__FX={"categories": [{"id": "QA قسم 27", "name": "QA قسم 27", "sort
       window.orgReload().then(function(){
         window.editProduct('p-zip-2734');
         setTimeout(function(){
-          var sw=document.getElementById('peFile');
-          window.__RES.push('SCR='+((document.querySelector('.screen.on')||{}).id||'-')+' SW_ON='+(sw&&sw.classList.contains('on')));
-          if(sw) sw.classList.remove('on');
-          try{ window.saveProduct(); }catch(err){ window.__RES.push('THROW '+err.message); }
+          try{ window.setPrintMode('plain_only'); }catch(err){ window.__RES.push('SETMODE '+err.message); }
           setTimeout(function(){
-            var pst=window.__POSTS[0]||{};
-            window.__RES.push('POSTED_print_required='+String(pst.print_required)+' name='+String(pst.name||'').slice(0,20));
-            window.__RES.push('TOASTS='+window.__TOASTS.join(' || '));
-            document.title='DONE';
-          }, 1200);
+            try{ window.saveProduct(); }catch(err){ window.__RES.push('THROW '+err.message); }
+            setTimeout(function(){
+              var pst=window.__POSTS[0]||{};
+              window.__RES.push('POSTED mode='+String(pst.print_mode)+' required='+String(pst.print_required)+' enabled='+String(pst.print_enabled));
+              window.__RES.push('TOASTS='+window.__TOASTS.join(' || '));
+              document.title='DONE';
+            }, 1500);
+          }, 500);
         }, 1200);
       }).catch(function(err){ window.__RES.push('BOOT '+err.message); document.title='DONE'; });
     }, 2200);
