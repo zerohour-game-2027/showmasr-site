@@ -335,7 +335,7 @@ function catbar(active){
   const dd=CATS.map(function(c){
     const [key,label]=c;
     return `<div class="cn-it" data-cat="${esc(key)}">
-      <a class="cn-a${active===key?' on':''}" href="${catHref(key)}" aria-haspopup="true" aria-expanded="false">${CAT_IMG[key]?`<img src="${esc(CAT_IMG[key])}" alt="" width="20" height="20" loading="lazy" style="width:20px;height:20px;border-radius:6px;object-fit:cover;vertical-align:-4px;margin-inline-end:5px">`:''}${label}${CHV}</a>
+      <a class="cn-a${active===key?' on':''}" href="${catHref(key)}" aria-haspopup="true" aria-expanded="false">${label}${CHV}</a>
       <div class="cn-pan" role="group" aria-label="${esc(label)}"><div class="cn-hold">بيتحمّل…</div></div></div>`;
   }).join('');
   return `<nav class="catbar" aria-label="شريط الأقسام"><div class="wrap cati">
