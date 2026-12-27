@@ -1,0 +1,45 @@
+# -*- coding: utf-8 -*-
+"""يبني data/catalog.json من سوبابيز — الموقع بيقرا الكتالوج من الملف ده بدل /rest/v1/products.
+سوبابيز تفضل للكتابة بس (طلبات، حسابات، دعم، تقييمات). الملف بيتولّد في البناء."""
+import io, json, os, sys, time, urllib.request
+
+SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SB = 'https://lxurfcqzxcszkodlatls.supabase.co'
+KEY = 'sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6'
+OUT = os.path.join(SITE, 'data', 'catalog.json')
+
+PRODUCT_FIELDS = ('id,name,name_en,name_fr,name_de,cat,group_id,base,per,opt1,images,min_qty,step,qty_unit,'
+                  'print_min,print_mode,print_enabled,tiers,qty_discounts,print_color_names,description,'
+                  'product_materials(name,prices,active)')
+
+
+def get(path):
+    req = urllib.request.Request(SB + '/rest/v1/' + path,
+                                 headers={'apikey': KEY, 'Authorization': 'Bearer ' + KEY})
+    return json.loads(urllib.request.urlopen(req, timeout=60).read().decode())
+
+
+def main():
+    parts = {
+        'products': 'products?select=' + PRODUCT_FIELDS + '&active=eq.true&order=sort.asc,created_at.desc',
+        'groups': 'product_groups?select=*&active=eq.true&order=sort.asc',
+        'print_options': 'print_options?select=id,name,note,sort,active&active=eq.true&order=sort',
+        'settings': 'settings?select=*',
+        'ads': 'ads?select=*&status=eq.live&archived_at=is.null&order=sort.asc',
+    }
+    out = {'generated_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+    for k, q in parts.items():
+        try:
+            out[k] = get(q)
+        except Exception as e:
+            print('catalog: %s failed (%s)' % (k, e), file=sys.stderr)
+            out[k] = []
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    io.open(OUT, 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
+    print('catalog: %d bytes · products %d · groups %d · print_options %d · settings %d · ads %d'
+          % (os.path.getsize(OUT), len(out['products']), len(out['groups']),
+             len(out['print_options']), len(out['settings']), len(out['ads'])))
+
+
+if __name__ == '__main__':
+    main()

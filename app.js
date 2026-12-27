@@ -620,8 +620,8 @@ let IDX=null, _reval=false;
 /* جلب طازج للأقسام/المنتجات — بيستخدم في التحديث الصامت */
 function _fetchIndex(){
   return Promise.all([
-    api('products?select=id,name,name_en,name_fr,name_de,cat,group_id,base,per,opt1,images,min_qty,step,qty_unit,print_min,print_mode,print_enabled,tiers,qty_discounts,print_color_names,description,product_materials(name,prices,active)&active=eq.true&order=sort.asc,created_at.desc'),
-    api('product_groups?select=*&active=eq.true&order=sort.asc')
+    apiCat('products?select=lean&active=eq.true&order=sort.asc,created_at.desc'),
+    apiCat('product_groups?select=*&active=eq.true&order=sort.asc')
   ]).then(function(r){
     return {products:(r[0]||[]).filter(p=>!p.parent_id),groups:r[1]||[]};
   });
@@ -650,8 +650,8 @@ function loadIndex(){
     return IDX;
   }
   IDX=Promise.all([
-    api('products?select=id,name,name_en,name_fr,name_de,cat,group_id,base,per,opt1,images,min_qty,step,qty_unit,print_min,print_mode,print_enabled,tiers,qty_discounts,print_color_names,description,product_materials(name,prices,active)&active=eq.true&order=sort.asc,created_at.desc'),
-    api('product_groups?select=*&active=eq.true&order=sort.asc')
+    apiCat('products?select=lean&active=eq.true&order=sort.asc,created_at.desc'),
+    apiCat('product_groups?select=*&active=eq.true&order=sort.asc')
   ]).then(function(r){
     const d={products:(r[0]||[]).filter(p=>!p.parent_id),groups:r[1]||[]};
     try{ sessionStorage.setItem('smIdx',JSON.stringify({t:Date.now(),d:d})); }catch(e){}
@@ -1032,17 +1032,37 @@ function apiCached(url,ttl){
     return v;
   });
 }
-/* كاش قصير للكتالوج في المتصفح (٦٠ ثانية): يقلل طلبات سوبابيز وegress من غير ما الأسعار تبقى قديمة
-   — صفحة المنتج نفسها بتفضل تجيب من الداتا على طول. */
-function apiCat(path, ttl){
-  ttl=(ttl==null?60:ttl)*1000;
-  var key='sm_cat_'+path;
-  try{
-    var raw=localStorage.getItem(key);
-    if(raw){ var o=JSON.parse(raw); if(o&&o.t&&(Date.now()-o.t)<ttl&&o.v) return Promise.resolve(o.v); }
-  }catch(e){}
-  return api(path).then(function(v){ try{ localStorage.setItem(key, JSON.stringify({t:Date.now(),v:v})); }catch(e){} return v; });
+/* كتالوج ثابت: الموقع بيقرا المنتجات والأقسام وأنواع الطباعة والإعلانات من /data/catalog.json
+   (ملف على الموقع نفسه، بيتولّد في البناء) بدل ما يسأل سوبابيز كل تحميل.
+   سوبابيز تفضل للكتابة: الطلبات والحسابات والدعم والتقييمات. ولو الملف مش موجود، بنرجع لسوبابيز زي الأول. */
+var _CAT=null, _CATQ=null;
+function catalog(){
+  if(_CAT) return Promise.resolve(_CAT);
+  if(_CATQ) return _CATQ;
+  _CATQ=fetch('/data/catalog.json',{cache:'default'}).then(function(r){
+    if(!r.ok) throw new Error('catalog '+r.status);
+    return r.json();
+  }).then(function(d){ _CAT=d||{}; return _CAT; }).catch(function(e){ _CATQ=null; throw e; });
+  return _CATQ;
 }
+var _CATKEY={products:'products',product_groups:'groups',print_options:'print_options',ads:'ads',settings:'settings'};
+function apiCat(path){
+  var p=String(path||''), table=p.split('?')[0], key=_CATKEY[table];
+  if(!key) return api(path);
+  return catalog().then(function(c){
+    var rows=(c&&c[key])||[];
+    var q=p.indexOf('?')>=0?p.slice(p.indexOf('?')+1):'';
+    if(table==='products'){
+      var out=rows.filter(function(x){ return x&&!x.parent_id; });
+      var gid=/group_id=eq\.([^&]+)/.exec(q);
+      if(gid){ var g=decodeURIComponent(gid[1]); out=out.filter(function(x){ return (x.group_id||'')===g; }); }
+      var lim=/[&?]limit=(\d+)/.exec('?'+q); if(lim) out=out.slice(0,Number(lim[1]));
+      return out;
+    }
+    return rows;
+  }).catch(function(){ return api(path); });
+}
+
 window.SM={sb:sbClient,apiCat,tiersNorm,tierTotal,tierHit,lineTotalOf,lotTotal,gName,apiCached,cartWaText,sizeSafe,priceLine,printLine,ltrRun,colorCount,colorBadge,swatchOf,fixSizes,orderText,waLink,qrInto,copyText,WA_ORDER_NUM,api,img,cover,setCovers,money,cur,optLab,priceOf,hasPrice,perOf,arCount,minsLine,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,CAT_IMG,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,G_REVIEWS,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
 
 (function(){
@@ -1170,7 +1190,7 @@ function loadAds(){
   var el=document.getElementById('smAds');
   if(!el||adsLoaded) return;
   adsLoaded=true;
-  api('ads?select=*&status=eq.live&archived_at=is.null&order=sort.asc').then(function(rows){
+  apiCat('ads?select=*&status=eq.live&archived_at=is.null&order=sort.asc').then(function(rows){
     var list=(rows||[]).filter(adAlive).filter(function(a){ return adArt(a); });
     if(!list.length){ el.hidden=true; el.innerHTML=''; return; }
     mountAds(el,list);
