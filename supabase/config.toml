@@ -1,0 +1,7 @@
+# الدوال دي بتتنادى من المتصفح (اللوحة والموقع) — الجيت واي لازم يسمح بالـpreflight،
+# وإحنا بنتحقق من الجلسة جوه الكود بنفسنا.
+[functions.catalog-publish]
+verify_jwt = false
+
+[functions.avatar-set]
+verify_jwt = false

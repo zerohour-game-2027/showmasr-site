@@ -7,21 +7,37 @@
 // Secrets: GITHUB_TOKEN (repo), GITHUB_REPO (افتراضي zerohour-game-2027/showmasr-site)
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { 'Content-Type': 'application/json' } });
+
 const ABC = 'abcdefghijklmnopqrstuvwxyz0123456789';
 const seg = (n: number) => Array.from(crypto.getRandomValues(new Uint8Array(n))).map(b => ABC[b % ABC.length]).join('');
 const b64 = (buf: ArrayBuffer) => btoa(String.fromCharCode(...new Uint8Array(buf)));
 
+const ALLOWED = new Set(['https://admin.showmasr.com', 'https://showmasr.com', 'https://www.showmasr.com']);
+function cors(req: Request): Record<string, string> {
+  const o = req.headers.get('origin') || '';
+  return {
+    'Access-Control-Allow-Origin': ALLOWED.has(o) ? o : 'https://admin.showmasr.com',
+    'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Max-Age': '86400',
+    'Vary': 'Origin',
+  };
+}
+
 Deno.serve(async (req) => {
-  if (req.method !== 'POST') return json({ error: 'method' }, 405);
+  if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
+  const C = cors(req);
+  const out = (b: unknown, s = 200) =>
+    new Response(JSON.stringify(b), { status: s, headers: { 'Content-Type': 'application/json', ...C } });
+  if (req.method !== 'POST') return out({ error: 'method' }, 405);
   const SB = Deno.env.get('SUPABASE_URL')!, SR = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
   const GH = Deno.env.get('GITHUB_TOKEN')!, REPO = Deno.env.get('GITHUB_REPO') || 'zerohour-game-2027/showmasr-site';
-  if (!SB || !SR || !GH) return json({ error: 'server_not_configured' }, 500);
+  if (!SB || !SR || !GH) return out({ error: 'server_not_configured' }, 500);
 
   const jwt = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
   const sb = createClient(SB, SR, { auth: { persistSession: false } });
   const { data: u } = jwt ? await sb.auth.getUser(jwt) : { data: { user: null } } as any;
-  if (!u?.user) return json({ error: 'unauthorized' }, 401);
+  if (!u?.user) return out({ error: 'unauthorized' }, 401);
 
   // مين بنعدّل صورته؟ العميل لنفسه، والموظف لأي عميل (بنفس صلاحيات اللوحة)
   let target = u.user.id;
@@ -29,7 +45,7 @@ Deno.serve(async (req) => {
   if (target !== u.user.id) {
     const { data: prof } = await sb.from('profiles').select('role,permissions').eq('id', u.user.id).maybeSingle();
     const staff = !!prof && (['owner', 'admin', 'staff', 'manager'].includes(String(prof.role || '')) || (prof.permissions || []).length > 0);
-    if (!staff) return json({ error: 'forbidden' }, 403);
+    if (!staff) return out({ error: 'forbidden' }, 403);
   }
 
   // الصورة نفسها: multipart (file) أو JSON {data_url}
@@ -43,8 +59,8 @@ Deno.serve(async (req) => {
     const b: any = await req.json().catch(() => ({}));
     if (b?.data_url) { const s = String(b.data_url); bytes = Uint8Array.from(atob(s.slice(s.indexOf(',') + 1)), c => c.charCodeAt(0)).buffer; }
   }
-  if (!bytes || bytes.byteLength < 64) return json({ error: 'no_file' }, 400);
-  if (bytes.byteLength > 4_000_000) return json({ error: 'too_large' }, 413);
+  if (!bytes || bytes.byteLength < 64) return out({ error: 'no_file' }, 400);
+  if (bytes.byteLength > 4_000_000) return out({ error: 'too_large' }, 413);
 
   const path = `av/${seg(2)}/${seg(2)}/${seg(40)}.jpg`;
   const H = { Authorization: `Bearer ${GH}`, Accept: 'application/vnd.github+json', 'User-Agent': 'showmasr-avatars', 'Content-Type': 'application/json' };
@@ -64,10 +80,10 @@ Deno.serve(async (req) => {
     method: 'PUT', headers: H,
     body: JSON.stringify({ message: `avatar: ${target}`, content: b64(bytes), branch: 'main' }),
   });
-  if (!put.ok) return json({ error: 'upload_failed', status: put.status, body: await put.text() }, 502);
+  if (!put.ok) return out({ error: 'upload_failed', status: put.status, body: await put.text() }, 502);
 
   const { error: upErr } = await writer.from('profiles').update({ avatar_path: '/' + path }).eq('id', target);
-  if (upErr) return json({ error: 'db_update_failed', detail: upErr.message }, 500);
+  if (upErr) return out({ error: 'db_update_failed', detail: upErr.message }, 500);
 
   if (oldPath && oldPath !== path) {
     const g = await fetch(`https://api.github.com/repos/${REPO}/contents/${oldPath}?ref=main`, { headers: H });
@@ -79,5 +95,5 @@ Deno.serve(async (req) => {
       });
     }
   }
-  return json({ ok: true, path: '/' + path, deleted: oldPath || null });
+  return out({ ok: true, path: '/' + path, deleted: oldPath || null });
 });
