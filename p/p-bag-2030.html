@@ -561,7 +561,6 @@ window.__SM_PAINT = async function(){
                'g-straw':['g-butter','g-zipper','g-kraft'],
                'g-cards':['g-sticker','g-brochure','g-ticket'],'g-sticker':['g-cards','g-brochure','g-ticket'],
                'g-brochure':['g-cards','g-sticker','g-ticket'],'g-ticket':['g-cards','g-sticker','g-brochure']};
-      var MAXSIM=10;
       var wrap=document.getElementById('simWrap'); if(!wrap) return;
       function locName(x){ var L='ar'; try{ L=(window.SM_I18N&&SM_I18N.lang&&SM_I18N.lang())||localStorage.getItem('sm_lang')||'ar'; }catch(e){} L=String(L).slice(0,2); return L==='ar'?(x.name||''):(x['name_'+L]||x.name_en||x.name||''); }
       var SEL='products?select=id,name,name_en,name_fr,name_de,group_id,cat,base,min_qty,step,qty_unit,images,opt1,tiers,qty_discounts,print_mode,print_enabled,print_min,print_note,product_materials(name,prices,active)&active=eq.true&parent_id=is.null';
@@ -580,12 +579,12 @@ window.__SM_PAINT = async function(){
       for(var k=pool.length-1;k>0;k--){ var j=Math.floor(Math.random()*(k+1)); var tmp=pool[k]; pool[k]=pool[j]; pool[j]=tmp; }
       /* ٤ كروت، وبحد أقصى ٢ من نفس القسم عشان التنويع */
       var list=[], perGroup={};
-      for(var z=0; z<pool.length && list.length<4; z++){
+      for(var z=0; z<pool.length && list.length<8; z++){
         var x=pool[z], g=(x.group_id||'');
         if((perGroup[g]||0)>=2 && pool.length>6) continue;
         perGroup[g]=(perGroup[g]||0)+1; list.push(x);
       }
-      for(var z2=0; z2<pool.length && list.length<4; z2++){ if(list.indexOf(pool[z2])<0) list.push(pool[z2]); }
+      for(var z2=0; z2<pool.length && list.length<8; z2++){ if(list.indexOf(pool[z2])<0) list.push(pool[z2]); }
       if(!list.length) return;
       wrap.style.display='';
       wrap.innerHTML='<div class="simbox">'
