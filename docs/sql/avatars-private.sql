@@ -1,31 +1,30 @@
--- صور العملاء: باكِت خاص + قراءة بروابط موقّعة قصيرة الأجل.
--- التطبيق: يحتاج service role (أو migration) — مش بيتنفّذ من المتصفح.
--- 1) الباكِت يبقى خاص
+-- صور العملاء: باكِت سوبابيز خاص (مفيش أي ملف يتقرأ أو يتعدّد من برّه)،
+-- والصور نفسها بتتقدم من الموقع على مسار غير قابل للتخمين /av/<2>/<2>/<40>.jpg
+-- يحتاج service role / migration.
+alter table public.profiles add column if not exists avatar_path text;
+
 update storage.buckets set public = false where id = 'avatars';
--- 2) ممنوع أي قراءة/كتابة من anon أو مستخدمين على المسار ده (الخدمة بس بتوصل)
 drop policy if exists "avatars no public read" on storage.objects;
 create policy "avatars no public read" on storage.objects for select to anon, authenticated using (false);
 
--- 3) العميل: رابط موقّع لصورته هو بس
-create or replace function public.sm_my_avatar(p_ttl int default 600)
-returns text language plpgsql security definer set search_path = public, storage as $$
-declare uid uuid := auth.uid(); p text; r record;
+-- العميل: مسار صورته هو
+create or replace function public.sm_my_avatar()
+returns text language plpgsql security definer set search_path = public as $$
+declare p text;
 begin
-  if uid is null then return null; end if;
-  p := uid::text || '/photo.jpg';
-  select * into r from storage.create_signed_url('avatars', p, least(greatest(coalesce(p_ttl,600),60),3600));
-  return r.signedURL;
-exception when others then return null;
+  if auth.uid() is null then return null; end if;
+  select avatar_path into p from public.profiles where id = auth.uid();
+  return p;
 end $$;
-revoke all on function public.sm_my_avatar(int) from public;
-grant execute on function public.sm_my_avatar(int) to authenticated;
+revoke all on function public.sm_my_avatar() from public;
+grant execute on function public.sm_my_avatar() to authenticated;
 
--- 4) الموظف: يشوف صورة أي عميل — بنفس صلاحيات اللوحة الموجودة
-create or replace function public.sm_staff_avatar(p_user uuid, p_ttl int default 600)
-returns text language plpgsql security definer set search_path = public, storage as $$
-declare allowed boolean := false; p text; r record;
+-- الموظف: مسار صورة أي عميل — بنفس صلاحيات اللوحة الموجودة
+create or replace function public.sm_staff_avatar(p_user uuid)
+returns text language plpgsql security definer set search_path = public as $$
+declare allowed boolean := false; p text;
 begin
-  if p_user is null then return null; end if;
+  if p_user is null or auth.uid() is null then return null; end if;
   begin
     allowed := public.sm_is_staff() is true;
   exception when undefined_function then
@@ -33,10 +32,8 @@ begin
       into allowed from public.profiles where id = auth.uid();
   end;
   if not coalesce(allowed,false) then raise exception 'forbidden' using errcode = '42501'; end if;
-  p := p_user::text || '/photo.jpg';
-  select * into r from storage.create_signed_url('avatars', p, least(greatest(coalesce(p_ttl,600),60),3600));
-  return r.signedURL;
-exception when others then return null;
+  select avatar_path into p from public.profiles where id = p_user;
+  return p;
 end $$;
-revoke all on function public.sm_staff_avatar(uuid,int) from public;
-grant execute on function public.sm_staff_avatar(uuid,int) to authenticated;
+revoke all on function public.sm_staff_avatar(uuid) from public;
+grant execute on function public.sm_staff_avatar(uuid) to authenticated;

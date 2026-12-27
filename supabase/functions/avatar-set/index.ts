@@ -1,0 +1,75 @@
+// edge function: avatar-set
+// العميل (أو اللوحة للموظفين) بيبعت الصورة هنا، والدالة:
+//   1) تولّد مسار غير قابل للتخمين: /av/<2>/<2>/<40 حرف/رقم>.jpg
+//   2) تكتب الملف في ريبو الموقع (showmasr.com) عن طريق GitHub Contents API
+//   3) تحفظ المسار الجديد في profiles.avatar_path
+//   4) تمسح الملف القديم من الريبو (commit بحذف الملف) — للمستخدم صاحب الصورة بس
+// Secrets: GITHUB_TOKEN (repo), GITHUB_REPO (افتراضي zerohour-game-2027/showmasr-site)
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { 'Content-Type': 'application/json' } });
+const ABC = 'abcdefghijklmnopqrstuvwxyz0123456789';
+const seg = (n: number) => Array.from(crypto.getRandomValues(new Uint8Array(n))).map(b => ABC[b % ABC.length]).join('');
+const b64 = (buf: ArrayBuffer) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+
+Deno.serve(async (req) => {
+  if (req.method !== 'POST') return json({ error: 'method' }, 405);
+  const SB = Deno.env.get('SUPABASE_URL')!, SR = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+  const GH = Deno.env.get('GITHUB_TOKEN')!, REPO = Deno.env.get('GITHUB_REPO') || 'zerohour-game-2027/showmasr-site';
+  if (!SB || !SR || !GH) return json({ error: 'server_not_configured' }, 500);
+
+  const jwt = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
+  const sb = createClient(SB, SR, { auth: { persistSession: false } });
+  const { data: u } = jwt ? await sb.auth.getUser(jwt) : { data: { user: null } } as any;
+  if (!u?.user) return json({ error: 'unauthorized' }, 401);
+
+  // مين بنعدّل صورته؟ العميل لنفسه، والموظف لأي عميل (بنفس صلاحيات اللوحة)
+  let target = u.user.id;
+  try { const body = await req.clone().json(); if (body?.user_id) target = String(body.user_id); } catch (_e) { /* multipart */ }
+  if (target !== u.user.id) {
+    const { data: prof } = await sb.from('profiles').select('role,permissions').eq('id', u.user.id).maybeSingle();
+    const staff = !!prof && (['owner', 'admin', 'staff', 'manager'].includes(String(prof.role || '')) || (prof.permissions || []).length > 0);
+    if (!staff) return json({ error: 'forbidden' }, 403);
+  }
+
+  // الصورة نفسها: multipart (file) أو JSON {data_url}
+  let bytes: ArrayBuffer | null = null;
+  const ct = req.headers.get('content-type') || '';
+  if (ct.includes('multipart/form-data')) {
+    const form = await req.formData();
+    const f = form.get('file');
+    if (f && typeof f !== 'string') bytes = await (f as File).arrayBuffer();
+  } else {
+    const b: any = await req.json().catch(() => ({}));
+    if (b?.data_url) { const s = String(b.data_url); bytes = Uint8Array.from(atob(s.slice(s.indexOf(',') + 1)), c => c.charCodeAt(0)).buffer; }
+  }
+  if (!bytes || bytes.byteLength < 64) return json({ error: 'no_file' }, 400);
+  if (bytes.byteLength > 4_000_000) return json({ error: 'too_large' }, 413);
+
+  const path = `av/${seg(2)}/${seg(2)}/${seg(40)}.jpg`;
+  const H = { Authorization: `Bearer ${GH}`, Accept: 'application/vnd.github+json', 'User-Agent': 'showmasr-avatars', 'Content-Type': 'application/json' };
+
+  // المسار القديم (لو موجود) — بنمسحه بعد نجاح الجديد
+  const { data: before } = await sb.from('profiles').select('avatar_path').eq('id', target).maybeSingle();
+  const oldPath = before?.avatar_path ? String(before.avatar_path).replace(/^\//, '') : null;
+
+  const put = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, {
+    method: 'PUT', headers: H,
+    body: JSON.stringify({ message: `avatar: ${target}`, content: b64(bytes), branch: 'main' }),
+  });
+  if (!put.ok) return json({ error: 'upload_failed', status: put.status, body: await put.text() }, 502);
+
+  await sb.from('profiles').update({ avatar_path: '/' + path, avatar: null }).eq('id', target);
+
+  if (oldPath && oldPath !== path) {
+    const g = await fetch(`https://api.github.com/repos/${REPO}/contents/${oldPath}?ref=main`, { headers: H });
+    if (g.ok) {
+      const gj: any = await g.json();
+      await fetch(`https://api.github.com/repos/${REPO}/contents/${oldPath}`, {
+        method: 'DELETE', headers: H,
+        body: JSON.stringify({ message: `avatar: remove old ${target}`, sha: gj.sha, branch: 'main' }),
+      });
+    }
+  }
+  return json({ ok: true, path: '/' + path, deleted: oldPath || null });
+});
