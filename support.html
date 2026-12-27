@@ -361,7 +361,11 @@ async function openSession(){
     if(m0 && m0.id){
       if(m0.closed_at){ /* مقفولة: شاشة التقييم جوه الشات نفسه، مش تحويل ولا رسالة «انتهت المحادثة» */
         SID=pickId(m0); document.getElementById('chatBox').style.display='block';
-        wireRating(); showRate(m0); return false; }
+        wireRating(); showRate(m0);
+        /* من غير السطر ده الضغطة بتبان كأنها ما عملتش حاجة: التقييم تحت وبرّه الشاشة */
+        pickErr('آخر تذكرة اتقفلت — قيّمها تحت الأول، وبعدها تقدر تفتح تذكرة جديدة.');
+        try{ document.getElementById('chatBox').scrollIntoView({block:'start',behavior:'smooth'}); }catch(e){}
+        return false; }
       if(!m0.closed_at){ SID=pickId(m0); if(typeof m0.allow_attachments!=='undefined') setAllow(!!m0.allow_attachments); stEl.textContent='متصل'; return true; }
     }
   }catch(e0){}
