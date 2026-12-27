@@ -447,6 +447,27 @@ function norm(s){
     .replace(/[^\u0621-\u064A0-9a-z\s]/g,' ')
     .replace(/\s+/g,' ').trim();
 }
+/* 2026-12-27: جذور عربية خفيفة — «منتجات» تلاقي «منتج»، و«أكياس» تلاقي «كيس» */
+function arForms(t){
+  const out=[t]; const seen={}; seen[t]=1;
+  const add=function(x){ if(x&&x.length>=2&&!seen[x]){ seen[x]=1; out.push(x); } };
+  const stripLead=function(b){
+    const m=String(b).match(/^(?:وال|بال|كال|فال|ال|و|ب|ل|ف)(.{2,})$/);
+    return m?m[1]:null;
+  };
+  const bases=[t]; const l0=stripLead(t); if(l0) bases.push(l0);
+  bases.forEach(function(b){ add(b); });
+  const sufs=['ات','ون','ين','ان','ها','هم','هن','كم','كن','نا','ية','يه','ه','ك','ي'];
+  bases.slice().forEach(function(b){
+    sufs.forEach(function(suf){
+      if(b.length>suf.length+1 && b.slice(-suf.length)===suf){
+        const st=b.slice(0,-suf.length);
+        add(st); const l1=stripLead(st); if(l1) add(l1);
+      }
+    });
+  });
+  return out;
+}
 /* what a customer types -> the family (group id) or the whole section (#cat) it means */
 const SYN={
   'علبه':['g-box','g-gift'],'علب':['g-box','g-gift'],'علبة':['g-box','g-gift'],'علبه هدايا':['g-gift'],'بوكس':['g-box'],'بوكسات':['g-box'],'بوكسه':['g-box'],
@@ -564,6 +585,24 @@ function search(q){
           const forms=(t.length>3 && t.indexOf('ال')===0)?[t,t.slice(2)]:(t.length>2?[t,'ال'+t]:[t]);
           for(let fi=0; fi<forms.length; fi++){
             if(hay.indexOf(forms[fi])>=0){ hit=true; score+=(fi===0?1:1); break; }
+          }
+        }
+        /* الجمع/المفرد والأداة: «منتجات» = «منتج» */
+        if(!hit){
+          const vf=arForms(t);
+          for(let vi=1; vi<vf.length; vi++){
+            if(vf[vi].length>=3 && hay.indexOf(vf[vi])>=0){ hit=true; score+=1; break; }
+          }
+        }
+        /* نفس الجذور في القاموس المختصر (SYN) */
+        if(!hit){
+          const vf=arForms(t);
+          for(let vi=1; vi<vf.length && !hit; vi++){
+            const sy2=SYN[vf[vi]];
+            if(sy2){ sy2.forEach(function(s2){
+              if(String(s2).charAt(0)==='#'){ if((p.cat||'')===String(s2).slice(1)){ hit=true; score+=1; } }
+              else if(p.group_id===s2){ hit=true; byFamily=true; score+=2; }
+            }); }
           }
         }
         if(!hit) ok=false;

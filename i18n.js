@@ -135,6 +135,22 @@ Object.assign(DICT,{
 "de": "Was wir von Ihnen erfassen und wofür Ihre Daten genutzt werden."
 }
 });
+Object.assign(DICT,{
+/* 2026-12-27: أسماء الخامات ثابتة — قاموس مكتوب بإيد، مش ترجمة آلية */
+"كرافت":{"en":"Kraft","fr":"Kraft","de":"Kraft"},
+"ورق كرافت":{"en":"Kraft paper","fr":"Papier kraft","de":"Kraftpapier"},
+"كرافت ايتاب":{"en":"Kraft paper","fr":"Papier kraft","de":"Kraftpapier"},
+"دوبلكس":{"en":"Duplex board","fr":"Carton duplex","de":"Duplexkarton"},
+"بريستول":{"en":"Bristol board","fr":"Carton bristol","de":"Bristolkarton"},
+"كوشيه":{"en":"Coated paper","fr":"Papier couché","de":"Gestrichenes Papier"},
+"ورق زبدة":{"en":"Butter paper","fr":"Papier paraffiné","de":"Butterpapier"},
+"خيش":{"en":"Hessian","fr":"Toile de jute","de":"Jutegewebe"},
+"سيلوفان":{"en":"Cellophane","fr":"Cellophane","de":"Zellglas"},
+"فينيل":{"en":"Vinyl","fr":"Vinyle","de":"Vinyl"},
+"استيكر لامع":{"en":"Glossy sticker","fr":"Autocollant brillant","de":"Glanzaufkleber"},
+"استيكر مطفي":{"en":"Matte sticker","fr":"Autocollant mat","de":"Mattaufkleber"},
+"ورق مقوى":{"en":"Cardboard","fr":"Carton rigide","de":"Pappe"}
+});
 Object.assign(DICT,{"ابعتلي كود الاستعادة": {"en": "Send me a recovery code", "fr": "Envoyez-moi un code de récupération", "de": "Senden Sie mir einen Wiederherstellungscode"}, "ليه تسجّل دخول؟": {"en": "Why sign in?", "fr": "Pourquoi se connecter ?", "de": "Warum anmelden?"}, "رقم كل طلب وحالته وتفاصيله": {"en": "Every order number, its status and details", "fr": "Le numéro de chaque commande, son statut et ses détails", "de": "Jede Bestellnummer, ihr Status und ihre Details"}, "محفوظ عشان تطلب أسرع": {"en": "Saved so you can order faster", "fr": "Enregistré pour commander plus vite", "de": "Gespeichert, damit Sie schneller bestellen"}, "تربطه بالحساب وتستعيد كلمة السر بنفسك": {"en": "Linked to your account, and you can reset your password yourself", "fr": "Lié à votre compte, et vous réinitialisez votre mot de passe vous-même", "de": "Mit Ihrem Konto verknüpft, Passwort selbst zurücksetzen"}, "مش عندك حساب؟": {"en": "No account yet?", "fr": "Pas encore de compte ?", "de": "Noch kein Konto?"}, "اعمل حساب في دقيقة": {"en": "Create one in a minute", "fr": "Créez-en un en une minute", "de": "In einer Minute erstellt"}, "وصلتك رسالة على بريدك — افتحها واضغط": {"en": "We sent you an email — open it and tap", "fr": "Un e-mail vous a été envoyé — ouvrez-le et appuyez sur", "de": "Wir haben Ihnen eine E-Mail geschickt — öffnen Sie sie und tippen Sie auf"}, "لينك التأكيد": {"en": "the confirmation link", "fr": "le lien de confirmation", "de": "den Bestätigungslink"}, "، وبعدها ارجع هنا واضغط «تحققت — حدّث الحالة».": {"en": ", then come back here and tap “I confirmed — refresh status”.", "fr": ", puis revenez ici et appuyez sur « J’ai confirmé — actualiser ».", "de": ", dann kommen Sie hierher zurück und tippen Sie auf „Bestätigt — Status aktualisieren“."}});
 const DICT_PREFIX={"حدد التصميم لكل بند مطبوع قبل الطلب:":{"en": "Choose the design for every printed item before ordering:", "fr": "Choisissez le design de chaque article imprimé avant de commander :", "de": "Wählen Sie vor der Bestellung das Design für jede bedruckte Position:"},"الطباعة بتبدأ من":{"en": "Printing starts at", "fr": "L’impression démarre à partir de", "de": "Der Druck beginnt ab"}};
 const DICT_MID={"— البند:":{"en": "— Item:", "fr": "— Article :", "de": "— Position:"},"البند المطبوع مينفعش ينزل تحت كده.":{"en": "a printed item cannot go below that.", "fr": "un article imprimé ne peut pas descendre en dessous.", "de": "eine bedruckte Position kann nicht darunter liegen."},"لو عايز كمية أقل اختار «سادة» الأول.":{"en": "For a smaller quantity, choose “Plain” first.", "fr": "Pour une quantité inférieure, choisissez d’abord « Uni ».", "de": "Für eine kleinere Menge wählen Sie zuerst „Unbedruckt“."}};
