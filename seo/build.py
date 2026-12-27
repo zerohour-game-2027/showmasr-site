@@ -464,6 +464,19 @@ def sync_release():
     print('release: %s · %s' % (out.get('version'), size_txt or 'size?'))
 
 CAT_SLUG = {'تغليف': 'packaging', 'طباعة': 'printing', 'دعاية': 'ads'}
+
+
+def cat_slug(name, name_en=''):
+    """نفس قاعدة الموقع (app.js): أسماء معروفة ليها سلاج ثابت، وغيرها من الاسم الإنجليزي
+    وإلا هاش ثابت من الاسم العربي — عشان الرابط ما يتغيرش أبدًا."""
+    name = str(name or '').strip()
+    if name in CAT_SLUG:
+        return CAT_SLUG[name]
+    base = re.sub(r'[^a-z0-9]+', '-', str(name_en or '').strip().lower()).strip('-')
+    if not base:
+        import hashlib
+        base = 'cat-' + hashlib.sha1(name.encode('utf-8')).hexdigest()[:8]
+    return base[:48]
 CAT_META = {
     'تغليف': ('التغليف — بوكسات وشنط وأكياس | شومصر',
               'بوكسات وشنط كرافت وكوشيه وأكياس جرار وعلب هدايا، بمقاسات وأسعار الوحدة وحد أدنى واضح للكمية. من شومصر.'),
@@ -482,7 +495,24 @@ def build_cat_pages(groups, products):
     tpl = io.open(SITE + '/groups.html', encoding='utf-8').read()
     live_ids = {str(p.get('group_id') or '') for p in products if not p.get('parent_id')}
     made = []
-    for cat, slug in CAT_SLUG.items():
+    try:
+        dbcats = api('categories?select=id,name,name_en,description,visible,sort&visible=eq.true&order=sort.asc') or []
+    except Exception:
+        dbcats = []
+    catlist = []
+    for c in dbcats:
+        cn = str(c.get('name') or c.get('id') or '').strip()
+        if not cn:
+            continue
+        # صفوف الفحص/التجربة مبتتنشرش
+        if re.search(r'(^|[-_. ])(qa|test|zz|zztest|dummy|parity|del)([-_. ]|$)', cn.lower()) or cn.lower().startswith('qa'):
+            print('SKIP-TEST-CAT %s' % cn)
+            continue
+        catlist.append((cn, cat_slug(cn, c.get('name_en') or '')))
+    for cn, sl in CAT_SLUG.items():
+        if cn not in [x[0] for x in catlist]:
+            catlist.append((cn, sl))
+    for cat, slug in catlist:
         url = '%s/cat/%s.html' % (BASE, slug)
         has_own = any(str(g.get('id') or '') in live_ids for g in groups if g.get('cat') == cat)
         fb = [gid for gid in CAT_FALLBACK.get(cat, []) if gid in live_ids]
@@ -520,7 +550,14 @@ def build_cat_pages(groups, products):
             os.makedirs(SITE + '/cat', exist_ok=True)
             io.open(SITE + '/cat/%s.html' % slug, 'w', encoding='utf-8').write(stub)
             continue
-        title, desc = CAT_META[cat]
+        _meta = CAT_META.get(cat)
+        if _meta:
+            title, desc = _meta
+        else:
+            _row = [c for c in dbcats if str(c.get('name') or '') == cat]
+            _d = str((_row[0].get('description') if _row else '') or '').strip()
+            title = '%s | شومصر' % cat
+            desc = _d or ('%s من شومصر — منتجات وأسعار وحد أدنى واضح للكمية.' % cat)
         t = tpl
         t = re.sub(r'<link rel="canonical" href="[^"]*"', '<link rel="canonical" href="%s"' % url, t, count=1)
         t = re.sub(r'<meta property="og:url" content="[^"]*"', '<meta property="og:url" content="%s"' % url, t, count=1)

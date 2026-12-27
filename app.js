@@ -20,9 +20,54 @@ function sbClient(){
   return _sbClient;
 }
 var WA='201270203871';
-const CATS=[['تغليف','التغليف'],['طباعة','الطباعة'],['دعاية','الدعاية']];
+/* 2026-12-27: الفئات بقت من الداتا (categories.visible=true) — أي فئة جديدة تظهر في
+   الـnav ولها صفحة /cat/<slug>.html من غير أي بناء يدوي. الافتراضي هنا احتياطي
+   لو الداتا مش متاحة أو الكاش لسه فاضي. */
+const CATS_DEF=[['تغليف','التغليف'],['طباعة','الطباعة'],['دعاية','الدعاية']];
+const CATS=CATS_DEF.map(function(x){return x.slice();});
 /* كل قسم ليه صفحة ثابتة /cat/<slug>.html — مفيش روابط بباراميتر عشان الـcanonical */
 const CAT_SLUG={'تغليف':'packaging','طباعة':'printing','دعاية':'ads'};
+function catSlug(name,nameEn){
+  name=String(name||'').trim();
+  if(CAT_SLUG[name]) return CAT_SLUG[name];
+  var base=String(nameEn||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+  if(!base){ var h=5381; for(var i=0;i<name.length;i++){ h=((h*33)^name.charCodeAt(i))>>>0; } base='cat-'+h.toString(16).slice(0,8); }
+  return base.slice(0,48);
+}
+function applyCats(rows){
+  if(!rows||!rows.length) return false;
+  var seen={}, changed=false;
+  rows.forEach(function(c){
+    var n=String(c.name||c.id||'').trim(); if(!n) return;
+    /* صفوف الفحص/التجربة مش بتظهر في الـnav */
+    if(/(^|[-_. ])(qa|test|zz|zztest|dummy|parity|del)([-_. ]|$)/i.test(n)||/^qa/i.test(n)) return;
+    var sl=catSlug(n,c.name_en||'');
+    if(!CAT_SLUG[n]){ CAT_SLUG[n]=sl; }
+    if(!CATS.some(function(x){return x[0]===n;})){ CATS.push([n,'ال'+n.replace(/^ال/,'')]); changed=true; }
+    seen[n]=1;
+  });
+  return changed;
+}
+try{
+  var _cc=JSON.parse(localStorage.getItem('sm_cats')||'null');
+  if(_cc&&_cc.v&&_cc.v.length) applyCats(_cc.v);
+}catch(e){}
+(function loadCats(){
+  try{
+    fetch(SB_URL+'/rest/v1/categories?select=id,name,name_en,visible,sort&visible=eq.true&order=sort.asc',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}})
+      .then(function(r){ return r.ok?r.json():[]; })
+      .then(function(rows){
+        rows=rows||[];
+        if(!rows.length) return;
+        try{ localStorage.setItem('sm_cats',JSON.stringify({t:Date.now(),v:rows})); }catch(e){}
+        var changed=applyCats(rows);
+        if(changed){
+          try{ var hd=document.getElementById('hd'); if(hd) hd.innerHTML=header(window.__HDPAGE||''); }catch(e){}
+          try{ var ft=document.getElementById('ft'); if(ft) ft.innerHTML=footer(); }catch(e){}
+        }
+      },function(){});
+  }catch(e){}
+})();
 function catHref(cat){ var sl=CAT_SLUG[cat]; return sl?('/cat/'+sl+'.html'):'/groups.html'; }
 const IMG_BASE='https://showmasr.com/img/';
 /* تسجيل الـservice worker: بيخلي المتصفح يتحقق من الصور والصفحات من الشبكة كل مرة (no-cache)
@@ -351,6 +396,7 @@ function updateCartBadge(){
   document.querySelectorAll('.cn-cart .cn-badge').forEach(function(b){ b.textContent=n>99?'99':String(n); b.hidden=!n; });
 }
 function header(active){
+ window.__HDPAGE=active||'';
   return `<header class="top"><div class="wrap bar">
    <a class="logo" href="/"><span class="mk"><img src="${IMG_BASE}logo.png" alt="ShowMasr"></span><span>ShowMasr</span></a>
    <div class="srch" id="smSearch">
