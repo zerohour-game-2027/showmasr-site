@@ -77,15 +77,15 @@
     /* design_choice = اللي العميل اختاره في السلة (معايا التصميم / تصميم / تصميم لوجو)
        design_service = اللي متسجل في الطلب — «معايا التصميم» بيتسجل null زي النسخة القديمة */
     var dc=(l&&l.design_choice)||(l&&l.design_service)||(l&&l.design)||'';
-    if(dc==='ready') return 'جاهز عندي';
+    if(dc==='ready') return 'معايا التصميم';
     if(dc==='logo') return 'مطلوب تصميم لوجو من شومصر';
     if(dc==='design') return 'مطلوب تصميم من شومصر';
     if(dc) return 'مطلوب تصميم من شومصر';
     /* طلبات قديمة: «معايا التصميم» كانت بتتسجل null — لو البند عليه ملف من العميل
        يبقى التصميم معاه، بدل ما نكتب «لسه ما اتحددش» وهي غلط */
     var hasFile=(l&&(l.file_name||l.file_path||(l.file_url&&!/^https?:\/\//i.test(String(l.file_url)))||(Array.isArray(l.files)&&l.files[0]&&(l.files[0].name||l.files[0].path))));
-    if(hasFile) return 'جاهز عندي';
-    /* مفيش اختيار = مفيش ادّعاء: ما نكتبش «جاهز عندي» من غير ما العميل يقولها */
+    if(hasFile) return 'معايا التصميم';
+    /* مفيش اختيار = مفيش ادّعاء: ما نكتبش «معايا التصميم» من غير ما العميل يقولها */
     return 'لسه ما اتحددش';
   };
   /* لغة نص الطلب: بتتبع لغة الواجهة (sm_lang) — العربي هو الأصل وبيفضل زي ما هو بالحرف */
@@ -100,7 +100,7 @@
     'en':{'طلب جديد من شومصر':'New order from ShowMasr','الاسم: ':'Name: ','الموبايل: ':'Phone: ','التوصيل: ':'Delivery: ',
       'عدد البنود: ':'Items: ','اللوجو: ':'Logo: ','مش مطلوب':'not required','مع الطلب':'attached','لسه ما اتبعتش':'not sent yet',
       'مقاس مخصوص: ':'Custom size: ','المواصفات: ':'Specs: ','الكمية: ':'Qty: ','المقاس: ':'Size: ','الطباعة: ':'Print: ',
-      'التصميم: ':'Design: ','الملف: ':'File: ','اللوجو: ':'Logo: ','هيتعمل':'made by ShowMasr','هيتبعت على واتساب':'sent on WhatsApp','جاهز عندي':'ready (customer)','مطلوب تصميم من شومصر':'design by ShowMasr','مطلوب تصميم لوجو من شومصر':'logo design by ShowMasr','لسه ما اتحددش':'not set yet',
+      'التصميم: ':'Design: ','الملف: ':'File: ','اللوجو: ':'Logo: ','هيتعمل':'made by ShowMasr','هيتبعت على واتساب':'sent on WhatsApp','معايا التصميم':'I have the design','مطلوب تصميم من شومصر':'design by ShowMasr','مطلوب تصميم لوجو من شومصر':'logo design by ShowMasr','لسه ما اتحددش':'not set yet',
       'ملاحظات: ':'Notes: ','سعر البند: ':'Line price: ','المنتجات: ':'Products: ','الإجمالي المبدئي: ':'Estimated total: ',' ج.م':' EGP',
       'سعر البند: المبيعات هتبلغك بيه على حسب المقاس':'Line price: sales will confirm it for the custom size',
       'سعر البند: السعر مش متسجل على البند ده، المبيعات هتأكده':'Line price: not recorded on this line, sales will confirm',
@@ -110,7 +110,7 @@
     'fr':{'طلب جديد من شومصر':'Nouvelle commande ShowMasr','الاسم: ':'Nom : ','الموبايل: ':'Téléphone : ','التوصيل: ':'Livraison : ',
       'عدد البنود: ':'Articles : ','اللوجو: ':'Logo : ','مش مطلوب':'non requis','مع الطلب':'joint','لسه ما اتبعتش':'pas encore envoyé',
       'مقاس مخصوص: ':'Taille sur mesure : ','المواصفات: ':'Spécifications : ','الكمية: ':'Quantité : ','المقاس: ':'Taille : ','الطباعة: ':'Impression : ',
-      'التصميم: ':'Design : ','الملف: ':'Fichier : ','اللوجو: ':'Logo : ','هيتعمل':'réalisé par ShowMasr','هيتبعت على واتساب':'envoyé sur WhatsApp','جاهز عندي':'prêt (client)','مطلوب تصميم من شومصر':'design par ShowMasr','مطلوب تصميم لوجو من شومصر':'design du logo par ShowMasr','لسه ما اتحددش':'pas encore défini',
+      'التصميم: ':'Design : ','الملف: ':'Fichier : ','اللوجو: ':'Logo : ','هيتعمل':'réalisé par ShowMasr','هيتبعت على واتساب':'envoyé sur WhatsApp','معايا التصميم':'j’ai le design','مطلوب تصميم من شومصر':'design par ShowMasr','مطلوب تصميم لوجو من شومصر':'design du logo par ShowMasr','لسه ما اتحددش':'pas encore défini',
       'ملاحظات: ':'Remarques : ','سعر البند: ':'Prix de la ligne : ','المنتجات: ':'Produits : ','الإجمالي المبدئي: ':'Total estimé : ',' ج.م':' EGP',
       'سعر البند: المبيعات هتبلغك بيه على حسب المقاس':'Prix de la ligne : le service commercial le confirmera pour la taille sur mesure',
       'سعر البند: السعر مش متسجل على البند ده، المبيعات هتأكده':'Prix de la ligne : non enregistré, le service commercial le confirmera',
@@ -120,7 +120,7 @@
     'de':{'طلب جديد من شومصر':'Neue Bestellung von ShowMasr','الاسم: ':'Name: ','الموبايل: ':'Telefon: ','التوصيل: ':'Lieferung: ',
       'عدد البنود: ':'Positionen: ','اللوجو: ':'Logo: ','مش مطلوب':'nicht erforderlich','مع الطلب':'beigefügt','لسه ما اتبعتش':'noch nicht gesendet',
       'مقاس مخصوص: ':'Sondermaß: ','المواصفات: ':'Spezifikationen: ','الكمية: ':'Menge: ','المقاس: ':'Maß: ','الطباعة: ':'Druck: ',
-      'التصميم: ':'Design: ','الملف: ':'Datei: ','اللوجو: ':'Logo: ','هيتعمل':'von ShowMasr erstellt','هيتبعت على واتساب':'per WhatsApp gesendet','جاهز عندي':'fertig (Kunde)','مطلوب تصميم من شومصر':'Design von ShowMasr','مطلوب تصميم لوجو من شومصر':'Logo-Design von ShowMasr','لسه ما اتحددش':'noch nicht festgelegt',
+      'التصميم: ':'Design: ','الملف: ':'Datei: ','اللوجو: ':'Logo: ','هيتعمل':'von ShowMasr erstellt','هيتبعت على واتساب':'per WhatsApp gesendet','معايا التصميم':'Design liegt vor','مطلوب تصميم من شومصر':'Design von ShowMasr','مطلوب تصميم لوجو من شومصر':'Logo-Design von ShowMasr','لسه ما اتحددش':'noch nicht festgelegt',
       'ملاحظات: ':'Notizen: ','سعر البند: ':'Positionspreis: ','المنتجات: ':'Produkte: ','الإجمالي المبدئي: ':'Geschätzte Summe: ',' ج.م':' EGP',
       'سعر البند: المبيعات هتبلغك بيه على حسب المقاس':'Positionspreis: wird vom Vertrieb für das Sondermaß bestätigt',
       'سعر البند: السعر مش متسجل على البند ده، المبيعات هتأكده':'Positionspreis: nicht erfasst, der Vertrieb bestätigt ihn',

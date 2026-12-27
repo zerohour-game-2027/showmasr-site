@@ -254,7 +254,9 @@ function cartItemsPayload(list){
     print_option_id:(l.print_on?(l.print_option_id||null):null),print_mode:(l.print_mode||null),
     print_note:(l.print_on?(l.print_note||null):null),
     /* نفس عُرف النسخة القديمة: معايا التصميم = null، وغير كده اسم الخدمة */
-    design_service:(l.print_on&&(l.design_choice==='ready'||l.design_choice==='design'||l.design_choice==='logo'))?l.design_choice:null}));
+    /* 2026-12-27: sm_site_order_create بترفض 'ready' («خدمة التصميم غلط») فبتبعتها null زي العُرف القديم.
+       لو السيرفر بقى يقبل 'ready' نبعت l.design_choice هنا على طول. */
+    design_service:(l.print_on&&(l.design_choice==='design'||l.design_choice==='logo'))?l.design_choice:null}));
 }
 async function placeOrder(customer, items, logoChanged){
   const s=sess(); if(!s) throw new Error('سجّل دخول الأول');

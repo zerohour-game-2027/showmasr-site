@@ -791,9 +791,9 @@ function canPrint(l){
   return !!l.print_on;
 }
 function designLine(l){
-  if(l.design_service==='ready'||l.design==='ready') return 'جاهز عندي';
+  if(l.design_service==='ready'||l.design==='ready'||l.design_choice==='ready') return 'معايا التصميم';
   if(l.design_service||l.design) return 'مطلوب تصميم من شومصر';
-  return 'جاهز عندي';
+  return 'معايا التصميم';
 }
 function cartWaText(o){
   /* المصدر الموحّد للنص المعتمد: ordertext.js (نفس الملف بيستخدمه الموقع واللوحة) */
