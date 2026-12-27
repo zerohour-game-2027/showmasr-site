@@ -1,13 +1,13 @@
 {
- "version": "1.15.04",
- "versionName": "1.15.04",
- "versionCode": 319,
- "vc": 319,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.15.04.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.15.04.apk",
- "apkSha256": "bc819d21f553b3b22755394fe17c6496082d4a211e4db38a7e2d41fd5a61412c",
- "sha256": "bc819d21f553b3b22755394fe17c6496082d4a211e4db38a7e2d41fd5a61412c",
- "size": 8254021,
- "notes": "• شريط السعر في صفحة المنتج بقى فوق شريط التبويبات (كان بيتقطع تحته)\n• «اسحب لليسار تشوف أكثر» بقى له مسافة فوق الكروت ووضوح أعلى\n• سطرا مدة التنفيذ والشحن بالأرقام العربية زي الموقع\n• صندوق المقاس المخصوص بقى واحد بس",
- "lastModified": "2026-12-28T01:14:00Z"
+ "version": "1.15.05",
+ "versionName": "1.15.05",
+ "versionCode": 320,
+ "vc": 320,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.15.05.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.15.05.apk",
+ "apkSha256": "779f0345114dbd49c03348676463636c1aca2d4ff0b94e6397a45760bbd7430e",
+ "sha256": "779f0345114dbd49c03348676463636c1aca2d4ff0b94e6397a45760bbd7430e",
+ "size": 8532549,
+ "notes": "• صور «منتجات مماثلة» بقت تتحمّل — كان التطبيق بيطلب نسخة webp مش موجودة لأي منتج أصله jpg\n• شريط السعر فوق شريط التبويبات\n• «اسحب لليسار تشوف أكثر» بمسافة ووضوح أعلى\n• سطرا مدة التنفيذ والشحن بالأرقام العربية زي الموقع",
+ "lastModified": "2026-12-28T01:20:00Z"
 }
