@@ -12,11 +12,13 @@ const ABC = 'abcdefghijklmnopqrstuvwxyz0123456789';
 const seg = (n: number) => Array.from(crypto.getRandomValues(new Uint8Array(n))).map(b => ABC[b % ABC.length]).join('');
 const b64 = (buf: ArrayBuffer) => btoa(String.fromCharCode(...new Uint8Array(buf)));
 
-const ALLOWED = new Set(['https://admin.showmasr.com', 'https://showmasr.com', 'https://www.showmasr.com']);
+/* تطبيق العميل WebView بيفتح الصفحة من file:///android_asset/www/index.html،
+   فالأوريجن اللي بيتبعت هو "null". قبل كده كنا بنرد بأوريجن admin.showmasr.com
+   في المتصفح بيرفض الرد كله ويبان للعميل «مفيش اتصال بالإنترنت». الحل: * لكل الأوريجنز
+   (مفيش كوكيز هنا — التصريح بيتحقق من توكن الجلسة في الهيدر). */
 function cors(req: Request): Record<string, string> {
-  const o = req.headers.get('origin') || '';
   return {
-    'Access-Control-Allow-Origin': ALLOWED.has(o) ? o : 'https://admin.showmasr.com',
+    'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info',
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     'Access-Control-Max-Age': '86400',
