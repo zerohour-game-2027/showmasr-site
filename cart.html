@@ -32,17 +32,6 @@
     <div class="min" style="font-size:12px;font-weight:800">خطوة ٢ من ٢</div>
    </div>
    <div id="rvLines"></div>
-   <div class="info" id="rvLogoCard" style="margin-top:10px">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b style="font-size:14px">اللوجو</b></div>
-    <div class="min" style="margin-top:6px;font-size:12px;line-height:1.8">اللوجو اللي بنطبعه بنحتفظ بيه عندنا باسمك، فمش هتحتاج تبعته كل مرة. لو غيرته، قولنا عشان منطبعش القديم.</div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:9px">
-     <button type="button" id="rvLogoFirst" onclick="rvLogoPick('first')" style="flex:1;min-width:120px;padding:10px 12px;border-radius:11px;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--ink)">دي أول مرة أطلب</button>
-     <button type="button" id="rvLogoSame" onclick="rvLogoPick('same')" style="flex:1;min-width:120px;padding:10px 12px;border-radius:11px;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--ink)">هو هو</button>
-     <button type="button" id="rvLogoChanged" onclick="rvLogoPick('changed')" style="flex:1;min-width:120px;padding:10px 12px;border-radius:11px;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--ink)">غيرته</button>
-    </div>
-    <div id="rvLogoMsg" class="min" style="margin-top:7px;font-size:11.5px"></div>
-   </div>
-
    <div class="info" style="margin-top:10px">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b style="font-size:14px">بياناتك</b><button type="button" onclick="rvEdit()" style="border:0;background:transparent;color:var(--or);font-weight:900;font-family:inherit;cursor:pointer;font-size:13px">تعديل</button></div>
     <div id="rvCust" data-udata style="margin-top:8px"></div>
@@ -309,7 +298,7 @@ function paint(){
  const c=AUTH.cart(); loadNames(c); document.getElementById('cnt').textContent=c.length+' بند'+(c.length>=10?' (أقصى ١٠ بنود)':'');
  const el=document.getElementById('lines');
  el.innerHTML=c.length?c.map(l=>l.custom?customCard(l):`<div class="info" style="margin-bottom:10px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center">
-   <div><div style="font-weight:800">${SM.bdi(esc(lineName(l)))}${l.material_name?`<span style="font-weight:800;color:var(--or)"> — ${esc(l.material_name)}</span>`:""}</div><div class="min" style="font-size:12.5px">${Number(l.price)>0?`${SM.money(l.price)} ج.م / ${esc(Number(l.per)>1?(SM.money(l.per)+' '+l.unit):l.unit)}`:'حسب المقاس — اطلب عرض سعر'}</div>${l.print_on?'<div class="min" style="font-size:12px;margin-top:4px">مطبوع · '+esc(l.print_note||'لوجو لون واحد وجه واحد')+((Number(l.print_faces)===2&&!/وجه/.test(String(l.print_note||'')))?' — وجهين':'')+(l.print_color_name?' — لون: '+esc(l.print_color_name):'')+(l.file?' — '+esc(l.file):(l.file_mode==='whatsapp'?' — التصميم هيتبعت على واتساب':''))+'</div>'+logoBtn(l)+printNoteLine():'<div class="min" style="font-size:12px;margin-top:4px">من غير طباعة ومن غير ملف</div>'}${designPick(l)}${notesField(l)}</div>
+   <div><div style="font-weight:800">${SM.bdi(esc(lineName(l)))}${l.material_name?`<span style="font-weight:800;color:var(--or)"> — ${esc(l.material_name)}</span>`:""}</div><div class="min" style="font-size:12.5px">${Number(l.price)>0?`${SM.money(l.price)} ج.م / ${esc(Number(l.per)>1?(SM.money(l.per)+' '+l.unit):l.unit)}`:'حسب المقاس — اطلب عرض سعر'}</div>${l.print_on?'<div class="min" style="font-size:12px;margin-top:4px">مطبوع · '+esc(l.print_note||'لوجو لون واحد وجه واحد')+((Number(l.print_faces)===2&&!/وجه/.test(String(l.print_note||'')))?' — وجهين':'')+(l.print_color_name?' — لون: '+esc(l.print_color_name):'')+(l.file?' — '+esc(l.file):(l.file_mode==='whatsapp'?' — <span style="color:#E85D04;font-weight:900">التصميم هيتبعت على واتساب</span>':''))+'</div>'+logoBtn(l)+printNoteLine():'<div class="min" style="font-size:12px;margin-top:4px">من غير طباعة ومن غير ملف</div>'}${designPick(l)}${notesField(l)}</div>
    <div class="lnside" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;row-gap:8px;justify-content:flex-end;margin-inline-start:auto">
     <div class="qty" style="margin:0;gap:6px"><button type="button" aria-label="أقل" onclick="qtyDown(\'${l.lid||l.id}\')">−</button><input value="${l.qty}" readonly aria-label="الكمية" style="width:78px"><button type="button" aria-label="أكتر" onclick="AUTH.bumpQty('${l.lid||l.id}',1);paint()">+</button></div>
     <span style="color:var(--or);font-weight:900;white-space:nowrap">${Number(l.price)>0?SM.money(SM.lineTotalOf(l))+' ج.م':'حسب المقاس'}</span>
@@ -337,7 +326,7 @@ upOne.onchange=async function(){
  catch(e){ msg('الملف مش اترفع دلوقتي — جرّب تاني، أو ابعت التصميم على واتساب.'); }
 };
 /* ===== مراجعة الطلب — خطوة ٢ من ٢ (مطابقة للمرجع) ===== */
-var rvMode='send', rvVals=null, rvLogo=null;
+var rvMode='send', rvVals=null, rvLogo=null, rvLogoBy={};
 function rvKv(k,v){ return '<div style="display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px dashed var(--line)"><span class="min" style="font-size:12.5px">'+k+'</span><b style="font-size:13px;text-align:end">'+v+'</b></div>'; }
 function rvCard(title,body,editable){
   return '<div class="info" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b style="font-size:14px">'+title+'</b>'
@@ -345,32 +334,37 @@ function rvCard(title,body,editable){
    +'</div><div style="margin-top:8px">'+body+'</div></div>';
 }
 function rvDesignName(v){ return ({ready:'معايا التصميم',design:'تصميم',logo:'تصميم لوجو'})[v]||''; }
-function rvLineBody(l){
+function rvLineBody(l,li){
   var r='';
   r+=rvKv('المنتج', SM.bdi(esc(lineName(l)))+(l.material_name?' — '+esc(l.material_name):''));
   if(l.custom){ r+=rvKv('المقاس', SM.bdi(esc(l.custom_size||'—'))); if(l.custom_specs) r+=rvKv('المواصفات', esc(l.custom_specs)); }
   r+=rvKv('الكمية', SM.bdi(esc(String(l.qty)))+' '+esc(String(l.unit||'').trim()));
   r+=rvKv('الطباعة', l.print_on ? (esc(l.print_note||'لوجو لون واحد وجه واحد')+(Number(l.print_faces)===2&&!/وجه/.test(String(l.print_note||''))?' — وجهين':'')+(l.print_color_name?' — لون: '+esc(l.print_color_name):'')+(l.design_choice?' — '+esc(rvDesignName(l.design_choice)):'')) : 'سادة — من غير طباعة');
   if(l.notes) r+=rvKv('ملاحظات', esc(l.notes));
-  r+=rvKv('الملف المرفق', l.file ? esc(l.file) : (l.print_on ? (l.file_mode==='whatsapp'?'هيتبعت على واتساب':'لسه ما اترفعش') : '—'));
+  r+=rvKv('الملف المرفق', l.file ? esc(l.file) : (l.print_on ? (l.file_mode==='whatsapp'?'<span style="color:#E85D04;font-weight:900">هيتبعت على واتساب</span>':'لسه ما اترفعش') : '—'));
+  /* 2026-12-27: بند اللوجو بقى جوه كل بند مطبوع لوحده — البند الساده ملهوش لوجو خالص */
+  if(l.print_on){
+    var _k=String(li);
+    var _opts=[['first','دي أول مرة أطلب'],['same','هو هو'],['changed','غيرته']];
+    r+='<div style="padding:8px 0;border-bottom:1px dashed var(--line)"><div class="min" style="font-size:12.5px;margin-bottom:7px">اللوجو على البند ده</div><div style="display:flex;gap:8px;flex-wrap:wrap">'
+      +_opts.map(function(o){var on=(rvLogoBy[_k]===o[0]);
+        return '<button type="button" onclick="rvLogoPick(\''+_k+'\',\''+o[0]+'\')" style="flex:1;min-width:104px;padding:9px 10px;border-radius:11px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;border:1.5px solid '+(on?'var(--or)':'var(--line)')+';background:'+(on?'rgba(255,138,61,.12)':'var(--card)')+';color:'+(on?'var(--or)':'var(--ink)')+'">'+o[1]+'</button>';}).join('')
+      +'</div><div class="min" id="rvLogoMsg_'+_k+'" style="margin-top:6px;font-size:11.5px;color:#C0390F"></div></div>';
+  }
   r+=rvKv('سعر الكمية', Number(l.price)>0 ? (SM.money(SM.lineTotalOf(l))+' ج.م') : 'حسب المقاس');
   return r;
 }
 function showReview(mode,v){
   var c=AUTH.cart(); if(!c.length) return;
   rvMode=mode; rvVals=v;
-  document.getElementById('rvLines').innerHTML=c.map(function(l){ return rvCard('البند', rvLineBody(l), true); }).join('');
+  document.getElementById('rvLines').innerHTML=c.map(function(l,i){ return rvCard('البند', rvLineBody(l,i), true); }).join('');
   document.getElementById('rvCust').innerHTML=rvKv('الاسم', esc(v.name))+rvKv('رقم واتساب للتواصل','<bdi dir="ltr">'+esc(v.phone)+'</bdi>')+rvKv('العنوان', esc(v.addr));
   var tot=Number(AUTH.cartTotal())||0, ask=c.some(function(l){ return !(Number(l.price)>0); });
   document.getElementById('rvTotal').innerHTML = ask ? (tot>0 ? (SM.money(tot)+' ج.م + بنود حسب المقاس') : 'حسب المقاس — اطلب عرض سعر') : (SM.money(tot)+' ج.م');
   document.getElementById('rvConfirm').textContent = mode==='wa' ? 'تأكيد وابعت الطلب على واتساب' : 'تأكيد وإرسال الطلب';
   document.getElementById('rvMsg').textContent='';
   var anyPrint=c.some(function(l){ return !!l.print_on; });
-  var lc=document.getElementById('rvLogoCard'); if(lc) lc.style.display=anyPrint?'':'none';
-  if(!anyPrint) rvLogo=null;
-  ['first','same','changed'].forEach(function(k){ var b=document.getElementById('rvLogo'+(k==='first'?'First':k==='same'?'Same':'Changed')); if(!b) return;
-    var on=(rvLogo===k); b.style.borderColor=on?'var(--or)':'var(--line)'; b.style.background=on?'rgba(255,138,61,.12)':'var(--card)'; b.style.color=on?'var(--or)':'var(--ink)'; });
-  var lm=document.getElementById('rvLogoMsg'); if(lm) lm.textContent = (anyPrint&&!rvLogo) ? 'اختار حالة اللوجو قبل ما تبعت.' : '';
+  rvLogoBy={};
   var _wt=document.getElementById('rvWaTxt');
   if(_wt) _wt.textContent = anyPrint
     ? 'قرأت إن التصميم هيتبعت على واتساب، وإن الطباعة والتصميم والتوصيل بيتأكدوا مع فريق المبيعات على واتساب قبل التنفيذ.'
@@ -399,9 +393,17 @@ function hideReview(){
   var l=document.getElementById('lines'); if(l) l.style.display='';
   paint();
 }
-window.rvLogoPick=function(k){ rvLogo=k; var lm=document.getElementById('rvLogoMsg'); if(lm) lm.textContent='';
-  ['first','same','changed'].forEach(function(x){ var b=document.getElementById('rvLogo'+(x==='first'?'First':x==='same'?'Same':'Changed')); if(!b) return;
-    var on=(rvLogo===x); b.style.borderColor=on?'var(--or)':'var(--line)'; b.style.background=on?'rgba(255,138,61,.12)':'var(--card)'; b.style.color=on?'var(--or)':'var(--ink)'; });
+window.rvLogoPick=function(li,k){
+  rvLogoBy[String(li)]=k;
+  var lm=document.getElementById('rvLogoMsg_'+li); if(lm) lm.textContent='';
+  var box=document.getElementById('rvLines'); if(!box) return;
+  var btns=box.querySelectorAll('button[onclick^="rvLogoPick(\\''+li+'\\'"]');
+  [].forEach.call(btns,function(b){
+    var on=/\\''+k+'\\'\)/.test(b.getAttribute('onclick')||'');
+    b.style.borderColor=on?'var(--or)':'var(--line)';
+    b.style.background=on?'rgba(255,138,61,.12)':'var(--card)';
+    b.style.color=on?'var(--or)':'var(--ink)';
+  });
 };
 window.rvEdit=hideReview;
 /* كل قواعد السيرفر بالحرف — نفس اللي كانت في زرار الإرسال */
@@ -423,7 +425,9 @@ async function submitSend(){
  if(sendBtn.disabled) return;
  msg('');
  const name=v.name, phone=v.phone, gov=v.gov, area=v.area, street=v.street, bld=v.bld, addr=v.addr;
- const logoChanged = rvLogo==='first' ? true : (rvLogo==='changed' ? true : (rvLogo==='same' ? false : null));
+ /* حالة اللوجو بقت لكل بند؛ للسيرفر بنبعت قيمة واحدة: أول مرة/غيّرته = true، كله «هو هو» = false */
+ var _lg=Object.keys(rvLogoBy).map(function(k){return rvLogoBy[k];});
+ const logoChanged = (_lg.indexOf('first')>=0||_lg.indexOf('changed')>=0) ? true : (_lg.length && _lg.every(function(x){return x==='same';}) ? false : null);
  const label=sendBtn.textContent;
  /* تاب واتساب بيتفتح فورًا في نفس اللحظة (قبل أي انتظار) — بعد كده بنوجّهه لرسالة الطلب */
  var _waWin=null;
@@ -506,8 +510,9 @@ document.getElementById('rvConfirm').onclick=function(){
     var _w=document.getElementById('rvWaWrap'); if(_w){ try{_w.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){} }
     return;
   }
-  var anyP=AUTH.cart().some(function(l){ return !!l.print_on; });
-  if(anyP&&!rvLogo){ var lm=document.getElementById('rvLogoMsg'); if(lm){ lm.style.color='#C0390F'; lm.textContent='اختار حالة اللوجو الأول: «دي أول مرة أطلب» أو «هو هو» أو «غيرته».'; } try{ document.getElementById('rvLogoCard').scrollIntoView({block:'center'}); }catch(e){} return; }
+  var _miss=-1;
+  AUTH.cart().forEach(function(l,i){ if(l.print_on && !rvLogoBy[String(i)] && _miss<0) _miss=i; });
+  if(_miss>=0){ var _lm=document.getElementById('rvLogoMsg_'+_miss); if(_lm){ _lm.style.color='#C0390F'; _lm.textContent='اختار حالة اللوجو للبند ده: «دي أول مرة أطلب» أو «هو هو» أو «غيرته».'; try{ _lm.scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} } return; }
   if(rvMode==='wa'){ waOrder(); } else { submitSend(); }
 };
 

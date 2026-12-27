@@ -270,7 +270,7 @@ window.__SM_PAINT = async function(){
     return line;
   }
   window.orderAsk=function(){
-    if(PRINT.on && NEEDS_COLOR && FILE_MODE!=='whatsapp' && COLOR_NAME.trim().length<2){ say('اكتب اسم اللون الأول (حرفين على الأقل)'); var _in=document.getElementById('pcName'); if(_in) _in.focus(); return; }
+    /* 2026-12-27: اسم اللون اختياري — اللوجو لون واحد وجه واحد مش شرط العميل يكتب اسم اللون */
     var line=pageLine();
     var nm='',ph='';
     try{ var s_=AUTH.sess(); var md=(s_&&s_.user&&s_.user.user_metadata)||{}; nm=md.name||md.full_name||''; ph=md.phone||''; }catch(e){}
@@ -404,7 +404,7 @@ window.__SM_PAINT = async function(){
     upTitle.textContent=picked.length?(picked.length===1?picked[0].name:picked.length+' ملفات جاهزة'):'ارفع ملف التصميم';
   }
   wrapEl.addEventListener('input',function(e){
-    if(e.target&&e.target.id==='pcName'){ COLOR_NAME=e.target.value; var er=document.getElementById('pcNameErr'); if(er) er.textContent=((COLOR_NAME.trim().length>=2||FILE_MODE==='whatsapp')?'':'اكتب اسم اللون (حرفين على الأقل)'); }
+    if(e.target&&e.target.id==='pcName'){ COLOR_NAME=e.target.value; var er=document.getElementById('pcNameErr'); if(er) er.textContent=''; }
   });
   wrapEl.addEventListener('click',function(e){
     var b=e.target&&e.target.closest?e.target.closest('.pchip'):null;
@@ -423,7 +423,7 @@ window.__SM_PAINT = async function(){
         [].forEach.call(_box.querySelectorAll('[data-fm]'),function(x){ x.classList.toggle('on', x.getAttribute('data-fm')===FILE_MODE); });
         var _n=_box.querySelector('[data-fm-note]'); if(_n) _n.style.display=(FILE_MODE==='whatsapp')?'':'none';
         var _ci=document.getElementById('pcName');
-        if(_ci&&_ci.previousElementSibling) _ci.previousElementSibling.textContent='اسم اللون'+(FILE_MODE==='whatsapp'?' (اختياري — اكتبه لو عارفه)':'');
+        if(_ci&&_ci.previousElementSibling) _ci.previousElementSibling.textContent='اسم اللون (اختياري — اكتبه لو عارفه)';
         paintUpload();
         return;
       }
@@ -504,7 +504,7 @@ window.__SM_PAINT = async function(){
   document.getElementById('addc').onclick=async function(){
     say('');
     /* سادة دايمًا متاح: الطباعة اختيار العميل، مش شرط */
-    if(PRINT.on && NEEDS_COLOR && FILE_MODE!=='whatsapp' && COLOR_NAME.trim().length<2){ say('اكتب اسم اللون الأول (حرفين على الأقل)'); var _er=document.getElementById('pcNameErr'); if(_er) _er.textContent='اكتب اسم اللون (حرفين على الأقل)'; var _in=document.getElementById('pcName'); if(_in) _in.focus(); return; }
+    /* اسم اللون اختياري (شوف الملاحظة فوق) */
     var extra={material_id:(MATS[MATI]?MATS[MATI].id:null),material_name:(MATS[MATI]?MATS[MATI].name:null),print_on:!!PRINT.on,print_state:(PRINT.on?'on':'none'),file_mode:(PRINT.on?FILE_MODE:null),file:null,file_url:null,print_price:0,print_color_name:(PRINT.on&&NEEDS_COLOR?COLOR_NAME.trim():null),print_note:printLabel(),print_option_id:(PRINT.on&&PRINT_OPT?PRINT_OPT:null),print_faces:(PRINT.on?PRINT_FACES:1),print_mode:MODE};
     if(PRINT.on && FILE_MODE==='upload' && picked.length){
       if(!AUTH.sess()){ say('سجّل دخول الأول عشان نرفع ملف اللوجو مع الطلب.'); return; }
