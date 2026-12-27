@@ -1,4 +1,6 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><link rel="preconnect" href="https://lxurfcqzxcszkodlatls.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><script src="/errlog.js?v=3"></script><meta name="robots" content="noindex,follow"><script src="/ga.js?v=1" async></script><script src="/fbpixel.js?v=1" async></script><meta charset="utf-8">
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><link rel="preconnect" href="https://lxurfcqzxcszkodlatls.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><script src="/errlog.js?v=3">
+
+</script><meta name="robots" content="noindex,follow"><script src="/ga.js?v=1" async></script><script src="/fbpixel.js?v=1" async></script><meta charset="utf-8">
 
 <meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
 <title>طلباتي — شومصر</title><meta name="description" content="طلباتك في شومصر — رقم الطلب والحالة والإجمالي."><link rel="stylesheet" href="styles.css?v=20261229a"><link rel="canonical" href="https://showmasr.com/orders.html"><meta property="og:type" content="website"><meta property="og:site_name" content="شومصر"><meta property="og:locale" content="ar_EG"><meta property="og:title" content="طلباتي — شومصر"><meta property="og:description" content="حسابك في شومصر — طلباتك وعنوانك."><meta property="og:url" content="https://showmasr.com/orders.html"><meta property="og:image" content="https://showmasr.com/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="طلباتي — شومصر"><meta name="twitter:description" content="حسابك في شومصر — طلباتك وعنوانك."><meta name="twitter:image" content="https://showmasr.com/og-image.jpg"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#FF8A3D"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256"><link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"><style>
@@ -79,7 +81,7 @@ function orderCard(o){
  return `<details class="acct-ord">
   <summary style="cursor:pointer;list-style:none">
    <div class="oh"><b>${escH(o.id)}</b><span class="st" style="color:${stColor(o.status)}">${escH(statusLab(o.status, o.status_label||o.status_name))}</span></div>
-   <a class="waord" href="${SM.waLink(null,SM.orderText({id:o.id,items:(o.order_items||[]),total:o.subtotal,name:(o.customer_name||''),phone:((Array.isArray(o.sm_order_contact)?o.sm_order_contact[0]:o.sm_order_contact)||{}).phone||'',address:((Array.isArray(o.sm_order_contact)?o.sm_order_contact[0]:o.sm_order_contact)||{}).address||''}))}" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;background:#25D366;color:#fff;border-radius:11px;padding:8px 12px;font-size:12.5px;font-weight:900;text-decoration:none">ابعت الطلب على واتساب</a>
+   <a class="waord" data-waord="${escH(o.id)}" href="${SM.waLink(null,SM.orderText({id:o.id,items:(o.order_items||[]),total:o.subtotal,name:(o.customer_name||''),phone:((Array.isArray(o.sm_order_contact)?o.sm_order_contact[0]:o.sm_order_contact)||{}).phone||'',address:((Array.isArray(o.sm_order_contact)?o.sm_order_contact[0]:o.sm_order_contact)||{}).address||''}))}" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;background:#25D366;color:#fff;border-radius:11px;padding:8px 12px;font-size:12.5px;font-weight:900;text-decoration:none">ابعت الطلب على واتساب</a>
    <div class="min" style="display:flex;justify-content:space-between;gap:10px;margin-top:6px">
      <span>${escH(dtFull(o.created_at))}</span>
      <span style="font-weight:900;color:var(--ink)">${SM.money(totalOf(o))} ج.م</span>
@@ -125,4 +127,32 @@ window.buyAgain=function(oid){
   el.innerHTML=rows.length?rows.map(orderCard).join(''):'<div class="empty">مفيش طلبات لسه. <a href="/" style="color:var(--or);font-weight:800">اتفرج على المنتجات</a></div>';
  }catch(e){ el.innerHTML='<div class="empty">تعذر تحميل الطلبات: '+escH(e.message)+'</div>'; }
 })();
-</script></body></html>
+</script><script>
+/* 2026-12-27: «ابعت الطلب على واتساب» من طلباتي — نوقّع لينكات الملفات الأول
+   قبل ما نبني النص، وإلا الطلب بيطلع من غير لينك التصميم. */
+(function(){
+  function findOrder(id){
+    try{ var list=(window.ORDERS||window.__ORDERS||[]); return list.filter(function(x){ return String(x.id)===String(id); })[0]||null; }catch(e){ return null; }
+  }
+  document.addEventListener('click', function(ev){
+    var a=ev.target&&ev.target.closest&&ev.target.closest('a[data-waord]');
+    if(!a) return;
+    ev.preventDefault();
+    var id=a.getAttribute('data-waord');
+    var o=findOrder(id);
+    if(!o){ window.open(a.getAttribute('href'),'_blank'); return; }
+    var items=(o.order_items||[]).map(function(i){ return Object.assign({},i); });
+    var go=function(){
+      var txt=SM.orderText({id:o.id,items:items,total:o.subtotal,name:(o.customer_name||''),
+        phone:((Array.isArray(o.sm_order_contact)?o.sm_order_contact[0]:o.sm_order_contact)||''),
+        address:(o.delivery_address||o.address||'')});
+      var url=SM.waLink(null,txt);
+      a.setAttribute('href',url);
+      window.open(url,'_blank');
+    };
+    if(window.SM_ORDER_TEXT_SIGN){ window.SM_ORDER_TEXT_SIGN(items).then(go,go); } else { go(); }
+  }, false);
+})();
+
+</script>
+</body></html>
