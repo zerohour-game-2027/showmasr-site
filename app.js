@@ -1618,10 +1618,25 @@ function smApplyRemote(v){
     var now=Date.now(); if(now-last<800) return; last=now;
     clearTimeout(timer); timer=setTimeout(refresh,1500);
   }
+  /* 2026-12-27: الصفحات العامة (منتج/قسم/رئيسية) مش بتحمّل SDK سوبابيز، فكان الاشتراك
+     اللحظي عمره ما بيبدأ عليها — أي تعديل من اللوحة كان مستني بناء. بنحمّل الـSDK
+     عند الحاجة وبعدها بنشترك. */
+  var sdkLoading=false;
+  function loadSdk(cb){
+    if(window.supabase) return cb();
+    if(sdkLoading) return; sdkLoading=true;
+    var s=document.createElement('script');
+    s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
+    s.async=true;
+    s.onload=function(){ sdkLoading=false; cb(); };
+    s.onerror=function(){ sdkLoading=false; };
+    document.head.appendChild(s);
+  }
   function start(){
     try{
-      if(live||!window.supabase||typeof sbClient!=='function') return;
-      var c=sbClient();
+      if(live||typeof sbClient!=='function') return;
+      if(!window.supabase){ loadSdk(start); return; }
+      var c=sbClient(); if(!c) return;
       live=c.channel('sm-catalog-'+Date.now())
         .on('postgres_changes',{event:'*',schema:'public',table:'products'},schedule)
         .on('postgres_changes',{event:'*',schema:'public',table:'product_groups'},schedule)
