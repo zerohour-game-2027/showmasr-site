@@ -541,7 +541,7 @@ document.getElementById('rvConfirm').onclick=function(){
 paint();
 /* 2026-12-27: العميل المسجل بياخد فورمة بياناته متعبّية من حسابه (ويقدر يعدّلها)،
    والزائر بس هو اللي بيشوف الفورمة الفاضية. */
-(async()=>{
+window.__SM_CART_PREFILL = async function(){
  try{
   const set=(i,v)=>{ const el=document.getElementById(i); if(el&&v&&!el.value) el.value=v; };
   var signed=null; try{ signed=AUTH.sess(); }catch(e){}
@@ -578,5 +578,6 @@ paint();
    if(ti2) ti2.innerHTML='بيانات الطلب <span style="font-size:12px;color:var(--mut)">— خطوة ١ من ٢ · زائر</span>';
   }
  }catch(e){}
-})();
+};
+window.__SM_CART_PREFILL();
 </script></body></html>
