@@ -1,13 +1,13 @@
 {
- "version": "1.15.05",
- "versionName": "1.15.05",
- "versionCode": 320,
- "vc": 320,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.15.05.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.15.05.apk",
- "apkSha256": "779f0345114dbd49c03348676463636c1aca2d4ff0b94e6397a45760bbd7430e",
- "sha256": "779f0345114dbd49c03348676463636c1aca2d4ff0b94e6397a45760bbd7430e",
- "size": 8532549,
- "notes": "• صور «منتجات مماثلة» بقت تتحمّل — كان التطبيق بيطلب نسخة webp مش موجودة لأي منتج أصله jpg\n• شريط السعر فوق شريط التبويبات\n• «اسحب لليسار تشوف أكثر» بمسافة ووضوح أعلى\n• سطرا مدة التنفيذ والشحن بالأرقام العربية زي الموقع",
- "lastModified": "2026-12-28T01:20:00Z"
+ "version": "1.15.06",
+ "versionName": "1.15.06",
+ "versionCode": 321,
+ "vc": 321,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.15.06.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.15.06.apk",
+ "apkSha256": "85a51f446ba6ef22343a5d8bf56651f3865d534931afbaede375c06e3bd12713",
+ "sha256": "85a51f446ba6ef22343a5d8bf56651f3865d534931afbaede375c06e3bd12713",
+ "size": 8823365,
+ "notes": "• صور المنتجات بقت تتحمّل نسخة webp الخفيفة (w400/w900) بدل الأصل — 13 كيلو بدل 103\n• صور «منتجات مماثلة» شغالة، وشريط السعر فوق التبويبات",
+ "lastModified": "2026-12-28T01:28:00Z"
 }
