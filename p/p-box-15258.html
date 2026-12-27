@@ -242,7 +242,7 @@ window.__SM_PAINT = async function(){
       var _pu=document.getElementById('priceUnit'); if(_pu) _pu.textContent='/ '+SM.bdi(_th?_th.q:SM.perOf(p))+' '+unit;
       hintEl.innerHTML='الإجمالي التقديري: <b style="color:var(--or);font-size:14px">'+SM.bdi(money(totalFor(q))+' ج.م')+'</b> <span style="opacity:.72">لـ '+SM.bdi(q)+' '+unit+'</span>';
     } else {
-      pv.textContent='حسب المقاس';
+      pv.textContent='سعر خاص بالمقاس';
       hintEl.textContent='الكمية '+q+' '+unit+' — السعر بيتحدد بعد مراجعة المقاس، اطلب عرض سعر';
     }
     var minPrint=(MODE==='plain_only')?0:PMIN;
@@ -322,7 +322,7 @@ window.__SM_PAINT = async function(){
       if(!name){ _f('oaName','اكتب اسمك.'); _bad=_bad||'oaName'; }
       else if(name.length<3){ _f('oaName','الاسم قصير — 3 حروف على الأقل.'); _bad=_bad||'oaName'; }
       if(!phone){ _f('oaPhone','اكتب رقم الواتساب.'); _bad=_bad||'oaPhone'; }
-      else if(!/^01\d{9}$/.test(phone)){ _f('oaPhone','الرقم لازم 11 رقم ويبدأ بـ01 — زي 01012345678.'); _bad=_bad||'oaPhone'; }
+      else if(!/^01[0125]\d{8}$/.test(phone)){ _f('oaPhone','الرقم لازم 11 رقم ويبدأ بـ010 أو 011 أو 012 أو 015 — زي 01012345678.'); _bad=_bad||'oaPhone'; }
       if(!addr){ _f('oaAddr','اكتب العنوان: محافظة — منطقة — شارع.'); _bad=_bad||'oaAddr'; }
       else if(addr.length<8){ _f('oaAddr','العنوان قصير — اكتب المحافظة والمنطقة والشارع.'); _bad=_bad||'oaAddr'; }
       if(_bad){ var _el=ov.querySelector('#'+_bad); if(_el){ try{ _el.focus(); }catch(e){} } mEl.textContent='كمّل الخانات المعلّمة بالأحمر تحت.'; return; }
@@ -533,7 +533,13 @@ window.__SM_PAINT = async function(){
     if(REQ && !PRINT.on){ say('المنتج ده بيتطلب مطبوع — اختار الطباعة الأول.'); return; }
     var extra={material_id:(MATS[MATI]?MATS[MATI].id:null),material_name:(MATS[MATI]?MATS[MATI].name:null),print_on:!!PRINT.on,print_state:(PRINT.on?'on':'none'),file_mode:(PRINT.on?FILE_MODE:null),file:null,file_url:null,print_price:0,print_color_name:(PRINT.on&&NEEDS_COLOR?COLOR_NAME.trim():null),print_note:printLabel(),print_option_id:(PRINT.on&&PRINT_OPT?PRINT_OPT:null),print_faces:(PRINT.on?PRINT_FACES:1),print_mode:MODE,print_required:REQ};
     if(PRINT.on && FILE_MODE==='upload' && picked.length){
-      if(!AUTH.sess()){ say('سجّل دخول الأول عشان نرفع ملف اللوجو مع الطلب.'); return; }
+      if(!AUTH.sess()){
+        /* مسار واحد واضح للزائر: مفيش رفع ملف من غير حساب — بنحوّله لمسار الواتساب بنفس التفاصيل */
+        FILE_MODE='whatsapp'; picked.length=0;
+        try{ renderPrint(); }catch(e){}
+        say('الزائر مش بيرفع ملف — دوس «أضف للسلة» تاني وهنضيف البند، والتصميم يتبعت على واتساب مع الطلب. لو عايز ترفع الملف دلوقتي، سجّل دخول من فوق وارجع.');
+        return;
+      }
       if(!document.getElementById('upAccept').checked){ say('أكد إن الملف مطابق للمواصفات الأول'); return; }
       var old=this.textContent; this.disabled=true; this.textContent='بيرفع الملف…';
       try{ extra.file_url=await AUTH.uploadOrderFile(picked[0].obj); extra.file=picked[0].name; }
@@ -596,7 +602,7 @@ window.__SM_PAINT = async function(){
            + '<a class="simim" href="/p/'+encodeURIComponent(x.id)+'.html">'+(u?'<img src="'+u+'" alt="'+SM.esc(locName(x))+'" loading="lazy" decoding="async">':SM.ICON)+'</a>'
            + '<button type="button" class="simadd" data-add="'+SM.esc(x.id)+'" aria-label="أضف للسلة">+</button>'
            + '<a class="simnm" href="/p/'+encodeURIComponent(x.id)+'.html" style="text-decoration:none;color:inherit">'+'<span data-notr="1">'+SM.bdi(locName(x))+'</span></a>'
-           + '<span class="simpr">'+(hp?SM.money(SM.priceOf(x))+' ج.م':'حسب المقاس')+'</span></div>';
+           + '<span class="simpr">'+(hp?SM.money(SM.priceOf(x))+' ج.م':'سعر خاص بالمقاس')+'</span></div>';
         }).join('')+'</div></div>';
       wrap.querySelectorAll('[data-add]').forEach(function(b){
         b.onclick=function(){
