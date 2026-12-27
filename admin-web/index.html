@@ -1406,13 +1406,16 @@ function renderHomeTiles(){
       };
       probe.src=url;
       toast(smTr('بيرفع…'));
-      var path='org/'+table+'/'+id+'/'+Date.now()+'.jpg';
+      /* 1.12.248: كود القسم/الفئة عربي («تغليف») والتخزين بيرفض المفاتيح العربية بـ Invalid key —
+         بنحوّل الجزء ده لمفتاح ASCII، والتفرد من الوقت. */
+      var seg=String(id||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40)||'x';
+      var path='org/'+table+'/'+seg+'/'+Date.now()+'.jpg';
       SB.upload('product-images',path,f)
         .then(function(){ var pub=SMIMG(path);
           return SB.rest(table+'?id=eq.'+encodeURIComponent(id),{method:'PATCH',json:{image_url:pub},prefer:'return=minimal'}).then(function(){ return pub; }); })
         .then(function(){ toast(smTr('اترفعت ✓')); return load(); })
         .then(function(){ if(table==='categories') orgCat(); else orgSect(); })
-        .catch(function(e){ toast(smTr('مش اترفعت: ')+((e&&e.message)||'')); });
+        .catch(function(e){ toast(smTr('مش اترفعت: ')+errTxt(e)); });
     };
     inp.click();
   };
@@ -4014,7 +4017,7 @@ function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,
 function nmx(s){ s=String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   return s.replace(/(\d[\d.,]*(?:\s*[×xX*]\s*\d[\d.,]*)+)/g,function(m){return '\u2066'+m+'\u2069';}); }
 function errTxt(e){ if(isOff(e)) return OFF_MSG; var m=(e&&e.message)||''; if(/[\u0600-\u06FF]/.test(m)) return m; if(/Database error querying schema/i.test(m)) return 'فيه مشكلة في بيانات الحساب على السيرفر — كلّم الدعم';
-  var map={'forbidden':'مالكش صلاحية لده','permission denied':'مالكش صلاحية لده','phone taken':'الرقم ده مستخدم عند عميل تاني','username taken':'اسم المستخدم ده مستخدم','bad username':'اسم المستخدم غير صحيح','bad phone':'رقم الموبايل غير صحيح','identity banned':'البيانات دي محظورة','bad email':'الإيميل غير صحيح','email taken':'الإيميل ده مستخدم عند عميل تاني','owner only':'ده للمالك بس','name required':'الاسم مطلوب','not pending':'الطلب اتعالج قبل كده','no open session':'مفيش محادثة مفتوحة مع العميل ده، جرّب تاني','cannot rate':'التقييم مش متاح للمحادثة دي','stars must be':'التقييم لازم يكون من 1 لـ 5','not found':'مش لاقي البيانات دي، حدّث الصفحة وجرّب تاني','JWT':'الجلسة انتهت، سجّل دخول تاني'}; for(var k in map){ if(m.indexOf(k)>=0) return map[k]; } if(/[\u0600-\u06FF]/.test(m)) return m;
+  var map={'forbidden':'مالكش صلاحية لده','permission denied':'مالكش صلاحية لده','phone taken':'الرقم ده مستخدم عند عميل تاني','username taken':'اسم المستخدم ده مستخدم','bad username':'اسم المستخدم غير صحيح','bad phone':'رقم الموبايل غير صحيح','identity banned':'البيانات دي محظورة','bad email':'الإيميل غير صحيح','email taken':'الإيميل ده مستخدم عند عميل تاني','owner only':'ده للمالك بس','name required':'الاسم مطلوب','not pending':'الطلب اتعالج قبل كده','no open session':'مفيش محادثة مفتوحة مع العميل ده، جرّب تاني','cannot rate':'التقييم مش متاح للمحادثة دي','stars must be':'التقييم لازم يكون من 1 لـ 5','not found':'مش لاقي البيانات دي، حدّث الصفحة وجرّب تاني','JWT':'الجلسة انتهت، سجّل دخول تاني','invalid key':'اسم الملف فيه حروف مش مسموحة في التخزين (عربي أو مسافات) — جرّب ترفع تاني'}; for(var k in map){ if(m.indexOf(k)>=0) return map[k]; } if(/[\u0600-\u06FF]/.test(m)) return m;
   /* 1.11.93: النص العام كان بيخفي السبب. بنطلّع رسالة السيرفر نفسها (قصيرة) عشان المشكلة تتعرف من أول مرة. */
   var raw=m;
   try{ var j=JSON.parse(m); raw=(j.message||'')+(j.details?(' — '+j.details):'')+(j.hint?(' — '+j.hint):'')+(j.code?(' ['+j.code+']'):''); }catch(_e){}
