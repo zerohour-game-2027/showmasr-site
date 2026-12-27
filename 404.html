@@ -11,6 +11,27 @@
   else {
    var c=p.match(/^\/c\/(.+?)\/?$/);
    if(c){ id=c[1].replace(/\.html$/,''); base='/category.html?g='; }
+   else {
+    /* 2026-12-27: فئة اتضافت من الإدارة وملفهاش صفحة ستاتيك لسه —
+       نطابق الـslug مع categories وبنودّي على عرض الفئة اللايف */
+    var ct=p.match(/^\/cat\/(.+?)\/?$/);
+    if(ct){
+      var slug=decodeURIComponent(ct[1]).replace(/\.html$/,'');
+      var SB='https://lxurfcqzxcszkodlatls.supabase.co';
+      var KEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
+      var KNOWN={'packaging':'تغليف','printing':'طباعة','ads':'دعاية'};
+      function cslug(n,en){ if(KNOWN_SLUG[n]) return KNOWN_SLUG[n]; var b=String(en||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); if(!b){ var h=5381; for(var i=0;i<n.length;i++){ h=((h*33)^n.charCodeAt(i))>>>0; } b='cat-'+h.toString(16).slice(0,8); } return b.slice(0,48); }
+      var KNOWN_SLUG={'تغليف':'packaging','طباعة':'printing','دعاية':'ads'};
+      if(KNOWN[slug]){ location.replace('/groups.html?cat='+encodeURIComponent(KNOWN[slug])); return; }
+      fetch(SB+'/rest/v1/categories?select=id,name,name_en,visible&visible=eq.true',{headers:{apikey:KEY,Authorization:'Bearer '+KEY}})
+        .then(function(r){ return r.ok?r.json():[]; })
+        .then(function(rows){
+          var hit=(rows||[]).filter(function(x){ return cslug(String(x.name||x.id||''),x.name_en||'')===slug; })[0];
+          if(hit){ location.replace('/groups.html?cat='+encodeURIComponent(String(hit.name||hit.id))); }
+        }).catch(function(){});
+      return;
+    }
+   }
   }
   if(!base||!id) return;
   var q=new URLSearchParams(location.search||'');
