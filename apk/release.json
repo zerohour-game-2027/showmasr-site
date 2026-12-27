@@ -1,13 +1,13 @@
 {
- "version": "1.14.74",
- "versionName": "1.14.74",
- "versionCode": 289,
- "vc": 289,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.74.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.74.apk",
- "apkSha256": "5722e216be4827c6d3e7bdfb243fbf6dadcfbf4dbef67b2eae8b94e90be68d0e",
- "sha256": "5722e216be4827c6d3e7bdfb243fbf6dadcfbf4dbef67b2eae8b94e90be68d0e",
+ "version": "1.14.75",
+ "versionName": "1.14.75",
+ "versionCode": 290,
+ "vc": 290,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.75.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.75.apk",
+ "apkSha256": "c785dead37ed1adc2436d8380153d89a5550a60854ba613b24193957476ed3bf",
+ "sha256": "c785dead37ed1adc2436d8380153d89a5550a60854ba613b24193957476ed3bf",
  "size": 5718597,
- "notes": "• الكمية تحت حد الطباعة: خيار الطباعة مقفول، ولو نزّلت الكمية بعد ما اخترت مطبوع بترجع سادة تلقائي مع رسالة\n• شاشة الزائر: تتبع بالكود بدل «طلباتي»\n• رسالة الواتساب: الساده من غير سطر طباعة",
- "lastModified": "2026-12-27T15:26:00Z"
+ "notes": "• كسر كاش رابط التحديث: التحميل بقى ب؟v=<النسخة> فمبينزّلش ملف قديم من كاش GitHub Pages (سبب «الملف مش سليم»)\n• الزائر: تتبع بالكود\n• الكمية تحت حد الطباعة بترجع سادة مع رسالة",
+ "lastModified": "2026-12-27T15:34:00Z"
 }
