@@ -2,17 +2,29 @@
 
 <meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
 <title>السلة — شومصر</title><meta name="description" content="سلة شومصر — راجع طلبك وكمياته قبل ما تبعته."><link rel="stylesheet" href="styles.css?v=20261227rev3"><link rel="canonical" href="https://showmasr.com/cart.html"><meta property="og:type" content="website"><meta property="og:site_name" content="شومصر"><meta property="og:locale" content="ar_EG"><meta property="og:title" content="السلة — شومصر"><meta property="og:description" content="سلة شومصر — راجع طلبك وكمياته قبل ما تبعته."><meta property="og:url" content="https://showmasr.com/cart.html"><meta property="og:image" content="https://showmasr.com/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="السلة — شومصر"><meta name="twitter:description" content="سلة شومصر — راجع طلبك وكمياته قبل ما تبعته."><meta name="twitter:image" content="https://showmasr.com/og-image.jpg"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#FF8A3D"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256"><link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"></head>
-<body><style>.ferr{display:none;color:#C0390F;font-size:12px;font-weight:800;line-height:1.7;margin-top:5px}.fin{border-color:#C0390F !important;background:#FFF7F4}</style><div id="hd"></div>
+<body><style>
+/* 2026-12-27: على الشاشات الكبيرة العمود كان ضيق وبيسيب فراغ كبير — بقى أوسع والخانات اتنين جنب بعض */
+@media(min-width:820px){
+  #checkout,#reviewStep{max-width:860px !important}
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:start}
+  .fgrid .full{grid-column:1/-1}
+  #custBanner{margin-bottom:6px}
+}
+#custBanner{display:none;border:1.5px solid #1B7A3D;background:rgba(27,122,61,.07);border-radius:14px;padding:11px 14px;font-size:12.5px;line-height:1.8;font-weight:800;color:#1B7A3D;margin-bottom:12px}
+.ferr{display:none;color:#C0390F;font-size:12px;font-weight:800;line-height:1.7;margin-top:5px}.fin{border-color:#C0390F !important;background:#FFF7F4}</style><div id="hd"></div>
 <main class="wrap">
  <div class="crumb"><a href="/">الرئيسية</a> / <b style="color:var(--ink)">السلة</b></div>
  <section class="sec cartsec" style="margin-top:10px"><div class="hd"><h2>السلة</h2><span id="cnt"></span></div>
   <div id="lines"></div>
   <div id="cartAcc"></div>
   <div id="checkout" class="info" style="max-width:620px;margin-top:18px">
-   <h1 style="font-size:18px">بيانات الطلب <span style="font-size:12px;color:var(--mut)">— خطوة ١ من ٢</span></h1>
+   <div id="custBanner"></div>
+   <h1 style="font-size:18px" id="checkoutTitle">بيانات الطلب <span style="font-size:12px;color:var(--mut)">— خطوة ١ من ٢</span></h1>
+   <div class="fgrid">
    <label for="cName" class="min" style="font-size:12.5px">الاسم</label><input id="cName" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit"><div class="ferr" id="eName" role="alert"></div>
    <label for="cPhone" class="min" style="font-size:12.5px;margin-top:10px;display:block">رقم واتساب للتواصل <b style="color:var(--or)">(إجباري)</b></label><input id="cPhone" inputmode="tel" required aria-required="true" placeholder="01xxxxxxxxx" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit"><div class="ferr" id="ePhone" role="alert"></div><div class="min" style="font-size:11.5px;margin-top:5px">١١ رقم يبدأ بـ01 — عليه هنكمّل الطلب والعربون.</div>
-   <label for="cGov" class="min" style="font-size:12.5px;margin-top:10px;display:block">المحافظة</label><select id="cGov" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit;background:var(--card);color:var(--ink)"><option value="">اختار المحافظة</option><option value="القاهرة">القاهرة</option><option value="الجيزة">الجيزة</option><option value="الإسكندرية">الإسكندرية</option><option value="القليوبية">القليوبية</option><option value="الشرقية">الشرقية</option><option value="الدقهلية">الدقهلية</option><option value="البحيرة">البحيرة</option><option value="المنوفية">المنوفية</option><option value="الغربية">الغربية</option><option value="كفر الشيخ">كفر الشيخ</option><option value="دمياط">دمياط</option><option value="بورسعيد">بورسعيد</option><option value="الإسماعيلية">الإسماعيلية</option><option value="السويس">السويس</option><option value="شمال سيناء">شمال سيناء</option><option value="جنوب سيناء">جنوب سيناء</option><option value="بني سويف">بني سويف</option><option value="الفيوم">الفيوم</option><option value="المنيا">المنيا</option><option value="أسيوط">أسيوط</option><option value="سوهاج">سوهاج</option><option value="قنا">قنا</option><option value="الأقصر">الأقصر</option><option value="أسوان">أسوان</option><option value="البحر الأحمر">البحر الأحمر</option><option value="الوادي الجديد">الوادي الجديد</option><option value="مطروح">مطروح</option></select><div class="ferr" id="eGov" role="alert"></div><label for="cArea" class="min" style="font-size:12.5px;margin-top:10px;display:block">المنطقة</label><input id="cArea" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit"><div class="ferr" id="eArea" role="alert"></div><label for="cStreet" class="min" style="font-size:12.5px;margin-top:10px;display:block">الشارع</label><input id="cStreet" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit"><div class="ferr" id="eStreet" role="alert"></div><label for="cBld" class="min" style="font-size:12.5px;margin-top:10px;display:block">رقم العمارة / الدور (اختياري)</label><input id="cBld" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit">
+   <label for="cGov" class="min" style="font-size:12.5px;margin-top:10px;display:block">المحافظة</label><select id="cGov" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit;background:var(--card);color:var(--ink)"><option value="">اختار المحافظة</option><option value="القاهرة">القاهرة</option><option value="الجيزة">الجيزة</option><option value="الإسكندرية">الإسكندرية</option><option value="القليوبية">القليوبية</option><option value="الشرقية">الشرقية</option><option value="الدقهلية">الدقهلية</option><option value="البحيرة">البحيرة</option><option value="المنوفية">المنوفية</option><option value="الغربية">الغربية</option><option value="كفر الشيخ">كفر الشيخ</option><option value="دمياط">دمياط</option><option value="بورسعيد">بورسعيد</option><option value="الإسماعيلية">الإسماعيلية</option><option value="السويس">السويس</option><option value="شمال سيناء">شمال سيناء</option><option value="جنوب سيناء">جنوب سيناء</option><option value="بني سويف">بني سويف</option><option value="الفيوم">الفيوم</option><option value="المنيا">المنيا</option><option value="أسيوط">أسيوط</option><option value="سوهاج">سوهاج</option><option value="قنا">قنا</option><option value="الأقصر">الأقصر</option><option value="أسوان">أسوان</option><option value="البحر الأحمر">البحر الأحمر</option><option value="الوادي الجديد">الوادي الجديد</option><option value="مطروح">مطروح</option></select><div class="ferr" id="eGov" role="alert"></div><label for="cArea" class="min" style="font-size:12.5px;margin-top:10px;display:block">المنطقة</label><input id="cArea" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit"><div class="ferr" id="eArea" role="alert"></div><label class="full" for="cStreet" class="min" style="font-size:12.5px;margin-top:10px;display:block">الشارع</label><input id="cStreet" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit"><div class="ferr" id="eStreet" role="alert"></div><label class="full" for="cBld" class="min" style="font-size:12.5px;margin-top:10px;display:block">رقم العمارة / الدور (اختياري)</label><input id="cBld" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit">
+   </div>
    <button id="btnGo" class="order" style="border:0;width:100%;cursor:pointer;font-family:inherit;margin-top:16px">ابعت الطلب</button>
    <button id="btnWa" type="button" class="order" style="background:var(--card);color:var(--or);border:1px solid var(--or);box-shadow:none;width:100%;cursor:pointer;font-family:inherit;margin-top:10px">كمّل الطلب على واتساب</button>
    <div id="waNote" class="min" style="font-size:11.5px;margin-top:8px;display:none">من غير حساب: بنسجّل طلبك الأول (بياخد رقم طلب ويظهر عندنا في الطلبات) وبعدها بنفتح واتساب بنفس التفاصيل. لو المنتج مطبوع، ابعت ملف اللوجو في نفس المحادثة.</div>
@@ -527,13 +539,44 @@ document.getElementById('rvConfirm').onclick=function(){
 })();
 
 paint();
+/* 2026-12-27: العميل المسجل بياخد فورمة بياناته متعبّية من حسابه (ويقدر يعدّلها)،
+   والزائر بس هو اللي بيشوف الفورمة الفاضية. */
 (async()=>{
  try{
   const set=(i,v)=>{ const el=document.getElementById(i); if(el&&v&&!el.value) el.value=v; };
-  try{ const pr=await AUTH.myProfile(); if(pr){ set('cName',pr.name); set('cPhone',pr.phone); } }catch(e){}
-  try{ const s=AUTH.sess(); const md=(s&&s.user&&s.user.user_metadata)||{}; set('cName',md.name); set('cPhone',md.phone); }catch(e){}
-  try{ const a=await AUTH.myAddress(); if(a){ const sv=(i,v)=>{ const el=document.getElementById(i); if(el&&v&&!el.value) el.value=v; };
-    sv('cGov',a.governorate); sv('cArea',a.area); sv('cStreet',a.street); sv('cBld',a.building); } }catch(e){}
+  var signed=null; try{ signed=AUTH.sess(); }catch(e){}
+  var got={name:false,phone:false,addr:false};
+  if(signed){
+   try{ const pr=await AUTH.myProfile(); if(pr){ if(pr.name){set('cName',pr.name);got.name=true;} if(pr.phone){set('cPhone',pr.phone);got.phone=true;} } }catch(e){}
+   try{ const md=(signed.user&&signed.user.user_metadata)||{}; if(md.name){set('cName',md.name);got.name=true;} if(md.phone){set('cPhone',md.phone);got.phone=true;} }catch(e){}
+   try{ const a=await AUTH.myAddress(); if(a){ const sv=(i,v)=>{ const el=document.getElementById(i); if(el&&v&&!el.value) el.value=v; };
+     sv('cGov',a.governorate); sv('cArea',a.area); sv('cStreet',a.street); sv('cBld',a.building);
+     if(a.governorate||a.area||a.street) got.addr=true; } }catch(e){}
+   /* احتياطي: آخر طلب ليه على حسابه */
+   try{
+     if(!got.name||!got.phone||!got.addr){
+       const os=await AUTH.myOrders();
+       const last=(os&&os.length)?os[0]:null;
+       if(last){
+         var oc=(last.sm_order_contact&&(Array.isArray(last.sm_order_contact)?last.sm_order_contact[0]:last.sm_order_contact))||{};
+         if(!got.name&&(last.customer_name||oc.name)){set('cName',last.customer_name||oc.name);got.name=true;}
+         if(!got.phone&&(oc.phone||last.customer_phone)){set('cPhone',oc.phone||last.customer_phone);got.phone=true;}
+         if(!got.addr&&(oc.address||last.address)){set('cStreet',oc.address||last.address);got.addr=true;}
+       }
+     }
+   }catch(e){}
+   var bn=document.getElementById('custBanner');
+   var nm=(document.getElementById('cName').value||'').trim();
+   if(bn){
+     bn.style.display='block';
+     bn.innerHTML='مسجل دخول'+(nm?(' — '+escH(nm)):'')+' · البيانات فوق متعبّية من حسابك، ولو حاجة اتغيرت عدّلها هنا وبتتحفظ على حسابك.';
+   }
+   var ti=document.getElementById('checkoutTitle');
+   if(ti) ti.innerHTML='بياناتك <span style="font-size:12px;color:var(--mut)">— خطوة ١ من ٢</span>';
+  }else{
+   var ti2=document.getElementById('checkoutTitle');
+   if(ti2) ti2.innerHTML='بيانات الطلب <span style="font-size:12px;color:var(--mut)">— خطوة ١ من ٢ · زائر</span>';
+  }
  }catch(e){}
 })();
 </script></body></html>
