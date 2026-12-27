@@ -14,14 +14,17 @@
   var IMGB = 'https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/product-images/';
   function imgu(v) { v = String(v || ''); if (!v) return ''; return /^https?:/i.test(v) ? v : (IMGB + v.split('/').map(encodeURIComponent).join('/')); }
   function money(n) { return (Number(n) || 0) + ' ج.م'; }
-  function card(p) {
+  function card(p, isNew) {
     var img = imgu((p.images || [])[0]);
     var unit = p.qty_unit || p.unit || 'قطعة';
     var per = Number(p.per || 0), base = Number(p.base || 0);
     var priceTxt = per > 0 ? (money(base) + '<span>/ ' + per + ' ' + unit + '</span>') : money(base);
     var min = Number(p.min_qty || 1);
     var a = document.createElement('a');
-    a.className = 'p'; a.href = '/p/' + encodeURIComponent(p.id) + '.html';
+    a.className = 'p';
+    /* ٢٧ ديسمبر: المنتج الجديد اللي لسه صفحته ما اتولدتش بالبناء بيفتح على الصفحة الديناميكية
+       بدل رابط /p/ مش موجود — وأول ما البناء يولدها بيبقى الكارت نفسه هو اللي في الصفحة الثابتة */
+    a.href = isNew ? ('/product.html?p=' + encodeURIComponent(p.id)) : ('/p/' + encodeURIComponent(p.id) + '.html');
     a.setAttribute('data-pid', p.id);
     a.innerHTML = '<div class="im">' + (img ? '<img src="' + img + '" alt="' + (p.name || '') + '" width="640" height="360" loading="lazy" decoding="async">' : '') + '</div>' +
       '<div class="bd"><div class="nm" data-notr="1">' + (p.name || '') + '</div>' +
@@ -68,7 +71,7 @@
         var want = (per > 0 ? (money(base) + '/ ' + per + ' ' + unit) : money(base));
         if (pr && pr.textContent.replace(/\s+/g, ' ').trim() !== want.replace(/\s+/g, ' ').trim()) pr.innerHTML = per > 0 ? (money(base) + '<span>/ ' + per + ' ' + unit + '</span>') : money(base);
       } else {
-        var c = card(p); grid.appendChild(c); map[p.id] = c;
+        var c = card(p, true); grid.appendChild(c); map[p.id] = c;
       }
     });
     count(grid.querySelectorAll('a.p').length);
