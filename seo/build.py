@@ -530,6 +530,10 @@ def build_cat_pages(groups, products):
             t = re.sub(r'<title>[^<]*</title>', '<title>%s</title>' % esc(CAT_META[cat][0]), t, count=1)
             t = re.sub(r'<meta name="description" content="[^"]*"',
                        '<meta name="description" content="%s"' % esc(CAT_META[cat][1]), t, count=1)
+            t = re.sub(r'<meta property="og:title" content="[^"]*"',
+                       '<meta property="og:title" content="%s"' % esc(CAT_META[cat][0]), t, count=1)
+            t = re.sub(r'<meta property="og:description" content="[^"]*"',
+                       '<meta property="og:description" content="%s"' % esc(CAT_META[cat][1]), t, count=1)
             inject = '<script>window.__CAT=%s;window.__CAT_ADS=1;</script>' % json.dumps(cat, ensure_ascii=False)
             t = t.replace('<body>', '<body>' + inject, 1)
             cta = ('<section class="sec"><div class="info" style="display:flex;gap:12px;align-items:center;'
