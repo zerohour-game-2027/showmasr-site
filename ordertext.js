@@ -40,7 +40,12 @@
   var SBURL='https://lxurfcqzxcszkodlatls.supabase.co';
   var SBKEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
   var signedCache={};
-  var authTok=function(){ try{ var s=(window.SB&&window.SB.auth&&window.SB.auth.session&&window.SB.auth.session()); return (s&&s.access_token)||''; }catch(e){ return ''; } };
+  /* 2026-12-27: التوكن لازم ييجي من جلسة الموقع (AUTH.sess) — window.SB مش موجود أصلًا،
+     فكان التوقيع بيتم بمفتاح anon ويرجع 400 ورسالة الطلب تطلع من غير لينك الملف. */
+  var authTok=function(){
+    try{ if(window.AUTH&&window.AUTH.sess){ var a=window.AUTH.sess(); if(a&&a.access_token) return a.access_token; } }catch(e){}
+    try{ var s=(window.SB&&window.SB.auth&&window.SB.auth.session&&window.SB.auth.session()); return (s&&s.access_token)||''; }catch(e){ return ''; }
+  };
   var signPath=function(path){
     path=String(path||''); if(!path) return Promise.resolve('');
     if(signedCache[path]) return Promise.resolve(signedCache[path]);
