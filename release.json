@@ -1,13 +1,13 @@
 {
- "version": "1.15.01",
- "versionName": "1.15.01",
- "versionCode": 316,
- "vc": 316,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.15.01.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.15.01.apk",
- "apkSha256": "2caed2b8c8e8c612315ac18e591ff0706153ffd6dcefe84f9140fcc3ced41e0f",
- "sha256": "2caed2b8c8e8c612315ac18e591ff0706153ffd6dcefe84f9140fcc3ced41e0f",
- "size": 7623237,
- "notes": "• سطرا مدة التنفيذ ومدة الشحن بقوا ظاهرين في صفحة المنتج\n• صندوق «مقاس أو شكل مخصوص» موجود ومربوط بفورم المقاس المخصوص\n• النص تحت السعر التقديري بقى بالفصحى",
- "lastModified": "2026-12-28T00:55:00Z"
+ "version": "1.15.02",
+ "versionName": "1.15.02",
+ "versionCode": 317,
+ "vc": 317,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.15.02.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.15.02.apk",
+ "apkSha256": "6891c95c65def1dfa79ddce47cdbc23c2e02486bcbc7dea2c300e22ef0df770d",
+ "sha256": "6891c95c65def1dfa79ddce47cdbc23c2e02486bcbc7dea2c300e22ef0df770d",
+ "size": 7721541,
+ "notes": "• كل نصوص التطبيق اللي كانت عامية بقت بالفصحى\n• سطرا مدة التنفيذ ومدة الشحن في صفحة المنتج\n• صندوق المقاس المخصوص مربوط بفورم المقاس المخصوص",
+ "lastModified": "2026-12-28T01:00:00Z"
 }
