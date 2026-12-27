@@ -10,8 +10,7 @@
   .cartsec #lines{grid-column:1 !important;grid-row:1 !important}
   .cartsec #checkout{grid-column:2 !important;grid-row:1 !important;align-self:start !important}
   .cartsec #cartAcc{grid-column:1 !important;grid-row:2 !important}
-  #reviewStep{grid-column:1/-1}
-  #checkout,#reviewStep{max-width:860px !important}
+  #checkout{max-width:860px !important}
   .fgrid{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:start}
   .fgrid .full{grid-column:1/-1}
   #custBanner{margin-bottom:6px}
@@ -22,43 +21,8 @@
  <div class="crumb"><a href="/">الرئيسية</a> / <b style="color:var(--ink)">السلة</b></div>
  <section class="sec cartsec" style="margin-top:10px"><div class="hd"><h2>السلة</h2><span id="cnt"></span></div>
   <div id="lines"></div>
-  <div id="designNote" class="min" style="display:none;font-size:11.5px;color:var(--mut);margin:0 0 12px">تُحدَّد تكلفة التصميم — عند الحاجة إلى تصميم جديد أو إنشاء شعار — من قِبَل فريق المبيعات، وتُضاف إلى قيمة الفاتورة.</div>
-  <div id="cartAcc"></div>
-  <div id="checkout" class="info" style="max-width:620px;margin-top:18px">
-   <div id="custBanner"></div>
-   <h1 style="font-size:18px" id="checkoutTitle">بيانات الطلب <span style="font-size:12px;color:var(--mut)">— خطوة ١ من ٢</span></h1>
-   <div class="fgrid">
-   <label for="cName" class="min" style="font-size:12.5px">الاسم</label><input id="cName" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit"><div class="ferr" id="eName" role="alert"></div>
-   <label for="cPhone" class="min" style="font-size:12.5px;margin-top:10px;display:block">رقم واتساب للتواصل <b style="color:var(--or)">(إجباري)</b></label><input id="cPhone" inputmode="tel" required aria-required="true" placeholder="01xxxxxxxxx" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit"><div class="ferr" id="ePhone" role="alert"></div><div class="min" style="font-size:11.5px;margin-top:5px">١١ رقم يبدأ بـ01 — عليه هنكمّل الطلب والعربون.</div>
-   <label for="cGov" class="min" style="font-size:12.5px;margin-top:10px;display:block">المحافظة</label><select id="cGov" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit;background:var(--card);color:var(--ink)"><option value="">اختار المحافظة</option><option value="القاهرة">القاهرة</option><option value="الجيزة">الجيزة</option><option value="الإسكندرية">الإسكندرية</option><option value="القليوبية">القليوبية</option><option value="الشرقية">الشرقية</option><option value="الدقهلية">الدقهلية</option><option value="البحيرة">البحيرة</option><option value="المنوفية">المنوفية</option><option value="الغربية">الغربية</option><option value="كفر الشيخ">كفر الشيخ</option><option value="دمياط">دمياط</option><option value="بورسعيد">بورسعيد</option><option value="الإسماعيلية">الإسماعيلية</option><option value="السويس">السويس</option><option value="شمال سيناء">شمال سيناء</option><option value="جنوب سيناء">جنوب سيناء</option><option value="بني سويف">بني سويف</option><option value="الفيوم">الفيوم</option><option value="المنيا">المنيا</option><option value="أسيوط">أسيوط</option><option value="سوهاج">سوهاج</option><option value="قنا">قنا</option><option value="الأقصر">الأقصر</option><option value="أسوان">أسوان</option><option value="البحر الأحمر">البحر الأحمر</option><option value="الوادي الجديد">الوادي الجديد</option><option value="مطروح">مطروح</option></select><div class="ferr" id="eGov" role="alert"></div><label for="cArea" class="min" style="font-size:12.5px;margin-top:10px;display:block">المنطقة</label><input id="cArea" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit"><div class="ferr" id="eArea" role="alert"></div><label class="full" for="cStreet" class="min" style="font-size:12.5px;margin-top:10px;display:block">الشارع</label><input id="cStreet" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit"><div class="ferr" id="eStreet" role="alert"></div><label class="full" for="cBld" class="min" style="font-size:12.5px;margin-top:10px;display:block">رقم العمارة / الدور (اختياري)</label><input id="cBld" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit">
-   </div>
-   <button id="btnGo" class="order" style="border:0;width:100%;cursor:pointer;font-family:inherit;margin-top:16px">ابعت الطلب</button>
-   <button id="btnWa" type="button" class="order" style="background:var(--card);color:var(--or);border:1px solid var(--or);box-shadow:none;width:100%;cursor:pointer;font-family:inherit;margin-top:10px">كمّل الطلب على واتساب</button>
-   <div id="waNote" class="min" style="font-size:11.5px;margin-top:8px;display:none">من غير حساب: بنسجّل طلبك الأول (بياخد رقم طلب ويظهر عندنا في الطلبات) وبعدها بنفتح واتساب بنفس التفاصيل. لو المنتج مطبوع، ابعت ملف اللوجو في نفس المحادثة.</div>
-   <div id="msg" class="min" role="status" style="font-size:12.5px;margin-top:10px;color:#C0390F"></div>
-   <div id="loginBack" style="display:none;margin-top:10px"><a href="gate.html?next=cart.html" style="display:inline-block;border:0;border-radius:14px;padding:12px 18px;background:linear-gradient(180deg,var(--or2),var(--or));color:#fff;font-family:inherit;font-weight:900;font-size:13.5px;text-decoration:none">سجّل دخول وارجع كمّل طلبك</a></div>
-   <p class="min" id="priceNote" style="font-size:11.5px;margin-top:10px">السعر المعروض للوحدة السادة. تُؤكَّد تكلفة الطباعة والتصميم والتوصيل مع فريق المبيعات عبر واتساب قبل التنفيذ.</p>
-   <div id="loginAsk" style="display:none;margin-top:14px;border:1.5px solid var(--or);border-radius:14px;padding:12px">
-     <div style="font-weight:900;color:var(--or)">سجّل دخول عشان تكمّل طلبك</div>
-     <div class="min" style="margin-top:4px">سلتك هتفضل زي ما هي — سجّل دخول وارجع كمّل في ثانية.</div>
-     <a id="btnLogin" class="order" href="gate.html?next=cart.html" style="display:block;text-align:center;text-decoration:none;margin-top:10px">تسجيل الدخول</a>
-   </div>
-  </div>
-
-  <div id="reviewStep" style="display:none;max-width:620px;margin-top:18px">
-   <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px">
-    <div style="font-weight:900;font-size:18px">مراجعة الطلب</div>
-    <div class="min" style="font-size:12px;font-weight:800">خطوة ٢ من ٢</div>
-   </div>
-   <div id="rvLines"></div>
-   <div class="info" style="margin-top:10px">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b style="font-size:14px">بياناتك</b><button type="button" onclick="rvEdit()" style="border:0;background:transparent;color:var(--or);font-weight:900;font-family:inherit;cursor:pointer;font-size:13px">تعديل</button></div>
-    <div id="rvCust" data-udata style="margin-top:8px"></div>
-   </div>
-   <div class="info" style="margin-top:10px">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><b style="font-size:14px">السعر التقديري</b><b id="rvTotal" style="color:var(--or);font-size:18px"></b></div>
-    <div class="min" style="margin-top:6px;font-size:12px">السعر النهائي بيتأكد معاك على واتساب حسب التفاصيل</div>
-   </div>
+  <div id="designNote" class="min" style="display:none;font-size:11.5px;color:var(--mut);margin:0 0 12px"></div>
+  <div id="cartAcc">
    <details class="info smacc" style="margin-top:10px;font-size:11.5px;line-height:1.85">
     <summary>الدفع<span class="pm"></span></summary>
     <div style="margin-top:8px">
@@ -82,18 +46,30 @@
     <div>• نحتفظ بحق رفض أي مطالبة لا تتوافق مع ما ورد أعلاه.</div>
     </div>
    </details>
-   <div style="margin-top:12px;padding:12px 14px;border-radius:16px;border:1.5px solid #F26522;background:rgba(242,101,34,.10)">
-    <div style="font-weight:900;font-size:13px;color:#E85D04;margin-bottom:6px">قبل ما تبعت: عربون ٥٠٪</div>
-    <div style="font-size:12px;line-height:1.9;color:var(--ink)">عربون ٥٠٪ من قيمة الطلب بيتدفع لتأكيد التنفيذ.<br>باقي الإجراءات بتتم على واتساب: تأكيد السعر النهائي، الطباعة/التصميم، والشحن.</div>
+  </div>
+  <div id="checkout" class="info" style="max-width:620px;margin-top:18px">
+   <div id="custBanner"></div>
+   <h1 style="font-size:18px" id="checkoutTitle">بيانات الطلب</h1>
+   <div class="fgrid">
+   <label for="cName" class="min" style="font-size:12.5px">الاسم</label><input id="cName" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit"><div class="ferr" id="eName" role="alert"></div>
+   <label for="cPhone" class="min" style="font-size:12.5px;margin-top:10px;display:block">رقم واتساب للتواصل <b style="color:var(--or)">(إجباري)</b></label><input id="cPhone" inputmode="tel" required aria-required="true" placeholder="01xxxxxxxxx" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit"><div class="ferr" id="ePhone" role="alert"></div><div class="min" style="font-size:11.5px;margin-top:5px">١١ رقم يبدأ بـ01 — عليه هنكمّل الطلب والعربون.</div>
+   <label for="cGov" class="min" style="font-size:12.5px;margin-top:10px;display:block">المحافظة</label><select id="cGov" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit;background:var(--card);color:var(--ink)"><option value="">اختار المحافظة</option><option value="القاهرة">القاهرة</option><option value="الجيزة">الجيزة</option><option value="الإسكندرية">الإسكندرية</option><option value="القليوبية">القليوبية</option><option value="الشرقية">الشرقية</option><option value="الدقهلية">الدقهلية</option><option value="البحيرة">البحيرة</option><option value="المنوفية">المنوفية</option><option value="الغربية">الغربية</option><option value="كفر الشيخ">كفر الشيخ</option><option value="دمياط">دمياط</option><option value="بورسعيد">بورسعيد</option><option value="الإسماعيلية">الإسماعيلية</option><option value="السويس">السويس</option><option value="شمال سيناء">شمال سيناء</option><option value="جنوب سيناء">جنوب سيناء</option><option value="بني سويف">بني سويف</option><option value="الفيوم">الفيوم</option><option value="المنيا">المنيا</option><option value="أسيوط">أسيوط</option><option value="سوهاج">سوهاج</option><option value="قنا">قنا</option><option value="الأقصر">الأقصر</option><option value="أسوان">أسوان</option><option value="البحر الأحمر">البحر الأحمر</option><option value="الوادي الجديد">الوادي الجديد</option><option value="مطروح">مطروح</option></select><div class="ferr" id="eGov" role="alert"></div><label for="cArea" class="min" style="font-size:12.5px;margin-top:10px;display:block">المنطقة</label><input id="cArea" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit"><div class="ferr" id="eArea" role="alert"></div><label class="full" for="cStreet" class="min" style="font-size:12.5px;margin-top:10px;display:block">الشارع</label><input id="cStreet" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit"><div class="ferr" id="eStreet" role="alert"></div><label class="full" for="cBld" class="min" style="font-size:12.5px;margin-top:10px;display:block">رقم العمارة / الدور (اختياري)</label><input id="cBld" style="width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid var(--line);font-family:inherit">
    </div>
-   <label id="rvWaWrap" for="rvWaOk" style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--or);background:rgba(255,138,61,.08);cursor:pointer;font-size:12.5px;line-height:1.85;font-weight:800;color:var(--ink)">
-    <input type="checkbox" id="rvWaOk" required aria-required="true" style="margin-top:4px;width:19px;height:19px;flex:0 0 auto;accent-color:var(--or)">
-    <span id="rvWaTxt">قرأت إن التصميم هيتبعت على واتساب، وإن الطباعة والتصميم والتوصيل بيتأكدوا مع فريق المبيعات على واتساب قبل التنفيذ.</span>
+   <label id="okWrap" for="okChk" style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:12.5px;line-height:1.85;font-weight:800;color:var(--ink)">
+    <input type="checkbox" id="okChk" style="margin-top:4px;width:19px;height:19px;flex:0 0 auto;accent-color:var(--or)">
+    <span>أوافق على أن فريق المبيعات يؤكد السعر النهائي وتكلفة الطباعة والتصميم والشحن على واتساب قبل التنفيذ، وأن تأكيد الطلب يكون بعربون ٥٠٪ من قيمته.</span>
    </label>
-   <button id="rvConfirm" type="button" class="order" style="border:0;width:100%;cursor:pointer;font-family:inherit;margin-top:14px">تأكيد وإرسال الطلب</button>
-   <button id="rvBack" type="button" style="width:100%;margin-top:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px;font-family:inherit;font-weight:900;font-size:13px;cursor:pointer">→ رجوع وتعديل الطلب</button>
-   <div id="rvMsg" class="min" role="status" style="font-size:12.5px;margin-top:10px;color:#C0390F"></div>
-   <div id="loginBack2" style="display:none;margin-top:10px;text-align:start"><a href="gate.html?next=cart.html" style="display:inline-block;border:0;border-radius:14px;padding:12px 18px;background:linear-gradient(180deg,var(--or2),var(--or));color:#fff;font-family:inherit;font-weight:900;font-size:13.5px;text-decoration:none">سجّل دخول وارجع كمّل طلبك</a></div>
+   <button id="btnGo" class="order" style="border:0;width:100%;cursor:pointer;font-family:inherit;margin-top:16px">ابعت الطلب</button>
+   <button id="btnWa" type="button" class="order" style="background:var(--card);color:var(--or);border:1px solid var(--or);box-shadow:none;width:100%;cursor:pointer;font-family:inherit;margin-top:10px">كمّل الطلب على واتساب</button>
+   <div id="waNote" class="min" style="font-size:11.5px;margin-top:8px;display:none">من غير حساب: بنسجّل طلبك الأول (بياخد رقم طلب ويظهر عندنا في الطلبات) وبعدها بنفتح واتساب بنفس التفاصيل. لو المنتج مطبوع، ابعت ملف اللوجو في نفس المحادثة.</div>
+   <div id="msg" class="min" role="status" style="font-size:12.5px;margin-top:10px;color:#C0390F"></div>
+   <div id="loginBack" style="display:none;margin-top:10px"><a href="gate.html?next=cart.html" style="display:inline-block;border:0;border-radius:14px;padding:12px 18px;background:linear-gradient(180deg,var(--or2),var(--or));color:#fff;font-family:inherit;font-weight:900;font-size:13.5px;text-decoration:none">سجّل دخول وارجع كمّل طلبك</a></div>
+   <p class="min" id="priceNote" style="font-size:11.5px;margin-top:10px">السعر المعروض للوحدة السادة. تُؤكَّد تكلفة الطباعة والتصميم والتوصيل مع فريق المبيعات عبر واتساب قبل التنفيذ.</p>
+   <div id="loginAsk" style="display:none;margin-top:14px;border:1.5px solid var(--or);border-radius:14px;padding:12px">
+     <div style="font-weight:900;color:var(--or)">سجّل دخول عشان تكمّل طلبك</div>
+     <div class="min" style="margin-top:4px">سلتك هتفضل زي ما هي — سجّل دخول وارجع كمّل في ثانية.</div>
+     <a id="btnLogin" class="order" href="gate.html?next=cart.html" style="display:block;text-align:center;text-decoration:none;margin-top:10px">تسجيل الدخول</a>
+   </div>
   </div>
 
   <div id="done" style="display:none;max-width:620px;margin-top:18px;border:1.5px solid #1B7A3D;border-radius:18px;padding:22px;background:var(--card)">
@@ -109,6 +85,7 @@
    </div>
    <a id="btnTrack" class="order" href="track.html" style="display:block;text-align:center;text-decoration:none;margin-top:10px">تابع طلبك</a>
    <div id="waFallback" class="min" style="display:none;margin-top:10px;font-size:12.5px;line-height:1.8;color:#C0390F">واتساب مش اتفتح لوحده — انسخ نص الطلب وابعته لفريق المبيعات، وطلبك مسجّل بالفعل.</div>
+   <a id="btnWaDone" class="order" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:10px;background:#25D366;color:#fff">ابعت الطلب على واتساب</a>
    <button type="button" id="btnCopyOrder" style="width:100%;margin-top:8px;border:1.5px solid var(--or);background:var(--card);color:var(--or);border-radius:14px;padding:12px;font-family:inherit;font-weight:900;font-size:13px;cursor:pointer">انسخ الطلب</button>
    <div id="copyMsg" class="min" style="text-align:center;margin-top:8px;color:#1B7A3D"></div>
    <div style="margin-top:14px;text-align:start"><a href="account.html" style="font-size:12.5px;font-weight:800;color:var(--or);text-decoration:none">طلباتي</a></div>
@@ -117,72 +94,14 @@
  <div id="ct"></div>
 </main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="qrlib.js?v=1"></script><script src="ordertext.js?v=20261227req1"></script><script src="/src.js?v=1"></script><script src="app.js?v=20261227rev17"></script><script src="auth.js?v=20261227req1"></script><script src="i18n.js?v=20261227tail2"></script><script>
+<script src="qrlib.js?v=1"></script><script src="ordertext.js?v=20261227req1"></script><script src="/src.js?v=1"></script><script src="app.js?v=20261227rev17"></script><script src="auth.js?v=20261227req1"></script><script src="i18n.js?v=20261227step1"></script><script>
 const escH=s=>String(s==null?'':s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 const msg=t=>{document.getElementById('msg').textContent=t||'';var _rv=document.getElementById('rvMsg');if(_rv)_rv.textContent=t||'';};
 /* 2026-12-27 (قرار المالك): البند المطبوع مفيش فيه رفع ملف — التصميم بيتبعت على واتساب بس.
    رفع الملف بقى في فورم المقاس المخصوص (custom.html) فقط. */
 function logoBtn(l){ return ''; }
-async function waOrder(){
- try{ if(window.SM_FB&&AUTH.cart().length) SM_FB.track('Lead',{content_category:'whatsapp_order',value:AUTH.cartTotal(),currency:'EGP'}); }catch(e){}
- const g=id=>{const e=document.getElementById(id); return e?e.value.trim():'';};
- const c=AUTH.cart(); if(!c.length){ msg('السلة فاضية'); return; }
- const name=g('cName'), phone=g('cPhone').replace(/\D/g,''), gov=g('cGov'), area=g('cArea'), street=g('cStreet'), bld=g('cBld');
- const addr=[gov,area,street,bld].filter(Boolean).join(' — ');
- const btn=document.getElementById('btnWa');
- if(!feValidate(name,phone,gov,area,street)){ msg('كمّل الخانات المعلّمة بالأحمر تحت.'); return; }
- { const _rq=AUTH.cart().filter(function(l){ return l.print_required && !l.print_on; }); if(_rq.length){ msg('البند «'+(_rq[0].name||'')+'» لازم يكون مطبوع — شيله من السلة أو اختار الطباعة من صفحته.'); try{ document.getElementById('lines').scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} return; } }
- { const md=missingDesign(); if(md.length){ msg('حدد التصميم لكل بند مطبوع قبل الطلب: «معايا التصميم» أو «تصميم» أو «تصميم لوجو» — البند: '+md[0].name); try{ document.getElementById('lines').scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} return; } }
- if(btn&&btn.disabled) return;
- /* نفتح التاب بدري (جوه ضغطة الزرار) عشان المتصفح ما يمنعش واتساب بعد التسجيل */
- const tab=window.open('','_blank');
- const lbl=btn?btn.textContent:'';
- if(btn){ btn.disabled=true; btn.textContent='بنسجّل الطلب…'; }
- msg('');
- try{
-   const _wasIn=!!AUTH.sess();
-   if(_wasIn){ try{ await AUTH.refresh(); }catch(_r){} }
-   if(_wasIn&&!AUTH.sess()) throw new Error('NOT_SIGNED_IN');
-   let o;
-   if(AUTH.sess()){
-     try{ await AUTH.saveAddress({governorate:gov,area:area,street:street,building:bld||null}); }catch(e){}
-     o=await AUTH.placeOrder({name:name,phone:phone,address:addr,governorate:gov,area:area,street:street,building:bld||null});
-   } else {
-     o=await AUTH.guestOrder({name:name,phone:phone,address:addr,logo_changed:logoChanged});
-   }
-   const oid=(o&&(o.id||o.order_number))||'';
-   if(!oid) throw new Error('مفيش رقم طلب');
-   /* 2026-12-27: لازم توقيع لينكات الملفات قبل بناء نص واتساب، وإلا سطر «الملف» بيطلع بالاسم بس من غير لينك */
-   try{ if(window.SM_ORDER_TEXT_SIGN) await window.SM_ORDER_TEXT_SIGN(c); }catch(_e){}
-   const txt=SM.cartWaText({id:oid,name:name,phone:phone,address:addr,total:(o&&(o.subtotal||o.est_price))||null,items:c});
-   const url=SM.waLink(null,txt);
-   try{ localStorage.setItem('sm_last_order',JSON.stringify({id:oid,phone:phone})); }catch(e){}
-   if(tab){ tab.location.href=url; } else { window.open(url,'_blank','noopener'); }
-   msg('اتسجّل طلبك رقم '+oid+' ✓ — كمّل على واتساب، والطلب ظاهر عندنا في الطلبات.');
-   var _rvW=document.getElementById('reviewStep'); if(_rvW) _rvW.style.display='none';
-   paint();
- }catch(e){
-   try{ if(tab) tab.close(); }catch(_){}
-   const m=String((e&&e.message)||'');
-   var _lb=document.getElementById('loginBack'); if(_lb) _lb.style.display='none';
-   var _lb2x=document.getElementById('loginBack2'); if(_lb2x) _lb2x.style.display='none';
-   if(/CUSTOMER_NAME_REQUIRED/.test(m)) msg('اكتب الاسم بالكامل عشان نقدر نسجّل الطلب.');
-   else if(/CUSTOMER_PHONE_INVALID/.test(m)) msg('رقم الواتساب لازم 11 رقم ويبدأ بـ01.');
-   else if(/CUSTOMER_ADDRESS_REQUIRED/.test(m)) msg('العنوان ناقص — اكتب المحافظة والمنطقة والشارع.');
-   else if(/TOO_MANY_ORDERS/.test(m)) msg('فيه أكتر من طلب بنفس الرقم في وقت قصير — جرّب بعد شوية أو كلّمنا على واتساب.');
-   else if(/الكمية|أقل كمية|مضاعفات/.test(m)) msg(m);
-   else if(/NOT_SIGNED_IN|not_signed_in/i.test(m)){
-     msg('جلستك انتهت — سجّل دخول تاني وارجع كمّل طلبك. سلتك محفوظة زي ما هي.');
-     var _lb2=document.getElementById('loginBack'); if(_lb2) _lb2.style.display='block';
-     var _lb3=document.getElementById('loginBack2'); if(_lb3) _lb3.style.display='block';
-   }
-   else msg('مش قادرين نسجّل الطلب دلوقتي — متحوّلناش على واتساب عشان طلبك ما يضيعش. جرّب تاني أو كلّمنا على واتساب من تحت.');
- }finally{
-   if(btn){ btn.disabled=false; btn.textContent=lbl; }
- }
-}
-window.waOrder=waOrder;
+
 function customCard(l){
  return `<div class="info" style="margin-bottom:10px">
    <div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start">
@@ -313,7 +232,7 @@ function paint(){
  try{ AUTH.revalidatePrint(); }catch(e){}
  const c=AUTH.cart(); loadNames(c); document.getElementById('cnt').textContent=c.length+' بند'+(c.length>=10?' (أقصى ١٠ بنود)':'');
  const el=document.getElementById('lines');
-  var _dn=document.getElementById('designNote'); if(_dn) _dn.style.display=c.length?'':'none';
+  paintDesignNote(c);
   var _pn=document.getElementById('priceNote');
   if(_pn){
     var allPrintOnly=c.length&&c.every(function(l){return l.print_mode==='print_only';});
@@ -322,7 +241,7 @@ function paint(){
       : 'السعر المعروض للوحدة السادة. تُؤكَّد تكلفة الطباعة والتصميم والتوصيل مع فريق المبيعات عبر واتساب قبل التنفيذ.';
   }
  el.innerHTML=c.length?c.map(l=>l.custom?customCard(l):`<div class="info" style="margin-bottom:10px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center">
-   <div><div style="font-weight:800">${SM.bdi(esc(lineName(l)))}${l.material_name?`<span style="font-weight:800;color:var(--or)"> — ${esc(l.material_name)}</span>`:""}</div><div class="min" style="font-size:12.5px">${Number(l.price)>0?`${SM.money(l.price)} ج.م / ${esc(Number(l.per)>1?(SM.money(l.per)+' '+l.unit):l.unit)}`:'حسب المقاس — اطلب عرض سعر'}</div>${l.print_on?'<div class="min" style="font-size:12px;margin-top:4px">مطبوع · '+esc(l.print_note||'لوجو لون واحد وجه واحد')+((Number(l.print_faces)===2&&!/وجه/.test(String(l.print_note||'')))?' — وجهين':'')+(l.print_color_name?' — لون: '+esc(l.print_color_name):'')+(l.file?' — '+esc(l.file):(l.file_mode==='whatsapp'?' — <span style="color:#E85D04;font-weight:900">التصميم هيتبعت على واتساب</span>':''))+'</div>'+printNoteLine(l.print_mode):'<div class="min" style="font-size:12px;margin-top:4px">من غير طباعة ومن غير ملف</div>'}${designPick(l)}${notesField(l)}</div>
+   <div><div style="font-weight:800">${SM.bdi(esc(lineName(l)))}${l.material_name?`<span style="font-weight:800;color:var(--or)"> — ${esc(l.material_name)}</span>`:""}</div><div class="min" style="font-size:12.5px">${Number(l.price)>0?`${SM.money(l.price)} ج.م / ${esc(Number(l.per)>1?(SM.money(l.per)+' '+l.unit):l.unit)}`:'حسب المقاس — اطلب عرض سعر'}</div>${l.print_on?'<div class="min" style="font-size:12px;margin-top:4px">مطبوع · '+esc(l.print_note||'لوجو لون واحد وجه واحد')+((Number(l.print_faces)===2&&!/وجه/.test(String(l.print_note||'')))?' — وجهين':'')+(l.print_color_name?' — لون: '+esc(l.print_color_name):'')+(l.file?' — '+esc(l.file):(l.file_mode==='whatsapp'?' — <span style="color:#E85D04;font-weight:900">التصميم هيتبعت على واتساب</span>':''))+'</div>'+printNoteLine(l.print_mode):'<div class="min" style="font-size:12px;margin-top:4px">من غير طباعة ومن غير ملف</div>'}${designPick(l)}${logoPickRow(l)}${notesField(l)}</div>
    <div class="lnside" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;row-gap:8px;justify-content:flex-end;margin-inline-start:auto">
     <div class="qty" style="margin:0;gap:6px"><button type="button" aria-label="أقل" onclick="qtyDown(\'${l.lid||l.id}\')">−</button><input value="${l.qty}" readonly aria-label="الكمية" style="width:78px"><button type="button" aria-label="أكتر" onclick="AUTH.bumpQty('${l.lid||l.id}',1);paint()">+</button></div>
     <span style="color:var(--or);font-weight:900;white-space:nowrap">${Number(l.price)>0?SM.money(SM.lineTotalOf(l))+' ج.م':'حسب المقاس'}</span>
@@ -349,86 +268,38 @@ upOne.onchange=async function(){
  try{ msg('بيرفع الملف…'); const path=await AUTH.uploadOrderFile(f); AUTH.setLineFile(id,f.name,path); msg(''); paint(); }
  catch(e){ msg('الملف مش اترفع دلوقتي — جرّب تاني، أو ابعت التصميم على واتساب.'); }
 };
-/* ===== مراجعة الطلب — خطوة ٢ من ٢ (مطابقة للمرجع) ===== */
-var rvMode='send', rvVals=null, rvLogo=null, rvLogoBy={};
-function rvKv(k,v){ return '<div style="display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px dashed var(--line)"><span class="min" style="font-size:12.5px">'+k+'</span><b style="font-size:13px;text-align:end">'+v+'</b></div>'; }
-function rvCard(title,body,editable){
-  return '<div class="info" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b style="font-size:14px">'+title+'</b>'
-   +(editable?'<button type="button" onclick="rvEdit()" style="border:0;background:transparent;color:var(--or);font-weight:900;font-family:inherit;cursor:pointer;font-size:13px">تعديل</button>':'')
-   +'</div><div style="margin-top:8px">'+body+'</div></div>';
+/* ===== إرسال الطلب — خطوة واحدة =====
+   ٢٧ ديسمبر: اتشالت خطوة «المراجعة» اللي كانت بتعيد نفس بيانات الفورمة،
+   ونزل مكانها: سؤال اللوجو جوه كل بند مطبوع + موافقة واحدة واضحة فوق زرار الإرسال. */
+var LOGO_BY={};
+try{ LOGO_BY=JSON.parse(localStorage.getItem('sm_logo_by')||'{}')||{}; }catch(e){ LOGO_BY={}; }
+var LOGO_OPTS=[['first','دي أول مرة أطلب'],['same','هو هو'],['changed','غيرته']];
+var LOGO_NAME={first:'دي أول مرة أطلب',same:'هو هو',changed:'غيرته'};
+function logoKey(l){ return String(l.lid||l.id); }
+function logoVal(l){ return LOGO_BY[logoKey(l)]||''; }
+window.logoPick=function(lid,val){ LOGO_BY[lid]=val; try{ localStorage.setItem('sm_logo_by',JSON.stringify(LOGO_BY)); }catch(e){} paint(); };
+function logoPickRow(l){
+  if(!l.print_on) return '';
+  var cur=logoVal(l);
+  var btns=LOGO_OPTS.map(function(o){ var on=(cur===o[0]);
+    return '<button type="button" onclick="logoPick(\''+logoKey(l)+'\',\''+o[0]+'\')" style="flex:1;min-width:104px;padding:8px 10px;border-radius:11px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;border:1.5px solid '+(on?'var(--or)':'var(--line)')+';background:'+(on?'rgba(255,138,61,.12)':'var(--card)')+';color:'+(on?'var(--or)':'var(--ink)')+'">'+o[1]+'</button>'; }).join('');
+  return '<div style="margin-top:9px"><div style="font-size:12px;font-weight:800;margin-bottom:6px">اللوجو على البند ده: <span style="color:'+(cur?'var(--or)':'#c0392b')+'">'+(cur?LOGO_NAME[cur]:'لازم تحدد')+'</span></div><div style="display:flex;gap:8px;flex-wrap:wrap">'+btns+'</div></div>';
 }
-function rvDesignName(v){ return ({ready:'معايا التصميم',design:'تصميم',logo:'تصميم لوجو'})[v]||''; }
-function rvLineBody(l,li){
-  var r='';
-  r+=rvKv('المنتج', SM.bdi(esc(lineName(l)))+(l.material_name?' — '+esc(l.material_name):''));
-  if(l.custom){ r+=rvKv('المقاس', SM.bdi(esc(l.custom_size||'—'))); if(l.custom_specs) r+=rvKv('المواصفات', esc(l.custom_specs)); }
-  r+=rvKv('الكمية', SM.bdi(esc(String(l.qty)))+' '+esc(String(l.unit||'').trim()));
-  r+=rvKv('الطباعة', l.print_on ? (esc(l.print_note||'لوجو لون واحد وجه واحد')+(Number(l.print_faces)===2&&!/وجه/.test(String(l.print_note||''))?' — وجهين':'')+(l.print_color_name?' — لون: '+esc(l.print_color_name):'')+(l.design_choice?' — '+esc(rvDesignName(l.design_choice)):'')) : 'سادة — من غير طباعة');
-  if(l.notes) r+=rvKv('ملاحظات', esc(l.notes));
-  r+=rvKv('الملف المرفق', l.file ? esc(l.file) : (l.print_on ? (l.file_mode==='whatsapp'?'<span style="color:#E85D04;font-weight:900">هيتبعت على واتساب</span>':'لسه ما اترفعش') : '—'));
-  /* 2026-12-27: بند اللوجو بقى جوه كل بند مطبوع لوحده — البند الساده ملهوش لوجو خالص */
-  if(l.print_on){
-    var _k=String(li);
-    var _opts=[['first','دي أول مرة أطلب'],['same','هو هو'],['changed','غيرته']];
-    r+='<div style="padding:8px 0;border-bottom:1px dashed var(--line)"><div class="min" style="font-size:12.5px;margin-bottom:7px">اللوجو على البند ده</div><div style="display:flex;gap:8px;flex-wrap:wrap">'
-      +_opts.map(function(o){var on=(rvLogoBy[_k]===o[0]);
-        return '<button type="button" data-logo="'+_k+'" data-k="'+o[0]+'" onclick="rvLogoPick(\''+_k+'\',\''+o[0]+'\')" style="flex:1;min-width:104px;padding:9px 10px;border-radius:11px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;border:1.5px solid '+(on?'var(--or)':'var(--line)')+';background:'+(on?'rgba(255,138,61,.12)':'var(--card)')+';color:'+(on?'var(--or)':'var(--ink)')+'">'+o[1]+'</button>';}).join('')
-      +'</div><div class="min" id="rvLogoMsg_'+_k+'" style="margin-top:6px;font-size:11.5px;color:#C0390F"></div></div>';
-  }
-  r+=rvKv('سعر الكمية', Number(l.price)>0 ? (SM.money(SM.lineTotalOf(l))+' ج.م') : 'حسب المقاس');
-  return r;
-}
-function showReview(mode,v){
-  var c=AUTH.cart(); if(!c.length) return;
-  rvMode=mode; rvVals=v;
-  document.getElementById('rvLines').innerHTML=c.map(function(l,i){ return rvCard('البند', rvLineBody(l,i), true); }).join('');
-  document.getElementById('rvCust').innerHTML=rvKv('الاسم', esc(v.name))+rvKv('رقم واتساب للتواصل','<bdi dir="ltr">'+esc(v.phone)+'</bdi>')+rvKv('العنوان', esc(v.addr));
-  var tot=Number(AUTH.cartTotal())||0, ask=c.some(function(l){ return !(Number(l.price)>0); });
-  document.getElementById('rvTotal').innerHTML = ask ? (tot>0 ? (SM.money(tot)+' ج.م + بنود حسب المقاس') : 'حسب المقاس — اطلب عرض سعر') : (SM.money(tot)+' ج.م');
-  document.getElementById('rvConfirm').textContent = mode==='wa' ? 'تأكيد وابعت الطلب على واتساب' : 'تأكيد وإرسال الطلب';
-  document.getElementById('rvMsg').textContent='';
-  var anyPrint=c.some(function(l){ return !!l.print_on; });
-  rvLogoBy={};
-  var _wt=document.getElementById('rvWaTxt');
-  if(_wt) _wt.textContent = anyPrint
-    ? 'قرأت إن التصميم هيتبعت على واتساب، وإن الطباعة والتصميم والتوصيل بيتأكدوا مع فريق المبيعات على واتساب قبل التنفيذ.'
-    : 'قرأت إن تفاصيل الطلب والتوصيل بيتأكدوا مع فريق المبيعات على واتساب قبل التنفيذ.';
-  var _ok=document.getElementById('rvWaOk'); if(_ok) _ok.checked=false;
-  syncWaOk();
-  document.getElementById('lines').style.display='none';
-  document.getElementById('checkout').style.display='none';
-  var rv=document.getElementById('reviewStep'); rv.style.display='block';
-  try{ rv.scrollIntoView({block:'start'}); }catch(e){}
-}
-/* علامة التأكيد الإجبارية: زرار الإرسال ما يشتغلش قبل ما العميل يعلّم إنه قرأ */
-function syncWaOk(){
-  var ok=document.getElementById('rvWaOk'), b=document.getElementById('rvConfirm');
-  if(!b) return;
-  var on=!!(ok&&ok.checked);
-  b.disabled=!on;
-  b.setAttribute('aria-disabled', on?'false':'true');
-  b.style.opacity=on?'1':'.5';
-  b.style.cursor=on?'pointer':'not-allowed';
-  if(ok){ var w=document.getElementById('rvWaWrap'); if(w) w.style.borderColor=on?'var(--or)':'#C0390F'; }
-}
-(function(){ var ok=document.getElementById('rvWaOk'); if(ok) ok.addEventListener('change',syncWaOk); })();
-function hideReview(){
-  var rv=document.getElementById('reviewStep'); if(rv) rv.style.display='none';
-  var l=document.getElementById('lines'); if(l) l.style.display='';
-  paint();
-}
-window.rvLogoPick=function(li,k){
-  rvLogoBy[String(li)]=k;
-  var lm=document.getElementById('rvLogoMsg_'+li); if(lm) lm.textContent='';
-  var btns=document.querySelectorAll('#rvLines button[data-logo="'+li+'"]');
-  [].forEach.call(btns,function(b){
-    var on=(b.getAttribute('data-k')===k);
-    b.style.borderColor=on?'var(--or)':'var(--line)';
-    b.style.background=on?'rgba(255,138,61,.12)':'var(--card)';
-    b.style.color=on?'var(--or)':'var(--ink)';
-  });
+/* فقرة تكلفة التصميم: تظهر بس لما في السلة بند مطبوع أو مقاس مخصوص، وبلغتها */
+var DESIGN_NOTE={
+  ar:'تُحدَّد تكلفة التصميم — عند الحاجة إلى تصميم جديد أو إنشاء شعار — من قِبَل فريق المبيعات، وتُضاف إلى قيمة الفاتورة.',
+  en:'Design cost — when a new design or a logo needs to be created — is set by the sales team and added to the invoice total.',
+  fr:"Le coût du design — lorsqu'un nouveau design ou un logo doit être créé — est fixé par l'équipe commerciale et ajouté au montant de la facture.",
+  de:'Designkosten — wenn ein neues Design oder ein Logo erstellt werden muss — legt das Verkaufsteam fest und werden dem Rechnungsbetrag hinzugefügt.'
 };
-window.rvEdit=hideReview;
+function paintDesignNote(c){
+  var dn=document.getElementById('designNote'); if(!dn) return;
+  var need=(c||[]).some(function(l){ return !!(l.print_on||l.custom); });
+  if(!need){ dn.style.display='none'; dn.textContent=''; return; }
+  var L=(window.SM_I18N&&SM_I18N.lang)?SM_I18N.lang():'ar';
+  dn.textContent=DESIGN_NOTE[L]||DESIGN_NOTE.ar;
+  dn.style.display='';
+}
 /* كل قواعد السيرفر بالحرف — نفس اللي كانت في زرار الإرسال */
 function checkoutVals(){
  msg('');
@@ -442,69 +313,84 @@ function checkoutVals(){
  { const md=missingDesign(); if(md.length){ msg('حدد التصميم لكل بند مطبوع قبل الطلب: «معايا التصميم» أو «تصميم» أو «تصميم لوجو» — البند: '+md[0].name); try{ document.getElementById('lines').scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} return null; } }
  return {name:name,phone:phone,gov:gov,area:area,street:street,bld:bld,addr:addr};
 }
+function okChecked(){ var c=document.getElementById('okChk'); return !!(c&&c.checked); }
+function needOk(){
+  if(okChecked()) return true;
+  msg('لازم توافق على شروط تأكيد الطلب قبل الإرسال.');
+  var w=document.getElementById('okWrap');
+  if(w){ w.style.borderColor='#C0390F'; try{ w.scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} }
+  return false;
+}
 async function submitSend(){
- const v=rvVals||{};
- if(!v.name){ hideReview(); return; }
  const sendBtn=document.getElementById('btnGo'), waBtn=document.getElementById('btnWa');
- if(sendBtn.disabled) return;
+ if(sendBtn&&sendBtn.disabled) return;
  msg('');
+ const v=checkoutVals(); if(!v) return;
+ if(!needOk()) return;
+ var _miss=null;
+ AUTH.cart().forEach(function(l){ if(l.print_on && !logoVal(l) && !_miss) _miss=l; });
+ if(_miss){ msg('حدد حالة اللوجو للبند «'+(_miss.name||'')+'»: دي أول مرة أطلب / هو هو / غيرته.'); try{ document.getElementById('lines').scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} return; }
  const name=v.name, phone=v.phone, gov=v.gov, area=v.area, street=v.street, bld=v.bld, addr=v.addr;
- /* حالة اللوجو بقت لكل بند؛ للسيرفر بنبعت قيمة واحدة: أول مرة/غيّرته = true، كله «هو هو» = false */
- var _lg=Object.keys(rvLogoBy).map(function(k){return rvLogoBy[k];});
- const logoChanged = (_lg.indexOf('first')>=0||_lg.indexOf('changed')>=0) ? true : (_lg.length && _lg.every(function(x){return x==='same';}) ? false : null);
- const label=sendBtn.textContent;
+ var _lg=AUTH.cart().filter(function(l){ return l.print_on; }).map(function(l){ return logoVal(l); });
+ const logoChanged=(_lg.indexOf('first')>=0||_lg.indexOf('changed')>=0)?true:(_lg.length&&_lg.every(function(x){return x==='same';})?false:null);
+ const label=sendBtn?sendBtn.textContent:'';
  /* تاب واتساب بيتفتح فورًا في نفس اللحظة (قبل أي انتظار) — بعد كده بنوجّهه لرسالة الطلب */
  var _waWin=null;
  try{ _waWin=window.open('about:blank','_blank'); }catch(e){ _waWin=null; }
- let orderAttempted=false;
- sendBtn.disabled=true;
- waBtn.disabled=true;
- sendBtn.textContent='جاري تسجيل الطلب…';
+ sendBtn&&(sendBtn.disabled=true);
+ if(waBtn) waBtn.disabled=true;
+ if(sendBtn) sendBtn.textContent='جاري تسجيل الطلب…';
  try{
    const _signed=!!AUTH.sess();
    if(_signed){ try{ await AUTH.saveAddress({governorate:gov,area:area,street:street,building:bld||null}); }catch(e){} }
-   orderAttempted=true;
-   /* نسخة كاملة من السلة قبل ما تتفضّى — لازم تشيل السعر وطريقة الحساب وسطور الطباعة،
-      وإلا رسالة الطلب بتطبع «السعر مش متسجل» في كل بند (عطل ٢٢ ديسمبر) */
    const _snap=AUTH.cart().map(function(l){ return Object.assign({},l,{name:l.name,qty:l.qty,unit:l.unit,
      price:Number(l.price)||0,per:Number(l.per)>0?Number(l.per):1,tiers:(Array.isArray(l.tiers)&&l.tiers.length)?l.tiers:null,
      print_on:!!l.print_on,custom:!!l.custom,custom_size:l.custom_size||null,custom_specs:l.custom_specs||null,custom_qty:l.custom_qty||null}); });
    const _o=_signed
      ? await AUTH.placeOrder({name,phone,address:addr,governorate:gov,area:area,street:street,building:bld||null,logo_changed:logoChanged})
-     : await AUTH.guestOrder({name,phone,address:addr});
+     : await AUTH.guestOrder({name,phone,address:addr,logo_changed:logoChanged});
    try{ if(window.SM_FB) SM_FB.track('Purchase',{value:Number((_o&&(_o.subtotal||_o.est_price))||0),currency:'EGP',order_id:(_o&&_o.id)||null}); }catch(e){}
    msg('');
    const oid=(_o&&(_o.id||_o.order_number))||'';
    try{ if(oid&&window.SM_SRC) SM_SRC.saveOrder(oid); }catch(e){}
    try{ localStorage.setItem('sm_last_order',JSON.stringify({id:oid,phone:phone})); }catch(e){}
+   var _txt='', _link='';
    try{
      try{ if(window.SM_ORDER_TEXT_SIGN) await window.SM_ORDER_TEXT_SIGN(_snap); }catch(_e){}
-     const _txt=SM.orderText({id:oid,items:_snap,total:(_o&&(_o.subtotal||_o.est_price))||null,name:name,phone:phone,address:addr});
-     const _link=SM.waLink(null,_txt);
-     /* واتساب بيفتح لوحده بعد تسجيل الطلب — التاب اتفتح في نفس لحظة الدوس (قبل أي await)
-        عشان المتصفح مايعتبرهاش popup، ولو مفتحش بنعرض «انسخ الطلب» كبديل */
-     var _waOK=false;
-     try{ if(_waWin && !_waWin.closed){ _waWin.location.href=_link; _waOK=true; } }catch(e){ _waOK=false; }
-     try{ var fb=document.getElementById('waFallback'); if(fb) fb.style.display=_waOK?'none':''; }catch(e){}
-     try{ document.getElementById('donePhone').innerHTML='هنكمّل معاك على <b dir="ltr">'+escH(phone)+'</b> — لو الرقم ده مش واتساب قولنا عليه في المحادثة.'; }catch(e){}
-     document.getElementById('btnCopyOrder').onclick=function(){
+     _txt=SM.orderText({id:oid,items:_snap,total:(_o&&(_o.subtotal||_o.est_price))||null,name:name,phone:phone,address:addr});
+     _link=SM.waLink(null,_txt);
+   }catch(e){}
+   /* رقم الطلب يظهر للعميل فور التسجيل — وواتساب يتفتح بعده بلحظة */
+   try{ if(oid) document.getElementById('doneId').textContent=oid;
+        document.getElementById('btnTrack').href=oid?('track.html?oid='+encodeURIComponent(oid)):'track.html';
+        var _wd=document.getElementById('btnWaDone');
+        if(_wd){ if(_link){ _wd.href=_link; _wd.style.display='block'; } else { _wd.style.display='none'; } }
+   }catch(e){}
+   try{ document.getElementById('donePhone').innerHTML='هنكمّل معاك على <b dir="ltr">'+escH(phone)+'</b> — لو الرقم ده مش واتساب قولنا عليه في المحادثة.'; }catch(e){}
+   if(_txt){
+     try{ document.getElementById('btnCopyOrder').onclick=function(){
        SM.copyText(_txt).then(function(){ document.getElementById('copyMsg').textContent='اتنسخ ✓ — الصقه في واتساب'; })
          .catch(function(){ document.getElementById('copyMsg').textContent='مش قادر أنسخ تلقائي — علّم على النص وانسخه'; });
-     };
-   }catch(e){}
+     }; }catch(e){}
+   }
    try{ const _tot=Number((_o&&(_o.subtotal||_o.est_price))||0);
         const _dep=document.getElementById('depositAmt');
         if(_dep) _dep.textContent = _tot>0 ? (Math.round(_tot*0.5).toLocaleString('en-US')+' ج.م') : '٥٠٪ من إجمالي الطلب'; }catch(e){}
-   try{ if(oid) document.getElementById('doneId').textContent=oid;
-        document.getElementById('btnTrack').href=oid?('track.html?oid='+encodeURIComponent(oid)):'track.html'; }catch(e){}
    document.getElementById('lines').style.display='none';
    document.getElementById('checkout').style.display='none';
-   var _rvS=document.getElementById('reviewStep'); if(_rvS) _rvS.style.display='none';
+   var _acc=document.getElementById('cartAcc'); if(_acc) _acc.style.display='none';
    const cntEl=document.getElementById('cnt'); if(cntEl) cntEl.textContent='';
-   const d=document.getElementById('done'); d.style.display='block'; d.scrollIntoView({block:'center'});
+   const d=document.getElementById('done'); d.style.display='block';
+   try{ d.scrollIntoView({block:'center'}); }catch(e){}
+   if(_link){
+     setTimeout(function(){ try{ if(_waWin&&!_waWin.closed) _waWin.location.href=_link; }catch(e){} },900);
+   } else {
+     try{ if(_waWin&&!_waWin.closed) _waWin.close(); }catch(e){}
+     try{ var fb=document.getElementById('waFallback'); if(fb) fb.style.display=''; }catch(e){}
+   }
    return;
  }catch(e){
-   try{ if(_waWin && !_waWin.closed) _waWin.close(); }catch(_e2){}
+   try{ if(_waWin&&!_waWin.closed) _waWin.close(); }catch(_e2){}
    /* كل سبب رفض بيظهر بنصه — ممنوع نقول للعميل «ممكن يكون اتسجل» وهو مرفوض */
    const _E=String((e&&e.message)||'');
    const _MAP={CUSTOMER_NAME_REQUIRED:'الاسم لازم 3 حروف على الأقل — اكتب اسمك بالكامل.',
@@ -515,42 +401,17 @@ async function submitSend(){
      ADDRESS_REQUIRED:'كمّل عنوانك في حسابك الأول (المحافظة والمنطقة والشارع).',
      BANNED:'الحساب موقوف — كلّم الدعم.',
      TOO_MANY_ORDERS:'في 3 طلبات من نفس الرقم في آخر 10 دقايق — استنى شوية أو كلّمنا على واتساب.'};
-   /* لو الاسم اللي كتبه سليم، منعرضش رسالة الاسم — بنقول الكود الحقيقي بدل ما نضلّله */
-   var _txt=_MAP[_E];
-   if(_E==='CUSTOMER_NAME_REQUIRED'&&name.length>=3) _txt='السيرفر رفض الطلب بسبب الاسم المسجّل في حسابك — راجع اسمك في الحساب أو ابعت الطلب على واتساب.';
-   if(_E==='CUSTOMER_ADDRESS_REQUIRED'&&addr.length>=8) _txt='السيرفر رفض العنوان — راجع المنطقة والشارع في حسابك.';
-   msg(_txt||('الطلب ما اتسجلش'+(/^[A-Z_]{4,}$/.test(_E)?(' — '+_E):'')+'. جرّب تاني، أو ابعت الطلب على واتساب من الزرار.'));
-   sendBtn.textContent=label;
-   sendBtn.disabled=false;
-   waBtn.disabled=false;
+   var _txt2=_MAP[_E];
+   if(_E==='CUSTOMER_NAME_REQUIRED'&&name.length>=3) _txt2='السيرفر رفض الطلب بسبب الاسم المسجّل في حسابك — راجع اسمك في الحساب أو ابعت الطلب على واتساب.';
+   if(_E==='CUSTOMER_ADDRESS_REQUIRED'&&addr.length>=8) _txt2='السيرفر رفض العنوان — راجع المنطقة والشارع في حسابك.';
+   msg(_txt2||('الطلب ما اتسجلش'+(/^[A-Z_]{4,}$/.test(_E)?(' — '+_E):'')+'. جرّب تاني، أو ابعت الطلب على واتساب من الزرار.'));
+   if(sendBtn){ sendBtn.textContent=label; sendBtn.disabled=false; }
+   if(waBtn) waBtn.disabled=false;
  }
 }
-document.getElementById('btnGo').onclick=function(){ var v=checkoutVals(); if(v) showReview('send',v); };
-document.getElementById('btnWa').onclick=function(){ var v=checkoutVals(); if(v) showReview('wa',v); };
-document.getElementById('rvBack').onclick=hideReview;
-document.getElementById('rvConfirm').onclick=function(){
-  if(!(document.getElementById('rvWaOk')&&document.getElementById('rvWaOk').checked)){
-    msg('لازم تأكد إنك قرأت إن التصميم هيتبعت على واتساب الأول.');
-    var _w=document.getElementById('rvWaWrap'); if(_w){ try{_w.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){} }
-    return;
-  }
-  var _miss=-1;
-  AUTH.cart().forEach(function(l,i){ if(l.print_on && !rvLogoBy[String(i)] && _miss<0) _miss=i; });
-  if(_miss>=0){ var _lm=document.getElementById('rvLogoMsg_'+_miss); if(_lm){ _lm.style.color='#C0390F'; _lm.textContent='اختار حالة اللوجو للبند ده: «دي أول مرة أطلب» أو «هو هو» أو «غيرته».'; try{ _lm.scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} } return; }
-  if(rvMode==='wa'){ waOrder(); } else { submitSend(); }
-};
-
-/* بلوكات «الدفع» و«سياسة الاستبدال والعيوب» على صفحة السلة: نفس نص خطوة المراجعة بالحرف، مطوية افتراضيًا */
-(function mountCartAcc(){
- try{
-  var host=document.getElementById('cartAcc'), rv=document.getElementById('reviewStep');
-  if(!host||!rv) return;
-  Array.prototype.slice.call(rv.querySelectorAll('details.smacc')).forEach(function(d){
-   var c=d.cloneNode(true); c.open=false; host.appendChild(c);
-  });
- }catch(e){}
-})();
-
+document.getElementById('btnGo').onclick=function(){ submitSend(); };
+document.getElementById('btnWa').onclick=function(){ submitSend(); };
+(function(){ var ok=document.getElementById('okChk'); if(ok) ok.addEventListener('change',function(){ var w=document.getElementById('okWrap'); if(w&&ok.checked) w.style.borderColor='var(--line)'; }); })();
 paint();
 /* 2026-12-27: العميل المسجل بياخد فورمة بياناته متعبّية من حسابه (ويقدر يعدّلها)،
    والزائر بس هو اللي بيشوف الفورمة الفاضية. */
@@ -587,10 +448,10 @@ window.__SM_CART_PREFILL = async function(){
      bn.innerHTML='مسجل دخول'+(nm?(' — '+escH(nm)):'')+' · البيانات فوق متعبّية من حسابك، ولو حاجة اتغيرت عدّلها هنا وبتتحفظ على حسابك.';
    }
    var ti=document.getElementById('checkoutTitle');
-   if(ti) ti.innerHTML='بياناتك <span style="font-size:12px;color:var(--mut)">— خطوة ١ من ٢</span>';
+   if(ti) ti.innerHTML='بياناتك';
   }else{
    var ti2=document.getElementById('checkoutTitle');
-   if(ti2) ti2.innerHTML='بيانات الطلب <span style="font-size:12px;color:var(--mut)">— خطوة ١ من ٢ · زائر</span>';
+   if(ti2) ti2.innerHTML='بيانات الطلب <span style="font-size:12px;color:var(--mut)">· زائر</span>';
   }
  }catch(e){}
 };
