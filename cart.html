@@ -541,6 +541,8 @@ paint();
    والزائر بس هو اللي بيشوف الفورمة الفاضية. */
 window.__SM_CART_PREFILL = async function(){
  try{
+  /* نتأكد من الجلسة الأول — لو الجلسة لسه بتتظبط، sess() بترجع null والفورمة تفضل فاضية */
+  try{ if(AUTH.ensure) await AUTH.ensure(); }catch(e){}
   const set=(i,v)=>{ const el=document.getElementById(i); if(el&&v&&!el.value) el.value=v; };
   var signed=null; try{ signed=AUTH.sess(); }catch(e){}
   var got={name:false,phone:false,addr:false};
@@ -578,4 +580,9 @@ window.__SM_CART_PREFILL = async function(){
  }catch(e){}
 };
 window.__SM_CART_PREFILL();
+/* شبكة أمان: لو الجلسة اتأخرت لحظة الفتح، بنعيد المحاولة كام مرة */
+[400,1000,2200].forEach(function(ms){ setTimeout(function(){ try{
+  var n=document.getElementById('cName'); var b=document.getElementById('custBanner');
+  if(n && !n.value && b && !b.style.display) window.__SM_CART_PREFILL();
+}catch(e){} }, ms); });
 </script></body></html>
