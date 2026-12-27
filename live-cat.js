@@ -11,7 +11,7 @@
   var gid = decodeURIComponent(m[1]);
   var live = null, pollTimer = null, running = false;
 
-  var IMGB = 'https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/product-images/';
+  var IMGB = 'https://showmasr.com/img/';
   function imgu(v) { v = String(v || ''); if (!v) return ''; return /^https?:/i.test(v) ? v : (IMGB + v.split('/').map(encodeURIComponent).join('/')); }
   function money(n) { return (Number(n) || 0) + ' ج.م'; }
   function card(p, isNew) {

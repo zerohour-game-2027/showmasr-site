@@ -1501,11 +1501,6 @@ function smNeutralImg(t){
 window.addEventListener('error',function(e){
   var t=e.target;
   if(!t||t.tagName!=='IMG') return;
-  if(t.src&&t.src.indexOf('https://showmasr.com/img/')===0&&!t.dataset.sbfb){
-    t.dataset.sbfb='1';
-    t.src='https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/product-images/'+t.src.split('/img/')[1];
-    return;
-  }
   smNeutralImg(t);
 },true);
 
