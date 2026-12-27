@@ -1105,10 +1105,15 @@ var ADS_CDN='https://cdn.jsdelivr.net/gh/zerohour-game-2027/showmasr-ads@main/ad
 var ADS_RAW='https://raw.githubusercontent.com/zerohour-game-2027/showmasr-ads/main/ads/';
 function adIsVid(p){ return /\.(mp4|webm|mov|m4v|ogv)(\?|$)/i.test(String(p||'')); }
 function adLightName(p){ var s=String(p||'').trim(); return s? s.replace(/\.[^.\/]+$/,'')+(adIsVid(s)?'.mp4':'.webp') : ''; }
-function adMedia(p){ var n=adLightName(p); return n? ADS_CDN+'light/'+n : null; }
+/* 2026-12-28: المصدر اللي بيشتغل فعلاً بييجي الأول (سوبابيز ثم مجلد الموقع)،
+   والـCDN بيبقى احتياطي — كان بيبدأ بملف مش موجود فكل إعلان صورة بيدفع طلب فاشل قبل ما يرجع للاحتياطي */
+function adMedia(p){ var c=adMediaChain(p); return c? c.split('|')[0] : null; }
 function adMediaChain(p){
   var n=adLightName(p); if(!n) return '';
-  return [ADS_CDN+'light/'+n, ADS_RAW+'light/'+n, SB_URL+'/storage/v1/object/public/ads/'+String(p||'').trim()].join('|');
+  return [SB_URL+'/storage/v1/object/public/ads/'+String(p||'').trim(),
+          IMG_BASE+'ads/'+n,
+          ADS_CDN+'light/'+n,
+          ADS_RAW+'light/'+n].filter(Boolean).join('|');
 }
 window.smAdErr=function(el){
   var s=el.getAttribute('src')||'';
