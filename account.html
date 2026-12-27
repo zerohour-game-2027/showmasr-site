@@ -666,17 +666,21 @@ document.getElementById('btnUp').onclick=async()=>{ msg('');
         if(!blob){ m('تعذّرت قراءة الصورة'); return; }
         m('بيرفع…',true);
         try{
-          var key=await AUTH.rpc('sm_new_avatar_key');
-          if(key && typeof key==='object') key=key.key||key.name||key.avatar;
+          /* 2026-12-28: الرفع بقى عن طريق دالة avatar-set زي التطبيق بالظبط.
+             الدالة بتولّد مسار غير قابل للتخمين على showmasr.com، بتحفظه في profiles.avatar_path،
+             وبتمسح الملف القديم — مفيش رفع مباشر على bucket عام تاني. */
           var s0=AUTH.sess();
-          var r=await fetch('https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/avatars/'+encodeURIComponent(String(key)),{method:'POST',
-            headers:{apikey:'sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6',Authorization:'Bearer '+(s0?s0.access_token:''),'x-upsert':'true','Content-Type':'image/jpeg'},
-            body:blob});
-          if(!r.ok){ m('الرفع فشل: '+String(await r.text()).slice(0,80)); return; }
-          var done=await AUTH.rpc('sm_avatar_done',{p_ok:true});
-          var av=(done&&(done.avatar||done.key))||key;
+          if(!s0||!s0.access_token){ m('سجّل الدخول تاني وارفع صورتك',false); return; }
+          var fd=new FormData(); fd.append('file',blob,'avatar.jpg');
+          var r=await fetch('https://lxurfcqzxcszkodlatls.supabase.co/functions/v1/avatar-set',{method:'POST',
+            headers:{apikey:'sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6',Authorization:'Bearer '+s0.access_token},
+            body:fd});
+          var j=null; try{ j=await r.json(); }catch(_e){ j=null; }
+          if(!r.ok||!j||!j.ok){ m('الرفع فشل: '+String((j&&(j.error||j.message))||r.status)); return; }
+          var av=j.path||null;
           var w=document.getElementById('avaWrap'), i=document.getElementById('avaImg');
-          if(w&&i&&av){ i.draggable=false; i.oncontextmenu=function(){return false;}; avatarUrl(av,function(u){ if(u){ i.src=u; w.style.display='flex'; } }); }
+          if(w&&i&&av){ i.draggable=false; i.oncontextmenu=function(){return false;};
+            i.src=/^https?:/i.test(av)?av:('https://showmasr.com'+av); w.style.display='flex'; }
           m('اتحفظت صورتك ✓',true);
         }catch(e){ m((e&&e.message)||'تعذّر رفع الصورة الآن'); }
       },'image/jpeg',0.8);
