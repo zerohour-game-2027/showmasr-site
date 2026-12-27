@@ -1180,6 +1180,14 @@ def build_feed(products):
            '%s </channel>\n</rss>\n' % (BASE, ''.join(items)))
     io.open(SITE + '/feed.xml', 'w', encoding='utf-8').write(out)
     print('feed: %d items (%d no price, %d no image: %s)' % (len(items), skipped, len(noimg), ', '.join(noimg)))
+    # 2026-12-27: بيانات النشاط (LocalBusiness) على كل صفحة مفهرسة — بيتنادى آخر البناء عشان
+    # الصفحات المتولّدة (p/c/cat) تخرج وفيها البلوك من غير ما نلمس القالب كل مرة
+    try:
+        sys.path.insert(0, os.path.join(SITE, 'tools'))
+        import localseo
+        localseo.main()
+    except Exception as e:
+        print('localseo failed: ' + str(e), file=sys.stderr)
     return len(items)
 
 
