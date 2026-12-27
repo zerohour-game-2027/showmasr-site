@@ -328,7 +328,7 @@
     };
   };
 
-  const PRINT={on:false}, picked=[]; var FILE_MODE='upload'; var COLOR_NAME=''; var PRINT_FACES=1;
+  const PRINT={on:false}, picked=[]; var FILE_MODE='whatsapp'; var COLOR_NAME=''; var PRINT_FACES=1;
   const wrapEl=document.getElementById('smPrintWrap'), upBtn=document.getElementById('upBtn'), upNote=document.getElementById('upNote'),
         upCheck=document.getElementById('upCheck'), upFilesEl=document.getElementById('upFiles'), upInput=document.getElementById('upFile'),
         upTitle=document.getElementById('upTitle'), pMsg=document.getElementById('pMsg');
@@ -340,7 +340,7 @@
     if(MODE==='print_only'){ PRINT.on=true; }
     else if(!PMIN||q<PMIN){
       /* تحت حد الطباعة: مفيش اختيار، وبنقول الطباعة تبدأ من كام */
-      PRINT.on=false; FILE_MODE='upload'; picked.length=0;
+      PRINT.on=false; FILE_MODE='whatsapp'; picked.length=0;
       var s0='under|'+q+'|'+MODE;
       if(s0!==lastSig){ lastSig=s0;
         /* زرار «مطبوع» بيبان بس مقفول، وبانبه نقول الحد الحقيقي للمنتج (print_min) */
@@ -382,9 +382,8 @@
            + '<input id="pcName" placeholder="مثال: أحمر" value="'+SM.esc(COLOR_NAME)+'" style="width:100%;margin-top:6px;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-family:inherit;font-size:14px;color:inherit;text-align:right">'
            + '<div class="min" id="pcNameErr" style="color:#C0390F;font-size:12px;margin-top:6px"></div>';
         }
-        h+='<div class="chips" style="margin-top:8px"><button type="button" class="pchip'+(FILE_MODE==='upload'?' on':'')+'" data-fm="upload">هرفع الملف هنا</button>'
-         + '<button type="button" class="pchip'+(FILE_MODE==='whatsapp'?' on':'')+'" data-fm="whatsapp">هبعت التصميم على واتساب</button></div>'
-         + '<div class="min" data-fm-note style="margin-top:6px'+(FILE_MODE==='whatsapp'?'':';display:none')+'">تمام — هنبعت التصميم على واتساب بعد ما الطلب يوصلنا. الملف مش إجباري هنا.</div>';
+        /* قرار المالك ٢٧ ديسمبر: مسار الطلب العادي من غير رفع ملف — التصميم على واتساب دايمًا */
+        h+='<div class="min" style="margin-top:8px;font-weight:800;color:#1B7A3D">التصميم: هيتبعت على واتساب بعد ما الطلب يوصلنا — مفيش رفع ملف هنا.</div>';
       }
     }
     h+='</div>';
