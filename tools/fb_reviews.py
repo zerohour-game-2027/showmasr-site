@@ -77,12 +77,14 @@ def section_html(mode='product', limit=None, data=None):
     if not items:
         return ''          # مفيش تقييمات: القسم مايظهرش خالص
     if mode == 'home':
-        items = [r for r in items if r.get('home')] or items
-        items = items[:limit or 4]
+        # الرئيسية: آراء مختارة أولًا، وبعدها نكمّل من الباقي لحد ١٠
+        _home = [r for r in items if r.get('home')]
+        _rest = [r for r in items if not r.get('home')]
+        items = (_home + _rest)[:limit or 10]
     elif limit:
         items = items[:limit]
 
-    head = ('<div class="smrev-head"><h3>آراء عملائنا</h3>'
+    head = ('<div class="smrev-head"><h3>آراء عملائنا على فيسبوك</h3>'
             '<a class="smrev-all" href="%s" target="_blank" rel="noopener nofollow">كل التقييمات</a></div>'
             % esc(URL))
     summ = ('<div class="smrev-sum"><b class="pct">%s</b>'
@@ -116,7 +118,7 @@ def _put_marked(path, payload, insert_before=None):
 
 def refresh():
     prod = section_html('product', 3)
-    home = section_html('home', 4)
+    home = section_html('home', 10)
     a = _put_marked(PRODUCT_TPL, prod)
     b = _put_marked(HOME, home, insert_before='</main>')
     print('fb_reviews: product.html %s · index.html %s' % ('ok' if a else 'skip', 'ok' if b else 'skip'))
