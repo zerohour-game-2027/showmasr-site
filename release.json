@@ -1,13 +1,13 @@
 {
- "version": "1.14.80",
- "versionName": "1.14.80",
- "versionCode": 295,
- "vc": 295,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.80.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.80.apk",
- "apkSha256": "7cb3366fe476c197c1acc66b4c75a00a3af68937bfaa0bf1dcc4c475d02f247f",
- "sha256": "7cb3366fe476c197c1acc66b4c75a00a3af68937bfaa0bf1dcc4c475d02f247f",
+ "version": "1.14.81",
+ "versionName": "1.14.81",
+ "versionCode": 296,
+ "vc": 296,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.81.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.81.apk",
+ "apkSha256": "8f551d2e9137caf1c4169bc58b592f90a166d85b1361b9d4e52ba430db7be82c",
+ "sha256": "8f551d2e9137caf1c4169bc58b592f90a166d85b1361b9d4e52ba430db7be82c",
  "size": 5718597,
- "notes": "• اختيار اللوجو لكل بند مطبوع في السلة لوحده، والبند الساده من غير لوجو\n• دوس «الرئيسية» بيرجّع الرئيسية الحقيقية مش الفئة\n• جملة «هيتبعت على واتساب» في السلة بلون مميّز\n• اسم اللون مش إجباري في اللون الواحد والوجه الواحد",
- "lastModified": "2026-12-27T16:50:00Z"
+ "notes": "• اختيار اللوجو بيظهر في تفاصيل الطلب لكل بند\n• اختيار اللوجو لكل بند مطبوع في السلة لوحده\n• دوس «الرئيسية» بيرجّع الرئيسية الحقيقية\n• اسم اللون مش إجباري في اللون الواحد والوجه الواحد",
+ "lastModified": "2026-12-27T16:58:00Z"
 }
