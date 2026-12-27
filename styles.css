@@ -710,3 +710,5 @@ html[data-theme="dark"] .smrev-rail .smrev-item{box-shadow:0 6px 18px rgba(0,0,0
 .info .revs{margin:18px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none;padding:16px 0 0}
 .info .revs h3{font-size:14px;margin:0 0 8px}
 .info .revs .rit + .rit{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.info .smrev{margin:18px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none;padding:16px 0 0}
+.info .smrev .smrev-head h3{font-size:14px}

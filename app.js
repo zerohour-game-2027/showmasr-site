@@ -1640,6 +1640,11 @@ function smApplyRemote(v){
    مفيش أي كتابة تقييم من الموقع. */
 (function(){
   var STAR='M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.2-4.1 5.8-.8z';
+  var SM_MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  function smDate(v){
+    try{ var d=new Date(v); if(isNaN(d.getTime())) return String(v||'').slice(0,10);
+      return d.getDate()+' '+SM_MONTHS[d.getMonth()]+' '+d.getFullYear(); }catch(e){ return String(v||'').slice(0,10); }
+  }
   function pid(){
     try{
       var m=location.pathname.match(/\/p\/([^\/]+)\.html/);
@@ -1656,7 +1661,7 @@ function smApplyRemote(v){
     var avg=Math.round(sum/n*10)/10;
     var items='';
     revs.slice(0,5).forEach(function(r){
-      items+='<div class="rit"><div class="rh"><b>'+esc(r.customer_name||'عميل شومصر')+'</b><span>'+esc(String(r.created_at||'').slice(0,10))+'</span></div>'
+      items+='<div class="rit"><div class="rh"><b>'+esc(r.customer_name||'عميل شومصر')+'</b><span>'+esc(smDate(r.created_at))+'</span></div>'
         + stars(r.rating) + (r.body?'<p>'+esc(r.body)+'</p>':'') + '</div>';
     });
     box.innerHTML='<h3>تقييمات المنتج</h3><div class="rsum"><b class="ravg">'+avg+'</b>'+stars(avg)
