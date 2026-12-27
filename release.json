@@ -1,13 +1,13 @@
 {
- "version": "1.14.54",
- "versionName": "1.14.54",
- "versionCode": 269,
- "vc": 269,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.54.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.54.apk",
- "apkSha256": "9922e9b00027be816d3fcbe2b82c445b50399c9a6d7d6294aae06435048500c5",
- "sha256": "9922e9b00027be816d3fcbe2b82c445b50399c9a6d7d6294aae06435048500c5",
+ "version": "1.14.55",
+ "versionName": "1.14.55",
+ "versionCode": 270,
+ "vc": 270,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.55.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.55.apk",
+ "apkSha256": "8735212cb27afe4d06dade0dfc05352f74ccff214806c201585e9fb2220f9d64",
+ "sha256": "8735212cb27afe4d06dade0dfc05352f74ccff214806c201585e9fb2220f9d64",
  "size": 5706309,
- "notes": "• فيديو المنتج بقى بعرض الشاشة كامل زي الموقع، والوصف ولينك يوتيوب تحت الفيديو\n• لينك يوتيوب بيقبل live و watch/ID و shorts و youtu.be",
- "lastModified": "2026-12-27T01:10:00Z"
+ "notes": "• سجل الأخطاء بقى بيبعت النسخة والـURL الكامل ورد السيرفر\n• «طلباتي» بتقول لو بنود الطلبات مش راضية تحمّل بدل شاشة فاضية\n• إصلاح خطأ في شاشة المنتج",
+ "lastModified": "2026-12-27T01:30:00Z"
 }
