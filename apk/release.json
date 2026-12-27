@@ -1,13 +1,13 @@
 {
- "version": "1.14.75",
- "versionName": "1.14.75",
- "versionCode": 290,
- "vc": 290,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.75.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.75.apk",
- "apkSha256": "c785dead37ed1adc2436d8380153d89a5550a60854ba613b24193957476ed3bf",
- "sha256": "c785dead37ed1adc2436d8380153d89a5550a60854ba613b24193957476ed3bf",
+ "version": "1.14.76",
+ "versionName": "1.14.76",
+ "versionCode": 291,
+ "vc": 291,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.76.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.76.apk",
+ "apkSha256": "542518adf7529e4b556dcd5f5f29bf84d3a731e3c9dd3edf190999464c38177f",
+ "sha256": "542518adf7529e4b556dcd5f5f29bf84d3a731e3c9dd3edf190999464c38177f",
  "size": 5718597,
- "notes": "• كسر كاش رابط التحديث: التحميل بقى ب؟v=<النسخة> فمبينزّلش ملف قديم من كاش GitHub Pages (سبب «الملف مش سليم»)\n• الزائر: تتبع بالكود\n• الكمية تحت حد الطباعة بترجع سادة مع رسالة",
- "lastModified": "2026-12-27T15:34:00Z"
+ "notes": "• تقرير القفلة بقى فيه ستاك JS كامل + آخر ٨ أخطاء محفوظة على الجهاز\n• كسر كاش رابط التحديث\n• خانة اللون في البساطة + تتبع الزائر",
+ "lastModified": "2026-12-27T16:02:00Z"
 }
