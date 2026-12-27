@@ -841,6 +841,9 @@ def static_product_block(p, name, price, unit, mn, gname_s, gid):
     sizes = _opt_list(p)
     size_lab = str(p.get('opt1_lab') or '').strip() or 'المقاس'
     unit_lab = unit_label(p)
+    # 2026-12-27: أقل كمية و«بتزيد بـ» لازم يستخدموا اسم الوحدة الأساسي (استيكر/بوكس)،
+    # مش unit_lab اللي بيحمل عدد الوحدة (100 استيكر) — كان بيطلع «أقل كمية 100 100 استيكر»
+    unit_base = esc(p.get('qty_unit') or 'قطعة')
     per = per_of(p)
     price_html = ('<b>%s ج.م</b><span>/ %s</span>' % (money(price), unit_lab)) if price > 0 \
                  else '<b>حسب المقاس</b><span>— اطلب عرض سعر</span>'
@@ -851,21 +854,21 @@ def static_product_block(p, name, price, unit, mn, gname_s, gid):
     if p.get('material_label'):
         rows.append(('الخامة', str(p.get('material_label'))))
     rows.append(('الوحدة', unit_lab))
-    rows.append(('أقل كمية', '%s %s' % (money(mn), unit_lab)))
+    rows.append(('أقل كمية', '%s %s' % (money(mn), unit_base)))
     if Number_step := p.get('step'):
         try:
             st = float(Number_step)
         except Exception:
             st = 0
         if st > 1:
-            rows.append(('الكمية بتزيد بـ', '%s %s' % (money(st), unit_lab)))
+            rows.append(('الكمية بتزيد بـ', '%s %s' % (money(st), unit_base)))
     if p.get('print_enabled') is not False:
         pr = p.get('print_min')
         face = p.get('print_faces_max')
         line = 'متاحة'
         try:
             if pr and float(pr) > 0:
-                line += ' — أقل كمية للطباعة %s %s' % (money(float(pr)), unit_lab)
+                line += ' — أقل كمية للطباعة %s %s' % (money(float(pr)), unit_base)
         except Exception:
             pass
         try:
@@ -900,7 +903,7 @@ def static_product_block(p, name, price, unit, mn, gname_s, gid):
                   'الموقع مابيسجّلش دفع أونلاين ومابيطلبش بيانات كارت.</p>')
     _h1name = esc(name).replace(' × ', '\u00a0×\u00a0')
     head_block = ('<div class="info"><h1><bdi>' + _h1name + '</bdi></h1><div class="price">' + price_html + '</div>'
-                  '<div class="min">أقل كمية ' + money(mn) + ' ' + esc(unit_lab) + '</div>'
+                  '<div class="min">أقل كمية ' + money(mn) + ' ' + unit_base + '</div>'
                   + body + '</div>')
     spec_block = ('<div class="info" style="margin-top:12px"><h2 style="font-size:17px;margin:0 0 10px">المواصفات</h2>'
                   + spec + '</div>')
@@ -966,7 +969,7 @@ def build():
             offer["hasMerchantReturnPolicy"] = {
                 "@type": "MerchantReturnPolicy", "applicableCountry": "EG",
                 "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
-                "description": "سياسة الاستبدال والعيوب: لا يوجد استرجاع أو استبدال بعد بدء التنفيذ، والاستثناء الوحيد عيب تصنيع من جانبنا أو اختلاف واضح عن المقاس أو المواصفات المعتمدة، مع الإبلاغ خلال ٤٨ ساعة من الاستلام بصور واضحة."}
+                "description": "سياسة الاستبدال والعيوب: لا يوجد استرجاع أو استبدال بعد بدء التنفيذ، والاستثناء الوحيد عيب تصنيع من جانبنا أو اختلاف واضح عن المقاس أو المواصفات المعتمدة؛ ويُقدَّم أي بلاغ من خلال القنوات الرسمية، وإذا كانت المواصفات المنفَّذة مخالفة لما اعتمده العميل في الفاتورة تصحّح الشركة العمل أو تعيد تنفيذه على نفقتها."}
             prod_ld['offers'] = offer
         items = [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": BASE + "/"}]
         if gid:
