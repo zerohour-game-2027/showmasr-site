@@ -70,6 +70,24 @@ async function api(path){
   if(!r.ok) throw new Error('HTTP '+r.status); return r.json();
 }
 const img=(p)=>{ if(!p) return null; p=String(p); return p.indexOf('http')===0? p : IMG_BASE+p; };
+/* 2026-12-27: احتياطي فوري لصور الموقع — لو صورة /img لسه ما وصلتش المستودع
+   (لأنها اترفعت من اللوحة للتو) بنجيبها من نسخة سوبابيز بدل ما تظهر ◆.
+   نفس فكرة سلسلة الإعلانات: المستودع أساسي، سوبابيز احتياطي مؤقت. */
+const SB_IMG_FB='https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/product-images/';
+if(!window.__smImgFb){
+  window.__smImgFb=1;
+  document.addEventListener('error',function(e){
+    try{
+      var el=e&&e.target;
+      if(!el||el.tagName!=='IMG'||el.dataset.sbfb) return;
+      var s=String(el.getAttribute('src')||'');
+      var i=s.indexOf('showmasr.com/img/');
+      if(i<0) return;
+      el.dataset.sbfb='1';
+      el.src=SB_IMG_FB+s.slice(i+'showmasr.com/img/'.length);
+    }catch(_e){}
+  },true);
+}
 const GROUP_COVERS={};
 const setCovers=(gs)=>{ try{ (gs||[]).forEach(function(x){ if(x&&x.id&&x.image_url) GROUP_COVERS[x.id]=x.image_url; }); }catch(e){} };
 const cover=(g)=>{ var _u; if(g&&typeof g==='object'){ if(g.image_url) _u=g.image_url; else { g=g.id; _u=GROUP_COVERS[g]||(COVERS[g]? (COVER_BASE+g+'.jpg') : null); } } else { _u=GROUP_COVERS[g]||(COVERS[g]? (COVER_BASE+g+'.jpg') : null); } return OPTIMG(_u,400); };
