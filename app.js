@@ -996,7 +996,24 @@ window.smAdErr=function(el){
   var s=el.getAttribute('src')||'';
   var c=String(el.getAttribute('data-chain')||'').split('|').filter(Boolean);
   var i=c.indexOf(s), next=(i>=0?c[i+1]:'')||'';
-  if(next){ el.setAttribute('src',next); if(el.tagName==='VIDEO'){ try{ el.load(); }catch(e){} } }
+  if(next){ el.setAttribute('src',next); if(el.tagName==='VIDEO'){ try{ el.load(); }catch(e){} } return; }
+  /* خلصت السلسلة والملف مش موجود: السلايد بيتشال — العميل مايشوفش صورة مكسورة أبدًا */
+  try{
+    var sl=el.closest?el.closest('.ads'):null;
+    if(sl&&sl.parentNode){
+      var wasOn=sl.classList.contains('on');
+      sl.parentNode.removeChild(sl);
+      var box=document.querySelector('#smAds');
+      if(wasOn&&box){
+        var first=box.querySelector('.ads');
+        if(first){ first.classList.add('on'); }
+        else { box.hidden=true; box.innerHTML=''; }
+      }
+      var cnt=box?box.querySelectorAll('.ads').length:0;
+      var dots=box?box.querySelector('.addots'):null;
+      if(dots&&cnt<=1){ dots.style.display='none'; }
+    }
+  }catch(e){}
 };
 function adLink(a){
   var kind=String(a.click_kind||'').trim(), val=String(a.click_value||'').trim();
@@ -1024,6 +1041,8 @@ function adKind(a){
   return String(a.media_kind||'image').toLowerCase()==='video'? 'video' : 'image';
 }
 function adAlive(a){
+  /* إعلان تجريبي/فحص مايتعرضش للعميل */
+  if(/(^|\s)(تجرب|مسح|اختبار|test|qa)(\s|$)/i.test(String(a.title||''))) return false;
   var t=Date.now(), s=a.starts_at?Date.parse(a.starts_at):0, e=a.ends_at?Date.parse(a.ends_at):0;
   if(s&&isFinite(s)&&t<s) return false;
   if(e&&isFinite(e)&&t>e) return false;
