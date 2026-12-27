@@ -9,17 +9,18 @@
  <span id="talk"></span>
  <section class="sec" id="chat" style="margin-top:10px"><div class="hd"><h1>الدعم والمساعدة</h1><span id="st">بيتصل…</span></div>
 
-  <div id="tkPick" class="info" style="display:none;max-width:560px">
+  <div id="tkPick" class="info" style="display:none;max-width:560px;margin-inline:auto">
    <b style="font-size:16px">إيه نوع رسالتك؟</b>
    <p class="min" style="font-size:13px;margin-top:6px;line-height:1.9">الشكوى بتتسجل «شكوى» وبتاخد رقم، والطلب بيتسجل «طلب». رقم التذكرة بيفضل معاك للرجوع.</p>
    <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:12px">
     <button type="button" class="order" id="tkComplaint" style="margin:0;flex:1 1 150px">شكوى</button>
     <button type="button" class="order" id="tkRequest" style="margin:0;flex:1 1 150px;background:var(--card);color:var(--or);border:1px solid var(--or);box-shadow:none">طلب</button>
    </div>
+   <div id="tkMsg" class="min" role="status" style="display:none;margin-top:10px;font-size:12.5px;font-weight:800;line-height:1.8;color:#C0390F"></div>
   </div>
-  <div id="tkHist" style="display:none;max-width:560px;margin-top:12px"></div>
+  <div id="tkHist" style="display:none;max-width:560px;margin:12px auto 0"></div>
 
-  <div id="needLogin" class="info" style="display:none;max-width:560px">
+  <div id="needLogin" class="info" style="display:none;max-width:560px;margin-inline:auto">
    <b style="font-size:16px">سجّل دخول الأول</b>
    <p class="min" style="font-size:13px;margin-top:6px;line-height:1.9">الشات مربوط بحسابك عشان فريق شومصر يشوف طلباتك ويجاوبك في نفس المكان. حسابك واحد على الموقع والتطبيق.</p>
    <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:12px">
@@ -29,9 +30,9 @@
    </div>
   </div>
 
-  <div id="chatBox" style="display:none">
+  <div id="chatBox" style="display:none;max-width:760px;margin:14px auto 0">
    <div class="info" style="max-width:760px;padding:0;overflow:hidden">
-    <div id="msgs" data-notr style="padding:18px;max-height:56vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px;min-height:220px"><div class="min" style="padding:6px 0;font-size:13px">جارٍ التحميل…</div></div>
+    <div id="msgs" data-notr style="padding:14px 18px;max-height:56vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px;min-height:90px"><div class="min" style="padding:6px 0;font-size:13px">جارٍ التحميل…</div></div>
     <div style="border-top:1px solid var(--line);padding:12px;display:flex;gap:8px;align-items:flex-end">
      <button type="button" id="attach" aria-label="إرفاق صورة أو ملف" title="الرفع مقفول في المحادثة دي — فريق شومصر هو اللي يفتحه" aria-disabled="true" disabled style="border:1px dashed var(--line);background:var(--card);color:var(--or);width:44px;height:44px;border-radius:14px;cursor:not-allowed;display:flex;align-items:center;justify-content:center;flex:0 0 auto;opacity:.45"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.1l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9"/></svg></button>
      <input type="file" id="file" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.zip" hidden>
@@ -323,6 +324,10 @@ async function loadNew(){
 let ALLOW_ATT=false;
 function tkNum(n){ return String(n==null?'':n).replace(/[0-9]/g,function(d){ return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.charAt(+d); }); }
 function tkLabel(kind,no){ return (kind==='complaint'?'شكوى':'طلب')+' رقم '+tkNum(no); }
+function pickErr(t){
+  var m=document.getElementById('tkMsg');
+  if(m){ m.textContent=t||''; m.style.display=t?'':'none'; }
+}
 function showPick(){
   var p=document.getElementById('tkPick'); if(p) p.style.display='';
   var c=document.getElementById('chatBox'); if(c) c.style.display='none';
@@ -368,7 +373,7 @@ async function openSession(){
   }catch(e){
     try{ const m=await rpc('sm_support_mine',{}); SID=pickId(m); }catch(e2){ SID=null; }
   }
-  if(!SID){ stEl.textContent='مش قادر أفتح المحادثة'; return false; }
+  if(!SID){ showPick(); pickErr('مش قادرين نفتح المحادثة دلوقتي — جرّب تاني، أو كلّمنا على واتساب 01270203871.'); return false; }
   stEl.textContent='متصل';
   paintTicket(); paintHistory();
   syncLang();
@@ -558,8 +563,20 @@ async function uploadSupportFile(f){
 document.getElementById('attach').onclick=function(){ document.getElementById('file').click(); };
 document.getElementById('file').onchange=function(){ const f=this.files&&this.files[0]; PEND=f||null; paintPend(); this.value=''; };
 document.addEventListener('click',function(e){ if(e.target&&e.target.id==='pendX'){ e.preventDefault(); PEND=null; paintPend(); } });
-document.getElementById('tkComplaint').onclick=function(){ window.__SUPKIND='complaint'; smBoot(); };
-document.getElementById('tkRequest').onclick=function(){ window.__SUPKIND='request'; smBoot(); };
+function tkGo(kind,btn){
+  window.__SUPKIND=kind;
+  pickErr('');
+  var lbl=btn?btn.textContent:'';
+  if(btn){ btn.disabled=true; btn.textContent='بيفتح المحادثة…'; }
+  Promise.resolve(smBoot()).then(function(){
+    if(btn){ btn.disabled=false; btn.textContent=lbl; }
+  },function(e){
+    if(btn){ btn.disabled=false; btn.textContent=lbl; }
+    pickErr('حصلت مشكلة: '+((e&&e.message)||'جرّب تاني')+' — أو كلّمنا على واتساب 01270203871.');
+  });
+}
+document.getElementById('tkComplaint').onclick=function(){ tkGo('complaint',this); };
+document.getElementById('tkRequest').onclick=function(){ tkGo('request',this); };
 document.getElementById('send').onclick=send;
 document.getElementById('txt').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); send(); } });
 document.getElementById('txt').addEventListener('input',function(){ this.style.height='auto'; this.style.height=Math.min(120,this.scrollHeight)+'px'; });
@@ -573,7 +590,10 @@ async function smBoot(){
   stick=true;
   setAllow(false);
   const ok=await openSession();
-  if(!ok) return;
+  if(!ok){
+    if(!SID){ var _cb=document.getElementById('chatBox'); if(_cb) _cb.style.display='none'; }
+    return;
+  }
   /* socket first, then the full read: a message that lands during page load cannot slip through */
   wireRating();
   RPOLL=setInterval(checkClosed,15000);
