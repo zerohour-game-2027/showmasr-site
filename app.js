@@ -1287,7 +1287,9 @@ function mountAds(el,list){
     if(st==='shipped') return 'طلبك اتشحن وبيوصل خلال أيام.';
     if(st==='shipping') return 'طلبك اتجهّز وبيتشحن — بنتابعه معاك.';
     if(st==='progress'||st==='in_production') return 'طلبك تحت التنفيذ دلوقتي.';
-    if(st==='pending') return 'طلبك قيد المتابعة مع فريقنا.';
+    if(st==='pending'||st==='new') return 'طلبك قيد المتابعة مع فريقنا.';
+    if(st==='returned') return 'الطلب رجع لنا — فريقنا هيتواصل معاك.';
+    if(st==='archived') return 'الطلب اتأرشف.';
     return 'وصلنا طلبك وبنراجعه دلوقتي.';
   }
   function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
