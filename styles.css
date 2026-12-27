@@ -799,8 +799,14 @@ html[data-theme="dark"] header.top,html[data-theme="dark"] .logo{color:var(--on-
 /* ===== 2026-12-28: هيدر الموبايل صف واحد 64px — نفس الشكل والألوان، بس أقصر ===== */
 @media(max-width:860px){
  #hd{position:static;min-height:0}
- header.top{position:sticky;top:0;z-index:40}
- header.top .bar{height:64px;min-height:64px;flex-wrap:nowrap;gap:8px;padding:0 12px}
+ header.top{position:static}
+ header.top .bar{position:sticky;top:0;z-index:41;height:64px;min-height:64px;flex-wrap:nowrap;gap:8px;padding:0 12px;
+   background:linear-gradient(100deg,var(--or) 0%,#F04E63 52%,var(--pink) 100%);box-shadow:0 6px 24px rgba(226,60,120,.22)}
+ header.top .bar .logo{order:1}
+ header.top .bar .srch{order:2}
+ header.top .bar .wa{order:3}
+ header.top .bar .acc{order:4}
+ .catbar .cn-cart{min-width:44px}
  header.top .bar .logo{font-size:15px;gap:6px;flex:0 1 auto;min-width:0}
  header.top .bar .logo .mk{width:36px;height:36px}
  header.top .bar .logo .mk img{width:20px;height:20px}
