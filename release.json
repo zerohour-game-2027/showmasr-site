@@ -1,13 +1,13 @@
 {
- "version": "1.14.61",
- "versionName": "1.14.61",
- "versionCode": 276,
- "vc": 276,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.61.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.61.apk",
- "apkSha256": "bd514ac6f15d04953bb439351d7ba0f45c8b13c8069ab2dc279a92b608a38703",
- "sha256": "bd514ac6f15d04953bb439351d7ba0f45c8b13c8069ab2dc279a92b608a38703",
- "notes": "• شاشة «تتبع الطلب» جوه التطبيق بكود الطلب ورقم الموبايل — نفس نتيجة الموقع (الحالة والمراحل)\n• موافقة صريحة على الشروط والأحكام قبل إنشاء الحساب\n• شيلنا زرار اللغة المخفي اللي كان مكتوب عليه «قريبًا» من الهيدر",
- "size": 5710405,
- "lastModified": "2026-12-27T10:38:00Z"
+ "version": "1.14.62",
+ "versionName": "1.14.62",
+ "versionCode": 277,
+ "vc": 277,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.62.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.62.apk",
+ "apkSha256": "18917a7acce855ba3ca7a685f7f29981ec5dffb4e4c480041db5726dadbce4a3",
+ "sha256": "18917a7acce855ba3ca7a685f7f29981ec5dffb4e4c480041db5726dadbce4a3",
+ "size": 5714501,
+ "notes": "• التطبيق بقى يسجل «قفل من غير خروج طبيعي» في أخطاء العملاء (كراش native/قفل فجائي) بالنسخة والطراز وآخر شاشة\n• سجل الأخطاء بقى يكتب طراز الجهاز نفسه (مثال: SM-A155F) بدل «Android 14» وبس",
+ "lastModified": "2026-12-27T11:14:00Z"
 }
