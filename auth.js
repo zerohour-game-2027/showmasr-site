@@ -258,6 +258,19 @@ async function guestOrder(customer, items, logoChanged){
   if(!(items&&items.length)) saveCart([]);
   return o;
 }
+/* كود الإحالة بتاع العميل (sm_profiles.invite_code) — بيستخدم في «دعوة صديق» */
+async function myInviteCode(){
+  const s=sess(); if(!s||!s.user) return '';
+  try{
+    const r=await call('/rest/v1/sm_profiles?select=invite_code&user_id=eq.'+s.user.id);
+    const v=(Array.isArray(r)&&r[0]&&r[0].invite_code)?String(r[0].invite_code).trim():'';
+    return v;
+  }catch(e){
+    try{ console.warn('invite_code',e&&e.message); }catch(_e){}
+    try{ if(window.SM_ERR) SM_ERR('invite_code','read_fail',{}); }catch(_e){}
+    return '';
+  }
+}
 async function myProfile(){
   const s=sess(); if(!s||!s.user) return null;
   try{
@@ -345,7 +358,7 @@ async function refreshUser(){
   return null;
 }
 
-window.AUTH={rpc,isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,revalidatePrint,lineFloor,removeLine,setLineFile,setLineDesign,setLineNotes,uploadOrderFile,cartTotal,placeOrder,guestOrder,myOrders,myProfile,myAddress,saveAddress,requestEmailChange,verifyEmailChange,refreshUser};
+window.AUTH={rpc,myInviteCode,isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,revalidatePrint,lineFloor,removeLine,setLineFile,setLineDesign,setLineNotes,uploadOrderFile,cartTotal,placeOrder,guestOrder,myOrders,myProfile,myAddress,saveAddress,requestEmailChange,verifyEmailChange,refreshUser};
 
 /* ---- stay signed in between visits ---- */
 (function(){ try{ var s=sess(); if(s&&expired(s)) refresh(); }catch(e){} })();
