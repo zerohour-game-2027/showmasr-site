@@ -277,6 +277,11 @@ def home_card(p):
                mins_attrs(p), mins_line(p)) )
 
 def sections_html(groups, products):
+    # صورة الفئة من categories.image_url (اللي تطبيق الإدارة بيرفعها) — الرجوع لصورة القسم بعدها
+    try:
+        _catimg = {str(c.get('name') or ''): c.get('image_url') for c in (api('categories?select=name,image_url&visible=eq.true') or []) if c.get('image_url')}
+    except Exception:
+        _catimg = {}
     by_group = {}
     for p in products:
         if p.get('parent_id'): continue
@@ -294,9 +299,11 @@ def sections_html(groups, products):
             cards.append('<a class="cat" href="/c/%s.html">%s\n     <div class="ov"><b data-notr="1" %s>%s</b><span data-cnt="%d">%s</span></div></a>'
                          % (esc(str(gid)), pic, n_attrs(g), esc(g.get('name') or ''),
                             len(gp), ar_count(len(gp), 'product')))
-        out.append('<section class="sec" id="%s" data-accent="%s"><div class="hd"><h2>%s</h2>'
+        _ci = _catimg.get(cat) or (gs[0].get('image_url') if gs else None) or cover_of(gs[0].get('id') if gs else None)
+        _cim = ('<img src="%s" alt="" width="44" height="44" loading="lazy" decoding="async" style="width:44px;height:44px;border-radius:12px;object-fit:cover;vertical-align:middle;margin-inline-end:8px">' % esc(_ci)) if _ci else ''
+        out.append('<section class="sec" id="%s" data-accent="%s"><div class="hd"><h2>%s%s</h2>'
                    '<span>%s</span></div><div class="grid cats">%s</div></section>'
-                   % (esc(cat), esc(cat), esc(label), ar_count(len(gs), 'group'), ''.join(cards)))
+                   % (esc(cat), esc(cat), _cim, esc(label), ar_count(len(gs), 'group'), ''.join(cards)))
     return ''.join(out)
 
 def top_products(products):

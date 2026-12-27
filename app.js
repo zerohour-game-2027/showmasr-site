@@ -43,6 +43,7 @@ function applyCats(rows){
     if(/^qa /i.test(n)) return;
     var sl=catSlug(n,c.name_en||'');
     if(!CAT_SLUG[n]){ CAT_SLUG[n]=sl; }
+    if(c.image_url) CAT_IMG[n]=String(c.image_url);
     if(!CATS.some(function(x){return x[0]===n;})){ CATS.push([n,'ال'+n.replace(/^ال/,'')]); changed=true; }
     seen[n]=1;
   });
@@ -54,7 +55,7 @@ try{
 }catch(e){}
 (function loadCats(){
   try{
-    fetch(SB_URL+'/rest/v1/categories?select=id,name,name_en,visible,sort&visible=eq.true&order=sort.asc',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}})
+    fetch(SB_URL+'/rest/v1/categories?select=id,name,name_en,image_url,visible,sort&visible=eq.true&order=sort.asc',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}})
       .then(function(r){ return r.ok?r.json():[]; })
       .then(function(rows){
         rows=rows||[];
@@ -78,6 +79,8 @@ try{window.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==
 
 const COVER_BASE=IMG_BASE;
 /* الأقسام اللي ليها صورة مرفوعة فعلاً على التخزين (الباقي بياخد التدرج والأيقونة من غير request) */
+/* صورة الفئة المرفوعة من تطبيق الإدارة (categories.image_url) — كانت مش بتتقرأ خالص */
+const CAT_IMG={};
 const COVERS={'g-box':1,'g-bags':1,'g-couche':1,'g-cards':1,'g-sticker':1,'g-zipper':1,'g-brochure':1};
 const ICON='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z"/><path d="M4 8.5 12 13l8-4.5M12 13v7"/></svg>';
 const WAI='<svg class="wa-i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.02c-.24.68-1.4 1.3-1.93 1.35-.53.06-1.02.24-3.44-.72-2.9-1.14-4.72-4.14-4.86-4.33-.14-.19-1.15-1.53-1.15-2.92 0-1.39.73-2.07 1-2.36.26-.29.57-.36.76-.36l.55.01c.18.01.41-.07.64.49.24.58.81 2 .88 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.48l-.42.49c-.14.14-.29.29-.13.57.16.29.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.6-.07.17-.19.7-.81.88-1.09.19-.28.38-.23.64-.14.26.09 1.65.78 1.93.92.28.14.47.21.54.33.07.11.07.66-.17 1.34z"/></svg>';
@@ -322,7 +325,7 @@ function catbar(active){
   const dd=CATS.map(function(c){
     const [key,label]=c;
     return `<div class="cn-it" data-cat="${esc(key)}">
-      <a class="cn-a${active===key?' on':''}" href="${catHref(key)}" aria-haspopup="true" aria-expanded="false">${label}${CHV}</a>
+      <a class="cn-a${active===key?' on':''}" href="${catHref(key)}" aria-haspopup="true" aria-expanded="false">${CAT_IMG[key]?`<img src="${esc(CAT_IMG[key])}" alt="" width="20" height="20" loading="lazy" style="width:20px;height:20px;border-radius:6px;object-fit:cover;vertical-align:-4px;margin-inline-end:5px">`:''}${label}${CHV}</a>
       <div class="cn-pan" role="group" aria-label="${esc(label)}"><div class="cn-hold">بيتحمّل…</div></div></div>`;
   }).join('');
   return `<nav class="catbar" aria-label="شريط الأقسام"><div class="wrap cati">
@@ -886,7 +889,7 @@ function apiCached(url,ttl){
     return v;
   });
 }
-window.SM={sb:sbClient,tiersNorm,tierTotal,tierHit,lineTotalOf,lotTotal,gName,apiCached,cartWaText,sizeSafe,priceLine,printLine,ltrRun,colorCount,colorBadge,swatchOf,fixSizes,orderText,waLink,qrInto,copyText,WA_ORDER_NUM,api,img,cover,setCovers,money,cur,optLab,priceOf,hasPrice,perOf,arCount,minsLine,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
+window.SM={sb:sbClient,tiersNorm,tierTotal,tierHit,lineTotalOf,lotTotal,gName,apiCached,cartWaText,sizeSafe,priceLine,printLine,ltrRun,colorCount,colorBadge,swatchOf,fixSizes,orderText,waLink,qrInto,copyText,WA_ORDER_NUM,api,img,cover,setCovers,money,cur,optLab,priceOf,hasPrice,perOf,arCount,minsLine,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,CAT_IMG,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
 
 (function(){
   /* --- login dropdown --- */
