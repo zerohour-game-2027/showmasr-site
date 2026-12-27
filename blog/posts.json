@@ -315,5 +315,55 @@
     "label": "أقسام الدعاية"
    }
   ]
+ },
+ {
+  "slug": "order-from-website-or-app",
+  "title": "الطلب من موقع شومصر: من اختيار المنتج إلى رقم الطلب",
+  "desc": "دليل عملي للطلب من موقع شومصر أو تطبيقه: تصفح الأقسام، اختيار المقاس والكمية، رفع ملف التصميم، إتمام الطلب، ومتابعته برقم الطلب.",
+  "excerpt": "الطلب من الموقع أو التطبيق يمر بخطوات واضحة: اختيار القسم والمنتج والمقاس، ثم البيانات وملف التصميم، ثم رقم طلب يمكن متابعته في أي وقت.",
+  "date": "2026-12-27",
+  "image": "/og-image.jpg",
+  "related": [
+   {
+    "href": "/cat/packaging.html",
+    "label": "قسم التغليف"
+   },
+   {
+    "href": "/cat/printing.html",
+    "label": "قسم الطباعة"
+   },
+   {
+    "href": "/c/g-box.html",
+    "label": "كل البوكسات"
+   },
+   {
+    "href": "/c/g-bags.html",
+    "label": "شنط ورقية"
+   },
+   {
+    "href": "/c/g-sticker.html",
+    "label": "كل الاستيكرات"
+   },
+   {
+    "href": "/track.html",
+    "label": "تتبع الطلب"
+   },
+   {
+    "href": "/custom.html",
+    "label": "طلب مقاس مخصوص"
+   },
+   {
+    "href": "/app.html",
+    "label": "تحميل التطبيق"
+   },
+   {
+    "href": "/blog/design-file-for-print-cmyk-bleed-dpi.html",
+    "label": "تجهيز ملف التصميم للطباعة"
+   },
+   {
+    "href": "/blog/online-order-packaging.html",
+    "label": "تغليف طلبات الأونلاين"
+   }
+  ]
  }
 ]
