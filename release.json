@@ -1,13 +1,13 @@
 {
- "version": "1.14.95",
- "versionName": "1.14.95",
- "versionCode": 310,
- "vc": 310,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.95.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.95.apk",
- "apkSha256": "36ed159fba240a1176a7e3a37b04d1de30aea44e1ff40d74a57a9e455e94d799",
- "sha256": "36ed159fba240a1176a7e3a37b04d1de30aea44e1ff40d74a57a9e455e94d799",
- "size": 7021125,
- "notes": "• إصلاح صورة الحساب: المسار بقى رابط كامل على الموقع بدل مسار نسبي جوه التطبيق\n• الصورة بتفضل ظاهرة بعد الخروج من الشاشة والرجوع لها\n• قاعدة التباين: النص على الخلفية الداكنة أبيض وعلى الفاتحة أسود",
- "lastModified": "2026-12-27T22:35:46"
+ "version": "1.14.99",
+ "versionName": "1.14.99",
+ "versionCode": 314,
+ "vc": 314,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.99.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.99.apk",
+ "apkSha256": "bfd59a5660af67d2f0b1930128565ede20e146290eb4d2bbaf02f1541a30eea3",
+ "sha256": "bfd59a5660af67d2f0b1930128565ede20e146290eb4d2bbaf02f1541a30eea3",
+ "size": 7422533,
+ "notes": "• صور الأقسام بقت نسخة مصغّرة (400 بكسل) بدل الأصلية 1600 — أسرع بكتير وأخف\n• خلفية هادية للصورة بدل الأسود وهي بتتحمّل",
+ "lastModified": "2026-12-28T00:40:00Z"
 }
