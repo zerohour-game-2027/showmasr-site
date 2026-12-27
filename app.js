@@ -1737,8 +1737,8 @@ function smApplyRemote(v){
       setTimeout(function(){ try{ document.getElementById('revs').setAttribute('data-reviews',''); start(); }catch(e){} },600);
     }catch(e){
       var t=String((e&&e.message)||'');
-      if(/طلب|order/i.test(t)) msg('التقييم متاح للعملاء اللي عملوا طلب للمنتج ده من شومصر.');
-      else if(/سجّل|session|NOT_SIGNED|jwt/i.test(t)) msg('لازم تسجّل دخول الأول عشان تكتب تقييم.');
+      /* 2026-12-27: التقييم مالوش علاقة بالطلب — أي عميل مسجّل يقيّم أي منتج */
+      if(/سجّل|session|NOT_SIGNED|jwt/i.test(t)) msg('لازم تسجّل دخول الأول عشان تكتب تقييم.');
       else msg('مش قادرين نسجّل التقييم دلوقتي — جرّب تاني بعد شوية.');
     }finally{
       SENDING=false;
