@@ -78,6 +78,10 @@
     <div style="font-weight:900;font-size:13px;color:#E85D04;margin-bottom:6px">قبل ما تبعت: عربون ٥٠٪</div>
     <div style="font-size:12px;line-height:1.9;color:var(--ink)">عربون ٥٠٪ من قيمة الطلب بيتدفع لتأكيد التنفيذ.<br>باقي الإجراءات بتتم على واتساب: تأكيد السعر النهائي، الطباعة/التصميم، والشحن.</div>
    </div>
+   <label id="rvWaWrap" for="rvWaOk" style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--or);background:rgba(255,138,61,.08);cursor:pointer;font-size:12.5px;line-height:1.85;font-weight:800;color:var(--ink)">
+    <input type="checkbox" id="rvWaOk" required aria-required="true" style="margin-top:4px;width:19px;height:19px;flex:0 0 auto;accent-color:var(--or)">
+    <span id="rvWaTxt">قرأت إن التصميم هيتبعت على واتساب، وإن الطباعة والتصميم والتوصيل بيتأكدوا مع فريق المبيعات على واتساب قبل التنفيذ.</span>
+   </label>
    <button id="rvConfirm" type="button" class="order" style="border:0;width:100%;cursor:pointer;font-family:inherit;margin-top:14px">تأكيد وإرسال الطلب</button>
    <button id="rvBack" type="button" style="width:100%;margin-top:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px;font-family:inherit;font-weight:900;font-size:13px;cursor:pointer">→ رجوع وتعديل الطلب</button>
    <div id="rvMsg" class="min" role="status" style="font-size:12.5px;margin-top:10px;color:#C0390F"></div>
@@ -367,11 +371,29 @@ function showReview(mode,v){
   ['first','same','changed'].forEach(function(k){ var b=document.getElementById('rvLogo'+(k==='first'?'First':k==='same'?'Same':'Changed')); if(!b) return;
     var on=(rvLogo===k); b.style.borderColor=on?'var(--or)':'var(--line)'; b.style.background=on?'rgba(255,138,61,.12)':'var(--card)'; b.style.color=on?'var(--or)':'var(--ink)'; });
   var lm=document.getElementById('rvLogoMsg'); if(lm) lm.textContent = (anyPrint&&!rvLogo) ? 'اختار حالة اللوجو قبل ما تبعت.' : '';
+  var _wt=document.getElementById('rvWaTxt');
+  if(_wt) _wt.textContent = anyPrint
+    ? 'قرأت إن التصميم هيتبعت على واتساب، وإن الطباعة والتصميم والتوصيل بيتأكدوا مع فريق المبيعات على واتساب قبل التنفيذ.'
+    : 'قرأت إن تفاصيل الطلب والتوصيل بيتأكدوا مع فريق المبيعات على واتساب قبل التنفيذ.';
+  var _ok=document.getElementById('rvWaOk'); if(_ok) _ok.checked=false;
+  syncWaOk();
   document.getElementById('lines').style.display='none';
   document.getElementById('checkout').style.display='none';
   var rv=document.getElementById('reviewStep'); rv.style.display='block';
   try{ rv.scrollIntoView({block:'start'}); }catch(e){}
 }
+/* علامة التأكيد الإجبارية: زرار الإرسال ما يشتغلش قبل ما العميل يعلّم إنه قرأ */
+function syncWaOk(){
+  var ok=document.getElementById('rvWaOk'), b=document.getElementById('rvConfirm');
+  if(!b) return;
+  var on=!!(ok&&ok.checked);
+  b.disabled=!on;
+  b.setAttribute('aria-disabled', on?'false':'true');
+  b.style.opacity=on?'1':'.5';
+  b.style.cursor=on?'pointer':'not-allowed';
+  if(ok){ var w=document.getElementById('rvWaWrap'); if(w) w.style.borderColor=on?'var(--or)':'#C0390F'; }
+}
+(function(){ var ok=document.getElementById('rvWaOk'); if(ok) ok.addEventListener('change',syncWaOk); })();
 function hideReview(){
   var rv=document.getElementById('reviewStep'); if(rv) rv.style.display='none';
   var l=document.getElementById('lines'); if(l) l.style.display='';
@@ -479,6 +501,11 @@ document.getElementById('btnGo').onclick=function(){ var v=checkoutVals(); if(v)
 document.getElementById('btnWa').onclick=function(){ var v=checkoutVals(); if(v) showReview('wa',v); };
 document.getElementById('rvBack').onclick=hideReview;
 document.getElementById('rvConfirm').onclick=function(){
+  if(!(document.getElementById('rvWaOk')&&document.getElementById('rvWaOk').checked)){
+    msg('لازم تأكد إنك قرأت إن التصميم هيتبعت على واتساب الأول.');
+    var _w=document.getElementById('rvWaWrap'); if(_w){ try{_w.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){} }
+    return;
+  }
   var anyP=AUTH.cart().some(function(l){ return !!l.print_on; });
   if(anyP&&!rvLogo){ var lm=document.getElementById('rvLogoMsg'); if(lm){ lm.style.color='#C0390F'; lm.textContent='اختار حالة اللوجو الأول: «دي أول مرة أطلب» أو «هو هو» أو «غيرته».'; } try{ document.getElementById('rvLogoCard').scrollIntoView({block:'center'}); }catch(e){} return; }
   if(rvMode==='wa'){ waOrder(); } else { submitSend(); }
