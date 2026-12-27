@@ -1,13 +1,13 @@
 {
- "version": "1.14.57",
- "versionName": "1.14.57",
- "versionCode": 272,
- "vc": 272,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.57.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.57.apk",
- "apkSha256": "0f2eadffef5e1b1eb21f359398efbcf1ea81fb1afcfce710a0766db2c7c8ff4a",
- "sha256": "0f2eadffef5e1b1eb21f359398efbcf1ea81fb1afcfce710a0766db2c7c8ff4a",
- "notes": "• رسالة الطلب بقت فيها سطر «رابط الملف» للينك التصميم الموقّع جوه الرسالة نفسها\n• كارت التحديث مايظهرش إلا بإصدار ورابط وإصدار أحدث فعلًا",
+ "version": "1.14.58",
+ "versionName": "1.14.58",
+ "versionCode": 273,
+ "vc": 273,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.58.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.58.apk",
+ "apkSha256": "8e7dcf00be6b575492aedaf688b816854b11f26d7ce8d46e1618cfb37cf75e4c",
+ "sha256": "8e7dcf00be6b575492aedaf688b816854b11f26d7ce8d46e1618cfb37cf75e4c",
  "size": 5710405,
- "lastModified": "2026-12-27T02:10:00Z"
+ "notes": "• نص الإشعار وحالة الطلب بقوا صح لكل الحالات: قيد الشحن / تم الشحن / تحت التنفيذ / قيد المتابعة (كانوا بيرجعوا لنص «وصلنا طلبك» أو يطلعوا بالإنجليزي)\n• خط الحالة في تفاصيل الطلب بقى فيه مرحلة «قيد الشحن» و«تم الشحن»",
+ "lastModified": "2026-12-27T02:43:00Z"
 }
