@@ -114,8 +114,19 @@ document.getElementById('hd').innerHTML=SM.header('');document.getElementById('f
  var pub=null;
  /* ١) النسخة العامة على نفس الدومين — دي المرجع، وبتتحدّث مع كل إصدار */
  try{
-  var rr=await fetch('/release.json?t='+Date.now(),{cache:'no-store'});
-  if(rr.ok){ var j=await rr.json(); if(j&&j.version){ pub=j; paint(j,{size:j.size,last_modified:j.lastModified}); } }
+  /* الكتالوج الثابت (/data/catalog.json) هو المصدر — release.json بقى احتياطي بس */
+  var c=await (window.SM&&SM.catalog?SM.catalog():Promise.reject());
+  var v0=c&&c.release_customer;
+  if(v0&&(v0.version||v0.vc)){
+   var rel={version:v0.version||v0.versionName||String(v0.vc||''), versionCode:v0.vc||v0.versionCode, apkUrl:v0.apk||v0.apkUrl, size:v0.size, lastModified:v0.lastModified, notes:v0.notes, sha256:v0.sha256||v0.apkSha256};
+   pub=rel; paint(rel,{size:rel.size,last_modified:rel.lastModified});
+  }
+ }catch(e){}
+ try{
+  if(!pub){
+   var rr=await fetch('/release.json?t='+Date.now(),{cache:'no-store'});
+   if(rr.ok){ var j=await rr.json(); if(j&&j.version){ pub=j; paint(j,{size:j.size,last_modified:j.lastModified}); } }
+  }
  }catch(e){}
  /* ٢) الداتابيز: بس لو فيها إصدار أحدث من اللي ظهر */
  try{

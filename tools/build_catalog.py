@@ -36,6 +36,14 @@ def main():
         except Exception as e:
             print('catalog: %s failed (%s)' % (k, e), file=sys.stderr)
             out[k] = []
+    # نسخ التطبيقات: من settings مباشرة — بديل release.json المكتوب بإيد
+    rel = {}
+    for row in (out.get('settings') or []):
+        k = row.get('key')
+        if k in ('release_customer', 'release_admin'):
+            rel[k] = row.get('value')
+    out['release_customer'] = rel.get('release_customer')
+    out['release_admin'] = rel.get('release_admin')
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     io.open(OUT, 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
     print('catalog: %d bytes · products %d · groups %d · print_options %d · settings %d · ads %d · categories %d · platforms %d'
