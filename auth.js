@@ -61,6 +61,22 @@ function isRealMail(m){
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)) return false;
   return !isSyntheticMail(v);
 }
+/* المصدر لازم يكون واحد من القيم الستة دي بالعربي بالظبط، وإلا sm_set_source بترفض */
+var SRC_OK=['صديق','دعوة','فيسبوك','انستجرام','جوجل','تاني'];
+async function setSource(source,code){
+  var sv=String(source||'').trim();
+  if(SRC_OK.indexOf(sv)<0) sv=code?'دعوة':'تاني';
+  var cv=String(code||'').trim().toUpperCase()||null;
+  for(var i=0;i<2;i++){
+    try{ await rpc('sm_set_source',{p_source:sv,p_code:cv}); return true; }
+    catch(e){
+      try{ console.warn('set_source',e&&e.message); }catch(_e){}
+      try{ if(window.SM_ERR) SM_ERR('set_source','rpc_fail',{}); }catch(_e){}
+      await new Promise(function(r){setTimeout(r,1500);});
+    }
+  }
+  return false;
+}
 async function signUp(mail,pw,name,phone,username,extra){
   if(!isRealMail(mail)) throw new Error('EMAIL_REQUIRED');
   /* username بيتبعت في الميتاداتا وtrigger sm_new_user بيكتبه في sm_profiles — نفس شكل حساب التطبيق */
@@ -69,7 +85,12 @@ async function signUp(mail,pw,name,phone,username,extra){
   if(un) data.username=un;
   if(extra&&typeof extra==='object'){ Object.keys(extra).forEach(function(k){ if(extra[k]!=='' && extra[k]!=null) data[k]=extra[k]; }); }
   const j=await call('/auth/v1/signup',{auth:false,method:'POST',body:JSON.stringify({email:mail,password:pw,data:data})});
-  if(j&&j.access_token) save(j); return j;
+  if(j&&j.access_token){
+    save(j);
+    /* 2026-12-27: المصدر وكود الدعوة بيتسجلوا بعد التسجيل على طول — والفشل بيظهر مش بيتبلع */
+    try{ await setSource(extra&&extra.source, extra&&extra.invite_code); window.__smSourceSet=1; }catch(e){}
+  }
+  return j;
 }
 async function rpc(name,body){
   const s=sess();
@@ -258,16 +279,17 @@ async function guestOrder(customer, items, logoChanged){
   if(!(items&&items.length)) saveCart([]);
   return o;
 }
-/* كود الإحالة بتاع العميل (sm_profiles.invite_code) — بيستخدم في «دعوة صديق» */
+/* كود الإحالة بتاع العميل — من الدالة sm_my_invite_code بس.
+   (sm_profiles.invite_code معناها الكود اللي هو استخدمه، مش كوده، وجدول sm_invite_codes مقفول) */
 async function myInviteCode(){
   const s=sess(); if(!s||!s.user) return '';
   try{
-    const r=await call('/rest/v1/sm_profiles?select=invite_code&user_id=eq.'+s.user.id);
-    const v=(Array.isArray(r)&&r[0]&&r[0].invite_code)?String(r[0].invite_code).trim():'';
-    return v;
+    const r=await rpc('sm_my_invite_code',{});
+    const v=typeof r==='string'?r:(r&&(r.code||r.invite_code||r.sm_my_invite_code))||'';
+    return String(v||'').trim().toUpperCase();
   }catch(e){
     try{ console.warn('invite_code',e&&e.message); }catch(_e){}
-    try{ if(window.SM_ERR) SM_ERR('invite_code','read_fail',{}); }catch(_e){}
+    try{ if(window.SM_ERR) SM_ERR('invite_code','rpc_fail',{}); }catch(_e){}
     return '';
   }
 }
@@ -358,7 +380,7 @@ async function refreshUser(){
   return null;
 }
 
-window.AUTH={rpc,myInviteCode,isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,revalidatePrint,lineFloor,removeLine,setLineFile,setLineDesign,setLineNotes,uploadOrderFile,cartTotal,placeOrder,guestOrder,myOrders,myProfile,myAddress,saveAddress,requestEmailChange,verifyEmailChange,refreshUser};
+window.AUTH={rpc,myInviteCode,setSource,isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,revalidatePrint,lineFloor,removeLine,setLineFile,setLineDesign,setLineNotes,uploadOrderFile,cartTotal,placeOrder,guestOrder,myOrders,myProfile,myAddress,saveAddress,requestEmailChange,verifyEmailChange,refreshUser};
 
 /* ---- stay signed in between visits ---- */
 (function(){ try{ var s=sess(); if(s&&expired(s)) refresh(); }catch(e){} })();

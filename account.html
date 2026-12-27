@@ -446,7 +446,7 @@ window.mustPw=mustPw;
 
 </script>
 <div id="ft"></div><div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="/src.js?v=1"></script><script src="/ordertext.js?v=20261227file2"></script><script src="app.js?v=20261227qa1"></script><script src="auth.js?v=20261227ref1"></script><script src="i18n.js?v=20261227udata1"></script><script>(async function(){ try{ await AUTH.ensure(); }catch(e){} window.__ready=1; })();</script><script>
+<script src="/src.js?v=1"></script><script src="/ordertext.js?v=20261227file2"></script><script src="app.js?v=20261227qa1"></script><script src="auth.js?v=20261227ref2"></script><script src="i18n.js?v=20261227udata1"></script><script>(async function(){ try{ await AUTH.ensure(); }catch(e){} window.__ready=1; })();</script><script>
 const LAB={sent:'اتسجل ووصل لفريق شومصر',confirmed:'تم تأكيد السعر',progress:'تحت التنفيذ',ready:'جاهز للتسليم',shipping:'قيد الشحن',done:'تم التسليم',canceled:'ملغي',cancelled:'ملغي',in_production:'تحت التنفيذ',shipped:'اتشحن',delivered:'اتسلّم'};
 const SHIP={pickup:'استلام من المكتب',carrier:'شركة الشحن',transport:'عربية نقل'};
 const statusLab=(s,lab)=>lab||LAB[s]||s||'قيد المتابعة';
@@ -620,15 +620,8 @@ document.getElementById('btnUp').onclick=async()=>{ msg('');
    try{ await AUTH.rpc('sm_complete_signup',{p_gender:GENDER,p_dob:dob}); }catch(e){}
    var sv=(document.getElementById('srcSel')||{}).value||'';
    var cv=((document.getElementById('invCode')||{}).value||'').trim().toUpperCase();
-   if(sv||cv){
-     /* 2026-12-27: الفشل هنا مش بيتبلع — بيتسجل في console وفي client_errors، وبنحاول تاني مرة
-        (النداء الأول بيسبق الـtrigger اللي بيكتب البروفايل) */
-     var _setSrc=async function(){
-       try{ await AUTH.rpc('sm_set_source',{p_source:sv||'دعوة',p_code:cv||null}); return true; }
-       catch(e){ try{ console.warn('set_source',e&&e.message); }catch(_e){} try{ if(window.SM_ERR) SM_ERR('set_source','rpc_fail',{}); }catch(_e){} return false; }
-     };
-     if(!(await _setSrc())){ await new Promise(function(r){setTimeout(r,1500);}); await _setSrc(); }
-   }
+   /* المصدر اتحاول تسجيله جوه AUTH.signUp — لو ما اتحاولش (حساب قديم/مسار تاني) بنحاول هنا */
+   if((sv||cv)&&!window.__smSourceSet){ await AUTH.setSource(sv,cv); }
    paint(); try{ if(window.SM_AUTHPAINT) SM_AUTHPAINT(); }catch(e){}
  }
  catch(e){ const t2=String((e&&e.message)||'');
