@@ -1,13 +1,13 @@
 {
- "version": "1.14.79",
- "versionName": "1.14.79",
- "versionCode": 294,
- "vc": 294,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.79.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.79.apk",
- "apkSha256": "30fa01171180d2d9c5a4e1e32e47e077a53149691ef3d35e67824a14b90d9231",
- "sha256": "30fa01171180d2d9c5a4e1e32e47e077a53149691ef3d35e67824a14b90d9231",
+ "version": "1.14.80",
+ "versionName": "1.14.80",
+ "versionCode": 295,
+ "vc": 295,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.80.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.80.apk",
+ "apkSha256": "7cb3366fe476c197c1acc66b4c75a00a3af68937bfaa0bf1dcc4c475d02f247f",
+ "sha256": "7cb3366fe476c197c1acc66b4c75a00a3af68937bfaa0bf1dcc4c475d02f247f",
  "size": 5718597,
- "notes": "• صور أخف: الذاكرة اللي الصور واخداها نزلت من 30.2 لـ20.8 ميجا\n• تأكيد إجباري إن التصميم هيتبعت على واتساب قبل إرسال أي طلب مطبوع\n• خانة اللون ظاهرة في كل طلب مطبوع، واللون بيظهر في رسالة الواتساب\n• بند اللوجو للطلب المطبوع بس",
- "lastModified": "2026-12-27T16:40:00Z"
+ "notes": "• اختيار اللوجو لكل بند مطبوع في السلة لوحده، والبند الساده من غير لوجو\n• دوس «الرئيسية» بيرجّع الرئيسية الحقيقية مش الفئة\n• جملة «هيتبعت على واتساب» في السلة بلون مميّز\n• اسم اللون مش إجباري في اللون الواحد والوجه الواحد",
+ "lastModified": "2026-12-27T16:50:00Z"
 }
