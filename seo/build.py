@@ -464,6 +464,7 @@ def sync_release():
     print('release: %s · %s' % (out.get('version'), size_txt or 'size?'))
 
 CAT_SLUG = {'تغليف': 'packaging', 'طباعة': 'printing', 'دعاية': 'ads'}
+TEST_CAT_IDS = {'QA قسم صور', 'QA قسم'}
 
 
 def cat_slug(name, name_en=''):
@@ -504,8 +505,8 @@ def build_cat_pages(groups, products):
         cn = str(c.get('name') or c.get('id') or '').strip()
         if not cn:
             continue
-        # صفوف الفحص/التجربة مبتتنشرش
-        if re.search(r'(^|[-_. ])(qa|test|zz|zztest|dummy|parity|del)([-_. ]|$)', cn.lower()) or cn.lower().startswith('qa'):
+        # صفوف الفحص/التجربة مبتتنشرش: بادئة «QA » المحجوزة أو قائمة ids صريحة
+        if cn.upper().startswith('QA ') or cn in TEST_CAT_IDS:
             print('SKIP-TEST-CAT %s' % cn)
             continue
         catlist.append((cn, cat_slug(cn, c.get('name_en') or '')))

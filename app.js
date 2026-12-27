@@ -39,8 +39,8 @@ function applyCats(rows){
   var seen={}, changed=false;
   rows.forEach(function(c){
     var n=String(c.name||c.id||'').trim(); if(!n) return;
-    /* صفوف الفحص/التجربة مش بتظهر في الـnav */
-    if(/(^|[-_. ])(qa|test|zz|zztest|dummy|parity|del)([-_. ]|$)/i.test(n)||/^qa/i.test(n)) return;
+    /* صفوف الفحص/التجربة مش بتظهر في الـnav: بادئة «QA » المحجوزة */
+    if(/^qa /i.test(n)) return;
     var sl=catSlug(n,c.name_en||'');
     if(!CAT_SLUG[n]){ CAT_SLUG[n]=sl; }
     if(!CATS.some(function(x){return x[0]===n;})){ CATS.push([n,'ال'+n.replace(/^ال/,'')]); changed=true; }

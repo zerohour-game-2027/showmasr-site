@@ -105,7 +105,7 @@
  <div id="ct"></div>
 </main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="qrlib.js?v=1"></script><script src="ordertext.js?v=20261226ot"></script><script src="/src.js?v=1"></script><script src="app.js?v=20261227cats1"></script><script src="auth.js?v=20261227tier2"></script><script src="i18n.js?v=20261227udata1"></script><script>
+<script src="qrlib.js?v=1"></script><script src="ordertext.js?v=20261227otfile1"></script><script src="/src.js?v=1"></script><script src="app.js?v=20261227cats1"></script><script src="auth.js?v=20261227tier2"></script><script src="i18n.js?v=20261227udata1"></script><script>
 const escH=s=>String(s==null?'':s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 const msg=t=>{document.getElementById('msg').textContent=t||'';var _rv=document.getElementById('rvMsg');if(_rv)_rv.textContent=t||'';};
@@ -146,6 +146,8 @@ async function waOrder(){
    }
    const oid=(o&&(o.id||o.order_number))||'';
    if(!oid) throw new Error('مفيش رقم طلب');
+   /* 2026-12-27: لازم توقيع لينكات الملفات قبل بناء نص واتساب، وإلا سطر «الملف» بيطلع بالاسم بس من غير لينك */
+   try{ if(window.SM_ORDER_TEXT_SIGN) await window.SM_ORDER_TEXT_SIGN(c); }catch(_e){}
    const txt=SM.cartWaText({id:oid,name:name,phone:phone,address:addr,total:(o&&(o.subtotal||o.est_price))||null,items:c});
    const url=SM.waLink(null,txt);
    try{ localStorage.setItem('sm_last_order',JSON.stringify({id:oid,phone:phone})); }catch(e){}
@@ -389,6 +391,7 @@ async function submitSend(){
    try{ if(oid&&window.SM_SRC) SM_SRC.saveOrder(oid); }catch(e){}
    try{ localStorage.setItem('sm_last_order',JSON.stringify({id:oid,phone:phone})); }catch(e){}
    try{
+     try{ if(window.SM_ORDER_TEXT_SIGN) await window.SM_ORDER_TEXT_SIGN(_snap); }catch(_e){}
      const _txt=SM.orderText({id:oid,items:_snap,total:(_o&&(_o.subtotal||_o.est_price))||null,name:name,phone:phone,address:addr});
      const _link=SM.waLink(null,_txt);
      /* واتساب بيفتح لوحده بعد تسجيل الطلب — التاب اتفتح في نفس لحظة الدوس (قبل أي await)

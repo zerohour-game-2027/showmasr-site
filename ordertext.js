@@ -54,8 +54,14 @@
   var prepItems=function(items){
     items=items||[];
     var jobs=items.map(function(it){
-      if(!it||!it.file_path||it.file_url) return Promise.resolve();
-      return signPath(it.file_path).then(function(u){ if(u) it.file_url=u; });
+      if(!it) return Promise.resolve();
+      /* setLineFile في auth.js بيحط مسار الرفع في file_url نفسه (مش file_path)،
+         فلازم نوقّع أي file_url مش رابط كامل — وإلا سطر الملف يطلع بالاسم بس */
+      var cur=String(it.file_url||'').trim();
+      if(/^https?:\/\//i.test(cur)) return Promise.resolve();
+      var raw=String(it.file_path||cur||'').trim();
+      if(!raw) return Promise.resolve();
+      return signPath(raw).then(function(u){ if(u){ it.file_url=u; it.file_path=raw; } });
     });
     return Promise.all(jobs).then(function(){ return items; });
   };
