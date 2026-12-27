@@ -80,7 +80,7 @@ const IMG_BASE='https://showmasr.com/img/';
    فالصورة الجديدة تظهر على طول والرابط يفضل ثابت. لو المتصفح مش مدعوم بنكمل عادي. */
 try{ if('serviceWorker' in navigator){ window.addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js', {scope:'/'}).catch(function(){}); }); } }catch(e){}
 /* لو صورة في /img/ مش موجودة (منتج جديد اترفع على سوبابيز) نرجع نجيبها من سوبابيز مرة واحدة */
-try{window.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.src&&t.src.indexOf('https://showmasr.com/img/')===0&&!t.dataset.sbfb){t.dataset.sbfb='1';t.src=SB_URL+'/storage/v1/object/public/product-images/'+t.src.split('/img/')[1];}},true);}catch(e){}
+try{window.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.src&&t.src.indexOf('https://showmasr.com/img/')===0&&!t.dataset.sbfb){t.dataset.sbfb='1';var _r=t.src.split('/img/')[1].split('?')[0]; t.src=SB_URL+'/storage/v1/object/public/product-images/'+(_r.indexOf('products/')===0?_r.slice(9):_r);}},true);}catch(e){}
 
 const COVER_BASE=IMG_BASE;
 /* الأقسام اللي ليها صورة مرفوعة فعلاً على التخزين (الباقي بياخد التدرج والأيقونة من غير request) */
@@ -137,8 +137,12 @@ if(!window.__smImgFb){
       var s=String(el.getAttribute('src')||'');
       var i=s.indexOf('showmasr.com/img/');
       if(i<0) return;
+      var rel=s.slice(i+'showmasr.com/img/'.length).split('?')[0];
+      /* مسار الموقع بيبقى /img/products/<key> والباكِت مفتاحه <key> من غير «products/»
+         (صور المنتجات المرفوعة من اللوحة بتيجي new/<file>) — بنجرب الاتنين */
+      if(el.dataset.sbfb==='1'&&rel.indexOf('products/')===0){ el.dataset.sbfb='2'; el.src=SB_IMG_FB+rel.slice(9); return; }
       el.dataset.sbfb='1';
-      el.src=SB_IMG_FB+s.slice(i+'showmasr.com/img/'.length);
+      el.src=SB_IMG_FB+rel;
     }catch(_e){}
   },true);
 }
