@@ -106,6 +106,12 @@ const SOCIAL={
   youtube:'https://www.youtube.com/@showmasr'
 };
 const SOCIAL_NAMES={whatsapp:'واتساب',facebook:'فيسبوك',instagram:'إنستجرام',tiktok:'تيك توك',youtube:'يوتيوب',maps:'خريطة المكان'};
+/* صفحة النشاط على جوجل (نفس القائمة اللي عليها 4.9 من 37 مراجعة) — نص ظاهر بس، مش بيانات منظمة */
+var G_REVIEWS='https://www.google.com/maps?cid=9884616283902939583';
+var G_REVIEWS_AR='★ 4.9 من 37 مراجعة على جوجل';
+var G_REVIEWS_EN='★ 4.9 from 37 Google reviews';
+var G_REVIEWS_FR='★ 4,9 sur 37 avis Google';
+var G_REVIEWS_DE='★ 4,9 aus 37 Google-Rezensionen';
 const SI={
   whatsapp:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.02c-.24.68-1.4 1.3-1.93 1.35-.53.06-1.02.24-3.44-.72-2.9-1.14-4.72-4.14-4.86-4.33-.14-.19-1.15-1.53-1.15-2.92 0-1.39.73-2.07 1-2.36.26-.29.57-.36.76-.36l.55.01c.18.01.41-.07.64.49.24.58.81 2 .88 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.48l-.42.49c-.14.14-.29.29-.13.57.16.29.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.6-.07.17-.19.7-.81.88-1.09.19-.28.38-.23.64-.14.26.09 1.65.78 1.93.92.28.14.47.21.54.33.07.11.07.66-.17 1.34z"/></svg>',
   facebook:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21v-8.1h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5h1.65V3.6c-.3 0-1.3-.1-2.45-.1-2.45 0-4.1 1.5-4.1 4.2v2.1H7.5v3.1h2.75V21h3.35z"/></svg>',
@@ -430,7 +436,8 @@ function contact(){
     <div class="cbrand"><img class="clogo" src="${IMG_BASE}logo.png" alt="ShowMasr">
       <div><b>تواصل مع شومصر</b><div class="row">خط ساخن: <a href="${HOT_TEL_HREF}">${HOT_TEL}</a></div>
       <div class="row">واتساب: <a href="${WA_LINK}">${WA_DISP}</a></div>
-      <div class="row">إيميل: <a href="mailto:${MAIL}">${MAIL}</a></div></div></div>
+      <div class="row">إيميل: <a href="mailto:${MAIL}">${MAIL}</a></div>
+      <div class="row">جوجل: <a href="${G_REVIEWS}" target="_blank" rel="noopener" data-notr data-nar="${G_REVIEWS_AR}" data-nen="${G_REVIEWS_EN}" data-nfr="${G_REVIEWS_FR}" data-nde="${G_REVIEWS_DE}" style="color:#B07B00;font-weight:800">${G_REVIEWS_AR}</a></div></div></div>
     <div class="cfollow"><b>تابعنا</b>${socialRow()}</div></div>`;
 }
 /* ---- الفوتر: سطر الحقوق + شريط الهاشتاجات + جملة البحث (كلها من إعدادات المتجر) ---- */
@@ -505,6 +512,7 @@ function footer(){
      <a href="${HOT_TEL_HREF}" style="display:block;margin-top:4px">خط ساخن ${HOT_TEL}</a>
      <a href="mailto:${MAIL}" style="display:block;margin-top:4px">${MAIL}</a>
      <a href="https://share.google/EcyxUO2w2sXqye2iA" target="_blank" rel="noopener" style="display:block;margin-top:4px">مكاننا على الخريطة</a>
+     <a href="${G_REVIEWS}" target="_blank" rel="noopener" data-notr data-nar="${G_REVIEWS_AR}" data-nen="${G_REVIEWS_EN}" data-nfr="${G_REVIEWS_FR}" data-nde="${G_REVIEWS_DE}" style="display:block;margin-top:4px;color:#B07B00;font-weight:800">${G_REVIEWS_AR}</a>
      <a href="/privacy.html" style="display:block;margin-top:4px">سياسة الخصوصية</a>
      <a href="/terms.html" style="display:block;margin-top:4px">الشروط والأحكام</a></div></div>
    <div class="fbar"><div class="fcopy" id="smCopy">${esc(smCopyDefault())}</div>
@@ -899,7 +907,7 @@ function apiCached(url,ttl){
     return v;
   });
 }
-window.SM={sb:sbClient,tiersNorm,tierTotal,tierHit,lineTotalOf,lotTotal,gName,apiCached,cartWaText,sizeSafe,priceLine,printLine,ltrRun,colorCount,colorBadge,swatchOf,fixSizes,orderText,waLink,qrInto,copyText,WA_ORDER_NUM,api,img,cover,setCovers,money,cur,optLab,priceOf,hasPrice,perOf,arCount,minsLine,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,CAT_IMG,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
+window.SM={sb:sbClient,tiersNorm,tierTotal,tierHit,lineTotalOf,lotTotal,gName,apiCached,cartWaText,sizeSafe,priceLine,printLine,ltrRun,colorCount,colorBadge,swatchOf,fixSizes,orderText,waLink,qrInto,copyText,WA_ORDER_NUM,api,img,cover,setCovers,money,cur,optLab,priceOf,hasPrice,perOf,arCount,minsLine,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,CAT_IMG,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,G_REVIEWS,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
 
 (function(){
   /* --- login dropdown --- */

@@ -6,7 +6,7 @@
 <body><div id="hd"></div>
 <main class="wrap"><div class="crumb" id="crumb"></div><div id="backRow" style="display:flex;gap:8px;margin:8px 0 12px;flex-wrap:wrap"><a href="/" style="text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:800;color:var(--ink)">الرئيسية</a><a href="/groups.html" style="text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:800;color:var(--ink)">كل الأقسام</a></div><div class="pd" id="pd"><div class="empty">جارٍ التحميل…</div></div><div class="pmedia" id="pmedia" style="display:none"><div class="vid" id="vid"></div><div class="vdesc" id="vdesc"></div></div><div class="desc" id="desc" style="display:none"></div><div class="revs" id="revs"><h3>التقييمات</h3><div class="stars" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.2-4.1 5.8-.8z"/></svg><svg viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.2-4.1 5.8-.8z"/></svg></div><p class="none">مفيش تقييمات لسه</p><p class="hint">أول ما أول طلب يتسلّم، تقييم العميل هيظهر هنا بالنجوم. بنكتب تقييمات العملاء اللي اشتروا المنتج فعلًا بس.</p></div><div id="simWrap" style="display:none"></div><div id="ct"></div></main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="/src.js?v=1"></script><script src="/ordertext.js?v=20261227ph1"></script><script src="app.js?v=20261227rev1"></script><script src="auth.js?v=20261227terms1"></script><script src="i18n.js?v=20261227tail2"></script><script>
+<script src="/src.js?v=1"></script><script src="/ordertext.js?v=20261227ph1"></script><script src="app.js?v=20261227rev2"></script><script src="auth.js?v=20261227terms1"></script><script src="i18n.js?v=20261227tail2"></script><script>
 (async function(){
  const _q=new URLSearchParams(location.search); const id=_q.get('p')||_q.get('id')||window.__PID||'';
  function ytId(u){ u=String(u||'').trim(); if(!u) return ''; var m=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/); return m?m[1]:(/^[A-Za-z0-9_-]{11}$/.test(u)?u:''); }
@@ -277,24 +277,32 @@
     ov.innerHTML='<div style="background:var(--card,#fff);border-radius:18px;padding:18px;max-width:420px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3);color:var(--ink,#161210)">'
       +'<b style="font-size:16px">كمّل بياناتك عشان نسجّل طلبك</b>'
       +'<p style="margin:6px 0 12px;font-size:12px;color:#6E6259">بناخد الاسم والرقم والعنوان الأول، وبعدها بنفتح واتساب برقم الطلب ونفس التفاصيل. مفيش حساب مطلوب.</p>'
-      +'<input id="oaName" placeholder="الاسم" value="'+SM.esc(nm)+'" style="width:100%;margin-bottom:8px;padding:11px;border:1px solid #EADFD2;border-radius:12px;font-family:inherit">'
-      +'<input id="oaPhone" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" value="'+SM.esc(ph)+'" style="width:100%;margin-bottom:8px;padding:11px;border:1px solid #EADFD2;border-radius:12px;font-family:inherit">'
-      +'<input id="oaAddr" placeholder="العنوان: محافظة — منطقة — شارع — علامة" style="width:100%;margin-bottom:10px;padding:11px;border:1px solid #EADFD2;border-radius:12px;font-family:inherit">'
+      +'<input id="oaName" placeholder="الاسم" value="'+SM.esc(nm)+'" style="width:100%;margin-bottom:2px;padding:11px;border:1px solid #EADFD2;border-radius:12px;font-family:inherit"><div id="eoaName" style="display:none;color:#C0390F;font-size:12px;font-weight:800;margin:0 0 6px"></div>'
+      +'<input id="oaPhone" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" value="'+SM.esc(ph)+'" style="width:100%;margin-bottom:2px;padding:11px;border:1px solid #EADFD2;border-radius:12px;font-family:inherit"><div id="eoaPhone" style="display:none;color:#C0390F;font-size:12px;font-weight:800;margin:0 0 6px"></div>'
+      +'<input id="oaAddr" placeholder="العنوان: محافظة — منطقة — شارع — علامة" style="width:100%;margin-bottom:2px;padding:11px;border:1px solid #EADFD2;border-radius:12px;font-family:inherit"><div id="eoaAddr" style="display:none;color:#C0390F;font-size:12px;font-weight:800;margin:0 0 6px"></div>'
       +'<div id="oaMsg" style="color:#C0390F;font-size:12.5px;margin-bottom:8px"></div>'
       +'<button id="oaGo" class="order" style="width:100%;border:0;cursor:pointer;font-family:inherit">سجّل الطلب وافتح واتساب</button>'
       +'<button id="oaX" type="button" style="width:100%;margin-top:8px;background:none;border:0;color:#6E6259;cursor:pointer;font-family:inherit">إلغاء</button></div>';
     document.body.appendChild(ov);
     var mEl=ov.querySelector('#oaMsg');
     ov.querySelector('#oaX').onclick=function(){ ov.remove(); };
+    ['oaName','oaPhone','oaAddr'].forEach(function(k){ var el=ov.querySelector('#'+k); if(!el) return; el.addEventListener('input',function(){ var e=ov.querySelector('#e'+k); if(e){ e.textContent=''; e.style.display='none'; } el.style.borderColor='#EADFD2'; el.style.background='#fff'; }); });
     var go=ov.querySelector('#oaGo');
     go.onclick=async function(){
       mEl.textContent='';
       var name=(ov.querySelector('#oaName').value||'').trim();
       var phone=(ov.querySelector('#oaPhone').value||'').replace(/\D/g,'');
       var addr=(ov.querySelector('#oaAddr').value||'').trim();
-      if(name.length<3){ mEl.textContent='اكتب الاسم بالكامل.'; return; }
-      if(!/^01\d{9}$/.test(phone)){ mEl.textContent='رقم الواتساب لازم 11 رقم ويبدأ بـ01 — زي 01012345678'; return; }
-      if(addr.length<8){ mEl.textContent='اكتب العنوان (محافظة — منطقة — شارع).'; return; }
+      var _f=function(id,txt){ var e=ov.querySelector('#e'+id), i=ov.querySelector('#'+id); if(e){ e.textContent=txt||''; e.style.display=txt?'block':'none'; } if(i){ i.style.borderColor=txt?'#C0390F':'#EADFD2'; i.style.background=txt?'#FFF7F4':'#fff'; } };
+      _f('oaName',''); _f('oaPhone',''); _f('oaAddr',''); mEl.textContent='';
+      var _bad=null;
+      if(!name){ _f('oaName','اكتب اسمك.'); _bad=_bad||'oaName'; }
+      else if(name.length<3){ _f('oaName','الاسم قصير — 3 حروف على الأقل.'); _bad=_bad||'oaName'; }
+      if(!phone){ _f('oaPhone','اكتب رقم الواتساب.'); _bad=_bad||'oaPhone'; }
+      else if(!/^01\d{9}$/.test(phone)){ _f('oaPhone','الرقم لازم 11 رقم ويبدأ بـ01 — زي 01012345678.'); _bad=_bad||'oaPhone'; }
+      if(!addr){ _f('oaAddr','اكتب العنوان: محافظة — منطقة — شارع.'); _bad=_bad||'oaAddr'; }
+      else if(addr.length<8){ _f('oaAddr','العنوان قصير — اكتب المحافظة والمنطقة والشارع.'); _bad=_bad||'oaAddr'; }
+      if(_bad){ var _el=ov.querySelector('#'+_bad); if(_el){ try{ _el.focus(); }catch(e){} } mEl.textContent='كمّل الخانات المعلّمة بالأحمر تحت.'; return; }
       var old=go.textContent; go.disabled=true; go.textContent='بنسجّل الطلب…';
       var tab=window.open('','_blank');
       try{

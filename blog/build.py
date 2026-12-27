@@ -258,6 +258,21 @@ def fetch_posts():
                     'body':r.get('body_html') or '','related':r.get('related') or _rel.get(r['slug'],[])})
     return out
 
+def apply_i18n(posts):
+    """ترجمات العناوين والمقتطفات المكتوبة بإيد (blog/posts_i18n.json).
+    أي عمود فاضي جاي من الداتا (title_en/fr/de) بيتملى من الملف ده، فاللي في الداتا دايمًا بيكسب."""
+    try:
+        tr=json.load(io.open(BLOG+'/posts_i18n.json',encoding='utf-8'))
+    except Exception as e:
+        print('posts_i18n.json not loaded: '+str(e),file=sys.stderr)
+        return posts
+    for p in posts:
+        t=tr.get(p.get('slug') or '') or {}
+        for k in ('t_en','t_fr','t_de','d_en','d_fr','d_de'):
+            if not (p.get(k) or '').strip() and t.get(k):
+                p[k]=t[k]
+    return posts
+
 def main():
     try:
         posts=fetch_posts()
@@ -265,6 +280,7 @@ def main():
     except Exception as e:
         print('Supabase read failed ('+str(e)+'), falling back to posts.json',file=sys.stderr)
         posts=json.load(io.open(BLOG+'/posts.json',encoding='utf-8'))
+    posts=apply_i18n(posts)
     posts=sorted(posts,key=lambda p:p['date'],reverse=True)
     global NAMES
     NAMES=_names_map()

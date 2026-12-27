@@ -1,0 +1,106 @@
+{
+ "card-weight-300-vs-350": {
+  "d_de": "Der Unterschied zwischen 300 und 350 g liegt nicht nur im Preis, sondern im Griff und im Einsatz. Wann 300 reicht, wann 350 sich lohnt und was wichtiger ist als die Grammzahl.",
+  "d_en": "The gap between 300 and 350 gsm isn't only price, it's feel and use. When 300 is enough, when 350 earns its keep, and what matters more than the grammage.",
+  "d_fr": "Entre 300 et 350 g, l'écart n'est pas que le prix : c'est le toucher et l'usage. Quand 300 suffit, quand 350 se justifie, et ce qui compte plus que le grammage.",
+  "t_de": "300 g oder 350 g Karton: Was Sie brauchen",
+  "t_en": "300 gsm or 350 gsm Card: Which One You Need",
+  "t_fr": "Carton 300 g ou 350 g : lequel vous faut-il"
+ },
+ "design-file-for-print-cmyk-bleed-dpi": {
+  "d_de": "Die meisten Druckprobleme entstehen in der Datei, nicht in der Maschine: fünf Schritte, damit das Ergebnis wie am Bildschirm aussieht.",
+  "d_en": "Most print problems start in the file, not the machine: five steps that make what comes off the press look like what you saw on screen.",
+  "d_fr": "La plupart des problèmes d'impression viennent du fichier, pas de la machine : cinq étapes pour que le résultat corresponde à l'écran.",
+  "t_de": "Druckfertige Designdatei vorbereiten (CMYK, Beschnitt, Auflösung)",
+  "t_en": "How to Prepare a Print-Ready Design File (CMYK, Bleed, Resolution)",
+  "t_fr": "Préparer un fichier prêt à imprimer (CMJN, fond perdu, résolution)"
+ },
+ "flyers-starting-quantity": {
+  "d_de": "Von der Verteilung ausgehen, nicht vom Preis: Rechnen Sie, wie viele Flyer Sie wirklich verteilen, dann die Auflage wählen.",
+  "d_en": "Start from distribution, not from price: work out how many flyers you'll actually hand out, then pick the quantity.",
+  "d_fr": "Partez de la distribution, pas du prix : estimez combien de flyers vous allez vraiment distribuer, puis choisissez la quantité.",
+  "t_de": "Flyer drucken: Mit welcher Auflage anfangen",
+  "t_en": "Flyer Printing: What Quantity Should You Start With",
+  "t_fr": "Impression de flyers : par quelle quantité commencer"
+ },
+ "gift-wrapping-box-vs-bag": {
+  "d_de": "Eine Box öffnet sich als Moment, eine Tüte wird übergeben und ist weg. Vier Fragen, die die Wahl klären.",
+  "d_en": "A box opens up into a moment, a bag is handed over and gone. Four questions that settle the choice.",
+  "d_fr": "La boîte s'ouvre sur un moment, le sac se remet et c'est fini. Quatre questions pour trancher.",
+  "t_de": "Geschenkverpackung: Wann die Box besser ist als die Tüte",
+  "t_en": "Gift Packaging: When a Box Beats a Bag",
+  "t_fr": "Emballage cadeau : quand la boîte vaut mieux que le sac"
+ },
+ "kraft-box-sizes": {
+  "d_de": "Die falsche Größe kostet Karton, Geld und Versand, und das Produkt kommt womöglich nicht in seine Box. Eine praktische Methode, den Karton vom Produkt her zu bemessen: Innenmaß, Sicherheitsabstand und Kartonstärke.",
+  "d_en": "The wrong size costs you board, money and shipping, and the product can arrive outside its box. A practical way to size a carton from the product itself: internal size, safety gap and board thickness.",
+  "d_fr": "Une mauvaise taille coûte en carton, en argent et en transport, et le produit peut arriver hors de sa boîte. Une méthode pratique pour dimensionner le carton à partir du produit : cote intérieure, jeu de sécurité et épaisseur du carton.",
+  "t_de": "Die richtige Boxgröße für Ihr Produkt wählen",
+  "t_en": "How to Pick the Right Box Size for Your Product",
+  "t_fr": "Comment choisir la bonne taille de boîte pour votre produit"
+ },
+ "kraft-paper-bag-when-worth-it": {
+  "d_de": "Wann ist eine Kraftpapier-Tüte richtig und wann die Box? Echte Größen und Preise aus unserer Werkstatt, plus eine einfache Regel für die Größe.",
+  "d_en": "When is a kraft paper bag the right call and when is a box better? Real sizes and prices from our workshop, plus one simple rule for picking the size.",
+  "d_fr": "Quand choisir un sac en papier kraft et quand la boîte est meilleure ? Les formats et les prix réels chez nous, et une règle simple pour choisir la taille.",
+  "t_de": "Kraftpapier-Tüten: Wann sie sich lohnen",
+  "t_en": "Kraft Paper Bags: When They're Worth It",
+  "t_fr": "Sacs en papier kraft : quand valent-ils le coup"
+ },
+ "logo-sticker-mistakes": {
+  "d_de": "Ein Logo-Aufkleber ist die günstigste Art, die Marke zu zeigen, und die einfachste, die daneben geht, wenn Datei oder Größe nicht stimmen. Fünf wiederkehrende Fehler, und für jeden eine Lösung in einer Zeile.",
+  "d_en": "A logo sticker is the cheapest way to put your brand out there, and the easiest thing to get wrong when the file or the size is off. Five repeated mistakes, and a one-line fix for each.",
+  "d_fr": "L'autocollant logo est le moyen le moins cher de montrer sa marque, et le plus facile à rater si le fichier ou le format est faux. Cinq erreurs qui reviennent, et une solution en une ligne pour chacune.",
+  "t_de": "Logo-Aufkleber: 5 Fehler, die sie schlecht aussehen lassen",
+  "t_en": "Logo Stickers: 5 Mistakes That Make Them Look Bad",
+  "t_fr": "Autocollants logo : 5 erreurs qui les rendent moches"
+ },
+ "online-order-packaging": {
+  "d_de": "Ein Paket wird strapaziert, bevor der Kunde es sieht: Transporter, Lager, Bote, gestapelt übereinander. Die Lösung ist nicht mehr Verpackung, sondern die richtige.",
+  "d_en": "A parcel takes a beating before your customer ever sees it: van, stockroom, courier, stacked on top of each other. The fix isn't more packaging, it's the right packaging.",
+  "d_fr": "Un colis en prend plein la figure avant d'arriver chez le client : camion, stock, livreur, empilement. La solution n'est pas d'emballer plus, mais d'emballer juste.",
+  "t_de": "Online-Bestellungen verpacken, damit sie heil ankommen",
+  "t_en": "Packaging Online Orders So They Arrive Intact",
+  "t_fr": "Emballer les commandes en ligne pour qu'elles arrivent intactes"
+ },
+ "paper-vs-plastic-bags-egypt": {
+  "d_de": "Papier oder Plastik ist nicht nur Geschmackssache: Stückkosten, Produktgewicht und der Eindruck beim Übergeben. Wie Sie in fünf Minuten entscheiden.",
+  "d_en": "Choosing between a paper bag and a plastic one isn't only taste: unit cost, product weight and how the handover looks. How to decide in five minutes.",
+  "d_fr": "Choisir entre un sac papier et un sac plastique n'est pas qu'une question de goût : coût unitaire, poids du produit et allure de la remise. Comment décider en cinq minutes.",
+  "t_de": "Papiertüte oder Plastiktüte im ägyptischen Markt",
+  "t_en": "Paper or Plastic Bags in the Egyptian Market",
+  "t_fr": "Sacs en papier ou en plastique sur le marché égyptien"
+ },
+ "printed-box-vs-plain-sticker": {
+  "d_de": "Die Verpackungsentscheidung hängt zuerst an der Menge, dann am Aussehen: unter 100 Boxen ist Druck nicht drin, darüber spart bedruckt Zeit. Unterschiede und Zahlen hier.",
+  "d_en": "The packaging decision is settled by quantity before looks: under 100 boxes printing isn't on the table, above it printed saves you time. The differences and the numbers here.",
+  "d_fr": "La décision d'emballage se joue sur la quantité avant l'esthétique : sous 100 boîtes, l'impression n'est pas possible, au-delà le pré-imprimé fait gagner du temps. Les écarts et les chiffres ici.",
+  "t_de": "Bedruckte Box oder Naturbox plus Aufkleber",
+  "t_en": "Printed Box vs Plain Box Plus a Sticker",
+  "t_fr": "Boîte imprimée ou boîte unie plus autocollant"
+ },
+ "shop-banner-sizes-and-mounting": {
+  "d_de": "Die Größe ist keine Zufallszahl: Sie ergibt sich aus dem Montageort und dem Leseabstand. Gängige Formate für Banner und Roll-ups, Saum und Ösen, und was ein Banner in der Sonne haltbar macht.",
+  "d_en": "The size isn't a random number: it comes from where the banner hangs and how far away people read it. Common banner and roll-up sizes, hems and eyelets, and what keeps a banner alive in the sun.",
+  "d_fr": "Le format n'a rien d'aléatoire : il dépend de l'emplacement et de la distance de lecture. Formats courants de banderoles et roll-ups, ourlets et œillets, et ce qui fait durer une banderole au soleil.",
+  "t_de": "Ladenbanner: Größen und Montageorte",
+  "t_en": "Shop Banners: Sizes and Where to Hang Them",
+  "t_fr": "Banderoles de boutique : formats et emplacements"
+ },
+ "small-shop-logo-checklist": {
+  "d_de": "Ein Logo ist kein hübsches Bild: Es landet auf Tüte, Aufkleber und Schaufenster. Welche Dateien nötig sind, der Verkleinerungstest auf 4 cm und die Farbanzahl, die auf der Rechnung steht.",
+  "d_en": "A logo isn't a pretty picture; it gets printed on a bag, a sticker and a shopfront. The files to hand over, the shrink test at 4 cm, and the colour count that shows up on the invoice.",
+  "d_fr": "Un logo n'est pas une jolie image : il finit sur un sac, un autocollant et une vitrine. Les fichiers à fournir, le test de réduction à 4 cm et le nombre de couleurs qui pèse sur la facture.",
+  "t_de": "Ein Logo für den kleinen Laden: Was Sie wirklich brauchen",
+  "t_en": "A Logo for a Small Shop: What You Actually Need",
+  "t_fr": "Un logo pour une petite boutique : ce qu'il vous faut vraiment"
+ },
+ "what-affects-packaging-price": {
+  "d_de": "Der Preis einer Box oder Tüte ist keine einzelne Zahl: Menge, Material, Größe, Druck und Veredelung bewegen ihn. Wie Sie das vor der Bestellung wissen.",
+  "d_en": "The price of a box or a bag is not one number: quantity, material, size, printing and finishing each move it. How to know before you order.",
+  "d_fr": "Le prix d'une boîte ou d'un sac n'est pas un chiffre unique : quantité, matière, format, impression et finition le font bouger. Comment le savoir avant de commander.",
+  "t_de": "Was den Preis von Verpackung wirklich bestimmt",
+  "t_en": "What Actually Drives the Price of Packaging",
+  "t_fr": "Ce qui fait vraiment le prix d'un emballage"
+ }
+}
