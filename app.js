@@ -1612,7 +1612,24 @@ function smApplyRemote(v){
     if(document.visibilityState==='hidden') return;
     var a=document.activeElement;
     if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;   /* مش بنقطع اللي بيكتب */
-    try{ location.reload(); }catch(e){}
+    /* 2026-12-27: مفيش reload تلقائي — عميل بيقرأ صفحة مش منطقي ترجع لأولها.
+       بنحدّث اسم/سعر/صورة الكروت في نفس العناصر. */
+    try{ refreshCards(); }catch(e){}
+  }
+  /* تحديث كروت المنتجات (رئيسية/قسم/أقسام) في مكانها من نفس الـindex */
+  function refreshCards(){
+    var cards=[].slice.call(document.querySelectorAll('.grid .p[data-pid]'));
+    if(!cards.length) return;
+    loadIndex().then(function(d){
+      var by={}; ((d&&d.products)||[]).forEach(function(p){ by[p.id]=p; });
+      cards.forEach(function(c){
+        var p=by[c.getAttribute('data-pid')]; if(!p) return;
+        var nmEl=c.querySelector('.nm'); if(nmEl) nmEl.innerHTML=bdi(pName(p));
+        var prEl=c.querySelector('.pr');
+        if(prEl) prEl.innerHTML=hasPrice(p)?('<b>'+money(priceOf(p))+' '+cur()+'</b><span>/ '+unitLabel(p)+'</span>'):'<b>حسب المقاس</b><span>— اطلب عرض سعر</span>';
+        var mnEl=c.querySelector('.mins'); if(mnEl) mnEl.innerHTML=minsLine(p);
+      });
+    }).catch(function(){});
   }
   function schedule(){
     var now=Date.now(); if(now-last<800) return; last=now;
