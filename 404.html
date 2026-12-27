@@ -1,16 +1,28 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><link rel="preconnect" href="https://lxurfcqzxcszkodlatls.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><script>/* ربط الموقع بالداتابيز — 25 ديسمبر 2026
    أي منتج أو قسم لسه ملهوش صفحة ستاتيك (اتضاف/اتعدّل من لوحة الإدارة أو تطبيق الإدارة
    بعد آخر بناء للموقع) بيتعرض لايف من نفس الداتابيز بدل صفحة 404.
-   /p/<id>.html  ->  /product.html?p=<id>
-   /c/<gid>.html ->  /category.html?g=<gid>  */
+   2026-12-27: /p/ و/c/ مبقوش يتحوّلوا على product.html/category.html (بقوا هما نفسهم بيحوّلوا
+   على الصفحة الجديدة) — /c/<gid>.html اللي ملفوش صفحة بيودّي على قائمة الأقسام.  */
 (function(){
  try{
   var p=location.pathname||'', id='', base='';
   var m=p.match(/^\/p\/(.+?)\/?$/);
-  if(m){ id=m[1].replace(/\.html$/,''); base='/product.html?p='; }
+  /* 2026-12-27: صفحات المنتجات بتتولد في البناء السريع — مفيش تحويل على 404 (ولا لفّة على product.html) */
+  if(m){ return; }
   else {
    var c=p.match(/^\/c\/(.+?)\/?$/);
-   if(c){ id=c[1].replace(/\.html$/,''); base='/category.html?g='; }
+   if(c){
+    /* 2026-12-27: category.html?g= بقى بيحوّل على /c/<gid>.html — فبنودّي قسم لسه ملفوش صفحة
+       على قائمة الأقسام مباشرة، من غير أي لفّة */
+    var gid=decodeURIComponent(c[1]).replace(/\.html$/,'');
+    var SBC='https://lxurfcqzxcszkodlatls.supabase.co';
+    var KEYC='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
+    fetch(SBC+'/rest/v1/product_groups?select=id,name,cat&id=eq.'+encodeURIComponent(gid),{headers:{apikey:KEYC,Authorization:'Bearer '+KEYC}})
+      .then(function(r){ return r.ok?r.json():[]; })
+      .then(function(rows){ var g=(rows||[])[0]; if(g){ location.replace('/groups.html?c='+encodeURIComponent(String(g.cat||g.name||''))); } })
+      .catch(function(){});
+    return;
+   }
    else {
     /* 2026-12-27: فئة اتضافت من الإدارة وملفهاش صفحة ستاتيك لسه —
        نطابق الـslug مع categories وبنودّي على عرض الفئة اللايف */
