@@ -816,13 +816,40 @@ function leadOpen(ownText){
     if(want.length<3){ err('smlWant','smlEWant','اكتب عايز إيه في سطر.'); bad=bad||'smlWant'; }
     if(bad){ try{ ov.querySelector('#'+bad).focus(); }catch(e){} return; }
     var btn=this, lbl=btn.textContent; btn.disabled=true; btn.textContent='بنسجّل…';
-    var no='';
+    var no='', errCode='';
     try{
       var r=await fetch(SB_URL+'/rest/v1/rpc/'+LEAD_RPC,{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_name:name,p_phone:phone,p_want:want,p_page:location.href,p_src:'site'})});
-      if(r.ok){ var j=await r.json(); no=(j&&(j.no||j.customer_no||j.code||j.id))||''; if(no) no=String(no); }
-    }catch(e){}
+      var raw=await r.text();
+      if(r.ok){
+        /* الدالة بترجّع كود نصي زي "LD-1001" (PostgREST بيرجّعه JSON string) */
+        try{ var j=JSON.parse(raw); no=(typeof j==='string')?j:String((j&&(j.no||j.code))||raw||''); }
+        catch(e){ no=String(raw||'').replace(/^"|"$/g,'').trim(); }
+      } else {
+        try{ var je=JSON.parse(raw); errCode=String((je&&je.message)||''); }catch(e){ errCode=raw; }
+      }
+    }catch(e){ errCode='NET'; }
     try{ if(window.SM_FB) SM_FB.track('Lead',{content_category:'site_form'}); }catch(e){}
+    if(!no){
+      btn.disabled=false; btn.textContent=lbl;
+      if(/NAME_TOO_SHORT/.test(errCode)){ err('smlName','smlEName','اكتب اسمك بالكامل.'); return; }
+      if(/PHONE_INVALID/.test(errCode)){ err('smlPhone','smlEPhone','رقم الموبايل لازم 11 رقم ويبدأ بـ010 أو 011 أو 012 أو 015.'); return; }
+      /* لو التسجيل وقع، منمنعش العميل: بنكمّل واتساب بالبيانات ونقول إن فريق المبيعات هيسجّل الطلب */
+    }
     var url='https://wa.me/'+WA+'?text='+encodeURIComponent(leadMsg({name:name,phone:phone,want:want,no:no}));
+    /* كود الطلب بيظهر للعميل الأول، وبعدها بيدوس يفتح واتساب */
+    var card=ov.querySelector('.sml-card');
+    if(card){
+      card.innerHTML='<div class="sml-h">'+(no?'تم تسجيل طلبك ✓':'جاري تحويلك')+'</div>'
+        +(no?('<div class="sml-no" dir="ltr">'+no+'</div><div class="sml-s">ده رقم طلبك — فريق المبيعات شايف الطلب في الداتا. دوس الزرار الأخضر تبعت نفس البيانات على واتساب.</div>')
+            :'<div class="sml-s">هنفتح واتساب ببياناتك. لو الطلب ما اتسجلش عندنا، فريق المبيعات هيسجّله من المحادثة.</div>')
+        +'<div class="sml-b"><button type="button" id="smlWa" class="sml-y">افتح واتساب وابعت الطلب</button><button type="button" id="smlX2" class="sml-n">إغلاق</button></div>'
+        +'<div class="sml-note">لو واتساب مش متاح، بياناتك محفوظة عندنا والكود اللي فوق كفاية للمتابعة.</div>'
+        +'<style>.sml-no{font-weight:900;font-size:26px;letter-spacing:1.5px;margin:6px 0 8px;color:var(--or,#F26522)}</style>';
+      card.querySelector('#smlWa').onclick=function(){ try{ window.open(url,'_blank','noopener'); }catch(e){ location.href=url; } close(); };
+      card.querySelector('#smlX2').onclick=close;
+      try{ card.querySelector('#smlWa').focus(); }catch(e){}
+      return;
+    }
     try{ window.open(url,'_blank','noopener'); }catch(e){ location.href=url; }
     close();
   };
