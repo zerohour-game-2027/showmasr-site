@@ -1,13 +1,13 @@
 {
- "version": "1.14.84",
- "versionName": "1.14.84",
- "versionCode": 299,
- "vc": 299,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.84.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.84.apk",
- "apkSha256": "90d71e4745a9252dbda87fa311389f66cd7b2b4b57c9fd2c4d9713f553e11403",
- "sha256": "90d71e4745a9252dbda87fa311389f66cd7b2b4b57c9fd2c4d9713f553e11403",
+ "version": "1.14.85",
+ "versionName": "1.14.85",
+ "versionCode": 300,
+ "vc": 300,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.85.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.85.apk",
+ "apkSha256": "9e236f00904498a1e150aac4977cf54783d96f06e439b02aa0da09a465b3d417",
+ "sha256": "9e236f00904498a1e150aac4977cf54783d96f06e439b02aa0da09a465b3d417",
  "size": 5722693,
- "notes": "• سطر السعر بقى حسب نوع المنتج: الطباعة بس بيظهر سطر التصميم، والساده+مطبوع بيظهر السطرين، والساده من غير سطر\n• زرار رجوع الموبايل بيرجع خطوة لورا في كل الشاشات\n• إصلاح الطلب اللي فيه أكتر من صنف",
- "lastModified": "2026-12-27T17:24:00Z"
+ "notes": "• ترتيب صفحة المنتج: الكمية والطباعة فوق، وبعدهم الوصف، والتقييمات آخر حاجة\n• سطر السعر حسب نوع المنتج\n• زرار رجوع الموبايل بيرجع خطوة لورا في كل الشاشات",
+ "lastModified": "2026-12-27T17:30:00Z"
 }
