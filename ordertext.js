@@ -188,15 +188,15 @@
       /* اللون سطر لوحده — وبيتكتب زي ما العميل كتبه، ولو مفيش لون مفيش سطر */
       var _cn=String(l.print_color_name||'').trim();
       if(_cn) L.push('اللون: '+_cn);
+      /* قرار المالك ٢٧ ديسمبر: مفيش رفع ملف في المسار — التصميم على واتساب دايمًا.
+         بنسيب سطر الملف بس لو البند قديم وعليه ملف فعلًا. */
       var fns=(l.files&&l.files.length)?l.files.map(function(x){ return x.name; }).join('، '):(l.file||'');
-      L.push('الملف: '+(fns||'لسه ما اتبعتش'));
-      L.push('التصميم: '+designShort(l));
+      if(fns) L.push('الملف: '+fns);
+      else L.push('ملف التصميم هيتبعت على الواتساب مع الطلب.');
       var furl=String(l.file_url||signedCache[l.file_path]||l.signed_url||'').trim();
       if(/^https?:\/\//i.test(furl)) L.push(furl);
-    } else if(canPrint(l)){
-      var dc=(l.design_choice||l.design_service||'');
-      if(dc&&dc!=='ready') L.push('التصميم: مطلوب من شومصر');
     }
+    /* الساده: مفيش سطر طباعة ولا لون ولا ملف ولا تصميم — البند بيتكتب زي ما العميل طلبه */
     if(l.notes) L.push('ملاحظات: '+String(l.notes).slice(0,300));
     if(price>0||lineTotal>0) L.push('سعر البند: '+money(lineTotal)+' ج.م');
     else { L.push('سعر البند: السعر مش متسجل على البند ده، المبيعات هتأكده'); ask=true; }
