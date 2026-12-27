@@ -610,7 +610,11 @@ document.getElementById('btnUp').onclick=async()=>{ msg('');
      if(t==='phone'){ msg('رقم الموبايل ده مسجل قبل كده، ادخل بدل ما تسجل'); return; }
      if(t==='email'){ msg('الإيميل ده مسجل قبل كده، ادخل بدل ما تسجل'); return; }
    }
-   const j=await AUTH.signUp(mail,pw,name,phone,un,{gender:GENDER,dob:dob});
+   /* المصدر وكود الدعوة بيتبعتوا مع التسجيل نفسه كمان (ميتاداتا)، مش بس بالـRPC —
+      كده لو الـRPC فشل يفضل أثر للسؤال «جيت منين / مين دعاك» */
+   var _sv0=(document.getElementById('srcSel')||{}).value||'';
+   var _cv0=((document.getElementById('invCode')||{}).value||'').trim().toUpperCase();
+   const j=await AUTH.signUp(mail,pw,name,phone,un,{gender:GENDER,dob:dob,source:_sv0||'دعوة',invite_code:_cv0||undefined});
    if(!AUTH.sess()){ msg('الحساب اتعمل — راجع إيميلك لتأكيد الحساب بعدين سجّل دخول. اسم المستخدم بتاعك: '+un); return; }
    /* النوع وتاريخ الميلاد والمصدر — نفس نداءات التطبيق، عشان الحساب مايطلعش ناقص */
    try{ await AUTH.rpc('sm_complete_signup',{p_gender:GENDER,p_dob:dob}); }catch(e){}
