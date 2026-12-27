@@ -581,8 +581,10 @@ window.__SM_CART_PREFILL = async function(){
 };
 window.__SM_CART_PREFILL();
 /* شبكة أمان: لو الجلسة اتأخرت لحظة الفتح، بنعيد المحاولة كام مرة */
-[400,1000,2200].forEach(function(ms){ setTimeout(function(){ try{
-  var n=document.getElementById('cName'); var b=document.getElementById('custBanner');
-  if(n && !n.value && b && !b.style.display) window.__SM_CART_PREFILL();
+[400,1000,2200,3500].forEach(function(ms){ setTimeout(function(){ try{
+  var b=document.getElementById('custBanner');
+  var g=document.getElementById('cGov'), st=document.getElementById('cStreet');
+  var missing=(!b||b.style.display!=='block')||!g.value||!st.value;
+  if(missing) window.__SM_CART_PREFILL();
 }catch(e){} }, ms); });
 </script></body></html>
