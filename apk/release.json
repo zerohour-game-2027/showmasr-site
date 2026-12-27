@@ -1,13 +1,13 @@
 {
- "version": "1.14.66",
- "versionName": "1.14.66",
- "versionCode": 281,
- "vc": 281,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.66.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.66.apk",
- "apkSha256": "80a5633adbe562ac134ab7ea7a77eceedb2a228c54ba3e5616dd8330bfbddfaf",
- "sha256": "80a5633adbe562ac134ab7ea7a77eceedb2a228c54ba3e5616dd8330bfbddfaf",
- "size": 5714501,
- "notes": "• دوسة «هبعت التصميم على واتساب» كانت بترمي P is not defined فمكانش الاختيار بيتطبق — اتصلحت\n• اختيار واتساب بقى يعفي العميل من أسماء الألوان وبيانات الطباعة\n• رسالة واضحة لو مفيش عنوان توصيل قبل إرسال الطلب",
- "lastModified": "2026-12-27T15:00:00Z"
+ "version": "1.14.74",
+ "versionName": "1.14.74",
+ "versionCode": 289,
+ "vc": 289,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.74.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.74.apk",
+ "apkSha256": "5722e216be4827c6d3e7bdfb243fbf6dadcfbf4dbef67b2eae8b94e90be68d0e",
+ "sha256": "5722e216be4827c6d3e7bdfb243fbf6dadcfbf4dbef67b2eae8b94e90be68d0e",
+ "size": 5718597,
+ "notes": "• الكمية تحت حد الطباعة: خيار الطباعة مقفول، ولو نزّلت الكمية بعد ما اخترت مطبوع بترجع سادة تلقائي مع رسالة\n• شاشة الزائر: تتبع بالكود بدل «طلباتي»\n• رسالة الواتساب: الساده من غير سطر طباعة",
+ "lastModified": "2026-12-27T15:26:00Z"
 }
