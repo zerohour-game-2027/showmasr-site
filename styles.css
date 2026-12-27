@@ -712,3 +712,13 @@ html[data-theme="dark"] .smrev-rail .smrev-item{box-shadow:0 6px 18px rgba(0,0,0
 .info .revs .rit + .rit{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
 .info .smrev{margin:18px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none;padding:16px 0 0}
 .info .smrev .smrev-head h3{font-size:14px}
+
+/* 2026-12-27: بلوك التقييمات بنفس شكل وحجم بلوك «منتجات مشابهة» — نفس العرض ونفس الإيقاع */
+.smrev{margin:34px 0 0;border:1px solid var(--line);border-radius:22px;background:var(--card);padding:14px 14px 12px;box-shadow:0 10px 26px rgba(31,25,18,.06)}
+.smrev .smrev-head{padding:2px 4px 10px}
+.smrev .smrev-head h3{font-size:17px;margin:0;color:var(--ink)}
+.smrev .smrev-sum{padding:0 4px}
+#simWrap{margin-top:0}
+#simWrap .simbox{margin-top:34px}
+@media(max-width:520px){.smrev{margin-top:26px;padding:12px 12px 10px}.smrev .smrev-head h3{font-size:15px}#simWrap .simbox{margin-top:26px}}
+html[data-theme="dark"] .smrev{background:var(--card);box-shadow:none}
