@@ -43,7 +43,7 @@ function applyCats(rows){
     if(/^qa /i.test(n)) return;
     var sl=catSlug(n,c.name_en||'');
     if(!CAT_SLUG[n]){ CAT_SLUG[n]=sl; }
-    if(c.image_url) CAT_IMG[n]=String(c.image_url);
+    if(c.image_url && CAT_IMG[n]!==String(c.image_url)){ CAT_IMG[n]=String(c.image_url); _catImgDirty=true; }
     if(!CATS.some(function(x){return x[0]===n;})){ CATS.push([n,'ال'+n.replace(/^ال/,'')]); changed=true; }
     seen[n]=1;
   });
@@ -66,7 +66,7 @@ window.__catsReady=new Promise(function(r){ _catsReadyResolve=r; });
         if(!rows.length) return;
         try{ localStorage.setItem('sm_cats',JSON.stringify({t:Date.now(),v:rows})); }catch(e){}
         var changed=applyCats(rows);
-        if(changed){
+        if(changed||_catImgDirty){ _catImgDirty=false;
           try{ var hd=document.getElementById('hd'); if(hd) hd.innerHTML=header(window.__HDPAGE||''); }catch(e){}
           try{ var ft=document.getElementById('ft'); if(ft) ft.innerHTML=footer(); }catch(e){}
         }
@@ -86,6 +86,7 @@ const COVER_BASE=IMG_BASE;
 /* الأقسام اللي ليها صورة مرفوعة فعلاً على التخزين (الباقي بياخد التدرج والأيقونة من غير request) */
 /* صورة الفئة المرفوعة من تطبيق الإدارة (categories.image_url) — كانت مش بتتقرأ خالص */
 const CAT_IMG={};
+var _catImgDirty=false;
 const COVERS={'g-box':1,'g-bags':1,'g-couche':1,'g-cards':1,'g-sticker':1,'g-zipper':1,'g-brochure':1};
 const ICON='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z"/><path d="M4 8.5 12 13l8-4.5M12 13v7"/></svg>';
 const WAI='<svg class="wa-i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.02c-.24.68-1.4 1.3-1.93 1.35-.53.06-1.02.24-3.44-.72-2.9-1.14-4.72-4.14-4.86-4.33-.14-.19-1.15-1.53-1.15-2.92 0-1.39.73-2.07 1-2.36.26-.29.57-.36.76-.36l.55.01c.18.01.41-.07.64.49.24.58.81 2 .88 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.48l-.42.49c-.14.14-.29.29-.13.57.16.29.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.6-.07.17-.19.7-.81.88-1.09.19-.28.38-.23.64-.14.26.09 1.65.78 1.93.92.28.14.47.21.54.33.07.11.07.66-.17 1.34z"/></svg>';
