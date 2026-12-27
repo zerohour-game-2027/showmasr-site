@@ -1693,3 +1693,24 @@ function smApplyRemote(v){
   window.addEventListener('resize',syncHdr);
   window.addEventListener('orientationchange',syncHdr);
 })();
+
+/* 2026-12-27: قسم «آراء عملائنا» لازم يقعد جوه كارت المنتج تحت التفاصيل وقبل زرار «أضف للسلة».
+   الفورم بتاع الطلب بيرسمه السكربت جوه .info، فبننقل القسم قبله أول ما يظهر. */
+(function(){
+  var mo=null, done=false;
+  function place(){
+    if(done) return true;
+    var sm=document.getElementById('smrev'), addc=document.getElementById('addc');
+    if(!sm||!addc||!addc.parentElement) return false;
+    var host=addc.parentElement;
+    if(sm.parentElement===host && sm.nextElementSibling===addc){ done=true; return true; }
+    try{ host.insertBefore(sm, addc); }catch(e){ return false; }
+    done=true; return true;
+  }
+  function tick(){
+    if(place()){ try{ if(mo) mo.disconnect(); }catch(e){} }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',tick); else tick();
+  try{ mo=new MutationObserver(tick); mo.observe(document.body,{childList:true,subtree:true}); }catch(e){}
+  window.addEventListener('load',function(){ done=false; tick(); });
+})();

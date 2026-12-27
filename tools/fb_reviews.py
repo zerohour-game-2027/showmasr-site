@@ -72,7 +72,7 @@ def section_html(mode='product', limit=None, data=None):
     d = data or load()
     URL = str(d.get('page') or 'https://www.facebook.com/Printa.ShowMasr')
     PCT = '%d%%' % int(d.get('recommend_pct') or 0)
-    COUNT = '{:,}'.format(int(d.get('review_count') or 0)).replace(',', '،')
+    COUNT = str(int(d.get('review_count') or 0))
     items = [r for r in d.get('items') or [] if str(r.get('text') or '').strip()]
     if not items:
         return ''          # مفيش تقييمات: القسم مايظهرش خالص
