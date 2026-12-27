@@ -1,13 +1,13 @@
 {
- "version": "1.14.64",
- "versionName": "1.14.64",
- "versionCode": 278,
- "vc": 278,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.64.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.64.apk",
- "apkSha256": "97a491f2bd41936b802cc3e70b1dd8b7e2c5f8905bad57dbaf72faf4721513fc",
- "sha256": "97a491f2bd41936b802cc3e70b1dd8b7e2c5f8905bad57dbaf72faf4721513fc",
- "notes": "• الدعم: تذكرة فاتحة من غير رسالة مبقتش تظهر للعميل كتذكرة — بيبدأ من جديد لما يبعت أول رسالة\n• سجل الأخطاء: قفل التطبيق وقت التحديث مبيلزمش يتبلّغ كإنه كراش، والصف بقى فيه الذاكرة ومدة الجلسة",
+ "version": "1.14.65",
+ "versionName": "1.14.65",
+ "versionCode": 280,
+ "vc": 280,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.65.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.65.apk",
+ "apkSha256": "0281e59dbf23f87d0fa5f62b39acde34658187a90d203b9988a5b140a92c61b2",
+ "sha256": "0281e59dbf23f87d0fa5f62b39acde34658187a90d203b9988a5b140a92c61b2",
  "size": 5714501,
- "lastModified": "2026-12-27T14:34:13"
+ "notes": "• اختيار «هبعت التصميم على واتساب» بقى يعفي العميل من أسماء الألوان وبيانات الطباعة\n• تذكرة دعم فاضية مبقتش تظهر كتذكرة مفتوحة\n• سجل الأخطاء: قفل التطبيق وقت التحديث مبيلزمش يتبلّغ كإنه كراش",
+ "lastModified": "2026-12-27T14:30:00Z"
 }
