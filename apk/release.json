@@ -1,13 +1,13 @@
 {
- "version": "1.14.83",
- "versionName": "1.14.83",
- "versionCode": 298,
- "vc": 298,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.83.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.83.apk",
- "apkSha256": "073d90851b532a076a9e290b144dc2773bbe2e9c2b093e8056c6c214c3511b0b",
- "sha256": "073d90851b532a076a9e290b144dc2773bbe2e9c2b093e8056c6c214c3511b0b",
+ "version": "1.14.84",
+ "versionName": "1.14.84",
+ "versionCode": 299,
+ "vc": 299,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.84.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.84.apk",
+ "apkSha256": "90d71e4745a9252dbda87fa311389f66cd7b2b4b57c9fd2c4d9713f553e11403",
+ "sha256": "90d71e4745a9252dbda87fa311389f66cd7b2b4b57c9fd2c4d9713f553e11403",
  "size": 5722693,
- "notes": "• زرار رجوع الموبايل بيرجع خطوة لورا في كل الشاشات بدل ما يقفل التطبيق\n• إصلاح الطلب اللي فيه أكتر من صنف\n• اختيار اللوجو لكل بند مطبوع وبيظهر في تفاصيل الطلب",
- "lastModified": "2026-12-27T17:10:00Z"
+ "notes": "• سطر السعر بقى حسب نوع المنتج: الطباعة بس بيظهر سطر التصميم، والساده+مطبوع بيظهر السطرين، والساده من غير سطر\n• زرار رجوع الموبايل بيرجع خطوة لورا في كل الشاشات\n• إصلاح الطلب اللي فيه أكتر من صنف",
+ "lastModified": "2026-12-27T17:24:00Z"
 }
