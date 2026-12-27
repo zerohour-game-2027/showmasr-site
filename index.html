@@ -278,7 +278,7 @@
  try{
   const [groups,products]=await Promise.all([
    SM.apiCached('product_groups?select=*&active=eq.true&order=sort.asc'),
-   SM.api('products?select=*,product_materials(name,prices,active)&active=eq.true&order=sort.asc,created_at.desc')]);
+   SM.apiCat('products?select=id,name,name_en,name_fr,name_de,cat,group_id,base,per,opt1,images,min_qty,step,qty_unit,print_min,print_mode,print_enabled,tiers,qty_discounts,print_color_names,description,product_materials(name,prices,active)&active=eq.true&order=sort.asc,created_at.desc')]);
   const prods=products.filter(p=>!p.parent_id);
   const byGroup={}; prods.forEach(p=>{const g=p.group_id||'-'; (byGroup[g]=byGroup[g]||[]).push(p);});
   document.getElementById('sections').innerHTML=SM.CATS.map(([cat,label])=>{

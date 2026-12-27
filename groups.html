@@ -27,7 +27,7 @@
  SM.setMeta(allMode?'كل الأقسام — شومصر':(CATTITLE[cat]||(cat+' — شومصر')), CATDESC[cat]||'أقسام شومصر للتغليف والطباعة والدعاية — أسعار وحدود كمية مكتوبة.');
  document.getElementById('catname').textContent=allMode?'كل الأقسام':cat;document.getElementById('ttl').textContent=allMode?'كل الأقسام':cat;
  try{
-  const [groups,products]=await Promise.all([SM.apiCached('product_groups?select=*&active=eq.true&order=sort.asc'),SM.api('products?select=*,product_materials(name,prices,active)&active=eq.true')]);
+  const [groups,products]=await Promise.all([SM.apiCached('product_groups?select=*&active=eq.true&order=sort.asc'),SM.apiCat('products?select=id,name,name_en,name_fr,name_de,cat,group_id,base,per,opt1,images,min_qty,step,qty_unit,print_min,print_mode,print_enabled,tiers,qty_discounts,print_color_names,description,product_materials(name,prices,active)&active=eq.true')]);
   const hasProd=g=>products.some(p=>p.group_id===g.id&&!p.parent_id);
   const notTest=g=>!/^qa\s/i.test(String(g.cat||''))&&!/^g-qa/i.test(String(g.id||''))&&!/^qa\s/i.test(String(g.name||''));
   let gs=(allMode? groups.filter(notTest) : groups.filter(g=>g.cat===cat)).filter(hasProd); /* الأقسام الفاضية متظهرش */

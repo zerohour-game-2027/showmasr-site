@@ -37,7 +37,7 @@
  try{
   const _pair=await Promise.all([
    SM.apiCached('product_groups?select=*&active=eq.true'),
-   SM.api('products?select=*,product_materials(name,prices,active)&active=eq.true&group_id=eq.'+encodeURIComponent(g)+'&order=sort.asc,created_at.desc')
+   SM.apiCat('products?select=id,name,name_en,name_fr,name_de,cat,group_id,base,per,opt1,images,min_qty,step,qty_unit,print_min,print_mode,print_enabled,tiers,qty_discounts,print_color_names,description,product_materials(name,prices,active)&active=eq.true&group_id=eq.'+encodeURIComponent(g)+'&order=sort.asc,created_at.desc')
   ]);
   const groups=_pair[0];
   const grp=groups.filter(x=>x.id===g)[0]||{name:'القسم',cat:''};

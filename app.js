@@ -620,7 +620,7 @@ let IDX=null, _reval=false;
 /* جلب طازج للأقسام/المنتجات — بيستخدم في التحديث الصامت */
 function _fetchIndex(){
   return Promise.all([
-    api('products?select=*,product_materials(name,prices,active)&active=eq.true&order=sort.asc,created_at.desc'),
+    api('products?select=id,name,name_en,name_fr,name_de,cat,group_id,base,per,opt1,images,min_qty,step,qty_unit,print_min,print_mode,print_enabled,tiers,qty_discounts,print_color_names,description,product_materials(name,prices,active)&active=eq.true&order=sort.asc,created_at.desc'),
     api('product_groups?select=*&active=eq.true&order=sort.asc')
   ]).then(function(r){
     return {products:(r[0]||[]).filter(p=>!p.parent_id),groups:r[1]||[]};
@@ -650,7 +650,7 @@ function loadIndex(){
     return IDX;
   }
   IDX=Promise.all([
-    api('products?select=*,product_materials(name,prices,active)&active=eq.true&order=sort.asc,created_at.desc'),
+    api('products?select=id,name,name_en,name_fr,name_de,cat,group_id,base,per,opt1,images,min_qty,step,qty_unit,print_min,print_mode,print_enabled,tiers,qty_discounts,print_color_names,description,product_materials(name,prices,active)&active=eq.true&order=sort.asc,created_at.desc'),
     api('product_groups?select=*&active=eq.true&order=sort.asc')
   ]).then(function(r){
     const d={products:(r[0]||[]).filter(p=>!p.parent_id),groups:r[1]||[]};
@@ -1032,7 +1032,18 @@ function apiCached(url,ttl){
     return v;
   });
 }
-window.SM={sb:sbClient,tiersNorm,tierTotal,tierHit,lineTotalOf,lotTotal,gName,apiCached,cartWaText,sizeSafe,priceLine,printLine,ltrRun,colorCount,colorBadge,swatchOf,fixSizes,orderText,waLink,qrInto,copyText,WA_ORDER_NUM,api,img,cover,setCovers,money,cur,optLab,priceOf,hasPrice,perOf,arCount,minsLine,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,CAT_IMG,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,G_REVIEWS,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
+/* كاش قصير للكتالوج في المتصفح (٦٠ ثانية): يقلل طلبات سوبابيز وegress من غير ما الأسعار تبقى قديمة
+   — صفحة المنتج نفسها بتفضل تجيب من الداتا على طول. */
+function apiCat(path, ttl){
+  ttl=(ttl==null?60:ttl)*1000;
+  var key='sm_cat_'+path;
+  try{
+    var raw=localStorage.getItem(key);
+    if(raw){ var o=JSON.parse(raw); if(o&&o.t&&(Date.now()-o.t)<ttl&&o.v) return Promise.resolve(o.v); }
+  }catch(e){}
+  return api(path).then(function(v){ try{ localStorage.setItem(key, JSON.stringify({t:Date.now(),v:v})); }catch(e){} return v; });
+}
+window.SM={sb:sbClient,apiCat,tiersNorm,tierTotal,tierHit,lineTotalOf,lotTotal,gName,apiCached,cartWaText,sizeSafe,priceLine,printLine,ltrRun,colorCount,colorBadge,swatchOf,fixSizes,orderText,waLink,qrInto,copyText,WA_ORDER_NUM,api,img,cover,setCovers,money,cur,optLab,priceOf,hasPrice,perOf,arCount,minsLine,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,CAT_IMG,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,G_REVIEWS,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
 
 (function(){
   /* --- login dropdown --- */
