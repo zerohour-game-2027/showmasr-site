@@ -114,13 +114,9 @@
 const escH=s=>String(s==null?'':s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 const msg=t=>{document.getElementById('msg').textContent=t||'';var _rv=document.getElementById('rvMsg');if(_rv)_rv.textContent=t||'';};
-function logoBtn(l){
- if(!l.print_on||l.file) return '';
- const st='margin-top:8px;border:1px dashed var(--or);background:var(--card);color:var(--or);border-radius:12px;padding:8px 12px;font-family:inherit;cursor:pointer';
- return AUTH.sess()
-  ? '<button type="button" onclick="pickFor(\''+(l.lid||l.id)+'\')" style="'+st+'">ارفع ملف اللوجو</button>'
-  : '<button type="button" onclick="waOrder()" style="'+st+'">هبعت اللوجو للدعم على الواتساب</button>';
-}
+/* 2026-12-27 (قرار المالك): البند المطبوع مفيش فيه رفع ملف — التصميم بيتبعت على واتساب بس.
+   رفع الملف بقى في فورم المقاس المخصوص (custom.html) فقط. */
+function logoBtn(l){ return ''; }
 async function waOrder(){
  try{ if(window.SM_FB&&AUTH.cart().length) SM_FB.track('Lead',{content_category:'whatsapp_order',value:AUTH.cartTotal(),currency:'EGP'}); }catch(e){}
  const g=id=>{const e=document.getElementById(id); return e?e.value.trim():'';};
@@ -310,7 +306,7 @@ function paint(){
  const c=AUTH.cart(); loadNames(c); document.getElementById('cnt').textContent=c.length+' بند'+(c.length>=10?' (أقصى ١٠ بنود)':'');
  const el=document.getElementById('lines');
  el.innerHTML=c.length?c.map(l=>l.custom?customCard(l):`<div class="info" style="margin-bottom:10px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center">
-   <div><div style="font-weight:800">${SM.bdi(esc(lineName(l)))}${l.material_name?`<span style="font-weight:800;color:var(--or)"> — ${esc(l.material_name)}</span>`:""}</div><div class="min" style="font-size:12.5px">${Number(l.price)>0?`${SM.money(l.price)} ج.م / ${esc(Number(l.per)>1?(SM.money(l.per)+' '+l.unit):l.unit)}`:'حسب المقاس — اطلب عرض سعر'}</div>${l.print_on?'<div class="min" style="font-size:12px;margin-top:4px">مطبوع · '+esc(l.print_note||'لوجو لون واحد وجه واحد')+((Number(l.print_faces)===2&&!/وجه/.test(String(l.print_note||'')))?' — وجهين':'')+(l.print_color_name?' — لون: '+esc(l.print_color_name):'')+(l.file?' — '+esc(l.file):(l.file_mode==='whatsapp'?' — <span style="color:#E85D04;font-weight:900">التصميم هيتبعت على واتساب</span>':''))+'</div>'+logoBtn(l)+printNoteLine():'<div class="min" style="font-size:12px;margin-top:4px">من غير طباعة ومن غير ملف</div>'}${designPick(l)}${notesField(l)}</div>
+   <div><div style="font-weight:800">${SM.bdi(esc(lineName(l)))}${l.material_name?`<span style="font-weight:800;color:var(--or)"> — ${esc(l.material_name)}</span>`:""}</div><div class="min" style="font-size:12.5px">${Number(l.price)>0?`${SM.money(l.price)} ج.م / ${esc(Number(l.per)>1?(SM.money(l.per)+' '+l.unit):l.unit)}`:'حسب المقاس — اطلب عرض سعر'}</div>${l.print_on?'<div class="min" style="font-size:12px;margin-top:4px">مطبوع · '+esc(l.print_note||'لوجو لون واحد وجه واحد')+((Number(l.print_faces)===2&&!/وجه/.test(String(l.print_note||'')))?' — وجهين':'')+(l.print_color_name?' — لون: '+esc(l.print_color_name):'')+(l.file?' — '+esc(l.file):(l.file_mode==='whatsapp'?' — <span style="color:#E85D04;font-weight:900">التصميم هيتبعت على واتساب</span>':''))+'</div>'+printNoteLine():'<div class="min" style="font-size:12px;margin-top:4px">من غير طباعة ومن غير ملف</div>'}${designPick(l)}${notesField(l)}</div>
    <div class="lnside" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;row-gap:8px;justify-content:flex-end;margin-inline-start:auto">
     <div class="qty" style="margin:0;gap:6px"><button type="button" aria-label="أقل" onclick="qtyDown(\'${l.lid||l.id}\')">−</button><input value="${l.qty}" readonly aria-label="الكمية" style="width:78px"><button type="button" aria-label="أكتر" onclick="AUTH.bumpQty('${l.lid||l.id}',1);paint()">+</button></div>
     <span style="color:var(--or);font-weight:900;white-space:nowrap">${Number(l.price)>0?SM.money(SM.lineTotalOf(l))+' ج.م':'حسب المقاس'}</span>
