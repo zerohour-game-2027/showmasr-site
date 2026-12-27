@@ -1663,6 +1663,7 @@ function smApplyRemote(v){
       +'<span class="rcnt">'+n+' تقييم</span></div><div class="rlist">'+items+'</div>';
     box.setAttribute('data-reviews','1');
     box.hidden=false;
+    try{ if(window.SM_placeReviews) window.SM_placeReviews(); }catch(e){}
     try{ if(window.SM_I18N&&SM_I18N.refresh) SM_I18N.refresh(); }catch(e){}
   }
   function start(){
@@ -1699,30 +1700,45 @@ function smApplyRemote(v){
    بعدين قسم فيسبوك، وبعدين زرار «أضف للسلة». الفورم بيرسمه السكربت جوه .info، فبننقلهم قبله أول ما يظهر. */
 (function(){
   var mo=null, quiet=0, stopped=false;
-  function place(){
+  function refs(){
     var addc=document.getElementById('addc');
-    var sm=document.getElementById('smrev');
-    var rv=document.getElementById('revs');
-    if(!addc||!addc.parentElement) return false;
-    var info=addc.parentElement, changed=false;
-    if(sm && !(sm.parentElement===info && sm.nextElementSibling===addc)){
-      try{ info.insertBefore(sm, addc); changed=true; }catch(e){}
-    }
-    if(rv && rv.getAttribute('data-reviews')==='1'){
-      rv.hidden=false;
-      if(sm && !(rv.parentElement===info && rv.nextElementSibling===sm)){
-        try{ info.insertBefore(rv, sm); changed=true; }catch(e){}
+    return {addc:addc, info:(addc&&addc.parentElement)||null,
+            sm:document.getElementById('smrev'), rv:document.getElementById('revs')};
+  }
+  function place(){
+    var r=refs(); if(!r.addc||!r.info) return false;
+    var changed=false;
+    if(r.rv && r.rv.getAttribute('data-reviews')==='1'){
+      if(r.rv.hidden) r.rv.hidden=false;
+      if(r.sm){
+        if(!(r.rv.parentElement===r.info && r.rv.nextElementSibling===r.sm)){
+          try{ r.info.insertBefore(r.rv, r.sm); changed=true; }catch(e){}
+        }
+      }else if(r.rv.parentElement!==r.info){
+        try{ r.info.appendChild(r.rv); changed=true; }catch(e){}
       }
     }
+    if(r.sm && !(r.sm.parentElement===r.info && r.sm.nextElementSibling===r.addc)){
+      try{ r.info.insertBefore(r.sm, r.addc); changed=true; }catch(e){}
+    }
     return changed;
+  }
+  function stable(){
+    var r=refs(); if(!r.addc||!r.info||!r.sm) return false;
+    if(!(r.sm.parentElement===r.info && r.sm.nextElementSibling===r.addc)) return false;
+    if(r.rv && r.rv.getAttribute('data-reviews')==='1'){
+      if(r.rv.hidden) return false;
+      if(!(r.rv.parentElement===r.info && r.rv.nextElementSibling===r.sm)) return false;
+    }
+    return true;
   }
   function tick(){
     if(stopped) return;
     var changed=place();
-    if(!changed){
-      if(++quiet>=2){ stopped=true; try{ if(mo) mo.disconnect(); }catch(e){} }
-    } else { quiet=0; }
+    if(!changed && stable()){ if(++quiet>=2){ stopped=true; try{ if(mo) mo.disconnect(); }catch(e){} } }
+    else { quiet=0; }
   }
+  window.SM_placeReviews=tick;
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',tick); else tick();
   try{ mo=new MutationObserver(tick); mo.observe(document.body,{childList:true,subtree:true}); }catch(e){}
   window.addEventListener('load',function(){ quiet=0; stopped=false; tick(); });
