@@ -1,13 +1,13 @@
 {
- "version": "1.14.52",
- "versionName": "1.14.52",
- "versionCode": 267,
- "vc": 267,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.52.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.52.apk",
- "apkSha256": "381aabbdfea6ce529964582f287b0ef0808f5950cbed405acf3cd432b49d2011",
- "sha256": "381aabbdfea6ce529964582f287b0ef0808f5950cbed405acf3cd432b49d2011",
+ "version": "1.14.53",
+ "versionName": "1.14.53",
+ "versionCode": 268,
+ "vc": 268,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.53.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.53.apk",
+ "apkSha256": "2d61438735da2f17b4812dd2fc0c14c9e41e6027add3efbd2dea11468b54f741",
+ "sha256": "2d61438735da2f17b4812dd2fc0c14c9e41e6027add3efbd2dea11468b54f741",
  "size": 5706309,
- "notes": "• أسماء المنتجات والوحدات والسعر بقت بلغة التطبيق (EN/FR/DE)\n• البحث بقى بيلاقي «تجربه» و«قسم تجربة» زي الموقع\n• منتج جديد بينزل من غير ترجمة بيرجع للعربي بدل ما يطلع فاضي",
- "lastModified": "2026-12-27T00:20:00Z"
+ "notes": "• حالات الطلب والوقت النسبي وعدد البنود بقوا بلغة التطبيق\n• وحدات القياس في شاشة التأكيد وتفاصيل الطلب اتظبطت\n• أسماء المنتجات والبحث زي الموقع (EN/FR/DE)",
+ "lastModified": "2026-12-27T00:40:00Z"
 }
