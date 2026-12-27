@@ -268,7 +268,7 @@
     return line;
   }
   window.orderAsk=function(){
-    if(PRINT.on && NEEDS_COLOR && COLOR_NAME.trim().length<2){ say('اكتب اسم اللون الأول (حرفين على الأقل)'); var _in=document.getElementById('pcName'); if(_in) _in.focus(); return; }
+    if(PRINT.on && NEEDS_COLOR && FILE_MODE!=='whatsapp' && COLOR_NAME.trim().length<2){ say('اكتب اسم اللون الأول (حرفين على الأقل)'); var _in=document.getElementById('pcName'); if(_in) _in.focus(); return; }
     var line=pageLine();
     var nm='',ph='';
     try{ var s_=AUTH.sess(); var md=(s_&&s_.user&&s_.user.user_metadata)||{}; nm=md.name||md.full_name||''; ph=md.phone||''; }catch(e){}
@@ -378,7 +378,7 @@
            + '<button type="button" class="pchip'+(PRINT_FACES===2?' on':'')+'" data-faces="2">وجهين</button></div>';
         }
         if(NEEDS_COLOR){
-          h+='<div class="min" style="margin-top:12px;font-weight:800">اسم اللون</div>'
+          h+='<div class="min" style="margin-top:12px;font-weight:800">اسم اللون'+(FILE_MODE==='whatsapp'?' (اختياري — اكتبه لو عارفه)':'')+'</div>'
            + '<input id="pcName" placeholder="مثال: أحمر" value="'+SM.esc(COLOR_NAME)+'" style="width:100%;margin-top:6px;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-family:inherit;font-size:14px;color:inherit;text-align:right">'
            + '<div class="min" id="pcNameErr" style="color:#C0390F;font-size:12px;margin-top:6px"></div>';
         }
@@ -401,7 +401,7 @@
     upTitle.textContent=picked.length?(picked.length===1?picked[0].name:picked.length+' ملفات جاهزة'):'ارفع ملف التصميم';
   }
   wrapEl.addEventListener('input',function(e){
-    if(e.target&&e.target.id==='pcName'){ COLOR_NAME=e.target.value; var er=document.getElementById('pcNameErr'); if(er) er.textContent=(COLOR_NAME.trim().length>=2?'':'اكتب اسم اللون (حرفين على الأقل)'); }
+    if(e.target&&e.target.id==='pcName'){ COLOR_NAME=e.target.value; var er=document.getElementById('pcNameErr'); if(er) er.textContent=((COLOR_NAME.trim().length>=2||FILE_MODE==='whatsapp')?'':'اكتب اسم اللون (حرفين على الأقل)'); }
   });
   wrapEl.addEventListener('click',function(e){
     var b=e.target&&e.target.closest?e.target.closest('.pchip'):null;

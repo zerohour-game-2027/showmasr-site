@@ -200,6 +200,7 @@ function notesField(l){
 function printNoteLine(){ return '<div style="font-size:11.5px;color:var(--mut);margin-top:5px">'+PRINT_NOTE+'</div>'; }
 function designPick(l){
   if(!l.print_on) return '';
+  if(l.file_mode==='whatsapp') return '<div style="margin-top:9px;font-size:12px;font-weight:800;line-height:1.85;color:var(--mut)">التصميم: <span style="color:#1B7A3D">هيتبعت على واتساب</span> — مش محتاج تحدد حاجة هنا.</div>';
   var cur=l.design_choice||'';
   var btns=DESIGN_OPTS.map(function(o){
     var on=(cur===o[0]);
@@ -276,7 +277,8 @@ window.qtyDown=function(lid){
 
 window.pickDesign=function(lid,val){ try{ AUTH.setLineDesign(lid,val); }catch(e){} paint(); };
 function missingDesign(){
-  return AUTH.cart().filter(function(l){ return l.print_on && !l.design_choice; });
+  /* البند اللي العميل هيبعت تصميمه على واتساب مش محتاج يحدد تصميم هنا */
+  return AUTH.cart().filter(function(l){ return l.print_on && !l.design_choice && l.file_mode!=='whatsapp'; });
 }
 
 /* 2026-12-27: البند محفوظ بالـid — الاسم بيتعرض بلغة الصفحة الحالية، مش لغة وقت الإضافة */
