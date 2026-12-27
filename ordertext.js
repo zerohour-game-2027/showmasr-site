@@ -178,11 +178,17 @@
       else if(Number(l.print_colors)>0) pl+=' — '+(Number(l.print_colors)===1?'لون واحد':l.print_colors+' ألوان');
       if(Number(l.print_faces)===2&&!/وجه/.test(note)) pl+=' — وجهين';
       L.push(pl);
-      var fns=(l.files&&l.files.length)?l.files.map(function(x){ return x.name; }).join('، '):(l.file||'');
-      L.push('الملف: '+(fns||'لسه ما اتبعتش'));
+      /* 2026-12-27 (قرار محمود): الطلب العادي مفيهوش رفع ملف — بنقول إن التصميم هيتبعت على واتساب
+         بدل اسم الملف أو اللينك. المقاس المخصوص بيفضل بيعرض اسم الملف واللينك الموقّع زي ما هو. */
+      if(!l.custom){
+        L.push('الملف: هيتبعت على واتساب');
+      } else {
+        var fns=(l.files&&l.files.length)?l.files.map(function(x){ return x.name; }).join('، '):(l.file||'');
+        L.push('الملف: '+(fns||'لسه ما اتبعتش'));
+        var furl=String(l.file_url||signedCache[l.file_path]||l.signed_url||'').trim();
+        if(/^https?:\/\//i.test(furl)) L.push(furl);
+      }
       L.push('التصميم: '+designShort(l));
-      var furl=String(l.file_url||signedCache[l.file_path]||l.signed_url||'').trim();
-      if(/^https?:\/\//i.test(furl)) L.push(furl);
     } else if(canPrint(l)){
       var dc=(l.design_choice||l.design_service||'');
       if(dc&&dc!=='ready') L.push('التصميم: مطلوب من شومصر');
