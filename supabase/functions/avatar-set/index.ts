@@ -50,13 +50,33 @@ Deno.serve(async (req) => {
     if (!staff) return out({ error: 'forbidden' }, 403);
   }
 
+  /* 1.12.276: نفس الدالة بقت بترفع صور المنتجات والإعلانات كمان (مسار dir).
+     المستخدم العادي مسموح له بصورته بس؛ dir للموظفين فقط. */
+  let dir = '';
+  try { const b = await req.clone().json(); if (b?.dir) dir = String(b.dir).replace(/^\/+|\/+$/g, ''); } catch (_e) { /* multipart */ }
+  if (dir) {
+    const { data: prof2 } = await sb.from('profiles').select('role,permissions').eq('id', u.user.id).maybeSingle();
+    const isStaff = !!prof2 && (['owner', 'admin', 'staff', 'manager'].includes(String(prof2.role || '')) || (prof2.permissions || []).length > 0);
+    if (!isStaff) return out({ error: 'forbidden' }, 403);
+    if (!/^img\/(products|ads)\/[A-Za-z0-9._-]+$/.test(dir)) return out({ error: 'bad_dir' }, 400);
+  }
+
   // الصورة نفسها: multipart (file) أو JSON {data_url}
   let bytes: ArrayBuffer | null = null;
+  let oldIn = '';
   const ct = req.headers.get('content-type') || '';
   if (ct.includes('multipart/form-data')) {
     const form = await req.formData();
     const f = form.get('file');
     if (f && typeof f !== 'string') bytes = await (f as File).arrayBuffer();
+    const d = form.get('dir'); if (d && typeof d === 'string') {
+      dir = d.replace(/^\/+|\/+$/g, '');
+      const { data: pf } = await sb.from('profiles').select('role,permissions').eq('id', u.user.id).maybeSingle();
+      const st = !!pf && (['owner', 'admin', 'staff', 'manager'].includes(String(pf.role || '')) || (pf.permissions || []).length > 0);
+      if (!st) return out({ error: 'forbidden' }, 403);
+      if (!/^img\/(products|ads)\/[A-Za-z0-9._-]+$/.test(dir)) return out({ error: 'bad_dir' }, 400);
+    }
+    const o = form.get('old'); if (o && typeof o === 'string') oldIn = o.replace(/^\/+/, '');
   } else {
     const b: any = await req.json().catch(() => ({}));
     if (b?.data_url) { const s = String(b.data_url); bytes = Uint8Array.from(atob(s.slice(s.indexOf(',') + 1)), c => c.charCodeAt(0)).buffer; }
@@ -64,7 +84,7 @@ Deno.serve(async (req) => {
   if (!bytes || bytes.byteLength < 64) return out({ error: 'no_file' }, 400);
   if (bytes.byteLength > 4_000_000) return out({ error: 'too_large' }, 413);
 
-  const path = `av/${seg(2)}/${seg(2)}/${seg(40)}.jpg`;
+  const path = dir ? `${dir}/${seg(12)}.jpg` : `av/${seg(2)}/${seg(2)}/${seg(40)}.jpg`;
   const H = { Authorization: `Bearer ${GH}`, Accept: 'application/vnd.github+json', 'User-Agent': 'showmasr-avatars', 'Content-Type': 'application/json' };
 
   // عميل بجلسة صاحب الصورة: سياسات الصفوف بتسمح للعميل يعدّل صفه هو،
@@ -75,8 +95,12 @@ Deno.serve(async (req) => {
   const writer = target === u.user.id ? sbUser : sb;
 
   // المسار القديم (لو موجود) — بنمسحه بعد نجاح الجديد
-  const { data: before } = await writer.from('profiles').select('avatar_path').eq('id', target).maybeSingle();
-  const oldPath = before?.avatar_path ? String(before.avatar_path).replace(/^\//, '') : null;
+  let oldPath: string | null = null;
+  if (dir) { oldPath = oldIn || null; }
+  else {
+    const { data: before } = await writer.from('profiles').select('avatar_path').eq('id', target).maybeSingle();
+    oldPath = before?.avatar_path ? String(before.avatar_path).replace(/^\//, '') : null;
+  }
 
   const put = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, {
     method: 'PUT', headers: H,
@@ -84,8 +108,10 @@ Deno.serve(async (req) => {
   });
   if (!put.ok) return out({ error: 'upload_failed', status: put.status, body: await put.text() }, 502);
 
-  const { error: upErr } = await writer.from('profiles').update({ avatar_path: '/' + path }).eq('id', target);
-  if (upErr) return out({ error: 'db_update_failed', detail: upErr.message }, 500);
+  if (!dir) {
+    const { error: upErr } = await writer.from('profiles').update({ avatar_path: '/' + path }).eq('id', target);
+    if (upErr) return out({ error: 'db_update_failed', detail: upErr.message }, 500);
+  }
 
   if (oldPath && oldPath !== path) {
     const g = await fetch(`https://api.github.com/repos/${REPO}/contents/${oldPath}?ref=main`, { headers: H });
