@@ -1046,6 +1046,24 @@ def link_check(groups, products):
         sys.exit(1)
     print('link-check: ok (%d cat + %d groups + %d products)' % (len(_all_cats), len(groups), len(products)))
 
+def verify_inline_js():
+    """حارس قبل النشر: لو أي صفحة فيها سكربت داخلي مش بيتقرأ، البناء يتوقف.
+    2026-12-28 11:23 م: بناء وصل موبايل عميل فيه SyntaxError في السلة والأقسام والشروط."""
+    import subprocess
+    checker = os.path.join(SITE, 'tools', 'check-inline-js.py')
+    if not os.path.exists(checker):
+        print('WARN-INLINE-JS: الفاحص مش موجود — الفحص اتخطى')
+        return
+    r = subprocess.run([sys.executable, checker, '--all'])
+    if r.returncode == 0:
+        return
+    if r.returncode == 2:
+        print('WARN-INLINE-JS: node مش موجود على الجهاز — الفحص اتخطى (مش مضمون)')
+        return
+    print('BUILD-FAIL: فيه سكربت مكسور — البناء اتوقف قبل النشر. صلّح الغلطة فوق وبعدين ابني تاني.')
+    raise SystemExit(3)
+
+
 def build():
     global REVIEWS
     # 2026-12-27: قسم «آراء عملائنا» (تقييمات فيسبوك) بيتحدّث من reviews/fb-reviews.json
@@ -1275,6 +1293,7 @@ def build_feed(products):
         localseo.main()
     except Exception as e:
         print('localseo failed: ' + str(e), file=sys.stderr)
+    verify_inline_js()
     return len(items)
 
 
