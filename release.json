@@ -1,13 +1,13 @@
 {
- "version": "1.14.58",
- "versionName": "1.14.58",
- "versionCode": 273,
- "vc": 273,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.58.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.58.apk",
- "apkSha256": "8e7dcf00be6b575492aedaf688b816854b11f26d7ce8d46e1618cfb37cf75e4c",
- "sha256": "8e7dcf00be6b575492aedaf688b816854b11f26d7ce8d46e1618cfb37cf75e4c",
+ "version": "1.14.59",
+ "versionName": "1.14.59",
+ "versionCode": 274,
+ "vc": 274,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.59.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.59.apk",
+ "apkSha256": "693a5cc191b91e7f415a8192310cf2a8fe56d4d1cb6c4ce06a174c33a5421c40",
+ "sha256": "693a5cc191b91e7f415a8192310cf2a8fe56d4d1cb6c4ce06a174c33a5421c40",
  "size": 5710405,
- "notes": "• نص الإشعار وحالة الطلب بقوا صح لكل الحالات: قيد الشحن / تم الشحن / تحت التنفيذ / قيد المتابعة (كانوا بيرجعوا لنص «وصلنا طلبك» أو يطلعوا بالإنجليزي)\n• خط الحالة في تفاصيل الطلب بقى فيه مرحلة «قيد الشحن» و«تم الشحن»",
- "lastModified": "2026-12-27T02:43:00Z"
+ "notes": "• كارت الفئة بقى يعرض صورة الفئة اللي الإدارة رفعتها (كانت بتتجاب من السيرفر وبتتجاهل، والكارت كان بيرسم من صور المنتجات بس) — وبعدها صورة القسم وبعدها البديل",
+ "lastModified": "2026-12-27T03:02:00Z"
 }
