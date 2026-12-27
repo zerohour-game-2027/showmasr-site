@@ -26,6 +26,8 @@ def main():
         'print_options': 'print_options?select=id,name,note,sort,active&active=eq.true&order=sort',
         'settings': 'settings?select=*',
         'ads': 'ads?select=*&status=eq.live&archived_at=is.null&order=sort.asc',
+        'categories': 'categories?select=id,name,name_en,image_url,visible,sort&visible=eq.true&order=sort.asc',
+        'platforms': 'platforms?select=id,name,url,icon,sort,visible&order=sort.asc',
     }
     out = {'generated_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
     for k, q in parts.items():
@@ -36,9 +38,9 @@ def main():
             out[k] = []
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     io.open(OUT, 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
-    print('catalog: %d bytes · products %d · groups %d · print_options %d · settings %d · ads %d'
-          % (os.path.getsize(OUT), len(out['products']), len(out['groups']),
-             len(out['print_options']), len(out['settings']), len(out['ads'])))
+    print('catalog: %d bytes · products %d · groups %d · print_options %d · settings %d · ads %d · categories %d · platforms %d'
+          % (os.path.getsize(OUT), len(out['products']), len(out['groups']), len(out['print_options']),
+             len(out['settings']), len(out['ads']), len(out['categories']), len(out['platforms'])))
 
 
 if __name__ == '__main__':

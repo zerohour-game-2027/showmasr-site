@@ -1045,7 +1045,7 @@ function catalog(){
   }).then(function(d){ _CAT=d||{}; return _CAT; }).catch(function(e){ _CATQ=null; throw e; });
   return _CATQ;
 }
-var _CATKEY={products:'products',product_groups:'groups',print_options:'print_options',ads:'ads',settings:'settings'};
+var _CATKEY={products:'products',product_groups:'groups',print_options:'print_options',ads:'ads',settings:'settings',categories:'categories',platforms:'platforms'};
 function apiCat(path){
   var p=String(path||''), table=p.split('?')[0], key=_CATKEY[table];
   if(!key) return api(path);
