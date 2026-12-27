@@ -122,7 +122,7 @@
         b.style.cssText='margin-top:12px;border:0;border-radius:14px;padding:12px 20px;background:#F26522;color:#fff;font-family:inherit;font-weight:900;font-size:14px;cursor:pointer';
         b.onclick=function(){ try{ location.reload(); }catch(e){} };
         d.appendChild(t); d.appendChild(b);
-        var host=document.getElementById('ct')||document.getElementById('grid')||document.body;
+        var host=document.querySelector('main')||document.body;
         if(host) host.insertBefore(d, host.firstChild);
       }catch(e){}
     }
