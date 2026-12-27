@@ -1,13 +1,13 @@
 {
- "version": "1.14.55",
- "versionName": "1.14.55",
- "versionCode": 270,
- "vc": 270,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.55.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.55.apk",
- "apkSha256": "8735212cb27afe4d06dade0dfc05352f74ccff214806c201585e9fb2220f9d64",
- "sha256": "8735212cb27afe4d06dade0dfc05352f74ccff214806c201585e9fb2220f9d64",
+ "version": "1.14.56",
+ "versionName": "1.14.56",
+ "versionCode": 271,
+ "vc": 271,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.56.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.56.apk",
+ "apkSha256": "9270ce5501d4970b10d3129d3e6fe65e2beda5b722a5df384d909b616905dc9e",
+ "sha256": "9270ce5501d4970b10d3129d3e6fe65e2beda5b722a5df384d909b616905dc9e",
  "size": 5706309,
- "notes": "• سجل الأخطاء بقى بيبعت النسخة والـURL الكامل ورد السيرفر\n• «طلباتي» بتقول لو بنود الطلبات مش راضية تحمّل بدل شاشة فاضية\n• إصلاح خطأ في شاشة المنتج",
- "lastModified": "2026-12-27T01:30:00Z"
+ "notes": "• صور الأقسام والفئات بقت تجيب نفس المسار من باكت سوبابيز لو الموقع لسه ماحدّثش الصورة\n• مفيش ◆ ولا مربع فاضي بدل الصورة",
+ "lastModified": "2026-12-27T01:45:00Z"
 }
