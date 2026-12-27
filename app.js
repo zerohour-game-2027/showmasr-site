@@ -747,20 +747,99 @@ function waText(extra){
 }
 function fbLead(){ try{ if(window.SM_FB) SM_FB.track('Lead',{content_category:'whatsapp_contact'}); }catch(e){} }
 function waHref(extra){ return 'https://wa.me/'+WA+'?text='+encodeURIComponent(waText(extra)); }
-(function patchWa(){
+/* ---- واتساب: أي زرار مستقل بيفتح فورم الأول (اسم + موبايل + عايز إيه)،
+   والطلب يتحفظ في الداتا كتذكرة دعم من المصدر «الموقع»، وبعدها واتساب بالبيانات كاملة.
+   زرار إتمام الطلب في السلة وصفحة التأكيد مستثنيين — دول بيروحوا واتساب بنص الطلب زي ما هو. */
+var LEAD_RPC='sm_lead_create';
+function leadIsOrder(own,a){
+  if(/^الاسم:/.test(own)||/^طلب جديد من شومصر/.test(own)||/^طلب شومصر/.test(own)||/كود الطلب:/.test(own)) return true;
+  try{ if(a&&a.closest&&a.closest('#done')) return true; }catch(e){}
+  return false;
+}
+function leadPhoneOk(v){ return /^01[0125]\d{8}$/.test(String(v||'').replace(/\D/g,'')); }
+function leadMsg(o){
+  var L=['طلب من الموقع — شومصر'];
+  L.push('الاسم: '+o.name);
+  L.push('الموبايل: '+o.phone);
+  L.push('عايز: '+o.want);
+  if(o.no) L.push('رقم الطلب: '+o.no);
+  try{ L.push('الصفحة: '+location.href); }catch(e){}
+  return L.join('\n');
+}
+function leadOpen(ownText){
+  if(document.getElementById('smLead')) return;
+  var ov=document.createElement('div');
+  ov.id='smLead';
+  ov.innerHTML='<div class="sml-bg"></div><div class="sml-card" role="dialog" aria-modal="true" aria-label="بياناتك">'
+   +'<div class="sml-h">قبل ما نفتح واتساب</div>'
+   +'<div class="sml-s">اكتب بياناتك مرة واحدة — بنسجّل طلبك ونبعت نفس البيانات لفريق المبيعات على واتساب، فمفيش حاجة بتضيع.</div>'
+   +'<label class="sml-l" for="smlName">الاسم</label><input id="smlName" class="sml-i" autocomplete="name">'
+   +'<div class="sml-e" id="smlEName"></div>'
+   +'<label class="sml-l" for="smlPhone">رقم الموبايل (واتساب)</label><input id="smlPhone" class="sml-i" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx">'
+   +'<div class="sml-e" id="smlEPhone"></div>'
+   +'<label class="sml-l" for="smlWant">عايز إيه؟</label><textarea id="smlWant" class="sml-i" rows="3" placeholder="مثال: عايز أعرف سعر بوكسات كرافت ١٠٠٠ قطعة، أو تصميم لوجو">'+(ownText?('') : '')+'</textarea>'
+   +'<div class="sml-e" id="smlEWant"></div>'
+   +'<div class="sml-b"><button type="button" id="smlGo" class="sml-y">سجّل وافتح واتساب</button><button type="button" id="smlX" class="sml-n">إلغاء</button></div>'
+   +'<div class="sml-note">بنستخدم بياناتك للرد على طلبك فقط.</div>'
+   +'</div>'
+   +'<style>'
+   +'#smLead{position:fixed;inset:0;z-index:10000;font-family:inherit;direction:rtl}'
+   +'#smLead .sml-bg{position:absolute;inset:0;background:rgba(0,0,0,.45)}'
+   +'#smLead .sml-card{position:relative;max-width:440px;margin:8vh auto 0;background:var(--card,#fff);color:var(--ink,#221c17);border-radius:18px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.3);max-height:86vh;overflow:auto}'
+   +'#smLead .sml-h{font-weight:900;font-size:17px;margin-bottom:4px}'
+   +'#smLead .sml-s{font-size:12.5px;line-height:1.85;color:var(--mut,#6b6b6b);margin-bottom:12px}'
+   +'#smLead .sml-l{display:block;font-size:12.5px;font-weight:800;margin:9px 0 5px}'
+   +'#smLead .sml-i{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line,#e7ddd3);font-family:inherit;font-size:14px;background:var(--card,#fff);color:inherit;box-sizing:border-box}'
+   +'#smLead .sml-i.bad{border-color:#C0390F;background:#FFF7F4}'
+   +'#smLead .sml-e{display:none;color:#C0390F;font-size:12px;font-weight:800;margin-top:4px}'
+   +'#smLead .sml-b{display:flex;gap:8px;margin-top:14px}'
+   +'#smLead button{font-family:inherit;font-weight:900;font-size:14px;border-radius:12px;padding:13px 16px;cursor:pointer;border:0}'
+   +'#smLead .sml-y{flex:1;background:linear-gradient(180deg,var(--or2,#ffa04d),var(--or,#F26522));color:#fff}'
+   +'#smLead .sml-n{background:transparent;color:var(--mut,#6b6b6b);border:1.5px solid var(--line,#e7ddd3)}'
+   +'#smLead .sml-note{font-size:11px;color:var(--mut,#6b6b6b);margin-top:9px;text-align:center}'
+   +'</style>';
+  document.body.appendChild(ov);
+  var lastFocus=document.activeElement;
+  function close(){ try{ ov.remove(); if(lastFocus&&lastFocus.focus) lastFocus.focus(); }catch(e){} }
+  ov.querySelector('.sml-bg').onclick=close;
+  ov.querySelector('#smlX').onclick=close;
+  document.addEventListener('keydown',function esc(e){ if(e.key==='Escape'){ close(); document.removeEventListener('keydown',esc); } });
+  function err(id,box,txt){ var i=ov.querySelector('#'+id), b=ov.querySelector('#'+box); if(b){ b.textContent=txt||''; b.style.display=txt?'block':'none'; } if(i) i.classList[txt?'add':'remove']('bad'); }
+  ov.querySelector('#smlGo').onclick=async function(){
+    var name=(ov.querySelector('#smlName').value||'').trim();
+    var phone=(ov.querySelector('#smlPhone').value||'').replace(/\D/g,'');
+    var want=(ov.querySelector('#smlWant').value||'').trim();
+    err('smlName','smlEName',''); err('smlPhone','smlEPhone',''); err('smlWant','smlEWant','');
+    var bad=null;
+    if(name.length<3){ err('smlName','smlEName','اكتب اسمك.'); bad=bad||'smlName'; }
+    if(!leadPhoneOk(phone)){ err('smlPhone','smlEPhone','رقم الموبايل لازم 11 رقم ويبدأ بـ010 أو 011 أو 012 أو 015.'); bad=bad||'smlPhone'; }
+    if(want.length<3){ err('smlWant','smlEWant','اكتب عايز إيه في سطر.'); bad=bad||'smlWant'; }
+    if(bad){ try{ ov.querySelector('#'+bad).focus(); }catch(e){} return; }
+    var btn=this, lbl=btn.textContent; btn.disabled=true; btn.textContent='بنسجّل…';
+    var no='';
+    try{
+      var r=await fetch(SB_URL+'/rest/v1/rpc/'+LEAD_RPC,{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_name:name,p_phone:phone,p_want:want,p_page:location.href,p_src:'site'})});
+      if(r.ok){ var j=await r.json(); no=(j&&(j.no||j.customer_no||j.code||j.id))||''; if(no) no=String(no); }
+    }catch(e){}
+    try{ if(window.SM_FB) SM_FB.track('Lead',{content_category:'site_form'}); }catch(e){}
+    var url='https://wa.me/'+WA+'?text='+encodeURIComponent(leadMsg({name:name,phone:phone,want:want,no:no}));
+    try{ window.open(url,'_blank','noopener'); }catch(e){ location.href=url; }
+    close();
+  };
+  setTimeout(function(){ try{ ov.querySelector('#smlName').focus(); }catch(e){} },80);
+}
+(function patchWaForm(){
   document.addEventListener('click',function(ev){
     var t=ev.target, a=(t&&t.closest)?t.closest('a[href*="wa.me/"]'):null;
     if(!a) return;
     var own='';
     try{ var q=new URL(a.href).searchParams.get('text'); own=q?decodeURIComponent(q):''; }catch(e){}
+    if(leadIsOrder(own,a)) return;   /* زرار الطلب: يفتح زي ما هو */
     ev.preventDefault();
-    /* نص الطلب الجاهز بيتفتح زي ما هو — ممنوع نلزق مقدمة («مرحبًا شومصر / جاي من الموقع / الصفحة») قبل طلب */
-    /* نص الطلب الجاهز (بيبدأ بـ«الاسم:» أو فيه «كود الطلب:») بيتفتح زي ما هو — ممنوع نلزق مقدمة قبله */
-    var isOrder=/^الاسم:/.test(own)||/^طلب شومصر/.test(own)||/كود الطلب:/.test(own);
-    var url=(isOrder||/^مرحب/.test(own))?('https://wa.me/'+WA+'?text='+encodeURIComponent(own)):waHref(own);
-    window.open(url,'_blank','noopener');
+    leadOpen('');
   },true);
 })();
+
 
 /* يعزل مقاسات زي 12.5 × 12.5 × 5 ككتلة LTR عشان متتقلبش في العربي */
 function fixSizes(s){ return String(s==null?'':s).replace(/(\d+(?:\.\d+)?(?:\s*[×xX]\s*\d+(?:\.\d+)?)+)/g,'<bdi dir="ltr">$1</bdi>'); }
