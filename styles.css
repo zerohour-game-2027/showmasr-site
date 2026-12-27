@@ -659,3 +659,49 @@ html{scroll-padding-top:calc(var(--hdr,132px) + 24px)}
 .revs .rit p{margin:6px 0 0;font-size:13.5px;line-height:1.95;color:var(--ink2)}
 .revs .rit .stars{margin:0}
 .revs .rit .stars svg{width:16px;height:16px}
+
+/* ===== «آراء عملائنا» — تقييمات صفحة فيسبوك (ديسمبر 2026) =====
+   نفس كروت الموقع: --card و --line والظل نفسه، والنص بلون النص العادي، والبرتقالي للمميز بس. */
+.smrev{margin-top:22px;border:1px solid var(--line);border-radius:20px;background:var(--card);padding:18px 20px 20px;box-shadow:0 10px 26px rgba(31,25,18,.05)}
+html[data-theme="dark"] .smrev{box-shadow:none}
+.smrev-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.smrev-head h3{margin:0;font-size:16px;font-weight:900;color:var(--ink)}
+.smrev-head .smrev-all{font-size:12.5px;font-weight:800;color:var(--or);white-space:nowrap;text-decoration:none}
+.smrev-sum{display:flex;align-items:center;gap:14px;padding:0 0 14px;margin:0 0 4px;border-bottom:1px solid var(--line)}
+.smrev-sum .pct{font-size:26px;font-weight:900;line-height:1;color:var(--ink);letter-spacing:-.6px;direction:ltr}
+.smrev-sumtxt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.smrev-sumtxt .cnt{font-size:13.5px;font-weight:900;color:var(--ink)}
+.smrev-sumtxt .src{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--mut)}
+.smrev-sumtxt .src svg{width:11px;height:11px;fill:#1877F2;flex:0 0 auto}
+.smrev-list{list-style:none;margin:0;padding:0}
+.smrev-item{padding:14px 0;border-bottom:1px solid var(--line)}
+.smrev-item:last-child{border-bottom:0;padding-bottom:2px}
+.smrev-top{display:flex;align-items:center;gap:9px}
+.smrev-av{width:32px;height:32px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:#fff;background:linear-gradient(135deg,var(--or),var(--pink))}
+.smrev-who{flex:1;min-width:0}
+.smrev-who b{display:block;font-size:13px;font-weight:900;color:var(--ink);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.smrev-who span{display:block;font-size:11px;font-weight:700;color:var(--mut);margin-top:1px}
+.smrev-fb{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;color:var(--mut);text-decoration:none;flex:0 0 auto}
+.smrev-fb svg{width:11px;height:11px;fill:#1877F2}
+.smrev-rec{display:inline-flex;align-items:center;gap:5px;margin-top:7px;font-size:11.5px;font-weight:900;color:var(--or)}
+.smrev-rec svg{width:12px;height:12px;fill:var(--or)}
+.smrev-item p{margin:6px 0 0;font-size:13.5px;line-height:1.95;color:var(--ink2)}
+.smrev-more{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:14px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:11px;font-size:12.5px;font-weight:800;color:var(--ink);text-decoration:none}
+.smrev-more svg{width:12px;height:12px;fill:#1877F2}
+/* نسخة الرئيسية: بلوك في آخر الصفحة بكروت الموقع نفسها */
+.smrev-plain{margin-top:26px;border:0;background:none;padding:0;box-shadow:none}
+.smrev-plain .smrev-sum{border:0;padding:0;margin:0;gap:8px;align-items:baseline}
+.smrev-plain .smrev-sum .pct{font-size:15px;letter-spacing:0}
+.smrev-plain .smrev-sumtxt{flex-direction:row;align-items:baseline;gap:8px;flex-wrap:wrap}
+.smrev-plain .smrev-sumtxt .cnt{font-size:13px}
+.smrev-plain .smrev-sumtxt .cnt::after{content:'·';margin-inline-start:7px;color:var(--mut);font-weight:700}
+.smrev-plain .smrev-sumtxt .src{font-size:12px}
+.smrev-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 16px 6px;margin:12px -16px 0;scrollbar-width:none;list-style:none}
+.smrev-rail::-webkit-scrollbar{display:none}
+.smrev-rail .smrev-item{flex:0 0 300px;scroll-snap-align:start;align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 15px 13px;box-shadow:0 8px 22px rgba(31,25,18,.06)}
+html[data-theme="dark"] .smrev-rail .smrev-item{box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.smrev-rail .smrev-item p{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:560px){
+ .smrev{padding:15px 16px 17px;border-radius:16px;margin-top:18px}
+ .smrev-sum .pct{font-size:24px}
+}

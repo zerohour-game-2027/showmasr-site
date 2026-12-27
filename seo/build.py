@@ -1019,6 +1019,14 @@ def link_check(groups, products):
 
 def build():
     global REVIEWS
+    # 2026-12-27: قسم «آراء عملائنا» (تقييمات فيسبوك) بيتحدّث من reviews/fb-reviews.json
+    # قبل قراءة product.html، عشان صفحات /p/ تتولّد وفيه القسم الجديد
+    try:
+        sys.path.insert(0, os.path.join(SITE, 'tools'))
+        import fb_reviews
+        fb_reviews.refresh()
+    except Exception as e:
+        print('fb_reviews failed: ' + str(e), file=sys.stderr)
     prod_tpl = io.open(SITE + '/product.html', encoding='utf-8').read()
     cat_tpl = io.open(SITE + '/category.html', encoding='utf-8').read()
     products = api('products?select=*,product_materials(name,prices,active)&active=eq.true&order=sort.asc,created_at.desc')
