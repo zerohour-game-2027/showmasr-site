@@ -92,3 +92,40 @@
     }
   }catch(e){}
 })();
+
+/* لو ملفات الصفحة الأساسية ماحمّلتش (SM مش موجود) بنحاول نحدّث مرة واحدة لوحدنا،
+   ولو لسه مش موجود بنقول للعميل يحدّث بدل ما يشوف صفحة فاضية. */
+(function(){
+  try{
+    if(!document.querySelector('script[src*="app.js"]')) return;
+    var shown=false;
+    var retried=(/[?&]r=1(&|$)/.test(location.search)||/[?&]r=1(&|$)/.test(location.hash));
+    function guard(){
+      if(shown) return;
+      if(window.SM&&window.SM.header) return;
+      shown=true;
+      if(!retried){
+        retried=true;
+        try{
+          var u=new URL(location.href);
+          if(!u.searchParams.has('r')){ u.searchParams.set('r','1'); location.replace(u.toString()); return; }
+        }catch(e){}
+      }
+      try{
+        var d=document.createElement('div');
+        d.setAttribute('role','alert');
+        d.style.cssText='max-width:560px;margin:22px auto;padding:18px 20px;border:1.5px solid #F26522;border-radius:16px;background:#fff;color:#1a1a1a;font-family:inherit;font-weight:800;font-size:15px;line-height:1.9;text-align:center';
+        var t=document.createElement('div'); t.textContent='الصفحة مش حملت كاملة';
+        var b=document.createElement('button');
+        b.type='button'; b.textContent='حدّث الصفحة';
+        b.style.cssText='margin-top:12px;border:0;border-radius:14px;padding:12px 20px;background:#F26522;color:#fff;font-family:inherit;font-weight:900;font-size:14px;cursor:pointer';
+        b.onclick=function(){ try{ location.reload(); }catch(e){} };
+        d.appendChild(t); d.appendChild(b);
+        var host=document.getElementById('ct')||document.getElementById('grid')||document.body;
+        if(host) host.insertBefore(d, host.firstChild);
+      }catch(e){}
+    }
+    if(document.readyState==='complete') setTimeout(guard,1200);
+    window.addEventListener('load',function(){ setTimeout(guard,1200); });
+  }catch(e){}
+})();
