@@ -1865,7 +1865,6 @@ function smApplyRemote(v){
   }
   function render(revs){
     var box=document.getElementById('revs'); if(!box) return;
-    if(!revs.length && !signedIn()) return;
     var n=revs.length, sum=0; revs.forEach(function(r){ sum+=Number(r.rating||0); });
     var avg=n?Math.round(sum/n*10)/10:0;
     var items='';
@@ -1946,3 +1945,13 @@ function smApplyRemote(v){
   iv=setInterval(tick,250);
   window.addEventListener('load',function(){ quiet=0; tick(); });
 })();
+
+/* 2026-12-28: على الموبايل خانة البحث بتتحول لأيقونة — اللمس عليها بيفتحها ويجيب الفوكس */
+document.addEventListener('click',function(e){
+  try{
+    if(window.innerWidth>860) return;
+    var box=e.target.closest?e.target.closest('#smSearch'):null; if(!box) return;
+    var q=document.getElementById('smQ');
+    if(q && e.target!==q) q.focus();
+  }catch(_e){}
+},true);
