@@ -46,7 +46,7 @@ BIZ = {
         {"@type": "ContactPoint", "telephone": "+201287777379", "contactType": "customer service",
          "areaServed": "EG", "availableLanguage": ["ar", "en"]},
         {"@type": "ContactPoint", "telephone": "+201270203871", "contactType": "sales",
-         "contactOption": "TollFree", "areaServed": "EG", "availableLanguage": ["ar", "en"]},
+         "areaServed": "EG", "availableLanguage": ["ar", "en"]},
     ],
     "areaServed": [
         {"@type": "AdministrativeArea", "name": "القليوبية"},
