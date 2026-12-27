@@ -1,13 +1,13 @@
 {
- "version": "1.14.53",
- "versionName": "1.14.53",
- "versionCode": 268,
- "vc": 268,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.53.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.53.apk",
- "apkSha256": "2d61438735da2f17b4812dd2fc0c14c9e41e6027add3efbd2dea11468b54f741",
- "sha256": "2d61438735da2f17b4812dd2fc0c14c9e41e6027add3efbd2dea11468b54f741",
+ "version": "1.14.54",
+ "versionName": "1.14.54",
+ "versionCode": 269,
+ "vc": 269,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.54.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.14.54.apk",
+ "apkSha256": "9922e9b00027be816d3fcbe2b82c445b50399c9a6d7d6294aae06435048500c5",
+ "sha256": "9922e9b00027be816d3fcbe2b82c445b50399c9a6d7d6294aae06435048500c5",
  "size": 5706309,
- "notes": "• حالات الطلب والوقت النسبي وعدد البنود بقوا بلغة التطبيق\n• وحدات القياس في شاشة التأكيد وتفاصيل الطلب اتظبطت\n• أسماء المنتجات والبحث زي الموقع (EN/FR/DE)",
- "lastModified": "2026-12-27T00:40:00Z"
+ "notes": "• فيديو المنتج بقى بعرض الشاشة كامل زي الموقع، والوصف ولينك يوتيوب تحت الفيديو\n• لينك يوتيوب بيقبل live و watch/ID و shorts و youtu.be",
+ "lastModified": "2026-12-27T01:10:00Z"
 }
