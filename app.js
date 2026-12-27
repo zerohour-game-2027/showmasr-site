@@ -795,7 +795,7 @@ function leadOpen(ownText){
    +'#smLead .sml-b{display:flex;gap:8px;margin-top:14px}'
    +'#smLead button{font-family:inherit;font-weight:900;font-size:14px;border-radius:12px;padding:13px 16px;cursor:pointer;border:0}'
    +'#smLead .sml-y{flex:1;background:linear-gradient(180deg,var(--or2,#ffa04d),var(--or,#F26522));color:#fff}'
-   +'#smLead .sml-n{background:transparent;color:var(--mut,#6b6b6b);border:1.5px solid var(--line,#e7ddd3)}'
+   +'#smLead .sml-n{background:transparent;color:var(--mut,#6b6b6b);border:1.5px solid var(--line,#e7ddd3);flex:0 0 auto;white-space:nowrap}'
    +'#smLead .sml-note{font-size:11px;color:var(--mut,#6b6b6b);margin-top:9px;text-align:center}'
    +'</style>';
   document.body.appendChild(ov);
