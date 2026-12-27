@@ -158,7 +158,8 @@
   L.push('عدد البنود: '+ltrRun(its.length));
   /* منتج مطبوع-بس (print_mode=print_only) بيتطبع من غير ما العميل يختار طباعة،
      فمينفعش يتعامل كسادة ونطبع سطر «السعر ده سادة» تحته */
-  var printed=function(l){ return canPrint(l)||(String((l&&l.print_mode)||'')==='print_only'&&l.print_enabled!==false); };
+  var _pm=function(l){ return String((l&&l.print_mode)||'').trim().toLowerCase(); };
+  var printed=function(l){ return canPrint(l)||((_pm(l)==='print_only'||_pm(l)==='printed_only')&&l.print_enabled!==false)||(l&&l.print_required===true&&_pm(l)!=='plain_only'); };
   var anyPrintHdr=its.some(printed);
   var anyFileHdr=its.some(function(l){ return canPrint(l)&&(l.file||(l.files&&l.files.length)); });
   L.push('اللوجو: '+(anyPrintHdr?(anyFileHdr?'مع الطلب':'لسه ما اتبعتش'):'مش مطلوب'));
