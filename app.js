@@ -1039,7 +1039,8 @@ var _CAT=null, _CATQ=null;
 function catalog(){
   if(_CAT) return Promise.resolve(_CAT);
   if(_CATQ) return _CATQ;
-  _CATQ=fetch('/data/catalog.json',{cache:'default'}).then(function(r){
+  /* no-cache: بنعيد التحقق بـETag كل مرة — لو الملف ما اتغيرش بيرجع 304 من غير جسم، ولو اتغير بييجي فورًا */
+  _CATQ=fetch('/data/catalog.json',{cache:'no-cache'}).then(function(r){
     if(!r.ok) throw new Error('catalog '+r.status);
     return r.json();
   }).then(function(d){ _CAT=d||{}; return _CAT; }).catch(function(e){ _CATQ=null; throw e; });
