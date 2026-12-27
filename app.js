@@ -1676,3 +1676,20 @@ function smApplyRemote(v){
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 })();
+
+/* 2026-12-27: الهيدر الثابت طوله بيتغيّر (بحث + شريط أقسام + زرار إعلان)، وطول ثابت في CSS
+   كان بيخلّي عنوان الصفحة يتقطع تحته أو يسيب فراغ كبير. بنقيس الطول الحقيقي ونحطه في --hdr
+   عشان أي قفزة لـ#anchor (scroll-padding-top) تسيب مسافة مريحة تحت الهيدر. */
+(function(){
+  function syncHdr(){
+    try{
+      var hd=document.getElementById('hd'); if(!hd) return;
+      var h=Math.round(hd.getBoundingClientRect().height);
+      if(h>0) document.documentElement.style.setProperty('--hdr',h+'px');
+    }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',syncHdr); else syncHdr();
+  window.addEventListener('load',syncHdr);
+  window.addEventListener('resize',syncHdr);
+  window.addEventListener('orientationchange',syncHdr);
+})();
