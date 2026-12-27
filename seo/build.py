@@ -430,9 +430,16 @@ def sync_release():
                     pass
         except Exception:
             pass
-    out = {'version': v.get('version'), 'apkUrl': v.get('apkUrl'), 'apkSha256': v.get('apkSha256'),
-           'notes': v.get('notes'), 'versionCode': v.get('versionCode'),
-           'size': info.get('size'), 'lastModified': info.get('last_modified')}
+    _notes = str(v.get('notes') or '')
+    # اللوحة بتكتب \\n نصّي جوه القيمة؛ الموقع بيفصل السطور بسطر حقيقي
+    _notes = _notes.replace('\\r\\n', '\n').replace('\\n', '\n')
+    _ver = v.get('version')
+    _code = v.get('versionCode') or v.get('vc')
+    _url = v.get('apkUrl') or v.get('apk')
+    _sha = v.get('apkSha256') or v.get('sha256')
+    out = {'version': _ver, 'versionName': _ver, 'versionCode': _code, 'vc': _code,
+           'apkUrl': _url, 'apk': _url, 'apkSha256': _sha, 'sha256': _sha,
+           'notes': _notes, 'size': info.get('size'), 'lastModified': info.get('last_modified')}
     # ثبات lastModified: هيدر الملف اللايف بيتغير مع كل نشر Pages، فبنحافظ على القيمة القديمة
     # طول ما النسخة/الكود/البصمة زي ما هي — عشان البيلد الدوري ما يعملش كوميت فاضي كل لفة
     try:
@@ -442,7 +449,38 @@ def sync_release():
             out['lastModified'] = prev['lastModified']
     except Exception:
         pass
-    io.open(SITE + '/release.json', 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))
+    # 2026-12-27: البصمة والنسخة لازم يطابقوا الملف اللي بننشره فعلًا،
+    # ونسخة -latest (اللي زرار التحميل بيستخدمها) لازم تبقى نفس بايتات النسخة المرقّمة
+    _u = str(out.get('apkUrl') or '')
+    if _u.startswith(BASE + '/apk/'):
+        def _sha(path):
+            import hashlib
+            hh = hashlib.sha256()
+            with io.open(path, 'rb') as fh:
+                for chunk in iter(lambda: fh.read(1 << 20), b''):
+                    hh.update(chunk)
+            return hh.hexdigest()
+        _rel = _u[len(BASE) + 1:]
+        _p = os.path.join(SITE, _rel)
+        _sha_file = ''
+        try:
+            _sha_file = _sha(_p)
+        except Exception:
+            print('WARN-APK-MISSING %s' % _rel)
+        if _sha_file and out.get('apkSha256') and _sha_file != str(out['apkSha256']).lower():
+            print('WARN-APK-SHA %s file=%s settings=%s' % (_rel, _sha_file, out['apkSha256']))
+        if _sha_file:
+            _latest = re.sub(r'-[\d][^-/]*\.apk$', '-latest.apk', _rel)
+            _lp = os.path.join(SITE, _latest)
+            try:
+                _lsha = _sha(_lp)
+            except Exception:
+                _lsha = ''
+            if _latest != _rel and _lsha != _sha_file:
+                import shutil
+                shutil.copyfile(_p, _lp)
+                print('SYNCED-LATEST %s' % _latest)
+    io.open(SITE + '/release.json', 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1) + '\n')
     # static fallback inside download.html (works with JS off / DB down)
     path = SITE + '/download.html'
     try:
