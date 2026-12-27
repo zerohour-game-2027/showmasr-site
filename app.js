@@ -425,6 +425,17 @@ function updateCartBadge(){
   const n=cartCount();
   document.querySelectorAll('.cn-cart .cn-badge').forEach(function(b){ b.textContent=n>99?'99':String(n); b.hidden=!n; });
 }
+/* زر الحساب: وهو مش داخل، ضغطة واحدة على صفحة الدخول — مش قايمة مخفية محتاج يفتحها.
+   (شكوى محمود ٢٧ ديسمبر: «مش عارف أوصل لتسجيل الدخول» من الموبايل) */
+function accBlock(){
+  var inNow=false, nm='';
+  try{ var ss=(window.AUTH&&AUTH.sess)?AUTH.sess():null; inNow=!!ss; nm=(ss&&ss.user&&(ss.user.user_metadata&&(ss.user.user_metadata.name||ss.user.user_metadata.full_name)||ss.user.email))||''; }catch(e){}
+  if(!inNow){
+    return '<a class="acc-btn acc-go" href="/gate.html#login" style="text-decoration:none"><span>دخول / حساب جديد</span></a>';
+  }
+  return '<button type="button" class="acc-btn" aria-haspopup="true" aria-expanded="false" aria-controls="smAccMenu"><span>'+esc(String(nm||'حسابي').split(' ')[0])+'</span><svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'
+       + '<div class="acc-menu" id="smAccMenu" role="menu"><a role="menuitem" href="/account.html">حسابي وطلباتي</a><a role="menuitem" href="/support.html#chat">الدعم</a><a role="menuitem" href="#" onclick="try{AUTH.signOut()}catch(e){};location.href=\'/\';return false">خروج</a></div>';
+}
 function header(active){
  window.__HDPAGE=active||'';
   return `<header class="top"><div class="wrap bar">
@@ -436,10 +447,7 @@ function header(active){
     <div class="sres" id="smRes" role="listbox" aria-label="نتايج البحث" hidden></div>
    </div>
    <a class="wa" href="https://wa.me/${WA}" target="_blank" rel="noopener" onclick="fbLead()">${WAI}<span>اطلب على واتساب</span></a>
-   <div class="acc" id="smAcc">
-    <button type="button" class="acc-btn" aria-haspopup="true" aria-expanded="false" aria-controls="smAccMenu"><span>تسجيل الدخول</span><svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-    <div class="acc-menu" id="smAccMenu" role="menu"><a role="menuitem" href="/gate.html#login">دخول</a><a role="menuitem" href="/gate.html#signup">إنشاء حساب</a></div>
-   </div></div>
+   <div class="acc" id="smAcc">${accBlock()}</div></div>
    ${catbar(active)}</header>`;
 }
 function contact(){
