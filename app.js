@@ -1955,3 +1955,17 @@ document.addEventListener('click',function(e){
     if(q && e.target!==q) q.focus();
   }catch(_e){}
 },true);
+
+/* 2026-12-28: على الموبايل شريط الأقسام بيتنقل برّه الهيدر الثابت — الهيدر يفضل صف واحد 64px والشريط يتحرك مع الصفحة */
+function smCompactHeader(){
+  try{
+    if(window.innerWidth>860) return;
+    var hd=document.getElementById('hd'); if(!hd) return;
+    var cb=hd.querySelector('.catbar'); if(!cb) return;
+    if(cb.parentElement!==hd && cb.parentElement.parentElement===hd) hd.insertAdjacentElement('afterend', cb);
+  }catch(_e){}
+}
+try{ smCompactHeader(); }catch(_e){}
+document.addEventListener('DOMContentLoaded',smCompactHeader);
+window.addEventListener('load',smCompactHeader);
+setTimeout(smCompactHeader,300); setTimeout(smCompactHeader,1200); setTimeout(smCompactHeader,2500);
