@@ -7,9 +7,9 @@
 @media(min-width:820px){
   /* 2026-12-27: .cartsec كانت جريد بعمود ثابت 400px للفورمة — بقى نص ونص تقريبًا */
   .cartsec{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) !important;column-gap:22px;align-items:start}
-  .cartsec #lines{grid-column:1;grid-row:1}
-  .cartsec #checkout{grid-column:2;grid-row:1}
-  .cartsec #cartAcc{grid-column:1;grid-row:2}
+  .cartsec #lines{grid-column:1 !important;grid-row:1 !important}
+  .cartsec #checkout{grid-column:2 !important;grid-row:1 !important;align-self:start !important}
+  .cartsec #cartAcc{grid-column:1 !important;grid-row:2 !important}
   #reviewStep{grid-column:1/-1}
   #checkout,#reviewStep{max-width:860px !important}
   .fgrid{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:start}
