@@ -97,12 +97,13 @@
    ولو لسه مش موجود بنقول للعميل يحدّث بدل ما يشوف صفحة فاضية. */
 (function(){
   try{
-    if(!document.querySelector('script[src*="app.js"]')) return;
     var shown=false;
     var retried=(/[?&]r=1(&|$)/.test(location.search)||/[?&]r=1(&|$)/.test(location.hash));
     function guard(){
       if(shown) return;
       if(window.SM&&window.SM.header) return;
+      /* الصفحة محتاجة SM؟ بنشوف ده بعد التحميل لأن وسم app.js بيتقرا بعد errlog.js */
+      if(!document.querySelector('script[src*="app.js"]')) return;
       shown=true;
       if(!retried){
         retried=true;
