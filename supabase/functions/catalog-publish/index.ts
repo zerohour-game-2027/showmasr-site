@@ -66,6 +66,9 @@ Deno.serve(async (req) => {
     const [table, rawQs] = path.split('?');
     let qs = rawQs || '';
     if (qs.startsWith('*&')) qs = qs.slice(2);
+    // القايمة الأولى من غير '=' معناها select — من غيرها PostgREST بيرجّع كل الأعمدة
+    const first = qs.split('&')[0] || '';
+    if (qs && first.indexOf('=') < 0) qs = 'select=' + qs;
     const url = `${SB}/rest/v1/${table}${qs ? '?' + qs : ''}`;
     // بنقرا بمفتاح anon زي ما بيبني tools/build_catalog.py بالظبط: سياسات الصفوف بتخفي
     // الإعدادات الداخلية والمنصات المخفية عن anon، ولو قرينا بجلسة الموظف الملف العام بيتلوّث
