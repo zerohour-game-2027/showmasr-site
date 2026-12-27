@@ -4186,6 +4186,10 @@ function saveProduct(){
     row.print_enabled=(_pm!=='plain_only' && p.printMin!=null);
     row.print_min=(_pm==='plain_only')?null:(p.printMin==null?null:Number(p.printMin));
   }
+  /* 1.12.268: وضع الطباعة بيحكم الإلزامية في كل الحالات — مش في فرع «سعر واحد» بس */
+  var _pmF=row.print_mode||pePrintMode();
+  if(_pmF==='plain_only') row.print_required=false;
+  else if(_pmF==='print_only') row.print_required=true;
   if(window.__hasWM){ row.watermark=(PE_WM!=='off'); row.images_clean=p.imagesClean; row.watermark_mode=PE_WM; }
   /* 1.12.264: مفيش «اتحفظ» من غير تأكيد. بنطلب الصف اللي رجع من السيرفر، ولو رجع فاضي
      (RLS رفض بصمت / مفيش صف اتكتب) بنقول فشل. وبعد كده بنعيد قراءة الصف ونقارن باللي كتبناه. */
