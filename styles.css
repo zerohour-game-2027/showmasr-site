@@ -760,3 +760,36 @@ html[data-theme="dark"] .smrev{background:var(--card);box-shadow:none}
   .smrev-fb{display:none}
   .smrev-rec{font-size:10.5px;margin-top:4px}
 }
+
+/* ====== عقد التباين — 28 ديسمبر 2026 ======
+   القاعدة: الخلفية والنص بيتقرروا في نفس المكان، ومافيش عنصر بياخد لون نصه
+   من الثيم وسطحه ثابت (أو العكس).
+   داكن → نص أبيض. فاتح أو ملوّن → نص أسود. ألوان البراند نفسها ما اتغيرتش. */
+:root{
+  --on-dark:#fff;            /* نص على سطح داكن */
+  --on-accent:#1B1714;       /* نص على سطح ملوّن (برتقالي/وردي) أو فاتح */
+  --on-light:#1B1714;
+  --on-light-2:#4A423C;      /* نص ثانوي على سطح فاتح ثابت */
+}
+html[data-theme="dark"]{--on-light:#F5F0E9;--on-light-2:#DED4C9}
+
+/* ١) أسطح ملوّنة: برتقالي/وردي → نص أسود */
+.order,.simadd,.simadd:hover,.cn-a.on,.sz.on,.tk.on,.cn-badge,.cat .ph,
+.ads:hover .adcta,.acc.open .acc-btn,.acc-btn:hover{color:var(--on-accent)}
+header.top,.logo{color:var(--on-accent)}
+.acc-btn{background:#fff;border-color:#fff;color:var(--on-accent)}
+
+/* ٢) أسطح بيضاء/فاتحة ثابتة (مش بتتقلب مع الثيم) → نص أسود ثابت */
+.wa,.dl a,.sall,.adcta,.adarw,.adarw:hover,.chips i,#tmsg,.sel,.langit:hover,.langit.on,
+.cn-chip,.cn-chip:hover,.cn-a:hover,.cn-it.open>.cn-a,.cn-sec:hover,.cn-sec.sel,
+.sz,.sz:hover,.tk,.cn-app,.cn-app:hover,.cn-cart,.cn-cart:hover,.cn-ic:hover,
+.acc-menu a:hover{color:var(--on-accent)}
+footer,.ftags{color:var(--on-light-2)}
+
+/* ٣) نفس العناصر لما الثيم يقلب سطحها داكن */
+html[data-theme="dark"] .cn-app,html[data-theme="dark"] .cn-cart,
+html[data-theme="dark"] .cn-app:hover,html[data-theme="dark"] .cn-cart:hover,
+html[data-theme="dark"] .cn-ic:hover{color:var(--or)}
+html[data-theme="dark"] .sz:hover,html[data-theme="dark"] .tk:hover{color:var(--or)}
+html[data-theme="dark"] footer,html[data-theme="dark"] .ftags{color:var(--mut)}
+html[data-theme="dark"] header.top,html[data-theme="dark"] .logo{color:var(--on-accent)}
