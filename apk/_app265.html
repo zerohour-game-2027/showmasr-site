@@ -4109,7 +4109,9 @@ function saveProduct(){
     var _pfl2=document.getElementById('pePrintFileLabel'); p.printFileLabel=_pfl2?(_pfl2.value||'').trim():'';
     p.pricingMode='simple';
     p.printGrid={};
-    p.printRequired=!!p.printEnabled;
+    /* 1.12.266: السويتش هو المرجع — قبل كده كان بيتحسب من print_enabled فلو مفيش «أقل كمية طباعة»
+       السويتش يتقفل لوحده والتعديل يتحفظ false من غير ما المستخدم يعرف. */
+    p.printRequired=document.getElementById('peFile').classList.contains('on');
   }
   var row=prodRow(p);
   /* 1.11.90: الحفظ مش بيغيّر نظام التسعير المخزّن. سعر واحد -> simple، وغير كده النظام القديم زي ما هو
@@ -5107,7 +5109,7 @@ function smMail(v){
   if(/^\+?\d{6,}@/.test(s)) return '';
   return s;
 }
-var SM_BUILT_VER='1.12.265'; var SM_BUILT_VC=382;   /* بيتكتب من سكربت الإصدار */
+var SM_BUILT_VER='1.12.266'; var SM_BUILT_VC=383;   /* بيتكتب من سكربت الإصدار */
 function paintVerLabel(){
   try{
     var el=document.getElementById('verLabel'); if(!el) return;
