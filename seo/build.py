@@ -503,6 +503,35 @@ def sync_release():
     out = {'version': _ver, 'versionName': _ver, 'versionCode': _code, 'vc': _code,
            'apkUrl': _url, 'apk': _url, 'apkSha256': _sha, 'sha256': _sha,
            'notes': _notes, 'size': info.get('size'), 'lastModified': info.get('last_modified')}
+    # 2026-12-27 (قرار المالك): apk/release.json هو مصدر الحقيقة — سكربت الإصدار بيكتبه
+    # مع الملف اللي اتنشر فعلًا. صف الداتا (settings.release_customer) ممكن يتأخر عنه،
+    # فالبناء عمره ما ينزّل النسخة/الكود/البصمة/الملاحظات لقيم أقدم من اللي في الملف ده.
+    try:
+        _pub = json.load(io.open(SITE + '/apk/release.json', encoding='utf-8'))
+    except Exception:
+        _pub = None
+    if isinstance(_pub, dict) and (_pub.get('apkUrl') or _pub.get('apk')):
+        try:
+            _pvc = int(_pub.get('versionCode') or _pub.get('vc') or 0)
+        except Exception:
+            _pvc = 0
+        try:
+            _ovc = int(out.get('versionCode') or out.get('vc') or 0)
+        except Exception:
+            _ovc = 0
+        if _pvc >= _ovc:
+            _pnotes = str(_pub.get('notes') or '').replace('\\r\\n', '\n').replace('\\n', '\n')
+            out.update({'version': _pub.get('version'), 'versionName': _pub.get('version') or _pub.get('versionName'),
+                        'versionCode': _pvc, 'vc': _pvc,
+                        'apkUrl': _pub.get('apkUrl') or _pub.get('apk'), 'apk': _pub.get('apkUrl') or _pub.get('apk'),
+                        'apkSha256': _pub.get('apkSha256') or _pub.get('sha256'),
+                        'sha256': _pub.get('apkSha256') or _pub.get('sha256')})
+            if _pnotes:
+                out['notes'] = _pnotes
+            if _pub.get('size'):
+                out['size'] = _pub['size']
+            if _pub.get('lastModified'):
+                out['lastModified'] = _pub['lastModified']
     # ثبات lastModified: هيدر الملف اللايف بيتغير مع كل نشر Pages، فبنحافظ على القيمة القديمة
     # طول ما النسخة/الكود/البصمة زي ما هي — عشان البيلد الدوري ما يعملش كوميت فاضي كل لفة
     try:
@@ -543,25 +572,25 @@ def sync_release():
                 import shutil
                 shutil.copyfile(_p, _lp)
                 print('SYNCED-LATEST %s' % _latest)
+    # ترتيب ثابت للمفاتيح (نفس ترتيب apk/release.json) عشان البيلد ما يعملش diff شكلي كل لفة
+    _order = ['version', 'versionName', 'versionCode', 'vc', 'apkUrl', 'apk', 'apkSha256', 'sha256', 'size', 'notes', 'lastModified']
+    out = {k: out[k] for k in _order if k in out}
     io.open(SITE + '/release.json', 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1) + '\n')
-    # static fallback inside download.html (works with JS off / DB down)
+    # download.html بيملكه سكربت الإصدار (نفس اللي بيكتب rel block و apkBtn و ?v= بتاع
+    # app.js/styles.css عشان كاش صفحة التحميل يتكسر). البناء مابيكتبش عليه خلاص —
+    # بيفحص بس إن الصفحة متزامنة مع النسخة المنشورة، ولو لأ بيطبع تحذير يوصله للـparent.
+    size_txt = ('%.1f ميجا' % (float(out['size']) / 1048576)) if out.get('size') else ''
     path = SITE + '/download.html'
     try:
         t = io.open(path, encoding='utf-8').read()
-    except Exception:
-        return
-    size_txt = ('%.1f ميجا' % (float(out['size']) / 1048576)) if out.get('size') else ''
-    date_txt = ar_date(out.get('lastModified'))
-    inner = ('الإصدار <span id="ver">%s</span>%s%s.<br>بصمة الملف (SHA-256): '
-             '<span id="apkSha" style="font-family:ui-monospace,Menlo,monospace;direction:ltr;display:inline-block;word-break:break-all">%s</span>'
-             % (esc(out.get('version') or ''),
-                (' · نزل بتاريخ <span id="relDate">%s</span>' % date_txt) if date_txt else ' · نزل بتاريخ <span id="relDate"></span>',
-                (' · حجم الملف <span id="apkSize">%s</span>' % size_txt) if size_txt else ' · حجم الملف <span id="apkSize"></span>',
-                esc(out.get('apkSha256') or '')))
-    t2 = re.sub(r'<!--rel:start-->.*?<!--rel:end-->', '<!--rel:start-->' + inner + '<!--rel:end-->', t, count=1, flags=re.S)
-    t2 = re.sub(r'(<a id="apkBtn" href=")[^"]*(")', lambda m: m.group(1) + str(out['apkUrl']) + m.group(2), t2, count=1)
-    if t2 != t:
-        io.open(path, 'w', encoding='utf-8').write(t2)
+        m_ver = re.search(r'<span id="ver">([^<]*)</span>', t)
+        m_sha = re.search(r'<span id="apkSha"[^>]*>([^<]*)</span>', t)
+        page_ver = (m_ver.group(1).strip() if m_ver else '')
+        page_sha = (m_sha.group(1).strip() if m_sha else '')
+        if page_ver != str(out.get('version') or '') or (out.get('apkSha256') and page_sha.lower() != str(out['apkSha256']).lower()):
+            print('WARN-DL-STALE page=%s release=%s' % (page_ver or '?', out.get('version')))
+    except Exception as e:
+        print('WARN-DL-READ %s' % str(e)[:60])
     print('release: %s · %s' % (out.get('version'), size_txt or 'size?'))
 
 CAT_SLUG = {'تغليف': 'packaging', 'طباعة': 'printing', 'دعاية': 'ads'}

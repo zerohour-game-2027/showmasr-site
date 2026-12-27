@@ -20,6 +20,10 @@ VER_FILE = os.path.join(SITE, 'sitever.json')
 ASSETS = {'app': 'app.js', 'auth': 'auth.js', 'i18n': 'i18n.js',
           'css': 'styles.css', 'ordertext': 'ordertext.js'}
 SKIP_DIRS = {'admin-web', 'node_modules', '.git', 'preview', '_maintenance'}
+# download.html بيملكه سكربت الإصدار: هو اللي بيرفع ?v= بتاع app.js/styles.css عليه
+# عشان كاش صفحة التحميل يتكسر مع كل إصدار. أي build يكتب عليه بيرجّع التوكنات
+# لقيم أقدم وده بيخلّي المتصفح يستخدم نسخة قديمة ويكسر تحديث التطبيق عند العميل.
+SKIP_FILES = {'download.html'}
 
 
 def load():
@@ -41,7 +45,7 @@ def apply_versions(versions=None, verbose=True):
     for root, dirs, files in os.walk(SITE):
         dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
         for name in files:
-            if not name.endswith('.html'):
+            if not name.endswith('.html') or name in SKIP_FILES:
                 continue
             p = os.path.join(root, name)
             s = io.open(p, encoding='utf-8', errors='ignore').read()
