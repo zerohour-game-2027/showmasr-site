@@ -1,13 +1,13 @@
 {
- "version": "1.14.99",
- "versionName": "1.14.99",
- "versionCode": 314,
- "vc": 314,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.14.99.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.14.99.apk",
- "apkSha256": "bfd59a5660af67d2f0b1930128565ede20e146290eb4d2bbaf02f1541a30eea3",
- "sha256": "bfd59a5660af67d2f0b1930128565ede20e146290eb4d2bbaf02f1541a30eea3",
- "size": 7422533,
- "notes": "• صور الأقسام بقت نسخة مصغّرة (400 بكسل) بدل الأصلية 1600 — أسرع بكتير وأخف\n• خلفية هادية للصورة بدل الأسود وهي بتتحمّل",
- "lastModified": "2026-12-28T00:40:00Z"
+ "version": "1.15.00",
+ "versionName": "1.15.00",
+ "versionCode": 315,
+ "vc": 315,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.15.00.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.15.00.apk",
+ "apkSha256": "e63a5340f7dd315aa18daf524bf0cd25c3c814979797613074e6b5e588193f42",
+ "sha256": "e63a5340f7dd315aa18daf524bf0cd25c3c814979797613074e6b5e588193f42",
+ "size": 7520837,
+ "notes": "• رجوع شكل صفحة المنتج زي ما كان: الصورة، الاسم، السعر، وبعدها الاختيارات\n• المواصفات رجعت مكانها تحت بلوك الطباعة\n• صور الأقسام المصغّرة وإصلاح التباين من النسخ السابقة",
+ "lastModified": "2026-12-28T00:45:00Z"
 }
