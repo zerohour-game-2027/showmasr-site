@@ -25,29 +25,40 @@ function cors(req: Request): Record<string, string> {
 }
 
 Deno.serve(async (req) => {
+  try {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
   const C = cors(req);
   const out = (b: unknown, s = 200) =>
     new Response(JSON.stringify(b), { status: s, headers: { 'Content-Type': 'application/json', ...C } });
-  const SB = Deno.env.get('SUPABASE_URL')!, SR = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+  const SB = Deno.env.get('SUPABASE_URL')!;
+  // المشروع بيستخدم مفاتيح publishable/secret الجديدة، فمفتاح الخدمة القديم مش متاح للدالة.
+  // بنقرا بجلسة الموظف نفسه — سياسات الصفوف بتسمح للموظف يقرا الكتالوج.
+  const ANON = Deno.env.get('SUPABASE_ANON_KEY') || Deno.env.get('SUPABASE_PUBLISHABLE_KEY') || '';
   const GH = Deno.env.get('GITHUB_TOKEN')!;
   const REPO = Deno.env.get('GITHUB_REPO') || 'zerohour-game-2027/showmasr-site';
-  if (!SB || !SR || !GH) return out({ error: 'server_not_configured' }, 500);
+  if (!SB || !ANON || !GH) return out({ error: 'server_not_configured' }, 500);
 
   // لازم جلسة موظف — مفيش نشر من غير صلاحية
   const jwt = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
   if (!jwt) return out({ error: 'unauthorized' }, 401);
-  const sb = createClient(SB, SR, { auth: { persistSession: false } });
-  const { data: u } = await sb.auth.getUser(jwt);
+  const authClient = createClient(SB, ANON, { auth: { persistSession: false } });
+  let u: any = null;
+  try { const r = await authClient.auth.getUser(jwt); u = r.data; } catch (_e) { u = null; }
   if (!u?.user) return out({ error: 'unauthorized' }, 401);
+  const sb = createClient(SB, ANON, { auth: { persistSession: false }, global: { headers: { Authorization: `Bearer ${jwt}` } } });
   const { data: prof } = await sb.from('profiles').select('role,permissions').eq('id', u.user.id).maybeSingle();
   const staff = !!prof && (['owner', 'admin', 'staff', 'manager'].includes(String(prof.role || '')) || (prof.permissions || []).length > 0);
   if (!staff) return out({ error: 'forbidden' }, 403);
 
+  // قراءة مباشرة من REST: المسارات هنا فيها select + فلاتر، وده مش بيتقسّم صح على .select()
   const q = async (path: string) => {
-    const { data, error } = await sb.from(path.split('?')[0]).select(path.split('?')[1] || '*');
-    if (error) throw error;
-    return data || [];
+    const [table, rawQs] = path.split('?');
+    let qs = rawQs || '';
+    if (qs.startsWith('*&')) qs = qs.slice(2);
+    const url = `${SB}/rest/v1/${table}${qs ? '?' + qs : ''}`;
+    const r = await fetch(url, { headers: { apikey: ANON, Authorization: `Bearer ${jwt}` } });
+    if (!r.ok) throw new Error(`${table}: ${r.status} ${(await r.text()).slice(0, 200)}`);
+    return await r.json();
   };
 
   const [products, groups, print_options, settings, ads, categories, platforms] = await Promise.all([
@@ -68,7 +79,7 @@ Deno.serve(async (req) => {
   const api = `https://api.github.com/repos/${REPO}/contents/data/catalog.json`;
   const H = { Authorization: `Bearer ${GH}`, Accept: 'application/vnd.github+json', 'User-Agent': 'showmasr-catalog' };
   const cur = await fetch(`${api}?ref=main`, { headers: H });
-  const curJson = cur.ok ? await cur.out() : null;
+  const curJson = cur.ok ? await cur.json() : null;
   const sha = curJson?.sha;
   const b64 = btoa(unescape(encodeURIComponent(body)));
   if (sha && curJson?.content && curJson.content.replace(/\s/g, '') === b64) return out({ ok: true, unchanged: true });
@@ -80,4 +91,11 @@ Deno.serve(async (req) => {
   });
   if (!put.ok) return out({ error: 'github_commit_failed', status: put.status, body: await put.text() }, 502);
   return out({ ok: true, bytes: body.length });
+  } catch (e) {
+    const msg = (e && (e.message || e.toString())) || 'unknown';
+    console.error('catalog-publish failed', msg, (e && e.stack) || '');
+    return new Response(JSON.stringify({ error: 'exception', message: msg }), {
+      status: 500, headers: { 'Content-Type': 'application/json', ...cors(req) },
+    });
+  }
 });
