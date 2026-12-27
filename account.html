@@ -158,6 +158,7 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
       <input id="bm" inputmode="numeric" placeholder="شهر" style="flex:1">
       <input id="by" inputmode="numeric" placeholder="سنة" style="flex:1">
     </div>
+    <div id="dobErrBox" class="min" style="margin-top:5px;color:#C0390F;font-weight:800;display:none"></div>
     <label for="srcSel">جبت التطبيق منين؟</label>
     <select id="srcSel">
       <option value="">اختار (اختياري)</option>
@@ -190,11 +191,11 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
   <div id="logged" style="display:none">
    <div class="pfhead">
     <button type="button" class="pflang" id="pfLang" aria-label="لغة الموقع">🌐 <span id="pfLangVal">العربية</span></button>
-    <div class="pfav" id="pfAv"></div>
-    <div class="pfname2" id="pfName"></div>
-    <div class="pfuser" id="pfUser"></div>
-    <div class="pfphone" id="pfPhone"></div>
-    <span id="who" style="display:none"></span>
+    <div class="pfav" id="pfAv" data-udata></div>
+    <div class="pfname2" id="pfName" data-udata></div>
+    <div class="pfuser" id="pfUser" data-udata></div>
+    <div class="pfphone" id="pfPhone" data-udata></div>
+    <span id="who" data-udata style="display:none"></span>
    </div>
 
    <div class="tgrid">
@@ -250,9 +251,9 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
       <div class="min" style="margin-top:6px">بتظهر صغيرة جنب اسمك في تقييماتك بس، ومحدش يقدر يفتحها أو يكبّرها.</div>
       <div id="avMsg" class="min" style="margin-top:6px"></div>
     </div>
-<div class="acct-kv"><span>الاسم</span><b id="pName"><span class="skel"></span></b></div>
-    <div class="acct-kv"><span>اسم المستخدم</span><b id="pUser" dir="ltr"><span class="skel"></span></b></div>
-    <div class="acct-kv"><span>الإيميل</span><b id="pMail" dir="ltr"><span class="skel"></span></b></div>
+<div class="acct-kv"><span>الاسم</span><b id="pName" data-udata><span class="skel"></span></b></div>
+    <div class="acct-kv"><span>اسم المستخدم</span><b id="pUser" dir="ltr" data-udata><span class="skel"></span></b></div>
+    <div class="acct-kv"><span>الإيميل</span><b id="pMail" dir="ltr" data-udata><span class="skel"></span></b></div>
     <div id="nmBox" style="margin-top:10px">
       <button id="btnNm" class="mailbtn" type="button">تعديل الاسم واسم المستخدم</button>
       <div id="nmDone" class="min" role="status" aria-live="polite" style="margin-top:8px;font-weight:800"></div>
@@ -286,7 +287,7 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
 
    <div class="acct-card" id="priv">
     <h2>الخصوصية والأمان</h2>
-<div class="acct-kv"><span>الموبايل</span><b id="pPhone"><span class="skel"></span></b></div>
+<div class="acct-kv"><span>الموبايل</span><b id="pPhone" data-udata><span class="skel"></span></b></div>
     <div id="pwBox" style="margin-top:14px;border-top:1px solid var(--line,#e8e8e8);padding-top:12px">
       <button id="btnPw" class="mailbtn" type="button">تغيير كلمة السر</button>
       <div id="pwFlow" style="display:none">
@@ -445,7 +446,7 @@ window.mustPw=mustPw;
 
 </script>
 <div id="ft"></div><div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="/src.js?v=1"></script><script src="/ordertext.js?v=20261226ot"></script><script src="app.js?v=20261227srch1"></script><script src="auth.js?v=20261227tier2"></script><script src="i18n.js?v=20261227i18n5"></script><script>(async function(){ try{ await AUTH.ensure(); }catch(e){} window.__ready=1; })();</script><script>
+<script src="/src.js?v=1"></script><script src="/ordertext.js?v=20261226ot"></script><script src="app.js?v=20261227srch1"></script><script src="auth.js?v=20261227tier2"></script><script src="i18n.js?v=20261227udata1"></script><script>(async function(){ try{ await AUTH.ensure(); }catch(e){} window.__ready=1; })();</script><script>
 const LAB={sent:'اتسجل ووصل لفريق شومصر',confirmed:'تم تأكيد السعر',progress:'تحت التنفيذ',ready:'جاهز للتسليم',shipping:'قيد الشحن',done:'تم التسليم',canceled:'ملغي',cancelled:'ملغي',in_production:'تحت التنفيذ',shipped:'اتشحن',delivered:'اتسلّم'};
 const SHIP={pickup:'استلام من المكتب',carrier:'شركة الشحن',transport:'عربية نقل'};
 const statusLab=(s,lab)=>lab||LAB[s]||s||'قيد المتابعة';
@@ -484,10 +485,11 @@ async function paint(){
    const mail=String(d.email||em||'').trim();
    const synth=AUTH.isSyntheticMail(mail)||!mail;
    const uname=String(d.username||md.username||'').trim().replace(/^@+/,'');
-   const handle=uname?('@'+uname):(synth?mail:(mail.split('@')[0]||''));
+   /* 2026-12-27: مفيش اسم مستخدم = مانعرضش حاجة مخترعة من الإيميل (كان بيعرض prefix الإيميل كأنه يوزر) */
+   const handle=uname?('@'+uname):'';
    if(nm) document.getElementById('pName').textContent=nm;
    if(ph) document.getElementById('pPhone').textContent=ph;
-   if(handle){ var _pu=document.getElementById('pUser'); if(_pu) _pu.textContent=handle; var _w=document.getElementById('who'); if(_w) _w.textContent=handle; }
+   { var _pu=document.getElementById('pUser'); if(_pu) _pu.textContent=handle; var _w=document.getElementById('who'); if(_w) _w.textContent=handle; }
   try{ if(window.__pfFill) window.__pfFill(d); }catch(e){}
    document.getElementById('pMail').textContent=synth?'مش مربوط ببريد':mail;
    const mb0=document.getElementById('btnAddMail'); if(mb0) mb0.textContent=synth?'إضافة بريد':'تغيير البريد';
@@ -578,6 +580,10 @@ function readDob(){
   return y+'-'+(m<10?'0':'')+m+'-'+(d<10?'0':'')+d;
 }
 function dobMsg(v){ return v==='young'?'لازم يكون السن 13 سنة على الأقل':'تاريخ الميلاد غير صحيح'; }
+/* 2026-12-27: رسالة تاريخ الميلاد تظهر تحت الحقول نفسها مش في #msg البعيد */
+function dobErr(t){ msg(''); var e=document.getElementById('dobErrBox'); if(!e) return; e.textContent=t||''; e.style.display=t?'':'none';
+  try{ var f=document.getElementById('bd'); if(f){ f.focus({preventScroll:true}); f.scrollIntoView({block:'center',behavior:'smooth'}); } }catch(_e){} }
+['bd','bm','by'].forEach(function(id){ var el=document.getElementById(id); if(el) el.addEventListener('input',function(){ var e=document.getElementById('dobErrBox'); if(e&&e.style.display!=='none'){ e.textContent=''; e.style.display='none'; } }); });
 document.getElementById('btnUp').onclick=async()=>{ msg('');
  const name=document.getElementById('upName').value.trim();
  const phone=document.getElementById('upPhone').value.replace(/\D/g,'');
@@ -590,7 +596,7 @@ document.getElementById('btnUp').onclick=async()=>{ msg('');
  if(!mail){ msg('الإيميل إجباري — اكتب إيميل صحيح'); return; }
  if(!AUTH.isRealMail(mail)){ msg('الإيميل إجباري — اكتب إيميل صحيح'); return; }
  if(!GENDER){ msg('من فضلك اختر النوع'); return; }
- var dob=readDob(); if(!dob||dob==='young'){ msg(dobMsg(dob)); return; }
+ var dob=readDob(); if(!dob||dob==='young'){ dobErr(dobMsg(dob)); return; }
  if(pw.length<6){ msg('كلمة السر 6 حروف على الأقل'); return; }
  if(!un) un=autoUsername(name,phone);
  var btn=document.getElementById('btnUp'); var old=btn.textContent; btn.disabled=true; btn.textContent='بنسجل…';

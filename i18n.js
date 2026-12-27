@@ -200,7 +200,7 @@ function patGet(src,L){
 }
 const SK='sm_lang', CACHE='sm_tr_v6_';
 const AR=/[\u0600-\u06FF]/;
-const SKIP='script,style,noscript,textarea,svg,canvas,video,iframe,audio,[data-notr],.ad,.ads,.banner,.pvid';
+const SKIP='script,style,noscript,textarea,svg,canvas,video,iframe,audio,[data-notr],[data-udata],.udata,.ad,.ads,.banner,.pvid';
 const ATTRS=['placeholder','title','aria-label'];
 
 function code(v){ v=String(v||'').toLowerCase().slice(0,2); return LANGS.some(function(l){ return l[0]===v; })?v:'ar'; }

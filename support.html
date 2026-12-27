@@ -129,7 +129,7 @@
 </main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="/src.js?v=1"></script><script src="/ordertext.js?v=20261226ot"></script><script src="app.js?v=20261227srch1"></script><script src="auth.js?v=20261227tier2"></script><script src="i18n.js?v=20261227i18n5"></script>
+<script src="/src.js?v=1"></script><script src="/ordertext.js?v=20261226ot"></script><script src="app.js?v=20261227srch1"></script><script src="auth.js?v=20261227tier2"></script><script src="i18n.js?v=20261227udata1"></script>
 <script>
 (function(){var st=document.createElement('style');st.textContent='.rst{font-size:26px;line-height:1;background:none;border:0;cursor:pointer;color:var(--line);padding:2px 4px;font-family:inherit}.rst.on{color:#F0A024}';document.head.appendChild(st);})();
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
@@ -194,13 +194,13 @@ function bubble(m){
   const t=dfmt(m.created_at||m.ts||m.inserted_at);
   const AU=String(m.attachment||'');
   const attPath=AU?String(m.attachment||''):'';
-  const att=attPath?('<div style="margin-top:7px">'+(/\.(png|jpe?g|gif|webp|heic|bmp)$/i.test(attPath)
+  const att=attPath?('<div style="margin-top:7px" data-udata>'+(/\.(png|jpe?g|gif|webp|heic|bmp)$/i.test(attPath)
       ? '<a data-att="'+escH(attPath)+'" href="#" target="_blank" rel="noopener"><img data-attimg="'+escH(attPath)+'" alt="'+escH(m.attachment_name||'مرفق')+'" style="max-width:200px;max-height:200px;border-radius:10px;display:block;border:1px solid rgba(0,0,0,.08);min-width:60px;min-height:60px;background:rgba(0,0,0,.05)"></a>'
       : '<a data-att="'+escH(attPath)+'" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;text-decoration:underline;color:inherit;font-size:13px">📄 '+escH(m.attachment_name||'ملف مرفق')+'</a>')
     +'</div>'):'';
   const tag=v.isTr?' · <a href="#" data-orig-toggle="1" style="color:var(--or);text-decoration:underline">'+escH(txt.translated)+'</a>':'';
   return `<div data-mid="${escH(m.id)}" data-show="tr" data-tr="${escH(v.text)}" data-orig="${escH(v.orig)}" style="align-self:${mine?'flex-start':'flex-end'};max-width:78%">
-    <div data-body="1" style="background:${mine?'linear-gradient(180deg,var(--or2),var(--or))':'var(--card)'};color:${mine?'#fff':'var(--ink)'};border:${mine?'0':'1px solid var(--line)'};border-radius:16px;padding:11px 14px;font-size:14px;line-height:1.8;white-space:pre-wrap;word-break:break-word">${escH(v.text)}</div>
+    <div data-body="1" data-udata style="background:${mine?'linear-gradient(180deg,var(--or2),var(--or))':'var(--card)'};color:${mine?'#fff':'var(--ink)'};border:${mine?'0':'1px solid var(--line)'};border-radius:16px;padding:11px 14px;font-size:14px;line-height:1.8;white-space:pre-wrap;word-break:break-word">${escH(v.text)}</div>
     ${att}
     <div class="min" style="font-size:11px;margin-top:3px;text-align:${mine?'right':'left'}">${mine?txt.me:txt.support} · ${escH(t)}${tag}</div>
   </div>`;
