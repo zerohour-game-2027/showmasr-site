@@ -192,7 +192,19 @@ async function redeemResetCode(ident,code,newPassword){
 }
 const CART='sm_web_cart';
 function cart(){ try{ return JSON.parse(localStorage.getItem(CART)||'[]'); }catch(e){ return []; } }
-function saveCart(c){ localStorage.setItem(CART,JSON.stringify(c)); }
+/* 2026-12-28: لو المتصفح رافض يخزّن (تصفح خاص / المساحة ممتلئة) العميل كان بيضغط
+   «أضف للسلة» وميحصلش أي حاجة وميفهمش ليه — بنطلّع له رسالة واضحة بدل السكوت. */
+function cartFail(){
+  try{
+    var el=document.getElementById('smCartFail');
+    if(!el){ el=document.createElement('div'); el.id='smCartFail'; el.setAttribute('role','alert');
+      el.style.cssText='position:fixed;inset-inline:0;bottom:0;z-index:9999;background:#C0390F;color:#fff;padding:12px 16px;font:700 13px/1.7 system-ui,sans-serif;text-align:center';
+      document.body.appendChild(el); }
+    el.textContent='المتصفح مش مسموح له يحفظ السلة — افتح الموقع في نافذة عادية (مش تصفح خاص)، أو اطلب على واتساب.';
+    setTimeout(function(){ try{ if(el.parentNode) el.parentNode.removeChild(el); }catch(e){} }, 12000);
+  }catch(e){}
+}
+function saveCart(c){ try{ localStorage.setItem(CART,JSON.stringify(c)); return true; }catch(e){ cartFail(); return false; } }
 function lineKeyOf(p,extra){ return String(p.id)+'|'+String((extra&&extra.material_id)||'')+'|'+(extra&&extra.print_on?('p'+(extra.print_option_id||'')):'s'); }
 function addToCart(p,qty,extra){ const c=cart(); const key=lineKeyOf(p,extra); const i=c.findIndex(x=>((x.lid||('')+x.id)===key)||((!x.lid)&&x.id===p.id&&(!!x.print_on===(!!(extra&&extra.print_on)))));
   const line={lid:key,id:p.id,name:p.name,unit:p.qty_unit||'قطعة',per:window.SM.perOf(p),price:window.SM.priceOf(p),qty:Number(qty)||Number(p.min_qty)||1,
@@ -203,7 +215,7 @@ function addToCart(p,qty,extra){ const c=cart(); const key=lineKeyOf(p,extra); c
     tiers:(Array.isArray(p.tiers)&&p.tiers.length)?p.tiers:null};
   if(extra){ line.material_id=extra.material_id||null; line.material_name=extra.material_name||null; line.print_on=!!extra.print_on; line.file=extra.file||null; line.file_url=extra.file_url||null; line.print_price=0; line.file_mode=extra.file_mode||null; line.print_color_name=extra.print_color_name||null; line.print_note=extra.print_note||null; line.print_faces=Number(extra.print_faces||1)||1; line.print_option_id=extra.print_option_id||null; line.print_required=!!extra.print_required; }
   if(i>=0){ c[i].qty=line.qty; c[i].step=line.step; c[i].min=line.min; c[i].per=line.per; c[i].price=line.price; c[i].tiers=line.tiers; if(extra){ c[i].material_id=line.material_id; c[i].material_name=line.material_name; c[i].print_on=line.print_on; c[i].file=line.file; c[i].file_url=line.file_url; c[i].print_price=line.print_price; c[i].file_mode=line.file_mode; c[i].print_color_name=line.print_color_name; c[i].print_note=line.print_note; c[i].print_faces=line.print_faces; c[i].print_option_id=line.print_option_id; c[i].print_required=line.print_required; } } else c.push(line);
-  saveCart(c); return c.length; }
+  if(!saveCart(c)) throw new Error('CART_STORAGE_BLOCKED'); return c.length; }
 function setLineFile(id,name,path){ const c=cart(); const i=c.findIndex(x=>(x.lid||x.id)===id); if(i<0) return; c[i].file=name||null; c[i].file_url=path||null; saveCart(c); }
 /* التصميم: العميل لازم يحدد — «معايا التصميم» / «تصميم» / «تصميم لوجو» (زي النسخة القديمة) */
 function setLineNotes(id,val){ const c=cart(); const i=c.findIndex(x=>(x.lid||x.id)===id); if(i<0) return; const v=String(val||'').slice(0,300).trim(); if(v) c[i].notes=v; else delete c[i].notes; saveCart(c); }
