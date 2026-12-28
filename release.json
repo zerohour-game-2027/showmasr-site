@@ -1,13 +1,13 @@
 {
- "version": "1.15.08",
- "versionName": "1.15.08",
- "versionCode": 323,
- "vc": 323,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.15.08.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.15.08.apk",
- "apkSha256": "7405b867e318da9058209f44c7e7a05c9e34dcdd1cce7a6389617c2380caa244",
- "sha256": "7405b867e318da9058209f44c7e7a05c9e34dcdd1cce7a6389617c2380caa244",
- "size": 9220677,
- "notes": "• الصفحة الفاضية اللي كانت فوق «حسابي» وباقي الشاشات اتشالت (كانت بتفتح بعد صفحة كاملة فاضية + سبيسر المنتج)\n• المسافة الفاضية تحت «الرئيسية» و«حسابي» اتشالت — كل شاشة بقت بتنتهي عند شريط التابات",
- "lastModified": "2026-12-28T02:45:00Z"
+ "version": "1.15.09",
+ "versionName": "1.15.09",
+ "versionCode": 324,
+ "vc": 324,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.15.09.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.15.09.apk",
+ "apkSha256": "0c6b3d88ecf9ad92674a3bfc30b7720b95a127706bfe1ce34aea87f0ca0be76f",
+ "sha256": "0c6b3d88ecf9ad92674a3bfc30b7720b95a127706bfe1ce34aea87f0ca0be76f",
+ "size": 9273925,
+ "notes": "• الصفحة الفاضية اللي كانت فوق «حسابي» وباقي الشاشات اتشالت\n• المسافة الفاضية تحت «الرئيسية» و«حسابي» اتشالت — كل شاشة بتنتهي عند شريط التابات\n• رقم النسخة اللي في كارت «التحقق من التحديث» بقى مطابق للنسخة الحقيقية",
+ "lastModified": "2026-12-28T02:46:00Z"
 }
