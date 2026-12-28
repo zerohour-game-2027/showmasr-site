@@ -131,8 +131,10 @@ function authMsg(e){
   if(/rate limit|too many|over_/i.test(m)) return 'محاولات كتير — استنى دقيقة وجرب تاني';
   return m;
 }
-async function resolveEmail(ident){
-  var r=await call('/rest/v1/rpc/resolve_login',{auth:false,method:'POST',body:JSON.stringify({ident:identClean(ident)})});
+async function resolveEmail(ident,pw){
+  /* 2026-12-28: resolve_login بقى بيلزم كلمة السر — الإرسال من غيرها كان بيرجّع 404 PGRST202
+     وده كان بيكسر الدخول بالموبايل واسم المستخدم لكل العملاء. بنبعت كلمة السر مع الطلب. */
+  var r=await call('/rest/v1/rpc/resolve_login',{auth:false,method:'POST',body:JSON.stringify({ident:identClean(ident),pw:(pw==null?'':String(pw))})});
   var m=null;
   if(typeof r==='string'){ try{ m=JSON.parse(r); }catch(e){ m=r; } } else { m=r; }
   if(m && typeof m==='object' && m.email) return m.email;
@@ -143,7 +145,9 @@ async function signInIdent(ident,pw){
   var mail=identClean(ident);
   if(!mail) throw new Error('اكتب الإيميل أو الموبايل أو اسم المستخدم');
   if(mail.indexOf('@')<0){
-    var r=await resolveEmail(mail);
+    var r='';
+    try{ r=await resolveEmail(mail,pw); }
+    catch(e){ throw new Error('الإيميل أو كلمة السر مش متطابقين — جرّب تاني بهدوء'); }
     if(!r) throw new Error('الإيميل أو كلمة السر مش متطابقين — جرّب تاني بهدوء');
     mail=r;
   }
