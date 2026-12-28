@@ -18,7 +18,12 @@ import sys
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VER_FILE = os.path.join(SITE, 'sitever.json')
 ASSETS = {'app': 'app.js', 'auth': 'auth.js', 'i18n': 'i18n.js',
-          'css': 'styles.css', 'ordertext': 'ordertext.js'}
+          'css': 'styles.css', 'ordertext': 'ordertext.js',
+          # 2026-12-28: الخمسة دول كانوا بتوكن ثابت (v=1 / v=3) — أي تعديل فيهم كان بياخد
+          # لحد ٤ ساعات عند العميل (كاش الحافة max-age=14400). دلوقتي بيت bump مع كل تعديل،
+          # وأهمهم errlog.js: لو إصلاح فيه ميوصلش، بنفتكر إن مفيش أخطاء وهي موجودة.
+          'errlog': 'errlog.js', 'src': 'src.js', 'consent': 'consent.js',
+          'ga': 'ga.js', 'fbpixel': 'fbpixel.js'}
 SKIP_DIRS = {'admin-web', 'node_modules', '.git', 'preview', '_maintenance'}
 # download.html بيملكه سكربت الإصدار: هو اللي بيرفع ?v= بتاع app.js/styles.css عليه
 # عشان كاش صفحة التحميل يتكسر مع كل إصدار. أي build يكتب عليه بيرجّع التوكنات
