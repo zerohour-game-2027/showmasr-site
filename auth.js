@@ -244,14 +244,13 @@ let _cartSyncT=0, _cartSyncRun=false;
 async function cartPull(){
   const uid=cartUid(); if(!uid) return null;
   try{
-    const rows=await call('/rest/v1/sm_carts?select=items,version,updated_at&user_id=eq.'+encodeURIComponent(uid));
-    const row=Array.isArray(rows)?rows[0]:null;
-    if(!row) return null;
-    const srvItems=cartFromApp(Array.isArray(row.items)?row.items:[]);
+    const raw=await rpc('sm_cart_get',{});
+    const arr=Array.isArray(raw)?raw:(raw&&Array.isArray(raw.items)?raw.items:[]);
+    if(!arr.length) return null;
+    const srvItems=cartFromApp(arr);
     const local=cart();
     const merged=cartMerge(local,srvItems);
     if(merged.length!==local.length||JSON.stringify(merged)!==JSON.stringify(local)) saveCartRaw(merged);
-    setCartVer(Number(row.version)||0);
     return merged;
   }catch(e){ return null; }
 }
@@ -260,18 +259,14 @@ async function cartPush(){
   const uid=cartUid(); if(!uid||_cartSyncRun) return;
   _cartSyncRun=true;
   try{
-    const rows=await call('/rest/v1/sm_carts?select=items,version&user_id=eq.'+encodeURIComponent(uid));
-    const row=Array.isArray(rows)?rows[0]:null;
-    const srvVer=row?(Number(row.version)||0):0;
-    if(row && srvVer>cartVer()){ /* السيرفر أحدث — نقرا ونستبدل */
-      const merged=cartMerge(cart(),cartFromApp(Array.isArray(row.items)?row.items:[]));
-      saveCartRaw(merged); setCartVer(srvVer); return;
-    }
-    const next=cartToApp(cartNorm(cart()));
-    const ver=srvVer+1;
-    await call('/rest/v1/sm_carts?on_conflict=user_id',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},
-      body:JSON.stringify({user_id:uid,items:next,source:'web',version:ver,updated_at:new Date().toISOString()})});
-    setCartVer(ver);
+    /* مسار واحد مع التطبيق: sm_cart_get ثم sm_cart_save (بيستبدل المصفوفة كلها) */
+    const cur=await rpc('sm_cart_get',{});
+    const srv=Array.isArray(cur)?cur:(cur&&Array.isArray(cur.items)?cur.items:[]);
+    const merged=cartMerge(cartFromApp(srv),cart());
+    const next=cartToApp(cartNorm(merged));
+    if(next.length>50) throw new Error('TOO_MANY_ITEMS');
+    await rpc('sm_cart_save',{p_items:next});
+    if(merged.length!==cart().length) saveCartRaw(merged);
   }catch(e){}
   finally{ _cartSyncRun=false; }
 }
@@ -360,7 +355,9 @@ function cartFromApp(items){ return (items||[]).map(lineFromApp); }
 function cartSyncSoon(){ if(!CART_SYNC_ON) return; if(!cartUid()) return; clearTimeout(_cartSyncT); _cartSyncT=setTimeout(function(){ cartPush(); },2000); }
 
 function lineKeyOf(p,extra){ return String(p.id)+'|'+String((extra&&extra.material_id)||'')+'|'+(extra&&extra.print_on?('p'+(extra.print_option_id||'')):'s')+((extra&&Number(extra.tier_q)>0)?('|t'+Number(extra.tier_q)):''); }
-function addToCart(p,qty,extra){ const c=cart(); const key=lineKeyOf(p,extra); const i=c.findIndex(x=>((x.lid||('')+x.id)===key)||((!x.lid)&&x.id===p.id&&(!!x.print_on===(!!(extra&&extra.print_on)))));
+function addToCart(p,qty,extra){ const c=cart(); const key=lineKeyOf(p,extra);
+  /* 2026-12-28: نفس حد التطبيق — البند الـ١١ مرفوض بنفس الرسالة */
+  if(c.length>=10 && !c.some(x=>((x.lid||x.id)===key))) throw new Error('MAX_LINES'); const i=c.findIndex(x=>((x.lid||('')+x.id)===key)||((!x.lid)&&x.id===p.id&&(!!x.print_on===(!!(extra&&extra.print_on)))));
   const line={lid:key,id:p.id,name:p.name,unit:p.qty_unit||'قطعة',per:window.SM.perOf(p),price:window.SM.priceOf(p),qty:Number(qty)||Number(p.min_qty)||1,
     step:Number(p.step||1)||1,min:Number(p.min_qty||1)||1,
     print_min:Number(p.print_min||0)||0,
