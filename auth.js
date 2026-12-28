@@ -362,7 +362,7 @@ function cartToApp(items){ return (items||[]).map(lineToApp); }
 function cartFromApp(items){ return (items||[]).map(lineFromApp); }
 
 /* المفتاح: بيتفتح بعد ما نتأكد إن أول كتابة رجعت ok:true بحساب تجريبي */
-const CART_SYNC_ON=false;
+const CART_SYNC_ON=true;
 function cartSyncSoon(){ if(!CART_SYNC_ON) return; if(!cartUid()) return; clearTimeout(_cartSyncT); _cartSyncT=setTimeout(function(){ cartPush(); },2000); }
 
 function lineKeyOf(p,extra){ return String(p.id)+'|'+String((extra&&extra.material_id)||'')+'|'+(extra&&extra.print_on?('p'+(extra.print_option_id||'')):'s')+((extra&&Number(extra.tier_q)>0)?('|t'+Number(extra.tier_q)):''); }
