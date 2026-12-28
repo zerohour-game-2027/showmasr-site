@@ -217,11 +217,12 @@ function addToCart(p,qty,extra){ const c=cart(); const key=lineKeyOf(p,extra); c
   const line={lid:key,id:p.id,name:p.name,unit:p.qty_unit||'قطعة',per:window.SM.perOf(p),price:window.SM.priceOf(p),qty:Number(qty)||Number(p.min_qty)||1,
     step:Number(p.step||1)||1,min:Number(p.min_qty||1)||1,
     print_min:Number(p.print_min||0)||0,
+    max_qty:(Number(p.max_qty)>0?Number(p.max_qty):null),
     /* قدرة المنتج نفسه على الطباعة — بتتحكم في سطور الطباعة في رسالة الطلب */
     print_enabled:(p.print_enabled!==false),print_mode:p.print_mode||null,
     tiers:(Array.isArray(p.tiers)&&p.tiers.length)?p.tiers:null};
   if(extra){ line.material_id=extra.material_id||null; line.material_name=extra.material_name||null; line.tier_q=(Number(extra.tier_q)>0?Number(extra.tier_q):null); line.tier_t=(Number(extra.tier_t)>0?Number(extra.tier_t):null); if(Number(extra.step)>0) line.step=Number(extra.step); if(Number(extra.min)>0) line.min=Number(extra.min); line.print_on=!!extra.print_on; line.file=extra.file||null; line.file_url=extra.file_url||null; line.print_price=0; line.file_mode=extra.file_mode||null; line.print_color_name=extra.print_color_name||null; line.print_note=extra.print_note||null; line.print_faces=Number(extra.print_faces||1)||1; line.print_option_id=extra.print_option_id||null; line.print_required=!!extra.print_required; }
-  if(i>=0){ c[i].qty=line.qty; c[i].step=line.step; c[i].min=line.min; c[i].per=line.per; c[i].price=line.price; c[i].tiers=line.tiers; if(extra){ c[i].tier_q=line.tier_q; c[i].tier_t=line.tier_t; c[i].material_id=line.material_id; c[i].material_name=line.material_name; c[i].print_on=line.print_on; c[i].file=line.file; c[i].file_url=line.file_url; c[i].print_price=line.print_price; c[i].file_mode=line.file_mode; c[i].print_color_name=line.print_color_name; c[i].print_note=line.print_note; c[i].print_faces=line.print_faces; c[i].print_option_id=line.print_option_id; c[i].print_required=line.print_required; } } else c.push(line);
+  if(i>=0){ c[i].qty=line.qty; c[i].step=line.step; c[i].min=line.min; c[i].per=line.per; c[i].price=line.price; c[i].tiers=line.tiers; if(extra){ c[i].tier_q=line.tier_q; c[i].tier_t=line.tier_t; c[i].max_qty=line.max_qty; c[i].material_id=line.material_id; c[i].material_name=line.material_name; c[i].print_on=line.print_on; c[i].file=line.file; c[i].file_url=line.file_url; c[i].print_price=line.print_price; c[i].file_mode=line.file_mode; c[i].print_color_name=line.print_color_name; c[i].print_note=line.print_note; c[i].print_faces=line.print_faces; c[i].print_option_id=line.print_option_id; c[i].print_required=line.print_required; } } else c.push(line);
   if(!saveCart(c)) throw new Error('CART_STORAGE_BLOCKED'); return c.length; }
 function setLineFile(id,name,path){ const c=cart(); const i=c.findIndex(x=>(x.lid||x.id)===id); if(i<0) return; c[i].file=name||null; c[i].file_url=path||null; saveCart(c); }
 /* التصميم: العميل لازم يحدد — «معايا التصميم» / «تصميم» / «تصميم لوجو» (زي النسخة القديمة) */
@@ -260,6 +261,9 @@ function setQty(id,q){ const c=cart(); const i=c.findIndex(x=>(x.lid||x.id)===id
   const floor=lineFloor(c[i]);
   let n=Math.round(Number(q)||floor); if(n<floor) n=floor;
   if(st>1){ const base=mn; n=base+Math.round((n-base)/st)*st; if(n<floor) n=floor; }
+  /* 2026-12-28: أقصى حد للطلب من اللوحة — لو متحدد، الكمية ميتعدّاه لا بالكتابة ولا بالزيادة */
+  const mx=Number(c[i].max_qty)>0?Number(c[i].max_qty):0;
+  if(mx>0&&n>mx){ n=mx; if(st>1){ n=base+Math.floor((mx-base)/st)*st; if(n<floor) n=floor; } if(n>mx) n=mx; }
   c[i].qty=n; saveCart(c); }
 function bumpQty(id,dir){ const c=cart(); const i=c.findIndex(x=>(x.lid||x.id)===id); if(i<0) return;
   const st=Number(c[i].step||1)||1, mn=Number(c[i].min||1)||1;
