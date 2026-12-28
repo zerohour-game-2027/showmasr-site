@@ -709,4 +709,18 @@ window.__SM_PAINT();
   setTimeout(sync,400); setTimeout(sync,1500);
 })();
 </script>
+<script>
+/* 2026-12-28: لو بيانات المنتج ماجتش (شبكة قطعت أو المنتج مش موجود) الصفحة كانت تفضل
+   على «جارٍ التحميل…» للأبد — العميل يستنى ويمشي من غير ما يعرف إن فيه حاجة فشلت. */
+(function(){
+  function fail(){
+    var pd=document.getElementById('pd'); if(!pd) return;
+    if(!/جارٍ التحميل/.test(pd.textContent||'')) return;
+    pd.innerHTML='<div class="empty">تعذّر تحميل بيانات المنتج — تحقّق من اتصالك بالإنترنت وحاول مرة أخرى. <a href="#" onclick="location.reload();return false" style="color:var(--or);font-weight:800">إعادة المحاولة</a> — أو <a href="/groups.html" style="color:var(--or);font-weight:800">تصفّح كل الأقسام</a>.</div>';
+    try{ if(window.SM_ERR) SM_ERR('product-load','لم تُحمّل بيانات المنتج',''); }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(fail,9000); });
+  else setTimeout(fail,9000);
+})();
+</script>
 </body></html>
