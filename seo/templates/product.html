@@ -24,6 +24,11 @@ window.__SM_PAINT = async function(){
  document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
  try{
   const rows=await SM.api('products?select=*,product_materials(id,name,prices,images,specs,active,min_qty,qty_step,print_min)&id=eq.'+encodeURIComponent(id));
+  /* 2026-12-28: قاعدة الفئة. الترتيب: قيمة المنتج، وبعدها قيمة الفئة، وبعدها الافتراضي القديم.
+     كل أعمدة الفئة بتتبعت NULL، فطول ما هي NULL كل منتج بيحل بنفس قيمته النهاردة بالظبط. */
+  let G={};
+  try{ const _gid=(rows[0]&&rows[0].group_id)||''; if(_gid){ const gr=await SM.api('product_groups?select=*&id=eq.'+encodeURIComponent(_gid)); G=(gr&&gr[0])||{}; } }catch(e){ G={}; }
+  const PV=function(k,fb){ const v=p[k]; if(v!==null&&v!==undefined) return v; const gv=G[k]; if(gv!==null&&gv!==undefined) return gv; return fb; };
   const p=rows[0]; if(!p) throw 0;
   /* المنتج المقفول/المخفي في اللوحة مايظهرش للعميل: صفحة "المنتج مش متاح" من غير أضف للسلة */
   if(p.active===false){ try{SM.setMeta('المنتج مش متاح | شومصر','هذا المنتج غير متاح حاليًا — تصفّح بقية منتجات شومصر.')}catch(e){}
@@ -40,13 +45,13 @@ window.__SM_PAINT = async function(){
   const sizes=(p.opt1||[]); const mats=(p.product_materials||[]).filter(m=>m.active!==false&&m.name);
   const unit=p.qty_unit||'قطعة';
   /* 2026-12-27: print_mode بأي تسمية (print_only / printed_only) — والمجهول بيرجع للسلوك الافتراضي */
-  const RAW_MODE=String(p.print_mode||'').trim().toLowerCase();
-  const MODE=(RAW_MODE==='printed_only')?'print_only':(RAW_MODE||(p.print_enabled?'plain_and_print':'plain_only'));
-  const REQ=!!p.print_required;   /* الطباعة إجبارية؟ (من اللوحة) */
-  const PMIN=Number(p.print_min||0);
-  const MIN0=Number(p.min_qty||1);
+  const RAW_MODE=String(PV('print_mode','')||'').trim().toLowerCase();
+  const MODE=(RAW_MODE==='printed_only')?'print_only':(RAW_MODE||(PV('print_enabled',false)?'plain_and_print':'plain_only'));
+  const REQ=!!PV('print_required',false);   /* الطباعة إجبارية؟ (من اللوحة) */
+  const PMIN=Number(PV('print_min',0)||0);
+  const MIN0=Number(PV('min_qty',1)||1);
   let MIN=((MODE==='print_only'||REQ)&&PMIN)?Math.max(MIN0,PMIN):MIN0;
-  let STEP=Number(p.step||p.qty_step||1)||1;
+  let STEP=Number(PV('step',p.qty_step)||1)||1;
   /* خامات/ألوان المنتج: كل واحدة ليها صورها وسعرها وحدها الأدنى */
   const MATS=(mats||[]).map(function(m){ return {id:m.id,name:m.name,specs:m.specs||'',
       images:(m.images||[]).map(function(x){return SM.img(x);}).filter(Boolean),
@@ -61,17 +66,17 @@ window.__SM_PAINT = async function(){
     var base=matBase(), best=null;
     var list=[];
     /* شرائح الداتا شكلها {q:500,t:850} = الكمية دي بإجمالي 850 — بنقبل الشكلين */
-    if(Array.isArray(p.tiers)) list=list.concat(p.tiers.map(t=>({min:Number(t.q!=null?t.q:(t.min_qty||t.min||t.qty||0)),price:Number(t.t!=null?t.t:(t.price||t.unit_price||0))})));
-    if(p.qty_discounts&&typeof p.qty_discounts==='object'&&!Array.isArray(p.qty_discounts)){
-      Object.keys(p.qty_discounts).forEach(function(k){ var v=p.qty_discounts[k]; var n=Number(k)||0;
+    if(Array.isArray(PV('tiers',null))) list=list.concat(PV('tiers',null).map(t=>({min:Number(t.q!=null?t.q:(t.min_qty||t.min||t.qty||0)),price:Number(t.t!=null?t.t:(t.price||t.unit_price||0))})));
+    if(PV('qty_discounts',null)&&typeof PV('qty_discounts',null)==='object'&&!Array.isArray(PV('qty_discounts',null))){
+      Object.keys(PV('qty_discounts',null)).forEach(function(k){ var v=PV('qty_discounts',null)[k]; var n=Number(k)||0;
         if(typeof v==='number'){ list.push({min:n,price:v}); } else if(v&&typeof v==='object'){ list.push({min:n,price:Number(v.price||v.unit_price||0)}); } });
     }
     list.filter(x=>x.min>0&&x.price>0).sort((a,b)=>a.min-b.min).forEach(function(t){ if(q>=t.min) best=t.price; });
     return best||base;
   }
   /* الإجمالي الصح للكمية: أكبر شريحة + الباقي بالسعر المفرد */
-  function totalFor(q){ return SM.tierTotal(matBase(),SM.perOf(p),q,p.tiers); }
-  function tierUnit(q){ var t=SM.tierHit(q,p.tiers); return (t?t.q:SM.perOf(p)); }
+  function totalFor(q){ return SM.tierTotal(matBase(),SM.perOf(p),q,PV('tiers',null)); }
+  function tierUnit(q){ var t=SM.tierHit(q,PV('tiers',null)); return (t?t.q:SM.perOf(p)); }
   function money(n){ return SM.money(n); }
   window.waLogo=function(){
     var q=normQ(document.getElementById('qty').value);
@@ -131,7 +136,7 @@ window.__SM_PAINT = async function(){
   /* أنواع الطباعة من القايمة اللي اللوحة بتربطها في products.print_option_ids (جدول print_options) */
   let PRINT_OPTS=[];
   try{
-    var _poids=Array.isArray(p.print_option_ids)?p.print_option_ids:[];
+    var _PO=PV('print_option_ids',null); var _poids=Array.isArray(_PO)?_PO:[];
     if(_poids.length){
       var _poRows=await SM.apiCat('print_options?select=id,name,note,sort,active&active=eq.true&order=sort');
       var _poBy={}; (_poRows||[]).forEach(function(o){ _poBy[o.id]=o; });
@@ -163,7 +168,8 @@ window.__SM_PAINT = async function(){
     return !/ديجيتال|ألوان كاملة|اوفست|أوفست/i.test(String(PRINT_NOTE||''));
   })();
   /* سويتش «اسم اللون» لكل منتج من اللوحة؛ لو مش متحدد بنستخدم قاعدة النوع */
-  const NEEDS_COLOR=(p.print_color_names===true)?true:((p.print_color_names===false)?false:NEEDS_COLOR_DEFAULT);
+  const _PCN=PV('print_color_names',null);
+  const NEEDS_COLOR=(_PCN===true)?true:((_PCN===false)?false:NEEDS_COLOR_DEFAULT);
   const baseLine=`أقل كمية ${SM.money(MIN0)} ${unit}${STEP>1?' — بتزيد بـ '+SM.money(STEP):''}`;
   const plain=(MODE==='print_only')?'':(MODE==='plain_and_print'&&!IS_PRINT_CAT)?`سادة: ${baseLine}`:baseLine;
   const printed=(MODE!=='plain_only'&&PMIN)?`مطبوع: أقل كمية ${SM.money(PMIN)} ${unit} — <span id="printedTxt">${SM.esc(printLabel())}</span>`:'';
@@ -244,7 +250,7 @@ window.__SM_PAINT = async function(){
       say('الطباعة بتبدأ من '+PMIN+' '+unit+' — لو عايز كمية أقل اختار «سادة».');
     }
     if(HASP){
-      var _th=SM.tierHit(q,p.tiers);
+      var _th=SM.tierHit(q,PV('tiers',null));
       pv.textContent=money(_th?_th.t:tierPrice(q))+' ج.م';
       var _pu=document.getElementById('priceUnit'); if(_pu) _pu.textContent='/ '+SM.bdi(_th?_th.q:SM.perOf(p))+' '+unit;
       hintEl.innerHTML='الإجمالي التقديري: <b style="color:var(--or);font-size:14px">'+SM.bdi(money(totalFor(q))+' ج.م')+'</b> <span style="opacity:.72">لـ '+SM.bdi(q)+' '+unit+'</span>';
@@ -268,7 +274,7 @@ window.__SM_PAINT = async function(){
   (function(){
     var w=document.getElementById('custWrap'); if(!w) return;
     /* المقاس المخصوص متاح افتراضيًا — الإدارة تقفله من مفتاح المنتج (custom_size_enabled) */
-    if(p.custom_size_enabled===false){ w.innerHTML=''; w.style.display='none'; return; }
+    if(PV('custom_size_enabled',true)===false){ w.innerHTML=''; w.style.display='none'; return; }
     var href='/custom.html?p='+encodeURIComponent(p.id);
     w.innerHTML='<div class="printbox"><div class="printlab">مقاس أو شكل مخصوص</div>'
       +'<div class="min" style="margin-top:6px;line-height:1.9">لم تجد المقاس المطلوب؟ اطلب مقاسًا مخصوصًا — اكتب المقاس والكمية وارفع التصميم وصورة الشكل، ويصلك الرد على بريدك.</div>'
