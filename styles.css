@@ -362,6 +362,7 @@ html[data-theme="dark"] header.top{background:linear-gradient(100deg,#DA5B1F 0%,
 html[data-theme="dark"] .hero{filter:saturate(.85)}
 html[data-theme="dark"] .p{border-color:var(--line);box-shadow:0 6px 18px rgba(0,0,0,.35)}
 html[data-theme="dark"] .p:hover{box-shadow:0 16px 34px rgba(0,0,0,.5)}
+html[data-theme="dark"] .wabox{color:#4CAF7D;border-color:rgba(76,175,125,.45);background:rgba(76,175,125,.12)}
 html[data-theme="dark"] .info,html[data-theme="dark"] .desc{background:var(--card);border-color:var(--line)}
 html[data-theme="dark"] body{background:var(--cream);color:var(--ink)}
 html[data-theme="dark"] .catbar{background:var(--card);border-color:var(--line)}

@@ -436,7 +436,7 @@ function contact(){
       <div><b>تواصل مع شومصر</b><div class="row">خط ساخن: <a href="${HOT_TEL_HREF}">${HOT_TEL}</a></div>
       <div class="row">واتساب: <a href="${WA_LINK}">${WA_DISP}</a></div>
       <div class="row">إيميل: <a href="mailto:${MAIL}">${MAIL}</a></div>
-      <div class="row">جوجل: <a href="${G_REVIEWS}" target="_blank" rel="noopener" data-notr data-nar="${G_REVIEWS_AR}" data-nen="${G_REVIEWS_EN}" data-nfr="${G_REVIEWS_FR}" data-nde="${G_REVIEWS_DE}" style="color:#B07B00;font-weight:800">${G_REVIEWS_AR}</a></div></div></div>
+      <div class="row">جوجل: <a href="${G_REVIEWS}" target="_blank" rel="noopener" data-notr data-nar="${G_REVIEWS_AR}" data-nen="${G_REVIEWS_EN}" data-nfr="${G_REVIEWS_FR}" data-nde="${G_REVIEWS_DE}" style="color:#8A5F00;font-weight:800">${G_REVIEWS_AR}</a></div></div></div>
     <div class="cfollow"><b>تابعنا</b>${socialRow()}</div></div>`;
 }
 /* ---- الفوتر: سطر الحقوق + شريط الهاشتاجات + جملة البحث (كلها من إعدادات المتجر) ---- */
@@ -511,7 +511,7 @@ function footer(){
      <a href="${HOT_TEL_HREF}" style="display:block;margin-top:4px">خط ساخن ${HOT_TEL}</a>
      <a href="mailto:${MAIL}" style="display:block;margin-top:4px">${MAIL}</a>
      <a href="https://share.google/EcyxUO2w2sXqye2iA" target="_blank" rel="noopener" style="display:block;margin-top:4px">مكاننا على الخريطة</a>
-     <a href="${G_REVIEWS}" target="_blank" rel="noopener" data-notr data-nar="${G_REVIEWS_AR}" data-nen="${G_REVIEWS_EN}" data-nfr="${G_REVIEWS_FR}" data-nde="${G_REVIEWS_DE}" style="display:block;margin-top:4px;color:#B07B00;font-weight:800">${G_REVIEWS_AR}</a>
+     <a href="${G_REVIEWS}" target="_blank" rel="noopener" data-notr data-nar="${G_REVIEWS_AR}" data-nen="${G_REVIEWS_EN}" data-nfr="${G_REVIEWS_FR}" data-nde="${G_REVIEWS_DE}" style="display:block;margin-top:4px;color:#8A5F00;font-weight:800">${G_REVIEWS_AR}</a>
      <a href="/privacy.html" style="display:block;margin-top:4px">سياسة الخصوصية</a>
      <a href="/terms.html" style="display:block;margin-top:4px">الشروط والأحكام</a></div></div>
    <div class="fbar"><div class="fcopy" id="smCopy">${esc(smCopyDefault())}</div>
@@ -889,7 +889,7 @@ function printLine(l){
 /* نص طلب السلة: بلوك منفصل لكل بند + فاصل سطر فاضي + مقاس كامل + إجمالي محسوب من البنود */
 /* نص الطلب بالفورمة القديمة اللي محمود رجّع لها (٢٢ ديسمبر ٦:٣٦ م):
    رقم الطلب فوق، بيانات العميل، عدد البنود، فاصل، وكل بند بأسطره (المقاس/الكمية/الطباعة/التصميم/الملف/سعر البند)،
-   ثم المنتجات والإجمالي المبدئي والسطرين الختاميين. البند السادة مالوش أي سطر طباعة/تصميم/ملف. */
+   ثم المنتجات والإجمالي والسطرين الختاميين. البند السادة مالوش أي سطر طباعة/تصميم/ملف. */
 function sepLine(){ return '------------------'; } /* ١٨ شرطة في سطر لوحدها */
 function sizeOf(l){
   if(l.size) return String(l.size).trim();
@@ -952,11 +952,11 @@ function cartWaText(o){
   /* مجموع البنود هو الأصل — بنستخدم إجمالي السيرفر بس لو البنود مش مسعّرة */
   var total=sum>0?sum:((o.total!=null&&Number(o.total)>0)?Number(o.total):0);
   L.push('المنتجات: '+money(total)+' ج.م');
-  L.push('الإجمالي المبدئي: '+money(total)+' ج.م');
+  L.push('الإجمالي: '+money(total)+' ج.م');
   /* بند من غير سعر (مقاس مخصوص أو منتج لسه مسعّرش): الطلب لازم يبان إن فيه بند مستني عرض سعر */
   if(ask) L.push('توجد بنود بمقاس خاص تُسعَّر بعرض سعر.');
-  L.push('السعر النهائي بيتأكد مع فريق شومصر قبل التنفيذ.');
-  if(anyPrint) L.push('السعر ده سادة. تكلفة الطباعة والتصميم بتتحسب من فريق المبيعات وبتتضاف على فاتورتك حسب الشكل المطلوب.');
+  L.push('أي تكلفة غير مشمولة — الطباعة في البنود السادة، أو التصميم، أو الشحن — تُضاف على حدة ويتم الاتفاق عليها على واتساب قبل التنفيذ.');
+  if(anyPrint) L.push('السعر المذكور هو سعر البند بالمواصفات المختارة، وتُضاف تكلفة الطباعة والتصميم على حدة.');
   return L.join('\n');
 }
 function orderText(o){
@@ -1817,7 +1817,7 @@ function smApplyRemote(v){
     return '<div class="revform" id="revForm">'
       +'<h3 style="margin-top:18px">اكتب تقييمك</h3>'
       +'<div id="revStars" style="display:flex;gap:6px;margin:8px 0 10px" role="radiogroup" aria-label="تقييم بالنجوم">'
-      +[1,2,3,4,5].map(function(i){ return '<button type="button" data-st="'+i+'" aria-label="'+i+' من ٥" style="background:none;border:0;padding:0;cursor:pointer;font-size:26px;line-height:1;color:'+(i<=PICKED?'#E85D04':'#D8D2C8')+'">★</button>'; }).join('')
+      +[1,2,3,4,5].map(function(i){ return '<button type="button" data-st="'+i+'" aria-label="'+i+' من ٥" style="background:none;border:0;padding:0;cursor:pointer;font-size:26px;line-height:1;color:'+(i<=PICKED?'#C24E00':'#D8D2C8')+'">★</button>'; }).join('')
       +'</div>'
       +'<textarea id="revBody" rows="3" maxlength="600" placeholder="اكتب تجربتك مع المنتج (اختياري)" style="width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:13px;background:var(--card);color:var(--ink);resize:vertical"></textarea>'
       +'<div id="revMsg" style="font-size:12.5px;font-weight:800;margin-top:8px;display:none"></div>'
@@ -1837,7 +1837,7 @@ function smApplyRemote(v){
       box.addEventListener('click',function(e){
         var b=e.target.closest('[data-st]'); if(!b) return;
         PICKED=Number(b.getAttribute('data-st'))||0;
-        [].forEach.call(box.children,function(c){ c.style.color=(Number(c.getAttribute('data-st'))<=PICKED)?'#E85D04':'#D8D2C8'; });
+        [].forEach.call(box.children,function(c){ c.style.color=(Number(c.getAttribute('data-st'))<=PICKED)?'#C24E00':'#D8D2C8'; });
       });
     }
     if(btn&&!btn.getAttribute('data-bound')){

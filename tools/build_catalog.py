@@ -53,6 +53,18 @@ def main():
         if k in ('release_customer', 'release_admin'):
             rel[k] = row.get('value')
     out['products'] = [p for p in (out.get('products') or []) if not is_test_row(p.get('id'), p.get('name'))]
+    # نصوص أوصاف لسه في الداتابيز بالصيغة القديمة (بتوحي إن السعر مبدئي).
+    # مطابقة بالحرف الكامل بس. أول ما الصف يتعدل في الداتابيز يبقى مالهوش أثر.
+    DESC_FIXES = {
+        '• التسعير بيتحدد من فريق شومصر حسب المقاس والكمية، والإجمالي بيظهر مبدئي لحد ما نأكده.':
+        '• يُحدَّد السعر حسب المقاس والكمية، ويُبلَّغ به العميل قبل التنفيذ.',
+    }
+    for _p in out['products']:
+        _d = _p.get('description')
+        if isinstance(_d, str) and _d:
+            for _a, _b in DESC_FIXES.items():
+                if _a in _d:
+                    _p['description'] = _d = _d.replace(_a, _b)
     # مفاتيح داخلية مش للعرض — الملف عام، فالفلاج بتاع البناء مايدخلش
     HIDDEN = {'site_build_request'}
     out['settings'] = [r for r in (out.get('settings') or []) if str(r.get('key')) not in HIDDEN]
