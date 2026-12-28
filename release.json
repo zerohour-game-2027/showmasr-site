@@ -1,13 +1,13 @@
 {
- "version": "1.15.12",
- "versionName": "1.15.12",
- "versionCode": 327,
- "vc": 327,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.15.12.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.15.12.apk",
- "apkSha256": "01e7a95f3bcc5a35005bc83d59d10eea96ef3d357d70f7d19d40dd9548f92125",
- "sha256": "01e7a95f3bcc5a35005bc83d59d10eea96ef3d357d70f7d19d40dd9548f92125",
- "size": 9364037,
- "notes": "• رجوع الحرف لو صورة الحساب مامتحملتش\n• إصلاح ختم النسخة وترجمات صفحة الخصوصية",
- "lastModified": "2026-12-28T02:38:00Z"
+ "version": "1.15.13",
+ "versionName": "1.15.13",
+ "versionCode": 328,
+ "vc": 328,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.15.13.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.15.13.apk",
+ "apkSha256": "b227a89dbf0cd34fe02f9813a529c33cab88ac09745b68ffd73161af1e0e36d5",
+ "sha256": "b227a89dbf0cd34fe02f9813a529c33cab88ac09745b68ffd73161af1e0e36d5",
+ "size": 9392709,
+ "notes": "• تتبّع خطوات القفل وقياس الذاكرة — نسخة تشخيص، مفيش أي تغيير في الشكل",
+ "lastModified": "2026-12-28T02:42:00Z"
 }
