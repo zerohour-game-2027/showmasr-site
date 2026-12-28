@@ -23,7 +23,9 @@ SKIP_DIRS = {'admin-web', 'node_modules', '.git', 'preview', '_maintenance'}
 # download.html بيملكه سكربت الإصدار: هو اللي بيرفع ?v= بتاع app.js/styles.css عليه
 # عشان كاش صفحة التحميل يتكسر مع كل إصدار. أي build يكتب عليه بيرجّع التوكنات
 # لقيم أقدم وده بيخلّي المتصفح يستخدم نسخة قديمة ويكسر تحديث التطبيق عند العميل.
-SKIP_FILES = {'download.html'}
+# 2026-12-28: download.html بقى زي أي صفحة — سكربت الإصدار اللي كان بيديره اتشال،
+# وسابه بنسخ قديمة (app.js eg4 / styles ct6) فالعملاء كانوا بياخدوا نسخة قديمة.
+SKIP_FILES = set()
 
 
 def load():
