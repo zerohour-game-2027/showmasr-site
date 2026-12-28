@@ -561,60 +561,56 @@ window.__SM_PAINT = async function(){
   renderPrint();
   try{ if(window.SM_FB) SM_FB.track('ViewContent',{content_type:'product',content_ids:[String(p.id)],content_name:p.name,content_category:(_gname||p.cat||''),value:totalFor(MIN),currency:'EGP'}); }catch(e){}
 
-  /* ---- منتجات مشابهة: نفس القسم الأول، وبعدين أقسام قريبة ---- */
+  /* ---- 2026-12-28: «منتجات مماثلة» بنفس بلوك التطبيق بالظبط:
+     عنوان + «اسحب لليسار تشوف أكتر»، كارت بإطار حوالين الشريط، الشريط بيتحرك لوحده وبيقف عند اللمس،
+     والكارت كله بيفتح صفحة المنتج — مفيش إضافة سريعة من الشريط. ---- */
   (async function(){
     try{
-      var REL={'g-box':['g-bags','g-zipper','g-cards'],'g-bags':['g-box','g-zipper','g-cards'],
-               'g-zipper':['g-bags','g-box','g-cards'],'g-butter':['g-kraft','g-zipper','g-bags'],
-               'g-kraft':['g-butter','g-hessian','g-bags'],'g-hessian':['g-kraft','g-butter','g-bags'],
-               'g-straw':['g-butter','g-zipper','g-kraft'],
-               'g-cards':['g-sticker','g-brochure','g-ticket'],'g-sticker':['g-cards','g-brochure','g-ticket'],
-               'g-brochure':['g-cards','g-sticker','g-ticket'],'g-ticket':['g-cards','g-sticker','g-brochure']};
       var wrap=document.getElementById('simWrap'); if(!wrap) return;
+      var SEL='products?select=id,name,name_en,name_fr,name_de,group_id,cat,base,per,min_qty,qty_unit,images,tiers,product_materials(prices,active)&active=eq.true&parent_id=is.null';
       function locName(x){ var L='ar'; try{ L=(window.SM_I18N&&SM_I18N.lang&&SM_I18N.lang())||localStorage.getItem('sm_lang')||'ar'; }catch(e){} L=String(L).slice(0,2); return L==='ar'?(x.name||''):(x['name_'+L]||x.name_en||x.name||''); }
-      var SEL='products?select=id,name,name_en,name_fr,name_de,group_id,cat,base,min_qty,step,qty_unit,images,opt1,tiers,qty_discounts,print_mode,print_enabled,print_min,print_note,product_materials(name,prices,active)&active=eq.true&parent_id=is.null';
-      /* مجموعة واسعة: نفس القسم + أقسام قريبة + عيّنة عشوائية من كل المنتجات، وبعدين نختار ٤ عشوائي */
-      function ok(x){ return x && x.id!==p.id && (x.group_id||'')!=='g-rollup' && !/رول\s*اب/.test(x.name||''); }
-      var POOL={}, pool=[];
-      function push(x){ if(!ok(x)) return; if(!SM.hasPrice(x)) return; if(POOL[x.id]) return; POOL[x.id]=1; pool.push(x); }
-      /* مصدر عشوائي واسع: كل المنتجات أولًا (خلط بين الأقسام)، وبعدين نفس القسم كضمان لو المجموعة صغيرة */
+      function ok(x){ if(!x||x.id===p.id) return false; if((x.group_id||'')==='g-rollup') return false; if(/رول\s*اب/.test(x.name||'')) return false; return SM.hasPrice(x); }
       var all=await SM.api(SEL+'&limit=300');
-      (all||[]).forEach(push);
-      if(p.group_id){
-        var same=await SM.api(SEL+'&group_id=eq.'+encodeURIComponent(p.group_id)+'&limit=50');
-        (same||[]).forEach(push);
-      }
-      /* خلط حقيقي (Fisher–Yates) */
-      for(var k=pool.length-1;k>0;k--){ var j=Math.floor(Math.random()*(k+1)); var tmp=pool[k]; pool[k]=pool[j]; pool[j]=tmp; }
-      /* ٤ كروت، وبحد أقصى ٢ من نفس القسم عشان التنويع */
-      var list=[], perGroup={};
-      for(var z=0; z<pool.length && list.length<8; z++){
-        var x=pool[z], g=(x.group_id||'');
-        if((perGroup[g]||0)>=2 && pool.length>6) continue;
-        perGroup[g]=(perGroup[g]||0)+1; list.push(x);
-      }
-      for(var z2=0; z2<pool.length && list.length<8; z2++){ if(list.indexOf(pool[z2])<0) list.push(pool[z2]); }
+      var pool=(all||[]).filter(ok);
+      if(!pool.length) return;
+      var cat=String(p.cat||'');
+      function shuf(arr){ arr=arr.slice(); for(var i=arr.length-1;i>0;i--){ var k=Math.floor(Math.random()*(i+1)); var t=arr[i]; arr[i]=arr[k]; arr[k]=t; } return arr; }
+      var same=pool.filter(function(x){ return String(x.cat||'')===cat; });
+      var other=pool.filter(function(x){ return String(x.cat||'')!==cat; });
+      var pickNear=shuf(same).slice(0,Math.min(3,same.length));
+      var byCat={}; shuf(other).forEach(function(x){ var k=String(x.cat||''); (byCat[k]=byCat[k]||[]).push(x); });
+      var keys=shuf(Object.keys(byCat)), pickFar=[], need=9-pickNear.length, guard=0;
+      while(pickFar.length<need && keys.length && guard<300){ var k2=keys[guard%keys.length], arr2=byCat[k2]; if(arr2&&arr2.length) pickFar.push(arr2.shift()); guard++; }
+      var list=shuf(pickNear.concat(pickFar)).slice(0,10);
+      if(list.length<6 && pool.length>list.length){ var rest=shuf(pool.filter(function(x){ return list.indexOf(x)<0; })); list=shuf(list.concat(rest.slice(0,Math.min(10-list.length,6)))); }
       if(!list.length) return;
+      function card(x){
+        var u=SM.img((x.images||[])[0])||SM.cover(x.group_id);
+        var hp=SM.hasPrice(x);
+        var price=hp?(SM.money(SM.priceOf(x))+' '+SM.cur()):'حسب المقاس';
+        return '<a class="simcard" href="/p/'+encodeURIComponent(x.id)+'.html">'
+         + '<span class="simim">'+(u?'<img src="'+u+'" alt="'+SM.esc(locName(x))+'" loading="lazy" decoding="async">':SM.ICON)+'</span>'
+         + '<span class="simnm" data-notr="1">'+SM.bdi(locName(x))+'</span>'
+         + '<span class="simpr">'+(hp?'<i class="simfrom">من</i>':'')+price+'<span class="simplus" aria-hidden="true">+</span></span></a>';
+      }
       wrap.style.display='';
       wrap.innerHTML='<div class="simbox">'
-       + '<div class="simhead"><h2>منتجات مشابهة</h2><span>'+SM.arCount(list.length,'product')+'</span></div>'
-       + '<div class="simtrack" id="simTrack">'+list.map(function(x){
-          var u=SM.img((x.images||[])[0])||SM.cover(x.group_id);
-          var hp=SM.hasPrice(x);
-          return '<div class="simcard">'
-           + '<a class="simim" href="/p/'+encodeURIComponent(x.id)+'.html">'+(u?'<img src="'+u+'" alt="'+SM.esc(locName(x))+'" loading="lazy" decoding="async">':SM.ICON)+'</a>'
-           + '<button type="button" class="simadd" data-add="'+SM.esc(x.id)+'" aria-label="أضف للسلة">+</button>'
-           + '<a class="simnm" href="/p/'+encodeURIComponent(x.id)+'.html" style="text-decoration:none;color:inherit">'+'<span data-notr="1">'+SM.bdi(locName(x))+'</span></a>'
-           + '<span class="simpr">'+(hp?SM.money(SM.priceOf(x))+' ج.م':'سعر خاص بالمقاس')+'</span></div>';
-        }).join('')+'</div></div>';
-      wrap.querySelectorAll('[data-add]').forEach(function(b){
-        b.onclick=function(){
-          var it=null; for(var i=0;i<list.length;i++){ if(list[i].id===b.getAttribute('data-add')) it=list[i]; }
-          if(!it) return;
-          try{ AUTH.addToCart(it, Number(it.min_qty)||1, null); SM.updateCartBadge(); b.textContent='✓'; b.classList.add('done'); }
-          catch(e){ b.textContent='يرجى المحاولة مرة أخرى'; }
-        };
-      });
+        + '<div class="simhead"><h2>منتجات مماثلة</h2><span>اسحب لليسار تشوف أكتر</span></div>'
+        + '<div class="simwrap"><div class="simtrack" id="simTrack">'+list.map(card).join('')+'</div></div></div>';
+      var tr=document.getElementById('simTrack'); if(!tr) return;
+      var paused=false, dir=1, rtl=false;
+      try{ rtl=(getComputedStyle(tr).direction==='rtl'); }catch(e){}
+      ['pointerdown','touchstart','mouseenter'].forEach(function(ev){ tr.addEventListener(ev,function(){ paused=true; },{passive:true}); });
+      ['pointerup','touchend','mouseleave'].forEach(function(ev){ tr.addEventListener(ev,function(){ paused=false; },{passive:true}); });
+      setInterval(function(){
+        try{
+          if(paused) return;
+          var max=tr.scrollWidth-tr.clientWidth; if(max<=4) return;
+          var pos=Math.abs(tr.scrollLeft);
+          if(pos>=max-1) dir=-1; else if(pos<=0) dir=1;
+          tr.scrollLeft += (rtl?-1:1)*dir*1.5;
+        }catch(e){}
+      },50);
     }catch(e){}
   })();
 
