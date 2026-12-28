@@ -191,7 +191,10 @@ async function redeemResetCode(ident,code,newPassword){
   return await call('/rest/v1/rpc/redeem_reset_code',{auth:false,method:'POST',body:JSON.stringify({p_ident:String(ident||'').trim(),p_code:String(code||'').trim(),p_new:newPassword})});
 }
 const CART='sm_web_cart';
-function cart(){ try{ return JSON.parse(localStorage.getItem(CART)||'[]'); }catch(e){ return []; } }
+/* 2026-12-28: لو السلة المحفوظة باظت (JSON مكسور) العميل كان بيلاقيها فاضية من غير أي تفسير.
+   دلوقتي بنمسح المكسور ونقول له بصراحة إن السلة اللي كانت محفوظة ضاعت. */
+function cart(){ try{ var raw=localStorage.getItem(CART); if(!raw) return []; var v=JSON.parse(raw); return Array.isArray(v)?v:[]; }
+  catch(e){ try{ localStorage.removeItem(CART); }catch(_e){} cartFail('السلة المحفوظة عندك باظت — ضيف المنتجات من جديد.'); return []; } }
 /* 2026-12-28: لو المتصفح رافض يخزّن (تصفح خاص / المساحة ممتلئة) العميل كان بيضغط
    «أضف للسلة» وميحصلش أي حاجة وميفهمش ليه — بنطلّع له رسالة واضحة بدل السكوت. */
 function cartFail(){
@@ -200,7 +203,7 @@ function cartFail(){
     if(!el){ el=document.createElement('div'); el.id='smCartFail'; el.setAttribute('role','alert');
       el.style.cssText='position:fixed;inset-inline:0;bottom:0;z-index:9999;background:#C0390F;color:#fff;padding:12px 16px;font:700 13px/1.7 system-ui,sans-serif;text-align:center';
       document.body.appendChild(el); }
-    el.textContent='المتصفح مش مسموح له يحفظ السلة — افتح الموقع في نافذة عادية (مش تصفح خاص)، أو اطلب على واتساب.';
+    el.textContent=arguments.length&&arguments[0]?arguments[0]:'المتصفح مش مسموح له يحفظ السلة — افتح الموقع في نافذة عادية (مش تصفح خاص)، أو اطلب على واتساب.';
     setTimeout(function(){ try{ if(el.parentNode) el.parentNode.removeChild(el); }catch(e){} }, 12000);
   }catch(e){}
 }

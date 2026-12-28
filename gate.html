@@ -65,7 +65,7 @@ body.sm-bars-fixed .gate{min-height:calc(100vh - var(--smbars,152px))}
  </div>
  <div class="gmsg" id="msg"></div>
 </div></div>
-<script src="/src.js?v=1"></script><script src="/ordertext.js?v=20261228fa3"></script><script src="app.js?v=20261228prod2"></script><script src="auth.js?v=20261228cart2"></script><script src="i18n.js?v=20261228sim1"></script><script>
+<script src="/src.js?v=1"></script><script src="/ordertext.js?v=20261228fa3"></script><script src="app.js?v=20261228prod2"></script><script src="auth.js?v=20261228sess1"></script><script src="i18n.js?v=20261228sim1"></script><script>
 const msg=t=>document.getElementById('msg').textContent=t||'';
 document.getElementById('bIn').onclick=()=>{document.getElementById('fIn').style.display='block';document.getElementById('fUp').style.display='none';};
 document.getElementById('bUp').onclick=()=>{document.getElementById('fUp').style.display='block';document.getElementById('fIn').style.display='none';};
@@ -90,7 +90,24 @@ smHash();window.addEventListener('hashchange',smHash);
   }catch(e){}
 })();
 function gateNext(){try{var n=new URLSearchParams(location.search).get('next')||'';n=n.replace(/^\/+/,'');if(/^[a-z0-9._\-\/]+\.html(\?[a-z0-9=&_\-]*)?$/i.test(n))return '/'+n;}catch(e){}return '/';}
-(async function(){ try{ const s=await AUTH.ensure(); if(s){ location.replace('/'); } }catch(e){} })();
+(async function(){
+  /* 2026-12-28: لو الجلسة المحفوظة باظت (refresh token ميت) العميل كان بيرجع للبوابة من غير أي تفسير.
+     بنمسح الجلسة الميتة ونقول له بالعربي إنه محتاج يدخل تاني. */
+  try{
+    const had=!!AUTH.sess();
+    const s=await AUTH.ensure();
+    if(s){ location.replace('/'); return; }
+    if(had){
+      try{ if(AUTH.clear) AUTH.clear(); }catch(_e){}
+      var _n=document.getElementById('authNote');
+      if(!_n){ _n=document.createElement('div'); _n.id='authNote'; _n.setAttribute('role','status');
+        _n.style.cssText='margin:0 0 12px;padding:10px 12px;border:1px solid var(--line,#e7e2dc);border-radius:12px;background:var(--card,#fff);color:var(--ink,#241d18);font-size:12.5px;line-height:1.8;text-align:center';
+        var host=document.querySelector('.card')||document.querySelector('main')||document.body;
+        host.insertBefore(_n, host.firstChild); }
+      _n.textContent='انتهت جلستك السابقة — سجّل الدخول من جديد للمتابعة.';
+    }
+  }catch(e){}
+})();
 document.getElementById('doIn').onclick=async()=>{msg('');
  const m=document.getElementById('inMail').value.trim(), p=document.getElementById('inPass').value;
  if(!m||!p){msg('اكتب الإيميل أو الموبايل أو اسم المستخدم وكلمة السر');return;}
