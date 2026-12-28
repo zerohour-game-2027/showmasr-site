@@ -1,13 +1,13 @@
 {
- "version": "1.15.07",
- "versionName": "1.15.07",
- "versionCode": 322,
- "vc": 322,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.15.07.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.15.07.apk",
- "apkSha256": "0b79016434dab95ca9ec9535ef66163da6561b6d7565c22d27af8d3b922a176a",
- "sha256": "0b79016434dab95ca9ec9535ef66163da6561b6d7565c22d27af8d3b922a176a",
- "size": 9122373,
- "notes": "• بلوك مدة التنفيذ/الشحن وكارت التقييمات وشريط السعر مبقوش يظهروا برّه صفحة المنتج\n• مدة التنفيذ: من ٢ إلى ٤ أيام عمل — مدة الشحن: من ٣ إلى ٥ أيام\n• صور المنتجات بنسخة webp الخفيفة",
- "lastModified": "2026-12-28T02:20:00Z"
+ "version": "1.15.08",
+ "versionName": "1.15.08",
+ "versionCode": 323,
+ "vc": 323,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.15.08.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.15.08.apk",
+ "apkSha256": "7405b867e318da9058209f44c7e7a05c9e34dcdd1cce7a6389617c2380caa244",
+ "sha256": "7405b867e318da9058209f44c7e7a05c9e34dcdd1cce7a6389617c2380caa244",
+ "size": 9220677,
+ "notes": "• الصفحة الفاضية اللي كانت فوق «حسابي» وباقي الشاشات اتشالت (كانت بتفتح بعد صفحة كاملة فاضية + سبيسر المنتج)\n• المسافة الفاضية تحت «الرئيسية» و«حسابي» اتشالت — كل شاشة بقت بتنتهي عند شريط التابات",
+ "lastModified": "2026-12-28T02:45:00Z"
 }
