@@ -433,6 +433,12 @@ window.AUTH={rpc,myInviteCode,setSource,isSyntheticMail,isRealMail,require:requi
   window.SM_AUTHPAINT=paint;
   function boot(){
     paint();
+    /* 2026-12-28: هيدر الموقع بيتبني بعد auth.js في بعض الصفحات، فـpaint() كانت بترجع
+       بدري والزائر بيفضل شايف «حسابي» بدل «تسجيل الدخول» ومفيش رابط دخول خالص.
+       بنعيد الرسم لحد ما الهيدر يبقى موجود، وكمان بعد load. */
+    var _tries=0;
+    var _t=setInterval(function(){ try{ paint(); }catch(e){} if(++_tries>25) clearInterval(_t); },120);
+    window.addEventListener('load',function(){ try{ paint(); }catch(e){} });
     document.addEventListener('click',function(e){
       var t=e.target; if(!t||!t.closest) return;
       if(t.closest('#smSignOut')){ e.preventDefault(); signOut().then(function(){ location.href='/'; }); }
