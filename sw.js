@@ -1,42 +1,22 @@
 /* ShowMasr — service worker للـWeb Push (أساس فقط: لا يلمس أي UI).
    الإشعار بيوصل من الإيدج فانكشن بالشكل: {title, body, url, icon, image, tag, data:{type,screen,id}} */
-const SM_CACHE = 'sm-cache-v1';
 self.addEventListener('install', function(e){ self.skipWaiting(); });
 self.addEventListener('activate', function(e){
   e.waitUntil((async function(){
+    /* 2026-12-28: بنمسح كل الكاشات القديمة بلا استثناء — sm-cache-v1 كانت بتحتفظ بصفحات
+       قديمة (زي /download) وبتخلي المتصفح يخدمها بدل الشبكة. */
     try{
       const keys = await caches.keys();
-      await Promise.all(keys.filter(function(k){ return k !== SM_CACHE; }).map(function(k){ return caches.delete(k); }));
+      await Promise.all(keys.map(function(k){ return caches.delete(k); }));
     }catch(err){}
-    await self.clients.claim();
+    try{ await self.clients.claim(); }catch(err){}
   })());
 });
 
-/* الكاش: الرابط بيفضل ثابت (قرار محمود ٥ ديسمبر للسيو)، والمشكلة بتتحل من ناحية التحقق:
-   كل طلب صورة أو صفحة بيروح للشبكة بـno-cache، فلو الصورة اتغيّرت على السيرفر بيرجع الملف الجديد
-   على طول (ETag مختلف)، ولو ما اتغيّرتش بيرجع 304 من غير تحميل. لو الشبكة وقعت بنخدم من الكاش. */
-self.addEventListener('fetch', function(e){
-  const req = e.request;
-  if (req.method !== 'GET') return;
-  let u;
-  try { u = new URL(req.url); } catch(err){ return; }
-  if (u.origin !== self.location.origin) return;
-  const isImg = u.pathname.indexOf('/img/') === 0;
-  const isDoc = req.mode === 'navigate';
-  if (!isImg && !isDoc) return;
-  e.respondWith((async function(){
-    const cache = await caches.open(SM_CACHE);
-    try{
-      const fresh = await fetch(req, { cache: 'no-cache' });
-      if (fresh && fresh.ok) { try { cache.put(req, fresh.clone()); } catch(err){} }
-      return fresh;
-    }catch(err){
-      const hit = await cache.match(req);
-      if (hit) return hit;
-      throw err;
-    }
-  })());
-});
+/* 2026-12-28: اتشال الـfetch handler بالكامل. كان بيكاش صفحات الـnavigation ويرجّع
+   ERR_FAILED لما الشبكة والكاش يفشلوا سوا — يعني /download مقفولة على نسخة قديمة.
+   من غير fetch handler مفيش اعتراض خالص: كل طلب بيروح للشبكة على طول، ومفيش صفحة
+   يتيمه تتخزن. الاعتراض الوحيد المسموح كان للصور، واتشال كمان: نسخة قديمة أسوأ من لا شيء. */
 
 self.addEventListener('push', function(e){
   var d = {};
@@ -81,5 +61,15 @@ self.addEventListener('pushsubscriptionchange', function(e){
         body: JSON.stringify({p_sub:{endpoint:j.endpoint, keys:j.keys}, p_ua:navigator.userAgent})
       });
     } catch(err){}
+  })());
+});
+
+/* مسار إلغاء التسجيل: أي صفحة تقدر تطلب من الـworker يمسح الكاشات ويشيل نفسه */
+self.addEventListener('message', function(e){
+  var d = e.data || {};
+  if (!d || d.type !== 'SM_UNREGISTER') return;
+  e.waitUntil((async function(){
+    try{ const keys = await caches.keys(); await Promise.all(keys.map(function(k){ return caches.delete(k); })); }catch(err){}
+    try{ await self.registration.unregister(); }catch(err){}
   })());
 });

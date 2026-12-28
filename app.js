@@ -89,7 +89,12 @@ function catHref(cat){ var sl=CAT_SLUG[cat]; return sl?('/cat/'+sl+'.html'):'/gr
 const IMG_BASE='https://showmasr.com/img/';
 /* تسجيل الـservice worker: بيخلي المتصفح يتحقق من الصور والصفحات من الشبكة كل مرة (no-cache)
    فالصورة الجديدة تظهر على طول والرابط يفضل ثابت. لو المتصفح مش مدعوم بنكمل عادي. */
-try{ if('serviceWorker' in navigator){ window.addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js', {scope:'/'}).catch(function(){}); }); } }catch(e){}
+try{ if('serviceWorker' in navigator){ window.addEventListener('load', function(){
+  /* 2026-12-28: بنسجّل الـworker وبنجبره يتحقق من نسخة جديدة على طول — عشان الأجهزة اللي
+     عندها النسخة القديمة اللي بتكاش الصفحات تسيبها في أول زيارة بعد النشر */
+  navigator.serviceWorker.register('/sw.js', {scope:'/', updateViaCache:'none'}).then(function(r){ try{ r.update(); }catch(e){} }).catch(function(){});
+  try{ navigator.serviceWorker.getRegistrations().then(function(rs){ (rs||[]).forEach(function(r){ try{ r.update(); }catch(e){} }); }).catch(function(){}); }catch(e){}
+}); } }catch(e){}
 /* لو صورة في /img/ مش موجودة (منتج جديد اترفع على سوبابيز) نرجع نجيبها من سوبابيز مرة واحدة */
 /* 2026-12-27: مفيش أي احتياطي صور من سوبابيز — الصور كلها من الموقع */
 

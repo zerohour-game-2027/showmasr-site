@@ -27,7 +27,7 @@
     if (!('serviceWorker' in navigator) || !('PushManager' in window)) throw new Error('unsupported');
     var perm = await Notification.requestPermission();
     if (perm !== 'granted') return 'denied';
-    var reg = await navigator.serviceWorker.register('/sw.js', {scope:'/'});
+    var reg = await navigator.serviceWorker.register('/sw.js', {scope:'/', updateViaCache:'none'});
     await navigator.serviceWorker.ready;
     var k = await pubKey(); if (!k) throw new Error('no_vapid_pub');
     var sub = await reg.pushManager.getSubscription();

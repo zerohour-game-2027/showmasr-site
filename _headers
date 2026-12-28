@@ -7,3 +7,9 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff
   Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://www.googletagmanager.com https://connect.facebook.net https://*.supabase.co https://showmasr.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; img-src 'self' data: blob: https://showmasr.com https://*.supabase.co https://cdn.jsdelivr.net https://www.facebook.com https://i.ytimg.com https://www.google-analytics.com https://*.googleusercontent.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://connect.facebook.net https://www.facebook.com https://cdn.jsdelivr.net; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://www.facebook.com; media-src 'self' blob: https://*.supabase.co https://cdn.jsdelivr.net https://showmasr.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://showmasr.com; report-uri https://showmasr.com/__csp-report
+
+# 2026-12-28: ملف الـservice worker ميتكاشش على الحافة ولا في المتصفح —
+# عشان أي تعديل فيه يوصل للجهاز في أول زيارة، مش بعد ساعات
+/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate
+
