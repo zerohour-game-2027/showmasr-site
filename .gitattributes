@@ -1,2 +1,3 @@
+supabase export-ignore
 seo/build.py export-ignore
-supabase/functions export-ignore
+seo/build_llms.py export-ignore
