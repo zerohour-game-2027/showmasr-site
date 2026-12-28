@@ -1924,7 +1924,10 @@ function smApplyRemote(v){
 })();
 
 /* 2026-12-27: مكان التقييمات (قرار المالك): بعد «أضف للسلة» وقبل «منتجات مشابهة» — بره كارت المنتج،
-   بنفس عرض وحجم بلوك «منتجات مشابهة». مفيش أي سكربت تاني بيعيد ترتيب الصفحة بعد كده. */
+   بنفس عرض وحجم بلوك «منتجات مشابهة».
+   2026-12-28: البلوك ده بقى بيمسك تقييمات المنتج (#revs) بس. «آراء عملائنا على فيسبوك» (#smrev)
+   ساكنة في مكانها في الـHTML بعد «منتجات مماثلة» — كان سكربت تاني بيحرّكها للعكس كل ٧٠٠ms،
+   والاتنين كانوا بيتخانقوا فالصفحة تهتز والشريط السفلي يظهر ويختفي. صاحب واحد بس للترتيب. */
 (function(){
   var tries=0, quiet=0, iv=null;
   function place(){
@@ -1940,9 +1943,7 @@ function smApplyRemote(v){
     }
     if(rv && rv.getAttribute('data-reviews')==='1'){
       if(rv.hidden) rv.hidden=false;
-      if(ref){ move(rv,ref); move(sm,ref); } else { move(rv,null); move(sm,null); }
-    }else{
-      move(sm,ref||null);
+      if(ref){ move(rv,ref); } else { move(rv,null); }
     }
     return changed;
   }
