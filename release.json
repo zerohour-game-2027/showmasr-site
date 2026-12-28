@@ -1,13 +1,13 @@
 {
- "version": "1.15.11",
- "versionName": "1.15.11",
- "versionCode": 326,
- "vc": 326,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.15.11.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.15.11.apk",
- "apkSha256": "f3d516a0635c9a48b333d2717add1e540b3bf7d6d352f5a8a220f4be0bcfd1d9",
- "sha256": "f3d516a0635c9a48b333d2717add1e540b3bf7d6d352f5a8a220f4be0bcfd1d9",
- "size": 9331269,
- "notes": "• صورة الحساب تظهر في أعلى الصفحة الرئيسية من أول تشغيل\n• ترتيب صفحة المنتج: الكمية ثم سادة/مطبوع ثم طلب مقاس مخصوص ثم المواصفات\n• شريط أزرار الزيادة (+50 / +100 / +150 / ×2 / ×5) اتشال\n• خلفية الصفحة بقت لون واحد متصل وأنت بتنزل — مفيش تدرّج ثابت بيبان بين الكروت",
- "lastModified": "2026-12-28T02:30:00Z"
+ "version": "1.15.12",
+ "versionName": "1.15.12",
+ "versionCode": 327,
+ "vc": 327,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.15.12.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.15.12.apk",
+ "apkSha256": "01e7a95f3bcc5a35005bc83d59d10eea96ef3d357d70f7d19d40dd9548f92125",
+ "sha256": "01e7a95f3bcc5a35005bc83d59d10eea96ef3d357d70f7d19d40dd9548f92125",
+ "size": 9364037,
+ "notes": "• رجوع الحرف لو صورة الحساب مامتحملتش\n• إصلاح ختم النسخة وترجمات صفحة الخصوصية",
+ "lastModified": "2026-12-28T02:38:00Z"
 }
