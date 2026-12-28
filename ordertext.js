@@ -167,7 +167,12 @@
   var sum=0, ask=false, anyPrint=false;
   its.forEach(function(l,i){
     var qty=Number(l.qty)||0, price=Number(l.price)||0, per=Number(l.per)>0?Number(l.per):1;
-    var lineTotal=price>0?lotTotal(price,per,qty):(Number(l.line_total||l.total)||0);
+    var lineTotal=price>0?(function(){
+      /* 2026-12-28: نفس قاعدة الموقع — العرض المختار هو اللي يحكم (الكمية ÷ خطوة العرض) × سعر العرض */
+      var tq=Number(l.tier_q)||0, tt=Number(l.tier_t)||0;
+      if(tq>0&&tt>0&&qty>0) return Math.round((qty/tq*tt)*100)/100;
+      return lotTotal(price,per,qty);
+    })():(Number(l.line_total||l.total)||0);
     var nm=String(l.custom?l.name:(l.name+(l.material_name?(' — '+l.material_name):'')));
     L.push((i+1)+') '+sizeSafe(nm));
     if(l.custom){

@@ -198,11 +198,15 @@ function tierHit(qty,tiers){
   for(var i=0;i<list.length;i++){ if(q>=list[i].q) t=list[i]; }
   return t;
 }
-/* إجمالي سطر في السلة: بالشرائح لو البند حافظ عليها، وإلا السعر العادي */
+/* إجمالي سطر في السلة.
+   2026-12-28 (قاعدة محمود): العرض اللي العميل داخل منه هو اللي يحكم —
+   السعر = (الكمية ÷ خطوة العرض) × سعر العرض. مفيش أي تفكيك أوتوماتيك على أكبر شريحة،
+   ومفيش تحويل لعرض تاني. لو البند مالوش عرض محدد: السعر المفرد (نفس حساب ordertext). */
 function lineTotalOf(l){
   if(!l) return 0;
   var q=Number(l.qty)||0, p=Number(l.price)||0, per=Number(l.per)>0?Number(l.per):1;
-  if(Array.isArray(l.tiers)&&l.tiers.length) return tierTotal(p,per,q,l.tiers);
+  var tq=Number(l.tier_q)||0, tt=Number(l.tier_t)||0;
+  if(tq>0&&tt>0&&q>0) return Math.round((q/tq*tt)*100)/100;
   return lotTotal(p,per,q);
 }
 function lotTotal(price,per,qty){ var pt=Number(price)||0, pz=Number(per); if(!isFinite(pz)||pz<=0) pz=1; return pt*(Number(qty)||0)/pz; }
@@ -874,8 +878,8 @@ function priceLine(l){
   const head=ltrRun(qty)+' '+unit;
   if(!(price>0)) return head+' — السعر مش متسجل على البند ده، المبيعات هتأكده';
   const tot=lineTotalOf(l);
-  const th=(Array.isArray(l.tiers)&&l.tiers.length)?tierHit(qty,l.tiers):null;
-  if(th) return head+' — شرائح: '+ltrRun(th.q)+' = '+money(th.t)+' ج.م · الإجمالي '+money(tot)+' ج.م';
+  const tq=Number(l.tier_q)||0, tt=Number(l.tier_t)||0;
+  if(tq>0&&tt>0) return head+' — العرض: '+ltrRun(tq)+' = '+money(tt)+' ج.م · الإجمالي '+money(tot)+' ج.م';
   if(per>1) return head+' — '+money(price)+' ج.م لكل '+ltrRun(per)+' '+unit+' = '+money(tot)+' ج.م';
   return head+' × '+money(price)+' = '+money(tot)+' ج.م';
 }
