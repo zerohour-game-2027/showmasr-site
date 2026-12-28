@@ -241,38 +241,47 @@ function cartMerge(a,b){
   return out;
 }
 let _cartSyncT=0, _cartSyncRun=false;
+/* القراءة والكتابة بمقارنة version (sm_cart_get_v / sm_cart_save_v) */
 async function cartPull(){
   const uid=cartUid(); if(!uid) return null;
   try{
-    const raw=await rpc('sm_cart_get',{});
-    const arr=Array.isArray(raw)?raw:(raw&&Array.isArray(raw.items)?raw.items:[]);
+    const r=await rpc('sm_cart_get_v',{});
+    const srv=(r&&typeof r==='object')?r:null;
+    const arr=(srv&&Array.isArray(srv.items))?srv.items:[];
+    setCartVer(Number(srv&&srv.version)||0);
     if(!arr.length) return null;
-    const srvItems=cartFromApp(arr);
-    const local=cart();
-    const merged=cartMerge(local,srvItems);
-    if(merged.length!==local.length||JSON.stringify(merged)!==JSON.stringify(local)) saveCartRaw(merged);
+    const merged=cartMerge(cart(),cartFromApp(arr));
+    saveCartRaw(merged);
     return merged;
   }catch(e){ return null; }
 }
 function saveCartRaw(c){ try{ localStorage.setItem(CART,JSON.stringify(c)); return true; }catch(e){ return false; } }
 async function cartPush(){
-  const uid=cartUid(); if(!uid||_cartSyncRun) return;
+  const uid=cartUid(); if(!uid||_cartSyncRun) return null;
   _cartSyncRun=true;
   try{
-    /* مسار واحد مع التطبيق: sm_cart_get ثم sm_cart_save (بيستبدل المصفوفة كلها) */
-    const cur=await rpc('sm_cart_get',{});
-    const srv=Array.isArray(cur)?cur:(cur&&Array.isArray(cur.items)?cur.items:[]);
-    const merged=cartMerge(cartFromApp(srv),cart());
-    const next=cartToApp(cartNorm(merged));
-    if(next.length>50) throw new Error('TOO_MANY_ITEMS');
-    await rpc('sm_cart_save',{p_items:next});
-    if(merged.length!==cart().length) saveCartRaw(merged);
+    for(var attempt=0;attempt<2;attempt++){
+      const g=await rpc('sm_cart_get_v',{});
+      const ver=Number(g&&g.version)||0;
+      const srvItems=(g&&Array.isArray(g.items))?cartFromApp(g.items):[];
+      const merged=cartMerge(srvItems,cart());
+      const payload=cartToApp(cartNorm(merged));
+      if(payload.length>50) throw new Error('TOO_MANY_ITEMS');
+      const r=await rpc('sm_cart_save_v',{p_items:payload,p_version:ver});
+      if(r&&r.ok){ setCartVer(Number(r.version)||ver+1); saveCartRaw(merged); return r; }
+      if(r&&r.conflict){
+        /* حد تاني كتب — ندمج سلة السيرفر مع سلتنا ونعيد المحاولة مرة واحدة */
+        const theirs=cartFromApp(Array.isArray(r.items)?r.items:[]);
+        const m2=cartMerge(theirs,cart());
+        saveCartRaw(m2); setCartVer(Number(r.version)||0);
+        continue;
+      }
+      return r;
+    }
   }catch(e){}
   finally{ _cartSyncRun=false; }
+  return null;
 }
-/* 2026-12-28: التطبيق بيكتب على sm_carts بأسماء حقوله هو عبر sm_cart_save/sm_cart_get.
-   ممنوع الموقع يكتب شكله هو على نفس الجدول. المزامنة متوقفة لحد ما الـmapping يخلص. */
-const CART_SYNC_ON=false;
 /* mapping بين بند السلة عند الموقع وبند التطبيق على sm_carts (أسماء التطبيق هي المرجع).
    أي حقل من التطبيق مش فاهمه بيتحفظ زي ما هو في web.__raw ويرجع بالحرف. */
 function lineToApp(l){
@@ -352,6 +361,8 @@ function lineFromApp(a){
 function cartToApp(items){ return (items||[]).map(lineToApp); }
 function cartFromApp(items){ return (items||[]).map(lineFromApp); }
 
+/* المفتاح: بيتفتح بعد ما نتأكد إن أول كتابة رجعت ok:true بحساب تجريبي */
+const CART_SYNC_ON=false;
 function cartSyncSoon(){ if(!CART_SYNC_ON) return; if(!cartUid()) return; clearTimeout(_cartSyncT); _cartSyncT=setTimeout(function(){ cartPush(); },2000); }
 
 function lineKeyOf(p,extra){ return String(p.id)+'|'+String((extra&&extra.material_id)||'')+'|'+(extra&&extra.print_on?('p'+(extra.print_option_id||'')):'s')+((extra&&Number(extra.tier_q)>0)?('|t'+Number(extra.tier_q)):''); }
