@@ -1060,7 +1060,9 @@ def link_check(groups, products):
         if not pid or is_test_row(pid, p.get('name')): continue
         if os.path.exists(SITE + '/p/%s.html' % pid):
             continue
-        url = BASE + '/p/%s' % pid   # اللينك بدون .html زي ما العميل بيفتحه (مفيش 308)
+        # 2026-12-28: الـWorker بقى عنده endpoint فحص مخصوص بدل تحميل الصفحة كلها:
+        # 200 {"served":true} = تمام · 404 = لينك مكسور (يفشل البناء) · 503 = مشكلة عندنا (تحذير بس)
+        url = BASE + '/__check/p/%s' % pid
         try:
             req = urllib.request.Request(url, method='GET', headers={'User-Agent': 'ShowMasr-BuildCheck/1.0'})
             with urllib.request.urlopen(req, timeout=15) as r:
@@ -1071,9 +1073,9 @@ def link_check(groups, products):
                 live_checked += 1
         except urllib.error.HTTPError as e:
             if e.code == 404:
-                missing.append('/p/%s (404 من الموقع)' % pid)
+                missing.append('/p/%s (404 من الموقع — مش متاح)' % pid)
             else:
-                print('WARN-LINK-CHECK: /p/%s.html رجّع HTTP %s — مش بنفشّل البناء على خطأ مؤقت' % (pid, e.code))
+                print('WARN-LINK-CHECK: /__check/p/%s رجّع HTTP %s — مش بنفشّل البناء على خطأ مؤقت' % (pid, e.code))
         except Exception as e:
             print('WARN-LINK-CHECK: تعذّر الوصول لـ/p/%s.html (%s) — مش بنفشّل البناء على مشكلة شبكة' % (pid, str(e)[:60]))
     if missing:
