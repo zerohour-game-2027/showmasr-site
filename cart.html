@@ -101,7 +101,9 @@ document.getElementById('hd').innerHTML=SM.header('');document.getElementById('f
 const msg=t=>{document.getElementById('msg').textContent=t||'';var _rv=document.getElementById('rvMsg');if(_rv)_rv.textContent=t||'';};
 /* 2026-12-28: رسالة الرفض كانت بتتكتب في #msg اللي تحت الفورمه، والعميل واقف عند الزرار
    فمش شايفها — بيضغط إرسال ومفيش أي حاجة بتحصل من وجهة نظره. بنكتبها ونجيبها في نص الشاشة. */
-function msgShow(t){ msg(t); try{ var m=document.getElementById('msg'); if(m){ m.setAttribute('role','alert'); m.scrollIntoView({block:'center',behavior:'smooth'}); } }catch(e){} }
+function msgShow(t){ msg(t); try{ var m=document.getElementById('msg'); if(m){ m.setAttribute('role','alert');
+  /* بعد مهلة قصيرة: بعض الرفوض بتعمل scroll لنفسها بعدنا، وكان بيرجّع الشاشة لفوق والرسالة تفضل بره الشاشة */
+  setTimeout(function(){ try{ m.scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} },120); } }catch(e){} }
 /* 2026-12-27 (قرار المالك): البند المطبوع مفيش فيه رفع ملف — التصميم بيتبعت على واتساب بس.
    رفع الملف بقى في فورم المقاس المخصوص (custom.html) فقط. */
 function logoBtn(l){ return ''; }
