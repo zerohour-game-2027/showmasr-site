@@ -1104,10 +1104,8 @@ window.SM={sb:sbClient,apiCat,tiersNorm,tierTotal,tierHit,lineTotalOf,lotTotal,g
 /* ---- home ads card: the same ads the customer app shows (Supabase `ads` + public `ads` bucket) ---- */
 var ARROW_NEXT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg>';
 var ARROW_PREV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg>';
-/* 22/12/2026: الإعلانات بقت بتتحمّل من نسخة الموبايل الخفيفة على GitHub (jsDelivr الأول، وبعده
-   raw.githubusercontent، وأخيرًا الأصل على سوبابيز). الأصل الكبير فضل مكانه ما اتشالش. */
-var ADS_CDN='https://cdn.jsdelivr.net/gh/zerohour-game-2027/showmasr-ads@main/ads/';
-var ADS_RAW='https://raw.githubusercontent.com/zerohour-game-2027/showmasr-ads/main/ads/';
+/* 2026-12-28 (طلب المالك): الإعلانات بقت من الموقع نفسه بس — مفيش سوبابيز ومفيش GitHub.
+   كل فتحة للرئيسية كانت بتسحب باندويدث من سوبابيز رغم إن الملفات موجودة على الموقع. */
 function adIsVid(p){ return /\.(mp4|webm|mov|m4v|ogv)(\?|$)/i.test(String(p||'')); }
 function adLightName(p){ var s=String(p||'').trim(); return s? s.replace(/\.[^.\/]+$/,'')+(adIsVid(s)?'.mp4':'.webp') : ''; }
 /* 2026-12-28: المصدر اللي بيشتغل فعلاً بييجي الأول (سوبابيز ثم مجلد الموقع)،
@@ -1115,10 +1113,11 @@ function adLightName(p){ var s=String(p||'').trim(); return s? s.replace(/\.[^.\
 function adMedia(p){ var c=adMediaChain(p); return c? c.split('|')[0] : null; }
 function adMediaChain(p){
   var n=adLightName(p); if(!n) return '';
-  return [SB_URL+'/storage/v1/object/public/ads/'+String(p||'').trim(),
-          IMG_BASE+'ads/'+n,
-          ADS_CDN+'light/'+n,
-          ADS_RAW+'light/'+n].filter(Boolean).join('|');
+  var stem=n.replace(/\.[^.]+$/,''), ext=n.slice(stem.length);
+  /* صور: w900 ← light ← العادي · فيديو: light ← العادي (مفيش نسخة w900 للفيديو).
+     لو كلهم مش موجودين، smAdErr بيشيل السلايد — مفيش رجوع لأي مصدر خارجي. */
+  var list = adIsVid(n) ? [stem+'-light'+ext, n] : [stem+'-w900'+ext, stem+'-light'+ext, n];
+  return list.map(function(v){ return IMG_BASE+'ads/'+v; }).join('|');
 }
 window.smAdErr=function(el){
   var s=el.getAttribute('src')||'';
