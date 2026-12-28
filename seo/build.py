@@ -141,6 +141,9 @@ def fill_tpl(t, values=None):
     vals = values or {}
     return TPL_TOKEN_RE.sub(lambda m: vals.get(m.group(1), m.group(2)), t)
 
+# 2026-12-28: صفحات /p/ بتترندر من الـWorker وقت الطلب — البناء مبقاش يكتبها.
+WRITE_P_PAGES = False
+
 HEAD_REPL = [
     ('<title>منتج — شومصر</title>', 'TITLE'),
     ('<meta name="description" content="منتج من شومصر — مقاسات وأسعار وحد أدنى للكمية.">', 'DESC'),
@@ -1111,6 +1114,7 @@ def build():
     GROUP_IMG.update({str(g.get('id') or ''): (g.get('image_url') or '') for g in groups})
     gname = {g['id']: (g.get('name') or '') for g in groups}
 
+    # 2026-12-28: مفتاح توليد صفحات /p/ — اتقفل لأن الـWorker بقى هو اللي بيرندرها
     n_p = n_c = 0
     for p in products:
         pid = str(p.get('id') or '').strip()
@@ -1192,7 +1196,11 @@ def build():
             _j = t.find('<div id="simWrap"', _i)
             if _i > 0 and _j > _i:
                 t = t[:_i] + rb + t[_j:]
-        write(SITE + '/p/%s.html' % pid, absolutize(t))
+        # 2026-12-28: صفحات /p/ بقت بتترندر من Cloudflare Worker وقت الطلب من نفس القالب
+        # (seo/templates/product.html). البناء مبقاش يكتبها — الملفات الثابتة في p/ متجمّدة
+        # كاحتياطي طارئ وممنوع نعيد توليدها أو نمسحها. أي تغيير في صفحة المنتج = تعديل القالب ونشره.
+        if WRITE_P_PAGES:
+            write(SITE + '/p/%s.html' % pid, absolutize(t))
         n_p += 1
 
     for g in groups:
@@ -1242,7 +1250,7 @@ def build():
             t = t.replace('</body>', '<script src="/live-cat.js?v=4"></script></body>', 1)
         write(SITE + '/c/%s.html' % gid, absolutize(t))
         n_c += 1
-    print('prerendered %d products, %d categories' % (n_p, n_c))
+    print('prerendered %d products (frozen — الـWorker بيرندرها), %d categories' % (n_p, n_c))
     home(groups, products)
     sync_release()
     cats = build_cat_pages(groups, products)
