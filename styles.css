@@ -107,6 +107,13 @@ html[data-theme="dark"] .revs{background:#1B1512;border-color:#2E2620;box-shadow
 }
 .order{margin-top:18px;display:block;text-align:center;background:linear-gradient(180deg,var(--or2),var(--or));color:#fff;border-radius:14px;padding:15px;font-weight:800;box-shadow:0 12px 26px rgba(242,101,34,.28)}
 .desc{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;white-space:pre-line;line-height:2.1;font-size:14.5px;color:var(--ink2);box-shadow:0 10px 26px rgba(31,25,18,.05)}
+.desc p{margin:0}
+.desc p+p{margin-top:14px}
+.desc ul.dl{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.desc ul.dl:first-child{margin-top:0}
+.desc ul.dl li{position:relative;padding-inline-start:22px;line-height:1.95}
+.desc ul.dl li::before{content:"\2022";position:absolute;inset-inline-start:2px;top:0;font-weight:900;color:inherit}
+.desc ul.dl+p,.desc p+ul.dl{margin-top:14px}
 .contact{margin-top:34px;border-radius:22px;padding:26px;display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between;background:linear-gradient(100deg,#FFF3EA,#FFEAF3);border:1px solid #FFDCC8}
 .contact b{color:var(--ink);font-size:15px;display:block;margin-bottom:8px}
 .contact .row{color:var(--ink2);font-size:13.5px;line-height:2}
