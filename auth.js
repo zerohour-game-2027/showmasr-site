@@ -425,8 +425,19 @@ window.AUTH={rpc,myInviteCode,setSource,isSyntheticMail,isRealMail,require:requi
   function paint(){
     var box=document.getElementById('smAcc'); if(!box) return;
     var menu=document.getElementById('smAccMenu');
-    var lbl=box.querySelector('.acc-btn span');
+    var btn=box.querySelector('.acc-btn');
     var s=sess(); var on=!!(s&&(s.user||s.access_token));
+    /* 2026-12-28: الهيدر بيتبني قبل ما الجلسة تتقري، فالزائر كان بيشوف زرار «حسابي» بيفتح قائمة فاضية
+       (مفيش رابط دخول أصلاً). لو مش مسجّل دخول بنستبدل الزرار نفسه برابط مباشر لصفحة الدخول. */
+    if(!on && btn && btn.tagName==='BUTTON'){
+      var a=document.createElement('a');
+      a.className='acc-btn acc-go'; a.setAttribute('href','/gate.html#login');
+      a.style.textDecoration='none'; a.setAttribute('aria-expanded','false');
+      a.innerHTML='<span>تسجيل الدخول</span>';
+      btn.parentNode.replaceChild(a,btn);
+      btn=a;
+    }
+    var lbl=box.querySelector('.acc-btn span');
     if(lbl) lbl.textContent = on?'حسابي':'تسجيل الدخول';
     if(menu) menu.innerHTML = on?LOGGED:GUEST;
   }
