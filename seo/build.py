@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Prerender static product (/p/<id>.html) and category (/c/<g>.html) pages."""
-import io, json, os, sys, html, re, glob, datetime, time, urllib.request
+import io, json, os, sys, html, re, glob, datetime, time, urllib.request, urllib.error
 from urllib.parse import quote
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -1049,15 +1049,37 @@ def link_check(groups, products):
         if not gid or is_test_row(gid, g.get('name')): continue
         if not os.path.exists(SITE + '/c/%s.html' % gid):
             missing.append('/c/%s.html' % gid)
+    # 2026-12-28: صفحات /p/ بقت بتترندر من الـWorker وقت الطلب، والبناء مبقاش يكتبها.
+    # فحص «الملف موجود في الشجرة» بقى غلط: أي منتج جديد هيفشّل البناء وهو سليم.
+    # الفحص الجديد بيسأل الموقع الحقيقي: الملف الثابت لو موجود = تمام، ولو مش موجود
+    # بنتأكد إن اللينك بيرد 200 من الـWorker. 404 حقيقي = البناء يفشل زي الأول.
+    # (لما الـWorker يوفّر /__check/p/<id> نستبدل الطلب العادي بيه — أسرع وأدق.)
+    live_checked = 0
     for p in products:
         pid = str(p.get('id') or '').strip()
         if not pid or is_test_row(pid, p.get('name')): continue
-        if not os.path.exists(SITE + '/p/%s.html' % pid):
-            missing.append('/p/%s.html' % pid)
+        if os.path.exists(SITE + '/p/%s.html' % pid):
+            continue
+        url = BASE + '/p/%s' % pid   # اللينك بدون .html زي ما العميل بيفتحه (مفيش 308)
+        try:
+            req = urllib.request.Request(url, method='GET', headers={'User-Agent': 'ShowMasr-BuildCheck/1.0'})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                code = getattr(r, 'status', 200)
+            if code != 200:
+                missing.append('/p/%s (HTTP %s)' % (pid, code))
+            else:
+                live_checked += 1
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                missing.append('/p/%s (404 من الموقع)' % pid)
+            else:
+                print('WARN-LINK-CHECK: /p/%s.html رجّع HTTP %s — مش بنفشّل البناء على خطأ مؤقت' % (pid, e.code))
+        except Exception as e:
+            print('WARN-LINK-CHECK: تعذّر الوصول لـ/p/%s.html (%s) — مش بنفشّل البناء على مشكلة شبكة' % (pid, str(e)[:60]))
     if missing:
         print('LINK-CHECK FAIL: %d links without a page: %s' % (len(missing), ', '.join(missing[:12])))
         sys.exit(1)
-    print('link-check: ok (%d cat + %d groups + %d products)' % (len(_all_cats), len(groups), len(products)))
+    print('link-check: ok (%d cat + %d groups + %d products · %d اتحققوا لايف من الـWorker)' % (len(_all_cats), len(groups), len(products), live_checked))
 
 def verify_inline_js():
     """حارس قبل النشر: لو أي صفحة فيها سكربت داخلي مش بيتقرأ، البناء يتوقف.
