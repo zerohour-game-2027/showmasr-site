@@ -193,7 +193,7 @@ window.__SM_PAINT = async function(){
    <div class="min" id="priceNote" style="font-size:10.5px;opacity:.75;margin-top:4px">هذا السعر للسادة. تُحتسب تكلفة الطباعة والتصميم من فريق المبيعات وتُضاف إلى فاتورتك حسب الشكل المطلوب.</div>${SPECS.length?`<div class="specs" id="pSpecs">${SPECS.map(r=>`<div class="srow"><span class="sk">${r[0]}</span><span class="sv">${r[1]}</span></div>`).join('')}</div>`:''}
    
    
-   <div class="min" id="leadTimes" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:12.5px"><span>مدة التنفيذ: من ٣ إلى ٥ أيام عمل</span><span>مدة الشحن: من ٢ إلى ٤ أيام</span></div>
+   <div class="min" id="leadTimes" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:12.5px"><span>مدة التنفيذ: من ٢ إلى ٤ أيام عمل</span><span>مدة الشحن: من ٣ إلى ٥ أيام</span></div>
    <div id="custWrap"></div>
    <div class="qty"><button type="button" id="qm" aria-label="أقل">−</button><input id="qty" inputmode="numeric" value="${MIN}" aria-label="الكمية"><button type="button" id="qp" aria-label="أكتر">+</button><span class="qtyhint" id="qtyHint"></span></div>
    <div id="smPrintWrap"></div>
