@@ -99,6 +99,9 @@
 const escH=s=>String(s==null?'':s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 const msg=t=>{document.getElementById('msg').textContent=t||'';var _rv=document.getElementById('rvMsg');if(_rv)_rv.textContent=t||'';};
+/* 2026-12-28: رسالة الرفض كانت بتتكتب في #msg اللي تحت الفورمه، والعميل واقف عند الزرار
+   فمش شايفها — بيضغط إرسال ومفيش أي حاجة بتحصل من وجهة نظره. بنكتبها ونجيبها في نص الشاشة. */
+function msgShow(t){ msg(t); try{ var m=document.getElementById('msg'); if(m){ m.setAttribute('role','alert'); m.scrollIntoView({block:'center',behavior:'smooth'}); } }catch(e){} }
 /* 2026-12-27 (قرار المالك): البند المطبوع مفيش فيه رفع ملف — التصميم بيتبعت على واتساب بس.
    رفع الملف بقى في فورم المقاس المخصوص (custom.html) فقط. */
 function logoBtn(l){ return ''; }
@@ -313,14 +316,14 @@ function checkoutVals(){
  const addr=[gov,area,street,bld].filter(Boolean).join(' — ');
  if(!feValidate(name,_ph,gov,area,street)){ msg('أكمل الحقول المعلّمة بالأحمر أدناه.'); return null; }
  { const _rq=AUTH.cart().filter(function(l){ return l.print_required && !l.print_on; }); if(_rq.length){ msg('البند «'+(_rq[0].name||'')+'» لازم يكون مطبوع — أزله من السلة أو اختر الطباعة من صفحته.'); try{ document.getElementById('lines').scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} return null; } }
- {  { const _ak=AUTH.cart().filter(function(l){ return l.print_on && !l.design && !l.wa_ack; }); if(_ak.length){ msg('لازم توافق على شرط إرسال التصميم لكل بند مطبوع: «'+(_ak[0].name||'')+'».'); return null; } }
+ {  { const _ak=AUTH.cart().filter(function(l){ return l.print_on && !l.design && !l.wa_ack; }); if(_ak.length){ msgShow('لازم توافق على شرط إرسال التصميم لكل بند مطبوع: «'+(_ak[0].name||'')+'».'); return null; } }
 const md=missingDesign(); if(md.length){ msg('يرجى تحديد التصميم لكل بند مطبوع قبل الطلب: «لديّ التصميم» أو «تصميم» أو «تصميم لوجو» — البند: '+md[0].name); try{ document.getElementById('lines').scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} return null; } }
  return {name:name,phone:phone,gov:gov,area:area,street:street,bld:bld,addr:addr};
 }
 function okChecked(){ var c=document.getElementById('okChk'); return !!(c&&c.checked); }
 function needOk(){
   if(okChecked()) return true;
-  msg('يرجى الموافقة على شروط تأكيد الطلب قبل الإرسال.');
+  msgShow('يرجى الموافقة على شروط تأكيد الطلب قبل الإرسال.');
   var w=document.getElementById('okWrap');
   if(w){ w.style.borderColor='#C0390F'; try{ w.scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} }
   return false;
@@ -333,7 +336,7 @@ async function submitSend(){
  if(!needOk()) return;
  var _miss=null;
  AUTH.cart().forEach(function(l){ if(l.print_on && !logoVal(l) && !_miss) _miss=l; });
- if(_miss){ msg('يرجى تحديد حالة الشعار للبند «'+(_miss.name||'')+'»: أول مرة أطلب / نفس الشعار السابق / غيّرت الشعار.'); try{ document.getElementById('lines').scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} return; }
+ if(_miss){ msgShow('محتاج تحدد حالة الشعار للبند «'+(_miss.name||'')+'» قبل إرسال الطلب: أول مرة أطلب / نفس الشعار السابق / غيّرت الشعار.'); try{ document.getElementById('lines').scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} return; }
  const name=v.name, phone=v.phone, gov=v.gov, area=v.area, street=v.street, bld=v.bld, addr=v.addr;
  var _lg=AUTH.cart().filter(function(l){ return l.print_on; }).map(function(l){ return logoVal(l); });
  const logoChanged=(_lg.indexOf('first')>=0||_lg.indexOf('changed')>=0)?true:(_lg.length&&_lg.every(function(x){return x==='same';})?false:null);
