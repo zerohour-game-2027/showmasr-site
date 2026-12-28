@@ -1077,6 +1077,18 @@ def build():
     prod_tpl = io.open(SITE + '/product.html', encoding='utf-8').read()
     cat_tpl = io.open(SITE + '/category.html', encoding='utf-8').read()
     products = api('products?select=*,product_materials(name,prices,active)&active=eq.true&order=sort.asc,created_at.desc')
+    # نفس تصحيح الأوصاف اللي في tools/build_catalog.py — مطابقة بالحرف الكامل بس،
+    # لحد ما صف المنتج نفسه يتعدّل في الداتابيز.
+    _DFIX = {
+        '• التسعير بيتحدد من فريق شومصر حسب المقاس والكمية، والإجمالي بيظهر مبدئي لحد ما نأكده.':
+        '• يُحدَّد السعر حسب المقاس والكمية، ويُبلَّغ به العميل قبل التنفيذ.',
+    }
+    for _p in (products or []):
+        _d = _p.get('description')
+        if isinstance(_d, str) and _d:
+            for _a, _b in _DFIX.items():
+                if _a in _d:
+                    _p['description'] = _d.replace(_a, _b)
     groups = api('product_groups?select=*&active=eq.true&order=sort.asc')
     GROUP_IMG.update({str(g.get('id') or ''): (g.get('image_url') or '') for g in groups})
     gname = {g['id']: (g.get('name') or '') for g in groups}
