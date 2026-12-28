@@ -13,3 +13,15 @@
 /sw.js
   Cache-Control: no-cache, no-store, must-revalidate
 
+
+# 2026-12-28 (بند إطلاق): صفحات HTML تتجدد كل مرة — المتصفح يسأل السيرفر بدل ما يفضل على نسخة قديمة
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# صور الأقسام والمنتجات بتتستبدل بنفس المسار من اللوحة — مينفعش تتخزن ٤ ساعات
+/img/org/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+# ملفات البيانات (كتالوج/أقسام) — قصيرة، عشان تغيير السعر يوصل بسرعة
+/data/*.json
+  Cache-Control: public, max-age=60, must-revalidate
