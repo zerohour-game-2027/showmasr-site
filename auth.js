@@ -211,7 +211,72 @@ function cartFail(){
     setTimeout(function(){ try{ if(el.parentNode) el.parentNode.removeChild(el); }catch(e){} }, 12000);
   }catch(e){}
 }
-function saveCart(c){ try{ localStorage.setItem(CART,JSON.stringify(c)); return true; }catch(e){ cartFail(); return false; } }
+function saveCart(c){ try{ localStorage.setItem(CART,JSON.stringify(c)); try{ cartSyncSoon(); }catch(e){} return true; }catch(e){ cartFail(); return false; } }
+/* ===== 2026-12-28: السلة على الحساب (sm_carts) =====
+   العقد مع التطبيق: sm_carts(user_id, items jsonb[], source, version, updated_at).
+   - items مصفوفة مباشرة، وكل بند فيه lid/id/qty/print_on/line_total.
+   - أي حقل مش فاهمه بيتحفظ ويرجع زي ما هو (بنمرر البند كما هو).
+   - الكتابة read-modify-write: نقرا version الأول، ونكتب بس لو عندنا أحدث. */
+const CART_VER='sm_cart_ver';
+function cartVer(){ try{ return Number(localStorage.getItem(CART_VER)||0)||0; }catch(e){ return 0; } }
+function setCartVer(v){ try{ localStorage.setItem(CART_VER,String(Number(v)||0)); }catch(e){} }
+function cartUid(){ const s=sess(); return (s&&s.user&&s.user.id)?s.user.id:null; }
+function cartNorm(items){
+  return (items||[]).map(function(l){
+    var o=Object.assign({},l);
+    if(!o.lid) o.lid=String(o.id||'')+'|'+(o.print_on?('p'+(o.print_option_id||'')):'s')+((Number(o.tier_q)>0)?('|t'+Number(o.tier_q)):'');
+    if(o.print_on==null) o.print_on=!!o.print_on;
+    if(o.line_total==null){ try{ o.line_total=(window.SM&&SM.lineTotalOf)?SM.lineTotalOf(o):null; }catch(e){} }
+    return o;
+  });
+}
+function cartMerge(a,b){
+  var out=(a||[]).slice(), by={};
+  out.forEach(function(l,i){ by[l.lid||l.id]=i; });
+  (b||[]).forEach(function(l){
+    var k=l.lid||l.id, i=by[k];
+    if(i==null){ out.push(l); by[k]=out.length-1; }
+    else if(Number(l.qty||0)>Number(out[i].qty||0)) out[i]=Object.assign({},out[i],l);
+  });
+  return out;
+}
+let _cartSyncT=0, _cartSyncRun=false;
+async function cartPull(){
+  const uid=cartUid(); if(!uid) return null;
+  try{
+    const rows=await call('/rest/v1/sm_carts?select=items,version,updated_at&user_id=eq.'+encodeURIComponent(uid));
+    const row=Array.isArray(rows)?rows[0]:null;
+    if(!row) return null;
+    const srvItems=Array.isArray(row.items)?row.items:[];
+    const local=cart();
+    const merged=cartMerge(local,srvItems);
+    if(merged.length!==local.length||JSON.stringify(merged)!==JSON.stringify(local)) saveCartRaw(merged);
+    setCartVer(Number(row.version)||0);
+    return merged;
+  }catch(e){ return null; }
+}
+function saveCartRaw(c){ try{ localStorage.setItem(CART,JSON.stringify(c)); return true; }catch(e){ return false; } }
+async function cartPush(){
+  const uid=cartUid(); if(!uid||_cartSyncRun) return;
+  _cartSyncRun=true;
+  try{
+    const rows=await call('/rest/v1/sm_carts?select=items,version&user_id=eq.'+encodeURIComponent(uid));
+    const row=Array.isArray(rows)?rows[0]:null;
+    const srvVer=row?(Number(row.version)||0):0;
+    if(row && srvVer>cartVer()){ /* السيرفر أحدث — نقرا ونستبدل */
+      const merged=cartMerge(cart(),Array.isArray(row.items)?row.items:[]);
+      saveCartRaw(merged); setCartVer(srvVer); return;
+    }
+    const next=cartNorm(cart());
+    const ver=srvVer+1;
+    await call('/rest/v1/sm_carts?on_conflict=user_id',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},
+      body:JSON.stringify({user_id:uid,items:next,source:'web',version:ver,updated_at:new Date().toISOString()})});
+    setCartVer(ver);
+  }catch(e){}
+  finally{ _cartSyncRun=false; }
+}
+function cartSyncSoon(){ if(!cartUid()) return; clearTimeout(_cartSyncT); _cartSyncT=setTimeout(function(){ cartPush(); },2000); }
+
 function lineKeyOf(p,extra){ return String(p.id)+'|'+String((extra&&extra.material_id)||'')+'|'+(extra&&extra.print_on?('p'+(extra.print_option_id||'')):'s')+((extra&&Number(extra.tier_q)>0)?('|t'+Number(extra.tier_q)):''); }
 function addToCart(p,qty,extra){ const c=cart(); const key=lineKeyOf(p,extra); const i=c.findIndex(x=>((x.lid||('')+x.id)===key)||((!x.lid)&&x.id===p.id&&(!!x.print_on===(!!(extra&&extra.print_on)))));
   const line={lid:key,id:p.id,name:p.name,unit:p.qty_unit||'قطعة',per:window.SM.perOf(p),price:window.SM.priceOf(p),qty:Number(qty)||Number(p.min_qty)||1,
@@ -413,10 +478,18 @@ async function refreshUser(){
   return null;
 }
 
-window.AUTH={rpc,myInviteCode,setSource,isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,clear,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,revalidatePrint,lineFloor,removeLine,setLineAck,setLineFile,setLineDesign,setLineNotes,uploadOrderFile,cartTotal,placeOrder,guestOrder,myOrders,myProfile,myAddress,saveAddress,requestEmailChange,verifyEmailChange,refreshUser};
+window.AUTH={rpc,myInviteCode,setSource,isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,clear,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,revalidatePrint,lineFloor,removeLine,setLineAck,setLineFile,setLineDesign,setLineNotes,uploadOrderFile,cartTotal,placeOrder,guestOrder,myOrders,myProfile,myAddress,saveAddress,requestEmailChange,verifyEmailChange,refreshUser,cartPull,cartPush,cartSyncSoon};
 
 /* ---- stay signed in between visits ---- */
 (function(){ try{ var s=sess(); if(s&&expired(s)) refresh(); }catch(e){} })();
+
+/* ---- 2026-12-28: سحب سلة الحساب أول ما الصفحة تفتح (لو مسجّل دخول) ---- */
+(function(){ try{
+  if(!cartUid()) return;
+  cartPull().then(function(items){
+    try{ if(items) document.dispatchEvent(new CustomEvent('sm-cart-synced',{detail:{items:items}})); }catch(e){}
+  }).catch(function(){});
+}catch(e){} })();
 
 /* ---- header account button follows the session ---- */
 (function(){

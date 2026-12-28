@@ -288,6 +288,8 @@ function paint(){
 const upOne=document.createElement('input'); upOne.type='file'; upOne.hidden=true;
 upOne.accept='.pdf,.jpg,.jpeg,.png,.ai,.psd,.cdr,.svg,.tif,.tiff,.zip'; document.body.appendChild(upOne);
 let upTarget=null;
+/* 2026-12-28: سلة الحساب اتسحبت من السيرفر — نعيد رسم السلة بالبنود الجديدة */
+document.addEventListener('sm-cart-synced',function(){ try{ paint(); }catch(e){} });
 window.pickFor=function(id){ if(!AUTH.sess()){ msg('الطلب المسجّل محتاج حساب — تقدر تكمّل على واتساب من الزرار اللي تحت.'); return; } upTarget=id; upOne.click(); };
 upOne.onchange=async function(){
  const f=upOne.files[0]; const id=upTarget; upTarget=null; upOne.value='';
