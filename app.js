@@ -1065,7 +1065,9 @@ window.SM={sb:sbClient,apiCat,tiersNorm,tierTotal,tierHit,lineTotalOf,lotTotal,g
   document.addEventListener('click',function(e){
     var t=e.target; if(!t||!t.closest) return;
     var btn=t.closest('.acc-btn');
-    if(btn){ e.preventDefault(); toggleAcc(btn); return; }
+    /* 2026-12-28: الزائر بيشوف <a href="/gate.html#login"> — منع الافتراضي هنا كان بيمنع الانتقال
+       فالزرار «مش بيدوس». القائمة بتتفتح للزرار بس، والرابط يمشي لحاله. */
+    if(btn){ if(btn.tagName==='A'&&btn.getAttribute('href')) return; e.preventDefault(); toggleAcc(btn); return; }
     if(!t.closest('#smAcc')) closeAcc();
   });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'||e.key==='Esc') closeAcc(); });
