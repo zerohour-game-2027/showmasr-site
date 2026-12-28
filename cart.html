@@ -94,7 +94,7 @@
  <div id="ct"></div>
 </main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="qrlib.js?v=1"></script><script src="ordertext.js?v=20261228fa3"></script><script src="/src.js?v=1"></script><script src="app.js?v=20261228bar1"></script><script src="auth.js?v=20261228cart1"></script><script src="i18n.js?v=20261228sim1"></script><script>
+<script src="qrlib.js?v=1"></script><script src="ordertext.js?v=20261228fa3"></script><script src="/src.js?v=1"></script><script src="app.js?v=20261228bar1"></script><script src="auth.js?v=20261228cart2"></script><script src="i18n.js?v=20261228sim1"></script><script>
 const escH=s=>String(s==null?'':s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 const msg=t=>{document.getElementById('msg').textContent=t||'';var _rv=document.getElementById('rvMsg');if(_rv)_rv.textContent=t||'';};
@@ -393,6 +393,23 @@ async function submitSend(){
    try{ if(_waWin&&!_waWin.closed) _waWin.close(); }catch(_e2){}
    /* كل سبب رفض بيظهر بنصه — ممنوع نقول للعميل «ممكن يكون اتسجل» وهو مرفوض */
    const _E=String((e&&e.message)||'');
+   /* 2026-12-28: جلستك انتهت في نص الشيك أوت، أو الشبكة قطعت بعد ما دوست «إرسال» —
+      الحالتين كانوا بيقولوا «الطلب ما اتسجلش» ويسيبوا العميل في طريق مسدود أو يخلّوه يبعت مرتين. */
+   const _AUTHFAIL=/\b401\b|jwt|token|PGRST301/i.test(_E);
+   if(_AUTHFAIL){
+     try{ if(AUTH.clear) AUTH.clear(); }catch(_e3){}
+     msg('انتهت جلستك وإحنا بنسجل الطلب — هنكمّل كزائر بنفس الاسم والرقم. اضغط «إرسال» تاني وهيتسجل.');
+     if(sendBtn){ sendBtn.textContent=label; sendBtn.disabled=false; }
+     if(waBtn) waBtn.disabled=false;
+     return;
+   }
+   const _NET=(e instanceof TypeError)||/failed to fetch|load failed|networkerror|network error|network request failed|timed out|aborted/i.test(_E);
+   if(_NET){
+     msg('الشبكة قطعت وإحنا بنسجل الطلب — مش متأكدين إذا اتسجل ولا لأ. افتح «طلباتي» تشوفه، أو ابعتلنا على واتساب، قبل ما تعيد الإرسال عشان ميتسجلش مرتين.');
+     if(sendBtn){ sendBtn.textContent=label; sendBtn.disabled=false; }
+     if(waBtn) waBtn.disabled=false;
+     return;
+   }
    const _MAP={CUSTOMER_NAME_REQUIRED:'الاسم لازم 3 حروف على الأقل — اكتب اسمك بالكامل.',
      CUSTOMER_ADDRESS_REQUIRED:'العنوان غير مكتمل — اكتب المحافظة والمنطقة والشارع (8 حروف على الأقل).',
      CUSTOMER_PHONE_INVALID:'رقم الموبايل لازم 11 رقم ويبدأ بـ01 — زي 01012345678.',
