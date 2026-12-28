@@ -58,7 +58,7 @@
    <!-- 2026-12-28 (طلب العميل): مربع أصغر ونص أصغر، وسطرين العميل فوق سطر العربون اللي على الموقع -->
    <label id="okWrap" for="okChk" style="display:flex;gap:8px;align-items:flex-start;margin-top:10px;padding:8px 11px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:11.5px;line-height:1.65;font-weight:800;color:var(--ink)">
     <input type="checkbox" id="okChk" style="margin-top:2px;width:14px;height:14px;flex:0 0 auto;accent-color:var(--or)">
-    <span><b style="display:block">هبعت ملف التصميم على واتساب.</b><span style="display:block;font-weight:600;margin-top:3px">ما عندكش تصميم أو لوجو؟ مش مشكلة — إحنا بنعمل التصميم واللوجو، وفريق المبيعات هيبلغك بالتكلفة.</span><span style="display:block;font-weight:600;margin-top:3px">أوافق على أن السعر المعروض هو سعر البند بالمواصفات المختارة، وأن أي تكلفة غير مشمولة فيه — الطباعة في البنود السادة، أو التصميم، أو الشحن — تُضاف على حدة ويتم الاتفاق عليها عبر واتساب قبل بدء التنفيذ، وأن الطلب يُعدّ مؤكدًا بسداد عربون ٥٠٪ من قيمته.</span></span>
+    <span>وأوافق على أن فريق المبيعات يؤكد السعر النهائي وتكلفة الطباعة والتصميم والشحن على واتساب قبل التنفيذ، وأن تأكيد الطلب يكون بعربون ٥٠٪ من قيمته.</span>
    </label>
    <button id="btnGo" class="order" style="border:0;width:100%;cursor:pointer;font-family:inherit;margin-top:16px">إرسال الطلب</button>
    <button id="btnWa" type="button" class="order" style="background:var(--card);color:var(--or);border:1px solid var(--or);box-shadow:none;width:100%;cursor:pointer;font-family:inherit;margin-top:10px">متابعة الطلب عبر واتساب</button>
@@ -248,7 +248,7 @@ function paint(){
    <div class="lnside" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;row-gap:8px;justify-content:flex-end;margin-inline-start:auto">
     <div class="qty" style="margin:0;gap:6px"><button type="button" aria-label="أقل" onclick="qtyDown(\'${l.lid||l.id}\')">−</button><input value="${l.qty}" readonly aria-label="الكمية" style="width:78px"><button type="button" aria-label="أكتر" onclick="AUTH.bumpQty('${l.lid||l.id}',1);paint()">+</button></div>
     <span style="color:var(--or);font-weight:900;white-space:nowrap">${Number(l.price)>0?SM.money(SM.lineTotalOf(l))+' ج.م':'سعر خاص بالمقاس'}</span>
-    <button onclick="AUTH.removeLine('${l.lid||l.id}');paint()" style="border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-family:inherit;cursor:pointer">إلغاء</button></div></div>`).join('')
+    <button onclick="AUTH.removeLine('${l.lid||l.id}');paint()" style="border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-family:inherit;cursor:pointer">إلغاء</button></div>${(l.print_on&&!l.design)?`<label style="flex:1 0 100%;display:flex;gap:6px;align-items:flex-start;background:#FFF1E6;border:1.5px solid #F26522;border-radius:10px;padding:5px 8px;font-size:11px;line-height:1.4;font-weight:700;color:#161210;cursor:pointer;margin-top:8px"><input type="checkbox" ${l.wa_ack?'checked':''} onchange="AUTH.setLineAck('${l.lid||l.id}',this.checked)" style="margin-top:2px;width:14px;height:14px;accent-color:#F26522;flex:none"><span><b style="display:block">هبعت ملف التصميم على واتساب.</b><span style="display:block;font-weight:600;margin-top:3px">ما عندكش تصميم أو لوجو؟ مش مشكلة — إحنا بنعمل التصميم واللوجو، وفريق المبيعات هيبلغك بالتكلفة.</span></span></label>`:''}</div>`).join('')
   :'<div class="empty">السلة فارغة. <a href="/" style="color:var(--or);font-weight:800">تصفّح المنتجات</a></div>';
  document.getElementById('checkout').style.display=c.length?'':'none';
  var _acc=document.getElementById('cartAcc'); if(_acc) _acc.style.display=c.length?'':'none';
@@ -313,7 +313,8 @@ function checkoutVals(){
  const addr=[gov,area,street,bld].filter(Boolean).join(' — ');
  if(!feValidate(name,_ph,gov,area,street)){ msg('أكمل الحقول المعلّمة بالأحمر أدناه.'); return null; }
  { const _rq=AUTH.cart().filter(function(l){ return l.print_required && !l.print_on; }); if(_rq.length){ msg('البند «'+(_rq[0].name||'')+'» لازم يكون مطبوع — أزله من السلة أو اختر الطباعة من صفحته.'); try{ document.getElementById('lines').scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} return null; } }
- { const md=missingDesign(); if(md.length){ msg('يرجى تحديد التصميم لكل بند مطبوع قبل الطلب: «لديّ التصميم» أو «تصميم» أو «تصميم لوجو» — البند: '+md[0].name); try{ document.getElementById('lines').scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} return null; } }
+ {  { const _ak=AUTH.cart().filter(function(l){ return l.print_on && !l.design && !l.wa_ack; }); if(_ak.length){ msg('لازم توافق على شرط إرسال التصميم لكل بند مطبوع: «'+(_ak[0].name||'')+'».'); return null; } }
+const md=missingDesign(); if(md.length){ msg('يرجى تحديد التصميم لكل بند مطبوع قبل الطلب: «لديّ التصميم» أو «تصميم» أو «تصميم لوجو» — البند: '+md[0].name); try{ document.getElementById('lines').scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} return null; } }
  return {name:name,phone:phone,gov:gov,area:area,street:street,bld:bld,addr:addr};
 }
 function okChecked(){ var c=document.getElementById('okChk'); return !!(c&&c.checked); }

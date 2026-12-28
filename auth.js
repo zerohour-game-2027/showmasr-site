@@ -227,6 +227,8 @@ function setLineFile(id,name,path){ const c=cart(); const i=c.findIndex(x=>(x.li
 /* التصميم: العميل لازم يحدد — «معايا التصميم» / «تصميم» / «تصميم لوجو» (زي النسخة القديمة) */
 function setLineNotes(id,val){ const c=cart(); const i=c.findIndex(x=>(x.lid||x.id)===id); if(i<0) return; const v=String(val||'').slice(0,300).trim(); if(v) c[i].notes=v; else delete c[i].notes; saveCart(c); }
 function setLineDesign(id,val){ const c=cart(); const i=c.findIndex(x=>(x.lid||x.id)===id); if(i<0) return; c[i].design_choice=(val==='ready'||val==='design'||val==='logo')?val:null; saveCart(c); }
+/* 2026-12-28: تأكيد إرسال التصميم بقى لكل بند مطبوع لوحده */
+function setLineAck(id,on){ const c=cart(); const i=c.findIndex(x=>(x.lid||x.id)===id); if(i<0) return; if(on) c[i].wa_ack=true; else delete c[i].wa_ack; saveCart(c); }
 /* upload a print/logo file to the same bucket the app uses, under the signed-in user's folder */
 async function uploadOrderFile(f){
   const s=sess(); if(!s||!s.access_token) throw new Error('سجّل دخول الأول');
@@ -407,7 +409,7 @@ async function refreshUser(){
   return null;
 }
 
-window.AUTH={rpc,myInviteCode,setSource,isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,clear,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,revalidatePrint,lineFloor,removeLine,setLineFile,setLineDesign,setLineNotes,uploadOrderFile,cartTotal,placeOrder,guestOrder,myOrders,myProfile,myAddress,saveAddress,requestEmailChange,verifyEmailChange,refreshUser};
+window.AUTH={rpc,myInviteCode,setSource,isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,clear,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,revalidatePrint,lineFloor,removeLine,setLineAck,setLineFile,setLineDesign,setLineNotes,uploadOrderFile,cartTotal,placeOrder,guestOrder,myOrders,myProfile,myAddress,saveAddress,requestEmailChange,verifyEmailChange,refreshUser};
 
 /* ---- stay signed in between visits ---- */
 (function(){ try{ var s=sess(); if(s&&expired(s)) refresh(); }catch(e){} })();
