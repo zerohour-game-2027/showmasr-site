@@ -113,7 +113,7 @@ html[data-theme="dark"] .revs{background:#1B1512;border-color:#2E2620;box-shadow
 .contact a{color:var(--or);font-weight:700}
 .dl{margin-top:34px;border-radius:22px;padding:26px;background:linear-gradient(110deg,var(--or),var(--pink));color:#fff;display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:space-between;box-shadow:0 16px 34px rgba(226,60,120,.2)}
 .dl b{font-size:19px;font-weight:900}
-.dl p{color:#FFEDE3;font-size:13px;margin-top:6px;max-width:560px;line-height:1.9}
+.dl p{color:var(--on-accent);font-size:13px;margin-top:6px;max-width:560px;line-height:1.9}
 .dl a{background:#fff;color:var(--or);padding:14px 22px;border-radius:14px;font-weight:900;font-size:14px;white-space:nowrap}
 footer{margin-top:56px;border-top:1px solid var(--line);padding:32px 0 46px;color:var(--mut);font-size:13px;background:#fff}
 .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
@@ -151,7 +151,7 @@ footer b{color:var(--ink);font-size:15px}
 .srch{position:relative;flex:1 1 auto;max-width:560px;margin-inline:auto;min-width:200px}
 .srch input{width:100%;height:44px;border:0;border-radius:999px;background:#fff;color:var(--ink);font-family:inherit;
   font-size:14px;font-weight:700;padding:0 46px 0 42px;box-shadow:0 8px 20px rgba(80,10,40,.16);-webkit-appearance:none;appearance:none}
-.srch input::placeholder{color:#A99A8F;font-weight:600}
+.srch input::placeholder{color:#6E6259;font-weight:600}
 .srch input:focus{outline:2px solid rgba(255,255,255,.9);outline-offset:2px}
 .srch input::-webkit-search-cancel-button,.srch input::-webkit-search-decoration{display:none}
 .srch-i{position:absolute;right:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--or);pointer-events:none}
@@ -452,6 +452,8 @@ html[data-theme="dark"] .adarw:hover{color:var(--or)}
 .pchip{font-family:inherit;font-size:12.5px;border:1px solid var(--line);background:#FFF9F4;color:var(--ink2);border-radius:999px;padding:9px 15px;cursor:pointer}
 .pchip.on{border-color:var(--or);color:var(--or);font-weight:800;background:rgba(242,101,34,.09)}
 html[data-theme="dark"] .pchip{background:#221C18}
+/* 2026-12-28: الشيب المختار في الوضع الليلي كان بيفقد لونه (1.06:1) — لازم يفضل بلون الأكسنت ونص غامق */
+html[data-theme="dark"] .pchip.on{background:var(--or);border-color:var(--or);color:var(--on-accent)}
 .upbox{margin-top:14px;border:1.6px dashed var(--or);border-radius:16px;padding:14px;display:flex;gap:12px;align-items:center;width:100%;font-family:inherit;cursor:pointer;background:var(--card);text-align:right}
 .upbox .ic{color:var(--or);flex:0 0 auto;display:flex}
 .upbox .t{display:block;font-weight:800;color:var(--ink);font-size:13.5px}
