@@ -1,13 +1,13 @@
 {
- "version": "1.15.09",
- "versionName": "1.15.09",
- "versionCode": 324,
- "vc": 324,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.15.09.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-1.15.09.apk",
- "apkSha256": "0c6b3d88ecf9ad92674a3bfc30b7720b95a127706bfe1ce34aea87f0ca0be76f",
- "sha256": "0c6b3d88ecf9ad92674a3bfc30b7720b95a127706bfe1ce34aea87f0ca0be76f",
- "size": 9273925,
- "notes": "• الصفحة الفاضية اللي كانت فوق «حسابي» وباقي الشاشات اتشالت\n• المسافة الفاضية تحت «الرئيسية» و«حسابي» اتشالت — كل شاشة بتنتهي عند شريط التابات\n• رقم النسخة اللي في كارت «التحقق من التحديث» بقى مطابق للنسخة الحقيقية",
- "lastModified": "2026-12-28T02:46:00Z"
+ "version": "1.15.10",
+ "versionName": "1.15.10",
+ "versionCode": 325,
+ "vc": 325,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-1.15.10.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-1.15.10.apk",
+ "apkSha256": "5d057ec78d8eca483973d36e92085595c665fae9e356ef4fda5ed6d54005acb3",
+ "sha256": "5d057ec78d8eca483973d36e92085595c665fae9e356ef4fda5ed6d54005acb3",
+ "size": 9302597,
+ "notes": "• صورة الحساب تظهر في أعلى الصفحة الرئيسية من أول تشغيل، دون الحاجة إلى فتح «حسابي»",
+ "lastModified": "2026-12-28T02:20:00Z"
 }
