@@ -131,6 +131,16 @@ def image_of(p):
 def ld(obj, tag):
     return '<script type="application/ld+json" data-ld="%s">%s</script>' % (tag, json.dumps(obj, ensure_ascii=False))
 
+TPL_TOKEN_RE = re.compile(r'\{\{([A-Z0-9_]+)\|(.*?)\}\}', re.S)
+
+def fill_tpl(t, values=None):
+    """بيستبدل {{NAME|الافتراضي}} في قالب صفحة المنتج.
+    2026-12-28: القالب بقى ملف واحد في seo/templates/product.html، والقيم المتغيّرة لكل منتج
+    (العنوان، الوصف، canonical، og، JSON-LD، بلوك المنتج) بتيجي من هنا. لو القيمة مش موجودة
+    بيرجع الافتراضي المكتوب في القالب — فالبناء من غير قيم بيطلّع الصفحة العامة زي ما هي."""
+    vals = values or {}
+    return TPL_TOKEN_RE.sub(lambda m: vals.get(m.group(1), m.group(2)), t)
+
 HEAD_REPL = [
     ('<title>منتج — شومصر</title>', 'TITLE'),
     ('<meta name="description" content="منتج من شومصر — مقاسات وأسعار وحد أدنى للكمية.">', 'DESC'),
@@ -1074,7 +1084,15 @@ def build():
         fb_reviews.refresh()
     except Exception as e:
         print('fb_reviews failed: ' + str(e), file=sys.stderr)
-    prod_tpl = io.open(SITE + '/product.html', encoding='utf-8').read()
+    # 2026-12-28: قالب صفحة المنتج بقى ملف واحد في seo/templates/product.html —
+    # البناء وصفحة /product.html الاتنين بيتولّدوا منه، فمفيش نسختين يقدروا يختلفوا.
+    prod_tpl_raw = io.open(SITE + '/seo/templates/product.html', encoding='utf-8').read()
+    prod_tpl = fill_tpl(prod_tpl_raw)
+    # الصفحة العامة /product.html بتتكتب من نفس القالب — مفيش نسخة تانية تتعدّل لوحدها
+    if io.open(SITE + '/product.html', encoding='utf-8').read() != prod_tpl:
+        write(SITE + '/product.html', prod_tpl)
+        print('product.html: اتكتب من القالب (كان مختلف عنه)')
+    # الصفحة العامة نفسها بتتكتب من القالب في آخر البناء (شوف build())
     cat_tpl = io.open(SITE + '/category.html', encoding='utf-8').read()
     products = api('products?select=*,product_materials(name,prices,active)&active=eq.true&order=sort.asc,created_at.desc')
     # نفس تصحيح الأوصاف اللي في tools/build_catalog.py — مطابقة بالحرف الكامل بس،
