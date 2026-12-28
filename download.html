@@ -8,7 +8,7 @@
 
   <div class="dl" id="dlAndroid">
    <div><b>أندرويد</b>
-    <p><!--rel:start-->الإصدار <span id="ver">1.14.85</span> · نزل بتاريخ <span id="relDate">27 ديسمبر 2026</span> · حجم الملف <span id="apkSize">5.4 ميجا</span>.<br>بصمة الملف (SHA-256): <span id="apkSha" style="font-family:ui-monospace,Menlo,monospace;direction:ltr;display:inline-block;word-break:break-all">9e236f00904498a1e150aac4977cf54783d96f06e439b02aa0da09a465b3d417</span><!--rel:end--></p>
+    <p><!--rel:start-->الإصدار <span id="ver">—</span> · نزل بتاريخ <span id="relDate">—</span> · حجم الملف <span id="apkSize">—</span>.<br>بصمة الملف (SHA-256): <span id="apkSha" style="font-family:ui-monospace,Menlo,monospace;direction:ltr;display:inline-block;word-break:break-all">—</span><!--rel:end--></p>
   <div id="relNotesWrap" hidden style="margin-top:12px;border:1px solid rgba(255,255,255,.55);border-radius:12px;padding:10px 14px;background:rgba(255,255,255,.94);color:#201A14;text-align:start"><b style="font-size:13.5px;color:#201A14">الجديد في النسخة</b><ul id="relNotes" style="margin:6px 0 0;padding-inline-start:18px;font-size:13px;line-height:1.95;color:#201A14"></ul></div><p class="min" style="font-size:12.5px;margin-top:6px">متوافق مع أندرويد ٧ وأحدث.</p>
     </div>
    <a id="apkBtn" href="https://showmasr.com/apk/showmasr-customer-latest.apk" rel="noopener">حمّل للأندرويد (APK)</a>
@@ -113,19 +113,19 @@ document.getElementById('hd').innerHTML=SM.header('');document.getElementById('f
  function vcOf(v){ return Number((v&&(v.versionCode||v.vc))||0); }
  var pub=null;
  /* ١) النسخة العامة على نفس الدومين — دي المرجع، وبتتحدّث مع كل إصدار */
+ /* 2026-12-28: /release.json هو المصدر الوحيد للنسخة — الكتالوج احتياطي بس لو الطلب فشل */
  try{
-  /* الكتالوج الثابت (/data/catalog.json) هو المصدر — release.json بقى احتياطي بس */
-  var c=await (window.SM&&SM.catalog?SM.catalog():Promise.reject());
-  var v0=c&&c.release_customer;
-  if(v0&&(v0.version||v0.vc)){
-   var rel={version:v0.version||v0.versionName||String(v0.vc||''), versionCode:v0.vc||v0.versionCode, apkUrl:v0.apk||v0.apkUrl, size:v0.size, lastModified:v0.lastModified, notes:v0.notes, sha256:v0.sha256||v0.apkSha256};
-   pub=rel; paint(rel,{size:rel.size,last_modified:rel.lastModified});
-  }
+  var rr=await fetch('/release.json?t='+Date.now(),{cache:'no-store'});
+  if(rr.ok){ var j=await rr.json(); if(j&&j.version){ pub=j; paint(j,{size:j.size,last_modified:j.lastModified}); } }
  }catch(e){}
  try{
   if(!pub){
-   var rr=await fetch('/release.json?t='+Date.now(),{cache:'no-store'});
-   if(rr.ok){ var j=await rr.json(); if(j&&j.version){ pub=j; paint(j,{size:j.size,last_modified:j.lastModified}); } }
+   var c=await (window.SM&&SM.catalog?SM.catalog():Promise.reject());
+   var v0=c&&c.release_customer;
+   if(v0&&(v0.version||v0.vc)){
+    var rel={version:v0.version||v0.versionName||String(v0.vc||''), versionCode:v0.vc||v0.versionCode, apkUrl:v0.apk||v0.apkUrl, size:v0.size, lastModified:v0.lastModified, notes:v0.notes, sha256:v0.sha256||v0.apkSha256};
+    pub=rel; paint(rel,{size:rel.size,last_modified:rel.lastModified});
+   }
   }
  }catch(e){}
  /* ٢) الداتابيز: بس لو فيها إصدار أحدث من اللي ظهر */
