@@ -1053,6 +1053,28 @@ function apiCat(path){
   }).catch(function(){ return api(path); });
 }
 
+/* 2026-12-28: تحويل بنود الطلب المخزّن على السيرفر لشكل بنود السلة —
+   أسعار السيرفر بتتكتب في tier_price وline_total (unit_price بيفضل فاضي في طلبات الموقع). */
+function srvOrderItems(o){
+  if(!o) return null;
+  var list=Array.isArray(o.items)?o.items:(Array.isArray(o.order_items)?o.order_items:null);
+  if(!list||!list.length) return null;
+  return list.map(function(it){
+    var q=Number(it.qty)||0;
+    var lt=Number(it.line_total!=null?it.line_total:(it.total!=null?it.total:0));
+    var pr=0;
+    if(Number(it.unit_price)>0) pr=Number(it.unit_price);
+    else if(Number(it.price)>0) pr=Number(it.price);
+    else if(Number(it.tier_price)>0) pr=Number(it.tier_price);
+    else if(q>0&&lt>0) pr=Math.round(lt/q*100)/100;
+    return {name:(it.product_name||it.name),qty:q,unit:(it.qty_unit||it.unit),price:pr,per:1,
+      print_on:!!it.print_on,print_note:(it.print_note||it.print_option_name||null),
+      print_enabled:(it.print_enabled!==false),print_mode:(it.print_mode||null),
+      material_name:it.material_name,size:it.size,notes:it.notes,
+      custom:!!it.custom,custom_size:it.custom_size,custom_specs:it.custom_specs,file:(it.file||it.file_name||null)};
+  });
+}
+window.SM_SRV_ITEMS=srvOrderItems;
 window.SM={sb:sbClient,apiCat,tiersNorm,tierTotal,tierHit,lineTotalOf,lotTotal,gName,apiCached,cartWaText,sizeSafe,priceLine,printLine,ltrRun,colorCount,colorBadge,swatchOf,fixSizes,orderText,waLink,qrInto,copyText,WA_ORDER_NUM,api,img,cover,setCovers,money,cur,optLab,priceOf,hasPrice,perOf,arCount,minsLine,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,CAT_IMG,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,G_REVIEWS,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
 
 (function(){

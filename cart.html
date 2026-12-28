@@ -95,7 +95,7 @@
  <div id="ct"></div>
 </main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="qrlib.js?v=1"></script><script src="ordertext.js?v=20261228t1"></script><script src="/src.js?v=20261228s1"></script><script src="app.js?v=20261228t2"></script><script src="auth.js?v=20261228t5"></script><script src="i18n.js?v=1798465674"></script><script>
+<script src="qrlib.js?v=1"></script><script src="ordertext.js?v=20261228t1"></script><script src="/src.js?v=20261228s1"></script><script src="app.js?v=20261228t3"></script><script src="auth.js?v=20261228t6"></script><script src="i18n.js?v=1798465674"></script><script>
 const escH=s=>String(s==null?'':s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 const msg=t=>{document.getElementById('msg').textContent=t||'';var _rv=document.getElementById('rvMsg');if(_rv)_rv.textContent=t||'';};
@@ -390,17 +390,10 @@ async function submitSend(){
      /* 2026-12-28: الأرقام اللي بتظهر للعميل وتروح واتساب بتتاخد من رد السيرفر
         (الطلب المخزّن بأسعاره) مش من السلة المحلية — كانت السلة المحلية تقدر تعرض رقم
         غير اللي اتخزن فعلًا. */
-     if(oid){ try{ var _rows=await SM.api('/rest/v1/orders?select=id,items,subtotal,est_price,total&id=eq.'+encodeURIComponent(oid)); _srv=Array.isArray(_rows)?_rows[0]:null; }catch(_e2){} }
-     var _srvItems=(_srv&&Array.isArray(_srv.items))?_srv.items.map(function(it){
-        var q=Number(it.qty)||0;
-        var lt=Number(it.line_total!=null?it.line_total:(it.total!=null?it.total:0));
-        var pr=(Number(it.unit_price)>0)?Number(it.unit_price):((Number(it.price)>0)?Number(it.price):(q>0&&lt>0?Math.round(lt/q*100)/100:0));
-        return {name:(it.product_name||it.name),qty:q,unit:(it.qty_unit||it.unit),price:pr,per:1,
-          print_on:!!it.print_on,print_note:(it.print_note||it.print_option_name||null),
-          print_enabled:(it.print_enabled!==false),print_mode:(it.print_mode||null),
-          material_name:it.material_name,size:it.size,notes:it.notes,
-          custom:!!it.custom,custom_size:it.custom_size,custom_specs:it.custom_specs,file:(it.file||it.file_name||null)};
-     }):null;
+     /* رد الدالة نفسه بيحتوي الطلب المخزّن — بنستخدمه الأول (الزائر مش مسموح له يقرا orders) */
+     if(_o && Array.isArray(_o.items) && _o.items.length) _srv=_o;
+     else if(oid){ try{ var _rows=await SM.api('/rest/v1/orders?select=id,items,order_items,subtotal,est_price,total&id=eq.'+encodeURIComponent(oid)); _srv=Array.isArray(_rows)?_rows[0]:null; }catch(_e2){} }
+     var _srvItems=window.SM_SRV_ITEMS?window.SM_SRV_ITEMS(_srv):null;
      var _useItems=(_srvItems&&_srvItems.length)?_srvItems:_snap;
      _totSrv=Number((_srv&&(_srv.subtotal!=null?_srv.subtotal:(_srv.est_price!=null?_srv.est_price:_srv.total)))||(_o&&(_o.subtotal||_o.est_price))||0)||null;
      try{ if(window.SM_ORDER_TEXT_SIGN) await window.SM_ORDER_TEXT_SIGN(_useItems); }catch(_e){}

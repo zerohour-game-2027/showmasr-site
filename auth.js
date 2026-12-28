@@ -275,7 +275,10 @@ async function cartPush(){
   }catch(e){}
   finally{ _cartSyncRun=false; }
 }
-function cartSyncSoon(){ if(!cartUid()) return; clearTimeout(_cartSyncT); _cartSyncT=setTimeout(function(){ cartPush(); },2000); }
+/* 2026-12-28: التطبيق بيكتب على sm_carts بأسماء حقوله هو عبر sm_cart_save/sm_cart_get.
+   ممنوع الموقع يكتب شكله هو على نفس الجدول. المزامنة متوقفة لحد ما الـmapping يخلص. */
+const CART_SYNC_ON=false;
+function cartSyncSoon(){ if(!CART_SYNC_ON) return; if(!cartUid()) return; clearTimeout(_cartSyncT); _cartSyncT=setTimeout(function(){ cartPush(); },2000); }
 
 function lineKeyOf(p,extra){ return String(p.id)+'|'+String((extra&&extra.material_id)||'')+'|'+(extra&&extra.print_on?('p'+(extra.print_option_id||'')):'s')+((extra&&Number(extra.tier_q)>0)?('|t'+Number(extra.tier_q)):''); }
 function addToCart(p,qty,extra){ const c=cart(); const key=lineKeyOf(p,extra); const i=c.findIndex(x=>((x.lid||('')+x.id)===key)||((!x.lid)&&x.id===p.id&&(!!x.print_on===(!!(extra&&extra.print_on)))));
@@ -485,7 +488,7 @@ window.AUTH={rpc,myInviteCode,setSource,isSyntheticMail,isRealMail,require:requi
 
 /* ---- 2026-12-28: سحب سلة الحساب أول ما الصفحة تفتح (لو مسجّل دخول) ---- */
 (function(){ try{
-  if(!cartUid()) return;
+  if(!CART_SYNC_ON||!cartUid()) return;
   cartPull().then(function(items){
     try{ if(items) document.dispatchEvent(new CustomEvent('sm-cart-synced',{detail:{items:items}})); }catch(e){}
   }).catch(function(){});
