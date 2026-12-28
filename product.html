@@ -276,7 +276,10 @@ window.__SM_PAINT = async function(){
     /* منتج من غير سعر = طلب عرض سعر: مفيش سلة ولا كمية، الطريق هو الفورمه */
     if(!HASP){
       var qw=document.querySelector('#pd .qty'); if(qw) qw.style.display='none';
-      var add=document.getElementById('addc'); if(add) add.style.display='none';
+      /* 2026-12-28 (طلب العميل): المنتج اللي من غير سعر مش بيدخل السلة — الزرار الأساسي نفسه
+         بيقول «اطلب مقاس مخصوص» ويفتح الفورمه، بدل ما يتخفي ويسيب العميل يدوّر على الطريق */
+      var add=document.getElementById('addc');
+      if(add){ add.textContent='اطلب مقاس مخصوص'; add.setAttribute('data-quote','1'); }
     }
   })();
   qEl.addEventListener('input',paintQty);
@@ -534,6 +537,8 @@ window.__SM_PAINT = async function(){
 
   document.getElementById('addc').onclick=async function(){
     say('');
+    /* منتج من غير سعر = عرض سعر: الزرار بيفتح فورمه المقاس المخصوص، ومش بيضيف للسلة */
+    if(!HASP){ location.href='/custom.html?p='+encodeURIComponent(p.id); return; }
     
     /* سادة دايمًا متاح: الطباعة اختيار العميل، مش شرط */
     /* اسم اللون اختياري (شوف الملاحظة فوق) */
