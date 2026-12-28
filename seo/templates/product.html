@@ -415,7 +415,8 @@ window.__SM_PAINT = async function(){
         var _pm=String(PMIN).replace(/\.0+$/,'');
         wrapEl.innerHTML='<div class="printbox"><div class="printlab">الطباعة</div>'
           + '<div class="chips" style="margin-top:8px">'+(REQ?'':'<button type="button" class="pchip on" data-on="0">سادة</button>')
-          + '<button type="button" class="pchip" data-on="1" disabled aria-disabled="true" style="opacity:.5;cursor:not-allowed">مطبوع</button></div></div>';
+          + '<button type="button" class="pchip" data-on="1" disabled aria-disabled="true" style="opacity:.45;cursor:not-allowed">مطبوع</button></div>'
+          + '<div class="min" style="margin-top:6px;font-weight:800">المطبوع يبدأ من '+SM.esc(SM.money(PMIN))+' '+SM.esc(unit)+' — زوّد الكمية الأول، وبعدها اختار «مطبوع».</div></div>';
       }
       paintUpload(); return;
     }
@@ -498,6 +499,11 @@ window.__SM_PAINT = async function(){
       }
       renderPrint(); return;
     }
+    /* 2026-12-28: اختيار «مطبوع» تحت حد الطباعة كان مستحيل (الزر مقفول) فضغطة العميل بتضيع
+       والبند بيرجع سادة. دلوقتي الاختيار بيشتغل والكمية بتترفع لحد الطباعة تلقائيًا. */
+    /* 2026-12-28: نفس سلوك التطبيق — «مطبوع» مقفول لحد ما الكمية توصل حد الطباعة،
+       وبعد كده الاختيار بيثبت على البند. */
+    if(b.getAttribute('data-on')==='1' && PMIN && normQ(qEl.value)<PMIN){ return; }
     PRINT.on=(b.getAttribute('data-on')==='1'); say(''); lastSig=''; renderPrint();
   });
   /* 2026-12-28: مفيش رفع ملف أثناء الطلب — الملف بيتبعت على واتساب بعد تسجيل الطلب */
