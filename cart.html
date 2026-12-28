@@ -95,7 +95,7 @@
  <div id="ct"></div>
 </main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="qrlib.js?v=1"></script><script src="ordertext.js?v=20261228t1"></script><script src="/src.js?v=20261228s1"></script><script src="app.js?v=20261228t3"></script><script src="auth.js?v=20261228t6"></script><script src="i18n.js?v=1798465674"></script><script>
+<script src="qrlib.js?v=1"></script><script src="ordertext.js?v=20261228t1"></script><script src="/src.js?v=20261228s1"></script><script src="app.js?v=20261228t3"></script><script src="auth.js?v=20261228t7"></script><script src="i18n.js?v=1798465674"></script><script>
 const escH=s=>String(s==null?'':s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 const msg=t=>{document.getElementById('msg').textContent=t||'';var _rv=document.getElementById('rvMsg');if(_rv)_rv.textContent=t||'';};
@@ -394,6 +394,13 @@ async function submitSend(){
      if(_o && Array.isArray(_o.items) && _o.items.length) _srv=_o;
      else if(oid){ try{ var _rows=await SM.api('/rest/v1/orders?select=id,items,order_items,subtotal,est_price,total&id=eq.'+encodeURIComponent(oid)); _srv=Array.isArray(_rows)?_rows[0]:null; }catch(_e2){} }
      var _srvItems=window.SM_SRV_ITEMS?window.SM_SRV_ITEMS(_srv):null;
+     /* الزائر مش مسموح له يقرا orders — بنقرا الطلب من دالة التتبع اللي شغالة بالرقم+الموبايل */
+     if(!_srvItems && oid){
+       try{
+         var _tk=await SM.api('/rest/v1/rpc/sm_track_order',{method:'POST',body:JSON.stringify({p_order:oid,p_phone:phone})});
+         if(_tk&&typeof _tk==='object'&&!Array.isArray(_tk)){ _srv=_tk; _srvItems=window.SM_SRV_ITEMS?_srv&&SM_SRV_ITEMS(_tk):null; }
+       }catch(_e3){}
+     }
      var _useItems=(_srvItems&&_srvItems.length)?_srvItems:_snap;
      _totSrv=Number((_srv&&(_srv.subtotal!=null?_srv.subtotal:(_srv.est_price!=null?_srv.est_price:_srv.total)))||(_o&&(_o.subtotal||_o.est_price))||0)||null;
      try{ if(window.SM_ORDER_TEXT_SIGN) await window.SM_ORDER_TEXT_SIGN(_useItems); }catch(_e){}

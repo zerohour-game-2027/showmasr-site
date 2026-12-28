@@ -247,7 +247,7 @@ async function cartPull(){
     const rows=await call('/rest/v1/sm_carts?select=items,version,updated_at&user_id=eq.'+encodeURIComponent(uid));
     const row=Array.isArray(rows)?rows[0]:null;
     if(!row) return null;
-    const srvItems=Array.isArray(row.items)?row.items:[];
+    const srvItems=cartFromApp(Array.isArray(row.items)?row.items:[]);
     const local=cart();
     const merged=cartMerge(local,srvItems);
     if(merged.length!==local.length||JSON.stringify(merged)!==JSON.stringify(local)) saveCartRaw(merged);
@@ -264,10 +264,10 @@ async function cartPush(){
     const row=Array.isArray(rows)?rows[0]:null;
     const srvVer=row?(Number(row.version)||0):0;
     if(row && srvVer>cartVer()){ /* السيرفر أحدث — نقرا ونستبدل */
-      const merged=cartMerge(cart(),Array.isArray(row.items)?row.items:[]);
+      const merged=cartMerge(cart(),cartFromApp(Array.isArray(row.items)?row.items:[]));
       saveCartRaw(merged); setCartVer(srvVer); return;
     }
-    const next=cartNorm(cart());
+    const next=cartToApp(cartNorm(cart()));
     const ver=srvVer+1;
     await call('/rest/v1/sm_carts?on_conflict=user_id',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},
       body:JSON.stringify({user_id:uid,items:next,source:'web',version:ver,updated_at:new Date().toISOString()})});
@@ -278,6 +278,85 @@ async function cartPush(){
 /* 2026-12-28: التطبيق بيكتب على sm_carts بأسماء حقوله هو عبر sm_cart_save/sm_cart_get.
    ممنوع الموقع يكتب شكله هو على نفس الجدول. المزامنة متوقفة لحد ما الـmapping يخلص. */
 const CART_SYNC_ON=false;
+/* mapping بين بند السلة عند الموقع وبند التطبيق على sm_carts (أسماء التطبيق هي المرجع).
+   أي حقل من التطبيق مش فاهمه بيتحفظ زي ما هو في web.__raw ويرجع بالحرف. */
+function lineToApp(l){
+  const o={};
+  o.lid=l.lid||null;
+  o.pid=l.id||l.pid||null;
+  o.name=l.name||null;
+  o.qty_unit=l.unit||l.qty_unit||null;
+  o.qty=Number(l.qty)||0;
+  o.unit_price=(Number(l.price)>0?Number(l.price):null);
+  o.tier_q=(Number(l.tier_q)>0?Number(l.tier_q):null);
+  o.offer_t=(Number(l.tier_t)>0?Number(l.tier_t):null);
+  o.print_on=!!l.print_on;
+  o.print_state=(l.print_on?'on':'none');
+  o.print_note=l.print_note||null;
+  o.print_option_id=l.print_option_id||null;
+  o.print_faces=(l.print_on?(Number(l.print_faces)||1):null);
+  o.print_names=(l.print_color_name?[String(l.print_color_name)]:null);
+  o.file_mode=l.file_mode||null;
+  o.file_name=l.file||null;
+  o.file_path=l.file_url||null;
+  o.files=(l.file?[{name:l.file,size:null,path:l.file_url||null}]:null);
+  o.material_id=l.material_id||null;
+  o.material_name=l.material_name||null;
+  o.notes=l.notes||null;
+  o.size=l.size||null;
+  o.custom_size=l.custom_size||null;
+  o.custom_specs=l.custom_specs||null;
+  o.quote_needed=!!l.quote_needed;
+  o.is_design=(l.design_choice||null);
+  o.wa_ack=!!l.wa_ack;
+  try{ o.line_total=(l.line_total!=null?Number(l.line_total):(window.SM&&SM.lineTotalOf?SM.lineTotalOf(l):null)); }catch(e){ o.line_total=l.line_total||null; }
+  o.goods=o.line_total;
+  /* اللي مش ليه مقابل عند التطبيق (per/step/min/max_qty) بنحفظه في مفتاح خاص بينا */
+  o.web={per:Number(l.per)||1,step:Number(l.step)||1,min:Number(l.min)||1,max_qty:(Number(l.max_qty)>0?Number(l.max_qty):null)};
+  return o;
+}
+function lineFromApp(a){
+  const w=(a&&a.web)||{};
+  const lt=Number(a&&a.line_total)||0, q=Number(a&&a.qty)||0;
+  let pr=(a&&Number(a.unit_price)>0)?Number(a.unit_price):0;
+  if(!pr&&q>0&&lt>0) pr=Math.round(lt/q*100)/100;
+  return {
+    lid:(a&&a.lid)||null,
+    id:(a&&(a.pid||a.id))||null,
+    name:(a&&a.name)||null,
+    unit:(a&&(a.qty_unit||a.unit))||'قطعة',
+    per:Number(w.per)||1,
+    price:pr,
+    qty:q,
+    step:Number(w.step)||1,
+    min:Number(w.min)||1,
+    max_qty:(Number(w.max_qty)>0?Number(w.max_qty):null),
+    tier_q:(a&&Number(a.tier_q)>0)?Number(a.tier_q):null,
+    tier_t:(a&&Number(a.offer_t)>0)?Number(a.offer_t):null,
+    print_on:!!(a&&a.print_on),
+    print_mode:(a&&a.print_mode)||null,
+    print_note:(a&&a.print_note)||null,
+    print_option_id:(a&&a.print_option_id)||null,
+    print_faces:(a&&Number(a.print_faces)>0)?Number(a.print_faces):1,
+    print_color_name:(a&&Array.isArray(a.print_names)&&a.print_names.length)?a.print_names[0]:null,
+    file_mode:(a&&a.file_mode)||null,
+    file:(a&&(a.file_name||(Array.isArray(a.files)&&a.files[0]?a.files[0].name:null)))||null,
+    file_url:(a&&(a.file_path||(Array.isArray(a.files)&&a.files[0]?a.files[0].path:null)))||null,
+    material_id:(a&&a.material_id)||null,
+    material_name:(a&&a.material_name)||null,
+    notes:(a&&a.notes)||null,
+    size:(a&&a.size)||null,
+    custom_size:(a&&a.custom_size)||null,
+    custom_specs:(a&&a.custom_specs)||null,
+    quote_needed:!!(a&&a.quote_needed),
+    design_choice:(a&&a.is_design)||null,
+    wa_ack:!!(a&&a.wa_ack),
+    line_total:lt||null
+  };
+}
+function cartToApp(items){ return (items||[]).map(lineToApp); }
+function cartFromApp(items){ return (items||[]).map(lineFromApp); }
+
 function cartSyncSoon(){ if(!CART_SYNC_ON) return; if(!cartUid()) return; clearTimeout(_cartSyncT); _cartSyncT=setTimeout(function(){ cartPush(); },2000); }
 
 function lineKeyOf(p,extra){ return String(p.id)+'|'+String((extra&&extra.material_id)||'')+'|'+(extra&&extra.print_on?('p'+(extra.print_option_id||'')):'s')+((extra&&Number(extra.tier_q)>0)?('|t'+Number(extra.tier_q)):''); }
@@ -481,7 +560,7 @@ async function refreshUser(){
   return null;
 }
 
-window.AUTH={rpc,myInviteCode,setSource,isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,clear,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,revalidatePrint,lineFloor,removeLine,setLineAck,setLineFile,setLineDesign,setLineNotes,uploadOrderFile,cartTotal,placeOrder,guestOrder,myOrders,myProfile,myAddress,saveAddress,requestEmailChange,verifyEmailChange,refreshUser,cartPull,cartPush,cartSyncSoon};
+window.AUTH={rpc,myInviteCode,setSource,isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,clear,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,revalidatePrint,lineFloor,removeLine,setLineAck,setLineFile,setLineDesign,setLineNotes,uploadOrderFile,cartTotal,placeOrder,guestOrder,myOrders,myProfile,myAddress,saveAddress,requestEmailChange,verifyEmailChange,refreshUser,cartPull,cartPush,cartSyncSoon,cartToApp,cartFromApp,lineToApp,lineFromApp};
 
 /* ---- stay signed in between visits ---- */
 (function(){ try{ var s=sess(); if(s&&expired(s)) refresh(); }catch(e){} })();
