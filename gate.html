@@ -133,7 +133,7 @@ document.getElementById('doUp').onclick=async()=>{msg('');
      try{ await AUTH.rpc('sm_complete_signup',{p_gender:gd,p_dob:dob}); }catch(e){ try{ console.warn('complete_signup',e&&e.message); }catch(_e){} }
      if((src||inv)&&!window.__smSourceSet){ await AUTH.setSource(src,inv); }
      location.replace(gateNext());
-   } else { msg('تم إنشاء الحساب — أُرسلت رسالة تأكيد من info@showmasr.com إلى بريدك. افتحها واضغط رابط التأكيد ثم سجّل الدخول. وإن لم تجدها فراجع مجلد البريد غير المرغوب فيه، ويمكنك إعادة الإرسال من صفحة الحساب.'); }
+   } else { msg('تم إنشاء الحساب بنجاح — أنت داخل الآن، وتقدر تطلب وتتابع طلباتك من حسابك.'); }
  }
  catch(e){ const m=String(e.message||'');
    if(/duplicate|profiles_phone_key|already registered|already exists/i.test(m)){ msg('هذا الرقم أو البريد مسجّل من قبل — سجّل الدخول من «تسجيل الدخول».'); }
