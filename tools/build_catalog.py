@@ -24,7 +24,7 @@ def is_test_row(pid, name=''):
     return n.startswith('qa ') or n.startswith('test ')
 
 PRODUCT_FIELDS = ('id,name,name_en,name_fr,name_de,cat,group_id,base,per,opt1,images,min_qty,step,qty_unit,'
-                  'print_min,print_mode,print_enabled,tiers,qty_discounts,print_color_names,description,'
+                  'print_min,print_mode,print_enabled,max_qty,tiers,qty_discounts,print_color_names,description,'
                   'product_materials(name,prices,active)')
 
 
