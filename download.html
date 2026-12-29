@@ -5,8 +5,26 @@
 <body><div id="hd"></div>
 <main class="wrap"><div class="crumb"><a href="/">الرئيسية</a> / <b style="color:var(--ink)">تحميل التطبيق</b></div>
  <section class="sec" style="margin-top:10px"><div class="hd"><h1>التطبيق قيد التجهيز</h1></div>
-  <!-- 2026-12-29 (طلب العميل): رجع نفس كارت التحميل بتصميمه وحجمه، بنص تشويقي ومن غير أي زرار أو لينك تحميل -->
-  <div class="dl" id="app"><div><b>تطبيق شومصر — قريبًا</b><p>نفس المتجر اللي قدامك، بس في جيبك: اطلب، ارفع ملف التصميم، وتابع طلبك خطوة بخطوة. ولحد ما ينزل، كل حاجة متاحة من الموقع — ابدأ طلبك من هنا.</p></div>
+  <!-- 2026-12-29 (طلب العميل): كارت التطبيق بنصه النهائي المعتمد — بدون أي زرار أو رابط تحميل -->
+  <style>
+/* 2026-12-29 (طلب العميل): كارت التطبيق بنسخة «بريميوم» — فونت الموقع نفسه، عنوان أوضح، تنفّس أكبر.
+   القواعد محصورة في .dl.prem فمش بتلمس أي كارت تاني في الموقع. */
+.dl.prem{padding:38px 34px;gap:26px;align-items:center;border-radius:24px}
+.dl.prem .dlb{max-width:65%}
+.dl.prem .dlb b{display:block;font-size:25px;font-weight:900;letter-spacing:.4px;line-height:1.45}
+.dl.prem .dlb p{margin-top:14px;font-size:14.5px;line-height:2.05;max-width:none}
+.dl.prem .dlgo{background:#fff;color:var(--or);padding:12px 26px;border-radius:14px;font-weight:900;font-size:14px;white-space:nowrap;text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.10);margin-top:4px}
+.dl.prem .dlgo:hover{filter:brightness(.97)}
+@media(max-width:640px){
+ .dl.prem{padding:26px 22px;gap:16px;flex-direction:column;align-items:stretch}
+ .dl.prem .dlb{max-width:100%}
+ .dl.prem .dlb b{font-size:20px;letter-spacing:.2px;line-height:1.5}
+ .dl.prem .dlb p{font-size:13.5px;line-height:2;margin-top:11px}
+ .dl.prem .dlgo{align-self:flex-start;padding:11px 22px;font-size:13.5px;margin-top:2px}
+}
+</style>
+  <div class="dl prem" id="app"><div class="dlb"><b>شومصر في جيبك — قريبًا جدًا</b><p>كل ما تحتاجه من شومصر سيصبح على بُعد لمسة واحدة: ارفع تصميمك، اختر المقاس، وتابع طلبك من لحظة التنفيذ حتى الاستلام. وإلى أن نُعلن الإطلاق على Google Play، يمكنك الطلب من الموقع الآن — بالمتجر ذاته، وبالجودة ذاتها.</p></div>
+  <a class="dlgo" href="/cat/printing">اطلب من الموقع</a></div>
    <a href="/cat/printing">اطلب من الموقع</a></div>
   <p style="font-size:15px;line-height:2;margin:18px 0 10px;color:var(--muted)">يمكنك تصفّح المنتجات وإرسال طلبك من الموقع، أو التواصل معنا على واتساب.</p>
  </section>
