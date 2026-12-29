@@ -1527,7 +1527,7 @@ function mountAds(el,list){
 
 /* ---- جرس الإشعارات في الهيدر: ردود الدعم وحالة الطلبات ---- */
 (function(){
-  var LAB={sent:'تم الإرسال',confirmed:'تم التأكيد',progress:'قيد التنفيذ',ready:'جاهز للتسليم',shipping:'قيد الشحن',shipped:'تم الشحن',done:'تم التسليم',canceled:'ملغي',in_production:'قيد التنفيذ',delivered:'تم التسليم',cancelled:'ملغي',new:'جديد',pending:'قيد المتابعة',returned:'مرتجع',archived:'مؤرشف'};
+  var LAB={sent:'تم استلام الطلب',confirmed:'تم تأكيد السعر',progress:'تحت التنفيذ',ready:'جاهز للتسليم',shipping:'قيد الشحن',shipped:'تم الشحن',done:'تم التسليم',canceled:'ملغي',in_production:'تحت التنفيذ',delivered:'تم التسليم',cancelled:'ملغي',new:'جديد',pending:'قيد المتابعة',returned:'مرتجع',archived:'مؤرشف'};
   /* جسم الإشعار بنفس كلام المرجع (1.13.x) */
   function orderBody(st,updated){
     var d='';

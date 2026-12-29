@@ -454,7 +454,7 @@ window.mustPw=mustPw;
 
 </script>
 <div id="ft"></div><div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="/src.js?v=20261228s1"></script><script src="/ordertext.js?v=20261228t1"></script><script src="app.js?v=20261229x5"></script><script src="auth.js?v=20261229d1"></script><script src="i18n.js?v=1798465674"></script><script>(async function(){ try{ await AUTH.ensure(); }catch(e){} window.__ready=1; })();</script><script>
+<script src="/src.js?v=20261228s1"></script><script src="/ordertext.js?v=20261228t1"></script><script src="app.js?v=20261229x6"></script><script src="auth.js?v=20261229d1"></script><script src="i18n.js?v=1798465674"></script><script>(async function(){ try{ await AUTH.ensure(); }catch(e){} window.__ready=1; })();</script><script>
 /* صورة الحساب — 2026-12-29: المصدر بقى profiles.avatar_path زي التطبيق بالظبط.
    القيمة ممكن تكون مسار جاهز (/av/... أو /m/av/...) أو رابط كامل، وبنستعملها زي ما هي.
    ولو مفيش مسار، بنسأل RPC sm_my_avatar من غير أي باراميتر (زي التطبيق) ونبني عليه.
@@ -484,7 +484,7 @@ function avatarUrl(val, cb){
   }
   __avRpc.then(function(u){ cb(u||null); });
 }
-const LAB={sent:'اتسجل ووصل لفريق شومصر',confirmed:'تم تأكيد السعر',progress:'تحت التنفيذ',ready:'جاهز للتسليم',shipping:'قيد الشحن',done:'تم التسليم',canceled:'ملغي',cancelled:'ملغي',in_production:'تحت التنفيذ',shipped:'اتشحن',delivered:'اتسلّم'};
+const LAB={sent:'تم استلام الطلب',confirmed:'تم تأكيد السعر',progress:'تحت التنفيذ',ready:'جاهز للتسليم',shipping:'قيد الشحن',done:'تم التسليم',canceled:'ملغي',cancelled:'ملغي',in_production:'تحت التنفيذ',shipped:'اتشحن',delivered:'اتسلّم'};
 const SHIP={pickup:'استلام من المكتب',carrier:'شركة الشحن',transport:'عربية نقل'};
 const statusLab=(s,lab)=>lab||LAB[s]||s||'قيد المتابعة';
 const numOf=v=>v==null||v===''?null:Number(v);
@@ -554,7 +554,7 @@ async function paint(){
   const olist=await AUTH.myOrders();
   const box=document.getElementById('ordRows');
   if(!box) throw 0;
-  const LBL={sent:'اتسجل ووصل لفريق شومصر',confirmed:'تم تأكيد السعر',progress:'تحت التنفيذ',ready:'جاهز للتسليم',shipping:'قيد الشحن',done:'تم التسليم',canceled:'ملغي',cancelled:'ملغي',in_production:'تحت التنفيذ',shipped:'اتشحن',delivered:'اتسلّم'};
+  const LBL={sent:'تم استلام الطلب',confirmed:'تم تأكيد السعر',progress:'تحت التنفيذ',ready:'جاهز للتسليم',shipping:'قيد الشحن',done:'تم التسليم',canceled:'ملغي',cancelled:'ملغي',in_production:'تحت التنفيذ',shipped:'اتشحن',delivered:'اتسلّم'};
   if(!olist||!olist.length){ box.innerHTML='<div class="min">لا توجد طلبات بعد — <a href="/" style="color:var(--or);font-weight:800;text-decoration:none">ابدأ من المنتجات</a></div>'; }
   else{
    /* المدفوع من نفس مصدر التطبيق والصفحة الكاملة: sm_my_order_money() */
