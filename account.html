@@ -210,7 +210,6 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
     <a class="tile" href="/support.html"><span class="ti" style="background:#E7F1FB;color:#1B3A8C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12.5c0 3.6-3.6 6.5-8 6.5-1 0-2-.2-2.9-.5L4.5 20l1.2-3.2C4.6 15.6 4 14.1 4 12.5 4 8.9 7.6 6 12 6s8 2.9 8 6.5z"/></svg></span><span class="tlb">الدعم والمساعدة</span></a>
     <a class="tile" href="tel:+201287777379"><span class="ti" style="background:#FFF6D6;color:#8A6A00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.3 3.6h3l1.5 3.7-2 1.3a11 11 0 0 0 5.6 5.6l1.3-2 3.7 1.5v3a2 2 0 0 1-2.2 2A16.4 16.4 0 0 1 4.3 5.8a2 2 0 0 1 2-2.2z"/></svg></span><span class="tlb">اتصل بينا</span></a>
     <a class="tile" href="#" id="mnuWa" target="_blank" rel="noopener"><span class="ti" style="background:#E7F8EE;color:#1F8A55"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 11.6a8.2 8.2 0 0 1-12 7.4L3.8 20.2l1.3-4.3A8.2 8.2 0 1 1 20.2 11.6z"/><path d="M9.2 9.1c.3 2.3 2.3 4.3 4.6 4.6l1-1.2 1.9.8v1.4c0 .5-.4.9-.9.9A7.2 7.2 0 0 1 8 8.5c0-.5.4-.9.9-.9h1.4z"/></svg></span><span class="tlb">واتساب المبيعات</span></a>
-    <a class="tile" href="#" id="mnuUpd"><span class="ti" style="background:#EFEAE4;color:#161210"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4.5V9h-4.5"/></svg></span><span class="tlb">التحقق من التحديث<small><small id="pfVer">—</small></small></span></a>
    </div>
 
    <button type="button" class="logoutbtn" id="btnOut">
@@ -456,17 +455,34 @@ window.mustPw=mustPw;
 </script>
 <div id="ft"></div><div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
 <script src="/src.js?v=20261228s1"></script><script src="/ordertext.js?v=20261228t1"></script><script src="app.js?v=20261229t1"></script><script src="auth.js?v=20261228t9"></script><script src="i18n.js?v=1798465674"></script><script>(async function(){ try{ await AUTH.ensure(); }catch(e){} window.__ready=1; })();</script><script>
-/* صورة الحساب: الرابط الموقّع قصير الأجل — بيتولّد لصاحب الحساب بس عن طريق RPC sm_my_avatar
-   (صلاحية ١٠ دقايق). ولو الدالة لسه مش متاحة، بنرجع للمسار القديم مؤقتًا عشان الصفحة ما تبوظش. */
-function avatarUrl(key, cb){
-  var old=key?('https://lxurfcqzxcszkodlatls.supabase.co/storage/v1/object/public/avatars/'+encodeURIComponent(String(key))+'.jpg'):null;
-  if(!key) return cb(null);
-  try{
-    Promise.resolve(AUTH.rpc('sm_my_avatar',{p_ttl:600})).then(function(r){
-      var u=(typeof r==='string')?r:(r&&(r.url||r.signed_url||r.signedUrl))||null;
-      cb(u||old);
-    }).catch(function(){ cb(old); });
-  }catch(e){ cb(old); }
+/* صورة الحساب — 2026-12-29: المصدر بقى profiles.avatar_path زي التطبيق بالظبط.
+   القيمة ممكن تكون مسار جاهز (/av/... أو /m/av/...) أو رابط كامل، وبنستعملها زي ما هي.
+   ولو مفيش مسار، بنسأل RPC sm_my_avatar من غير أي باراميتر (زي التطبيق) ونبني عليه.
+   اتشال الـfallback على bucket «avatars» القديم نهائيًا: البكت اتمسح،
+   والـfallback كان بيحوّل أي فشل لصورة مكسورة بدل الحرف الأول. */
+var __avRpc=null;
+function avatarUrl(val, cb){
+  function norm(u){
+    u=(u==null)?'':String(u).trim();
+    if(!u) return null;
+    if(/^https?:\/\//i.test(u)) return u;
+    if(u.charAt(0)==='/') return 'https://showmasr.com'+u;
+    if(/^(m\/)?av\//.test(u)) return 'https://showmasr.com/'+u;
+    return null;
+  }
+  var direct=norm(val);
+  if(direct) return cb(direct);
+  if(__avRpc===null){
+    __avRpc=(function(){
+      try{
+        return Promise.resolve(AUTH.rpc('sm_my_avatar')).then(function(r){
+          var u=(typeof r==='string')?r:(r&&(r.url||r.signed_url||r.signedUrl||r.path||r.avatar_path||r.avatar))||null;
+          return norm(u);
+        }).catch(function(){ return null; });
+      }catch(e){ return Promise.resolve(null); }
+    })();
+  }
+  __avRpc.then(function(u){ cb(u||null); });
 }
 const LAB={sent:'اتسجل ووصل لفريق شومصر',confirmed:'تم تأكيد السعر',progress:'تحت التنفيذ',ready:'جاهز للتسليم',shipping:'قيد الشحن',done:'تم التسليم',canceled:'ملغي',cancelled:'ملغي',in_production:'تحت التنفيذ',shipped:'اتشحن',delivered:'اتسلّم'};
 const SHIP={pickup:'استلام من المكتب',carrier:'شركة الشحن',transport:'عربية نقل'};
@@ -515,7 +531,7 @@ async function paint(){
    document.getElementById('pMail').textContent=synth?'مش مربوط ببريد':mail;
    const mb0=document.getElementById('btnAddMail'); if(mb0) mb0.textContent=synth?'إضافة بريد':'تغيير البريد';
    const w=document.getElementById('avaWrap'), i=document.getElementById('avaImg');
-   if(d.avatar&&w&&i){ avatarUrl(d.avatar,function(u){ if(!u){ w.style.display='none'; return; } i.onerror=function(){ w.style.display='none'; }; i.src=u; w.style.display='flex'; }); }
+   if(w&&i){ avatarUrl(d.avatar,function(u){ if(!u){ w.style.display='none'; return; } i.onerror=function(){ w.style.display='none'; }; i.src=u; w.style.display='flex'; }); }
    if(d.addr){ try{ fillAd(d.addr); }catch(e){} }
  }
  try{ const c=JSON.parse(localStorage.getItem('sm_pcache')||'null'); if(c&&c.uid===uid) applyProfile(c); }catch(e){}
@@ -776,8 +792,14 @@ document.getElementById('btnUp').onclick=async()=>{ msg('');
     if(u) u.textContent=d.username?('@'+d.username):'';
     if(ph) ph.textContent=d.phone||'';
     if(av){
-      if(d.avatar){ avatarUrl(d.avatar,function(u){ if(u){ av.innerHTML='<img alt="" draggable="false" oncontextmenu="return false" src="'+u+'">'; } else { av.textContent=String(d.name||'?').trim().charAt(0); } }); }
-      else { av.textContent=String(d.name||'?').trim().charAt(0); }
+      var ini=String(d.name||'?').trim().charAt(0);
+      avatarUrl(d.avatar,function(u){
+        if(!u){ av.textContent=ini; return; }
+        var im=document.createElement('img'); im.alt=''; im.draggable=false;
+        im.oncontextmenu=function(){ return false; };
+        im.onerror=function(){ try{ av.textContent=ini; }catch(e){} };
+        im.src=u; av.innerHTML=''; av.appendChild(im);
+      });
     }
   }
   window.__pfFill=fill;
@@ -817,16 +839,6 @@ document.getElementById('btnUp').onclick=async()=>{ msg('');
     mo.observe(row,{childList:true});
     setTimeout(function(){ mo.disconnect(); show(); }, 15000);
   })();
-function relInfo(){
-    var c=null;
-    try{ c=(window.SM&&SM.catalog)?SM.catalog():null; }catch(e){}
-    return Promise.resolve(c).then(function(cc){
-      var v=cc&&cc.release_customer;
-      if(v&&(v.version||v.vc)) return {version:v.version||v.versionName||String(v.vc), size:v.size, apkUrl:v.apk||v.apkUrl};
-      return fetch('/release.json?cb='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; });
-    }).catch(function(){ return null; });
-  }
-  relInfo().then(function(j){ var t=document.getElementById('pfVer'); if(t && j && j.version) t.textContent='v'+j.version; }).catch(function(){});
 })();
 
 /* السمة · لغة التطبيق · لغة الرد — زي شاشات المرجع، ولغة الرد محفوظة على الحساب */
@@ -907,7 +919,7 @@ document.getElementById('btnAd').onclick=async function(){
   catch(e){ m.textContent=(e&&e.message)||'تعذّر حفظ العنوان الآن'; }
   finally{ this.disabled=false; this.textContent=old; }
 };
-/* قائمة «حسابي»: دعوة صديق · واتساب المبيعات · التحقق من التحديث */
+/* قائمة «حسابي»: دعوة صديق · واتساب المبيعات */
 (function(){
   var wa=document.getElementById('mnuWa');
   if(wa) wa.href='https://wa.me/201270203871?text='+encodeURIComponent('مرحبًا شومصر، أرغب في الاستفسار عن طلب');
@@ -922,17 +934,6 @@ document.getElementById('btnAd').onclick=async function(){
     if(code && m){ m.style.color='#1B7A3D'; m.innerHTML='كود الدعوة الخاص بك: <b dir="ltr">'+code+'</b> — والرابط يتضمّن الكود جاهزًا.'; }
     if(navigator.share){ navigator.share({title:'شومصر',text:t,url:link}).catch(function(){}); return; }
     window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');
-  };
-  var up=document.getElementById('mnuUpd');
-  if(up) up.onclick=async function(){
-    var m=document.getElementById('mnuMsg'); if(!m) return;
-    m.style.color='var(--mut)'; m.textContent='بنتأكد من آخر نسخة…';
-    try{
-      var j=await relInfo(); if(!j) throw new Error('no release');
-      m.style.color='#1B7A3D';
-      m.innerHTML='آخر نسخة للعملاء: '+String(j.version||'—')+(j.size?(' · '+(Math.round(j.size/1024/1024*10)/10)+' م.ب'):'')
-        +' · <a href="/download.html" style="font-weight:900;color:#0072A8;text-decoration:underline">نزّل التطبيق</a>';
-    }catch(e){ m.style.color='#C0390F'; m.textContent='تعذّر التحقق الآن، يرجى المحاولة مرة أخرى.'; }
   };
 })();
 document.getElementById('btnOut').onclick=async()=>{ await AUTH.signOut(); paint(); };
