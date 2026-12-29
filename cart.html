@@ -110,7 +110,7 @@
  <div id="ct"></div>
 </main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="qrlib.js?v=1"></script><script src="ordertext.js?v=20261228t1"></script><script src="/src.js?v=20261228s1"></script><script src="app.js?v=20261229j8"></script><script src="auth.js?v=20261229h7"></script><script src="i18n.js?v=1798465674"></script><script>
+<script src="qrlib.js?v=1"></script><script src="ordertext.js?v=20261228t1"></script><script src="/src.js?v=20261228s1"></script><script src="app.js?v=20261229j8"></script><script src="auth.js?v=20261229k1"></script><script src="i18n.js?v=1798465674"></script><script>
 const escH=s=>String(s==null?'':s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 const msg=t=>{document.getElementById('msg').textContent=t||'';var _rv=document.getElementById('rvMsg');if(_rv)_rv.textContent=t||'';};
@@ -443,9 +443,14 @@ async function submitSend(){
      print_on:!!l.print_on,custom:!!l.custom,custom_size:l.custom_size||null,custom_specs:l.custom_specs||null,custom_qty:l.custom_qty||null}); });
    /* 2026-12-29: قبل إتمام الطلب — نرفع أي تغيير محلي لسه ماوصلش، وبعدها نقرا سلة الحساب من السيرفر */
    try{ if(_signed){ await AUTH.cartPush(); await AUTH.cartRepull(); } }catch(e){}
+   /* 2026-12-29: ملاحظات الطلب — قراءة مباشرة للحقل. (كانت بتنادي g() وهي معرّفة جوّه checkoutVals بس،
+      فكانت بترمي ReferenceError والطلب ما كانش بيوصل للسيرفر خالص.) */
+   var _notesEl=document.getElementById('cNotes');
+   var _notes=_notesEl?String(_notesEl.value||'').trim():'';
+   if(!_notes) _notes=null;
    const _o=_signed
-     ? await AUTH.placeOrder({name,phone,address:addr,governorate:gov,area:area,street:street,building:bld||null,notes:(g('cNotes')||null),logo_changed:logoChanged})
-     : await AUTH.guestOrder({name,phone,address:addr,notes:(g('cNotes')||null),logo_changed:logoChanged});
+     ? await AUTH.placeOrder({name,phone,address:addr,governorate:gov,area:area,street:street,building:bld||null,notes:_notes,logo_changed:logoChanged})
+     : await AUTH.guestOrder({name,phone,address:addr,notes:_notes,logo_changed:logoChanged});
    try{ if(window.SM_FB) SM_FB.track('Purchase',{value:Number((_o&&(_o.subtotal||_o.est_price))||0),currency:'EGP',order_id:(_o&&_o.id)||null}); }catch(e){}
    msg('');
    const oid=(_o&&(_o.id||_o.order_number))||'';
@@ -588,7 +593,10 @@ async function submitSend(){
    var _txt2=_MAP[_E];
    if(_E==='CUSTOMER_NAME_REQUIRED'&&name.length>=3) _txt2='رُفض الطلب بسبب الاسم المسجّل في حسابك — راجع اسمك في الحساب أو أرسل الطلب عبر واتساب.';
    if(_E==='CUSTOMER_ADDRESS_REQUIRED'&&addr.length>=8) _txt2='السيرفر رفض العنوان — راجع المنطقة والشارع في حسابك.';
-   msg(_txt2||('الطلب ما اتسجلش'+(/^[A-Z_]{4,}$/.test(_E)?(' — '+_E):'')+'. يرجى المحاولة مرة أخرى، أو ابعت الطلب على واتساب من الزرار.'));
+   /* 2026-12-29: أي خطأ غير معروف بيتسجل في سجل الأخطاء وبيظهر للعميل بسبب مختصر —
+      الرسالة العامة دي كانت بتخفي عطل حقيقي (ReferenceError جوه الصفحة) من غير أي أثر. */
+   if(!_txt2){ try{ if(window.SM_ERR) window.SM_ERR('order','submit failed: '+_E.slice(0,200)); }catch(_e4){} }
+   msg(_txt2||('الطلب ما اتسجلش'+(/^[A-Z_]{4,}$/.test(_E)?(' — '+_E):(_E?(' — '+_E.slice(0,60)):''))+'. يرجى المحاولة مرة أخرى، أو ابعت الطلب على واتساب من الزرار.'));
    if(sendBtn){ sendBtn.textContent=label; sendBtn.disabled=false; }
    if(waBtn) waBtn.disabled=false;
  }
