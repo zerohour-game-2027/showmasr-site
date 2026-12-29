@@ -9,11 +9,16 @@ KEY = 'sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6'
 OUT = os.path.join(SITE, 'data', 'catalog.json')
 
 # صفوف الفحص (نفس قاعدة seo/build.py) مالهاش مكان في الكتالوج — التطبيقات بتقراه
-TEST_RE = re.compile(r'(^|[-_\s])(qa|test|del|delete|parity|zz)([-_\s]|$)', re.I)
+TEST_RE = re.compile(r'(^|[-_\s])(qa|test|preflight|del|delete|parity|zz)([-_\s]|$)', re.I)
+# كلمات عربي بتدل على صف فحص/تجربة — الفلتر الإنجليزي لوحده مابيمسكهاش
+TEST_AR = ('فحص', 'تجريب', 'اختبار')
 
 
 def is_test_row(pid, name=''):
     if TEST_RE.search(str(pid or '')) or TEST_RE.search(str(name or '')):
+        return True
+    blob = '%s %s' % (pid or '', name or '')
+    if any(w in blob for w in TEST_AR):
         return True
     n = str(name or '').strip().lower()
     return n.startswith('qa ') or n.startswith('test ')

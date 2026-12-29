@@ -1018,11 +1018,16 @@ def static_product_block(p, name, price, unit, mn, gname_s, gid):
 
 
 
-TEST_RE = re.compile(r'(^|[-_\s])(qa|test|del|delete|parity|zz)([-_\s]|$)', re.I)
+TEST_RE = re.compile(r'(^|[-_\s])(qa|test|preflight|del|delete|parity|zz)([-_\s]|$)', re.I)
+# كلمات عربي بتدل على صف فحص/تجربة — الفلتر الإنجليزي لوحده مابيمسكهاش
+TEST_AR = ('فحص', 'تجريب', 'اختبار')
 
 def is_test_row(pid, name=''):
     """صفوف الفحص (qa / test / del / parity / zz) مالهاش صفحة على الموقع ولا تدخل sitemap."""
     if TEST_RE.search(str(pid or '')) or TEST_RE.search(str(name or '')):
+        return True
+    blob = '%s %s' % (pid or '', name or '')
+    if any(w in blob for w in TEST_AR):
         return True
     n = str(name or '').strip().lower()
     return n.startswith('qa ') or n.startswith('test ')
