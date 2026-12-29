@@ -931,7 +931,7 @@ document.getElementById('btnAd').onclick=async function(){
       var j=await relInfo(); if(!j) throw new Error('no release');
       m.style.color='#1B7A3D';
       m.innerHTML='آخر نسخة للعملاء: '+String(j.version||'—')+(j.size?(' · '+(Math.round(j.size/1024/1024*10)/10)+' م.ب'):'')
-        +' · <a href="/download.html" style="font-weight:900;color:#0072A8;text-decoration:underline">نزّل التطبيق</a>';
+        +' · <a href="/download.html" style="font-weight:900;color:#0072A8;text-decoration:underline">التطبيق قيد التطوير</a>';
     }catch(e){ m.style.color='#C0390F'; m.textContent='تعذّر التحقق الآن، يرجى المحاولة مرة أخرى.'; }
   };
 })();
