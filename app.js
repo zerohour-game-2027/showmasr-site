@@ -92,8 +92,8 @@ const IMG_BASE='https://showmasr.com/img/';
 try{ if('serviceWorker' in navigator){ window.addEventListener('load', function(){
   /* 2026-12-28: بنسجّل الـworker وبنجبره يتحقق من نسخة جديدة على طول — عشان الأجهزة اللي
      عندها النسخة القديمة اللي بتكاش الصفحات تسيبها في أول زيارة بعد النشر */
-  navigator.serviceWorker.register('/sw.js', {scope:'/', updateViaCache:'none'}).then(function(r){ try{ r.update(); }catch(e){} }).catch(function(){});
-  try{ navigator.serviceWorker.getRegistrations().then(function(rs){ (rs||[]).forEach(function(r){ try{ r.update(); }catch(e){} }); }).catch(function(){}); }catch(e){}
+  navigator.serviceWorker.register('/sw.js', {scope:'/', updateViaCache:'none'}).then(function(r){ try{ r.update().catch(function(){}); }catch(e){} }).catch(function(){});
+  try{ navigator.serviceWorker.getRegistrations().then(function(rs){ (rs||[]).forEach(function(r){ try{ r.update().catch(function(){}); }catch(e){} }); }).catch(function(){}); }catch(e){}
 }); } }catch(e){}
 /* لو صورة في /img/ مش موجودة (منتج جديد اترفع على سوبابيز) نرجع نجيبها من سوبابيز مرة واحدة */
 /* 2026-12-27: مفيش أي احتياطي صور من سوبابيز — الصور كلها من الموقع */
@@ -141,8 +141,16 @@ function socialRow(){
     return '<a href="'+SOCIAL[k]+'" aria-label="'+SOCIAL_NAMES[k]+'" title="'+SOCIAL_NAMES[k]+'">'+SI[k]+'</a>';
   }).join('')+'</div>';
 }
-async function api(path){
-  const r=await fetch(SB_URL+'/rest/v1/'+path,{cache:'no-store',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}});
+/* 2026-12-29: api بقت تقبل method/body — قبل كده كانت بتتجاهل أي خيارات، فالنداءات اللي
+   بتبعت POST (زي sm_track_order) كانت بتروح GET على مسار غلط وترجع 404، والنص كان بيرجع
+   لأسعار السلة المحلية. */
+async function api(path,opts){
+  opts=opts||{};
+  const _p=String(path||'').replace(/^\/rest\/v1\//,'');
+  const _h={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY};
+  if(opts.body!=null) _h['Content-Type']='application/json';
+  if(opts.headers) Object.assign(_h,opts.headers);
+  const r=await fetch(SB_URL+'/rest/v1/'+_p,{cache:'no-store',method:opts.method||'GET',headers:_h,body:opts.body});
   if(!r.ok) throw new Error('HTTP '+r.status); return r.json();
 }
 const img=(p)=>{ if(!p) return null; p=String(p); return p.indexOf('http')===0? p : IMG_BASE+p; };
