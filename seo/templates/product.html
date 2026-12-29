@@ -211,7 +211,7 @@ window.__SM_PAINT = async function(){
    
    <div class="min" id="leadTimes" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:12.5px"><span>مدة التنفيذ: من ٢ إلى ٤ أيام عمل</span><span>مدة الشحن: من ٣ إلى ٥ أيام</span></div>
    <div id="custWrap"></div>
-   <div class="qty"><button type="button" id="qm" aria-label="أقل">−</button><input id="qty" inputmode="numeric" value="${MIN}" aria-label="الكمية"><button type="button" id="qp" aria-label="أكتر">+</button><span class="qtyhint" id="qtyHint"></span></div>
+   <div class="qty"><button type="button" id="qm" aria-label="أقل">−</button><input id="qty" readonly inputmode="none" tabindex="-1" value="${MIN}" aria-label="الكمية" style="cursor:default;-webkit-user-select:none;user-select:none"><button type="button" id="qp" aria-label="أكتر">+</button><span class="qtyhint" id="qtyHint"></span></div>
    <div id="smPrintWrap"></div>
    <button type="button" id="upBtn" class="upbox" style="display:none;cursor:default">
     <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16.4V5.2"/><path d="M7.6 9.4 12 5l4.4 4.4"/><path d="M4.6 19.6h14.8"/></svg></span>
@@ -318,10 +318,11 @@ window.__SM_PAINT = async function(){
   })();
   /* 2026-12-29: التطبيع مع كل حرف كان بيضاعف الرقم (30 → 500). بقى عند الخروج من الخانة
      أو بعد توقف الكتابة. */
-  var _qT=0;
-  qEl.addEventListener('input',function(){ clearTimeout(_qT); _qT=setTimeout(function(){ try{ paintQty(); }catch(e){} },800); });
-  qEl.addEventListener('blur',function(){ clearTimeout(_qT); paintQty(); });
-  qEl.addEventListener('change',function(){ clearTimeout(_qT); paintQty(); });
+  /* 2026-12-29: العميل ما بيكتبش الكمية بإيده — الرقم للعرض بس، والتغيير بـ«−»/«+»
+     (الناقص ما ينزلش تحت أقل كمية، والزيادة بخطوة المنتج لحد الحد الأقصى) */
+  qEl.addEventListener('keydown',function(e){ e.preventDefault(); });
+  qEl.addEventListener('paste',function(e){ e.preventDefault(); });
+  qEl.addEventListener('input',function(){ try{ paintQty(); }catch(e){} });
 
   /* ---- الطباعة وملف اللوجو: نفس التطبيق بالحرف ---- */
 
