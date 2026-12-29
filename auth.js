@@ -298,12 +298,27 @@ async function cartPush(){
       const payload=cartToApp(cartNorm(cart()));
       if(payload.length>50) throw new Error('TOO_MANY_ITEMS');
       const r=await rpc('sm_cart_save_v',{p_items:payload,p_version:ver});
-      if(r&&r.ok){ setCartVer(Number(r.version)||ver+1); return r; }
+      if(r&&r.ok){
+        setCartVer(Number(r.version)||ver+1);
+        /* 2026-12-29: الدالة بترجع البنود بعد تصحيح الكميات (max/min/step) — بنعرض اللي رجع
+           مش اللي بعتنا، فالعميل يشوف الكمية الصح على طول. */
+        if(Array.isArray(r.items)){
+          const fixed=cartFromApp(r.items);
+          saveCartRaw(fixed);
+          try{ if(window.SM&&SM.updateCartBadge) SM.updateCartBadge(); }catch(e){}
+          try{ document.dispatchEvent(new CustomEvent('sm-cart-synced',{detail:{items:fixed}})); }catch(e){}
+        }
+        return r;
+      }
       if(r&&r.conflict){
         /* حد تاني كتب — بناخد نسخته كأساس ونعيد كتابة عمليتنا عليها (من غير اتحاد) */
         setCartVer(Number(r.version)||0);
         continue;
       }
+      /* فشل: نقرا من السيرفر ونعرض — من غير ما نرجّع أي بند محلي */
+      try{ await cartPull(); }catch(e){}
+      try{ if(window.SM&&SM.updateCartBadge) SM.updateCartBadge(); }catch(e){}
+      try{ document.dispatchEvent(new CustomEvent('sm-cart-synced',{detail:{items:null}})); }catch(e){}
       return r;
     }
   }catch(e){}
