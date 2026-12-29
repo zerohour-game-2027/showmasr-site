@@ -204,6 +204,14 @@ const AR=/[\u0600-\u06FF]/;
    وboot يرجّع العربي، وpass يترجم تاني… لوب ميكروتاسك بيسدّ الـmain thread والصفحة بتموت.
    الحل: نكتب على الـtext node نفسه (characterData مش childList) + نمنع إعادة التشغيل أثناء كتابتنا. */
 const WGUARD={until:0};
+/* 2026-12-30: بدل السقف الثابت (كان بيخلّي الصفحات اللي بتعيد الرسم تفضل عربي)،
+   محدد معدل: يسمح بالترجمة المستمرة لكن يمنع أي انفجار لوب. */
+const RLIM={pass:[],kick:[]};
+function rlAllow(bucket,max,winMs){
+  const now=Date.now(), a=RLIM[bucket];
+  a.push(now); while(a.length&&now-a[0]>winMs) a.shift();
+  return a.length<=max;
+}
 const SKIP='script,style,noscript,textarea,svg,canvas,video,iframe,audio,[data-notr],[data-udata],.udata,.ad,.ads,.banner,.pvid,[data-nfr],[data-mins],[data-cnt],[data-t]';
 const ATTRS=['placeholder','title','aria-label'];
 
@@ -391,7 +399,7 @@ async function pass(){
   const L=getLang();
   if(L==='ar'){ return; }
   if(busy){ again=true; return; }
-  if(passes>=8) return;   /* سقف أمان: لو الصفحة بتعيد الرسم باستمرار منترجمش للأبد */
+  if(!rlAllow('pass',10,5000)) return;   /* محدد معدل: 10 جولات كحد أقصى في 5 ثواني */
   passes++;
   busy=true;
   try{
@@ -546,7 +554,7 @@ try{
   new MutationObserver(function(muts){
     if(getLang()==='ar') return;
     if(Date.now()<WGUARD.until) return;      /* دي كتابتنا إحنا */
-    if(obsCount>=40) return;                 /* سقف أمان ضد أي لوب */
+    if(!rlAllow('kick',20,3000)) return;     /* محدد معدل: 20 تشغيلة كحد أقصى في 3 ثواني */
     for(let i=0;i<muts.length;i++){ if(muts[i].addedNodes&&muts[i].addedNodes.length){
       clearTimeout(obsT); obsT=setTimeout(function(){ obsCount++; kick(); },200); return; } }
   }).observe(document.documentElement,{childList:true,subtree:true});
