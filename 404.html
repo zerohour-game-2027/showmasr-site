@@ -8,7 +8,9 @@
   var p=location.pathname||'', id='', base='';
   var m=p.match(/^\/p\/(.+?)\/?$/);
   /* 2026-12-27: صفحات المنتجات بتتولد في البناء السريع — مفيش تحويل على 404 (ولا لفّة على product.html) */
-  if(m){ return; }
+  /* 2026-12-29: شبكة الأمان — لو صفحة المنتج الاستاتيك مش موجودة، بنودّي على الصفحة اللي بترسمه لايف
+     بدل ما العميل يقف على صفحة ميتة. بتكلّف صفر لما الصفحة موجودة. */
+  if(m){ location.replace('/product?p='+encodeURIComponent(decodeURIComponent(m[1]).replace(/\.html$/,''))); return; }
   else {
    var c=p.match(/^\/c\/(.+?)\/?$/);
    if(c){

@@ -376,7 +376,7 @@ def sections_html(groups, products):
     return ''.join(out)
 
 def top_products(products):
-    prods = [p for p in products if not p.get('parent_id') and not is_test_row(p.get('id'), p.get('name'))]
+    prods = [p for p in products if not p.get('parent_id')]
     with_img = [p for p in prods if (p.get('images') or [])]
     return (with_img or prods)[:8]
 
@@ -654,7 +654,7 @@ def build_cat_pages(groups, products):
         if not cn:
             continue
         # صفوف الفحص/التجربة مبتتنشرش: بادئة «QA » المحجوزة أو قائمة ids صريحة
-        if cn.upper().startswith('QA ') or cn in TEST_CAT_IDS or is_test_row('', cn):
+        if cn.upper().startswith('QA ') or cn in TEST_CAT_IDS:
             print('SKIP-TEST-CAT %s' % cn)
             continue
         catlist.append((cn, cat_slug(cn, c.get('name_en') or '')))
@@ -1020,7 +1020,7 @@ def static_product_block(p, name, price, unit, mn, gname_s, gid):
 
 TEST_RE = re.compile(r'(^|[-_\s])(qa|test|preflight|del|delete|parity|zz)([-_\s]|$)', re.I)
 # كلمات عربي بتدل على صف فحص/تجربة — الفلتر الإنجليزي لوحده مابيمسكهاش
-TEST_AR = ('فحص', 'تجرب', 'اختبار')
+TEST_AR = ('فحص', 'اختبار')
 
 def is_test_row(pid, name=''):
     """صفوف الفحص (qa / test / del / parity / zz) مالهاش صفحة على الموقع ولا تدخل sitemap."""
