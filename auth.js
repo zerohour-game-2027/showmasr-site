@@ -438,6 +438,12 @@ function bumpQty(id,dir){ const c=cart(); const i=c.findIndex(x=>(x.lid||x.id)==
   const st=Number(c[i].step||1)||1, mn=Number(c[i].min||1)||1;
   setQty(id, Number(c[i].qty||mn)+dir*st); }
 function removeLine(id){ cartDelMark(id); saveCart(cart().filter(x=>(x.lid||x.id)!==id)); }
+/* 2026-12-29: تفريغ السلة كلها لازم يسجّل شاهد لكل بند، وإلا الدمج بيرجّعهم من السيرفر.
+   أي مكان بيفضّي السلة يستخدم الدالة دي مش saveCart([]) على طول. */
+function emptyCart(){
+  try{ cart().forEach(function(l){ cartDelMark(l.lid||l.id); }); }catch(e){}
+  saveCart([]);
+}
 function cartTotal(){ return cart().reduce((s,l)=>s+window.SM.lineTotalOf(l),0); }
 /* بنود السلة بالشكل اللي الـRPC بيستقبله — الأسعار بتتحسب على السيرفر */
 function cartItemsPayload(list){
@@ -582,7 +588,7 @@ async function refreshUser(){
   return null;
 }
 
-window.AUTH={rpc,myInviteCode,setSource,isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,clear,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,revalidatePrint,lineFloor,removeLine,setLineAck,setLineFile,setLineDesign,setLineNotes,uploadOrderFile,cartTotal,placeOrder,guestOrder,myOrders,myProfile,myAddress,saveAddress,requestEmailChange,verifyEmailChange,refreshUser,cartPull,cartPush,cartSyncSoon,cartToApp,cartFromApp,lineToApp,lineFromApp};
+window.AUTH={rpc,emptyCart,myInviteCode,setSource,isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,clear,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,revalidatePrint,lineFloor,removeLine,setLineAck,setLineFile,setLineDesign,setLineNotes,uploadOrderFile,cartTotal,placeOrder,guestOrder,myOrders,myProfile,myAddress,saveAddress,requestEmailChange,verifyEmailChange,refreshUser,cartPull,cartPush,cartSyncSoon,cartToApp,cartFromApp,lineToApp,lineFromApp};
 
 /* ---- stay signed in between visits ---- */
 (function(){ try{ var s=sess(); if(s&&expired(s)) refresh(); }catch(e){} })();
