@@ -200,7 +200,11 @@ function patGet(src,L){
 }
 const SK='sm_lang', CACHE='sm_tr_v6_';
 const AR=/[\u0600-\u06FF]/;
-const SKIP='script,style,noscript,textarea,svg,canvas,video,iframe,audio,[data-notr],[data-udata],.udata,.ad,.ads,.banner,.pvid';
+/* 2026-12-30: قاتل الانهيار — الكتابة كانت بتعمل childList mutation فتشغّل مراقب boot في app.js،
+   وboot يرجّع العربي، وpass يترجم تاني… لوب ميكروتاسك بيسدّ الـmain thread والصفحة بتموت.
+   الحل: نكتب على الـtext node نفسه (characterData مش childList) + نمنع إعادة التشغيل أثناء كتابتنا. */
+const WGUARD={until:0};
+const SKIP='script,style,noscript,textarea,svg,canvas,video,iframe,audio,[data-notr],[data-udata],.udata,.ad,.ads,.banner,.pvid,[data-nfr],[data-mins],[data-cnt],[data-t]';
 const ATTRS=['placeholder','title','aria-label'];
 
 function code(v){ v=String(v||'').toLowerCase().slice(0,2); return LANGS.some(function(l){ return l[0]===v; })?v:'ar'; }
@@ -351,7 +355,7 @@ function applyAttr(els,txt){
     }
   });
 }
-let busy=false, again=false;
+let busy=false, again=false, passes=0;
 const BRAND_AR=/شو\s*مصر/g;
 function brandedSource(src){ return src.replace(BRAND_AR,'ShowMasr'); }
 async function pageTr(texts,L){
@@ -387,6 +391,8 @@ async function pass(){
   const L=getLang();
   if(L==='ar'){ return; }
   if(busy){ again=true; return; }
+  if(passes>=8) return;   /* سقف أمان: لو الصفحة بتعيد الرسم باستمرار منترجمش للأبد */
+  passes++;
   busy=true;
   try{
     for(let round=0; round<4; round++){
@@ -472,22 +478,31 @@ function cntText(v,L){
   if(L==='de') return n===1?'1 Produkt':(n+' Produkte');
   return n===1?'1 produit':(n+' produits');
 }
+function setText(el,txt){
+  if(!el||txt==null) return;
+  if(el.textContent===txt) return;
+  try{
+    if(el.childNodes&&el.childNodes.length===1&&el.firstChild&&el.firstChild.nodeType===3){ el.firstChild.nodeValue=txt; return; }
+  }catch(e){}
+  el.textContent=txt;
+}
 function applyLangData(root){
   const L=getLang(); const sc=root&&root.querySelectorAll?root:document;
+  WGUARD.until=Date.now()+80;
   const names=sc.querySelectorAll('[data-nfr]');
   for(let i=0;i<names.length;i++){
     const el=names[i];
     const t=L==='ar'?el.getAttribute('data-nar'):(el.getAttribute('data-n'+L)||el.getAttribute('data-nar'));
-    if(t!=null&&t!==''&&el.textContent!==t) el.textContent=t;
+    if(t!=null&&t!=='') setText(el,t);
   }
   const ms=sc.querySelectorAll('[data-mins]');
-  for(let j=0;j<ms.length;j++){ const t2=minsText(ms[j],L); if(ms[j].textContent!==t2) ms[j].textContent=t2; }
+  for(let j=0;j<ms.length;j++){ const t2=minsText(ms[j],L); setText(ms[j],t2); }
   const cs=sc.querySelectorAll('[data-cnt]');
-  for(let k=0;k<cs.length;k++){ const t3=cntText(cs[k].getAttribute('data-cnt'),L); if(cs[k].textContent!==t3) cs[k].textContent=t3; }
+  for(let k=0;k<cs.length;k++){ const t3=cntText(cs[k].getAttribute('data-cnt'),L); setText(cs[k],t3); }
   const ds=sc.querySelectorAll('[data-t]');
   for(let q=0;q<ds.length;q++){
     const src=ds[q].getAttribute('data-t')||''; const tr2=L==='ar'?src:(dictGet(src,L)||src);
-    if(tr2&&ds[q].textContent!==tr2) ds[q].textContent=tr2;
+    if(tr2) setText(ds[q],tr2);
   }
 }
 function applyDir(){
@@ -520,15 +535,20 @@ function syncChoice(){
   }catch(e){}
 }
 function kick(){ try{ applyLangData(document); }catch(e){} syncChoice();
-  /* 2026-12-28: عنوان التاب كان بيفضل عربي في كل اللغات — الترجم بتشتغل على الـbody بس */
-  try{ if(getLang()!=='ar'){ var _t=tr(document.title); if(_t&&_t!==document.title) document.title=_t; } }catch(e){}
+  /* 2026-12-28: عنوان التاب كان بيفضل عربي في كل اللغات — الترجم بتشتغل على الـbody بس
+     2026-12-30: tr() بترجّع Promise، فكان بيتحط في document.title جوه الـkick */
+  try{ if(getLang()!=='ar'){ var _tt=document.title; tr(_tt).then(function(_t){ if(_t&&_t!==document.title) document.title=_t; }).catch(function(){}); } }catch(e){}
   if(getLang()==='ar') return; clearTimeout(tmr); tmr=setTimeout(pass,320); }
 document.addEventListener('DOMContentLoaded',function(){ applyDir(); kick(); });
 window.addEventListener('load',kick);
+let obsT=null, obsCount=0;
 try{
   new MutationObserver(function(muts){
     if(getLang()==='ar') return;
-    for(let i=0;i<muts.length;i++){ if(muts[i].addedNodes&&muts[i].addedNodes.length){ kick(); return; } }
+    if(Date.now()<WGUARD.until) return;      /* دي كتابتنا إحنا */
+    if(obsCount>=40) return;                 /* سقف أمان ضد أي لوب */
+    for(let i=0;i<muts.length;i++){ if(muts[i].addedNodes&&muts[i].addedNodes.length){
+      clearTimeout(obsT); obsT=setTimeout(function(){ obsCount++; kick(); },200); return; } }
   }).observe(document.documentElement,{childList:true,subtree:true});
 }catch(e){}
 
