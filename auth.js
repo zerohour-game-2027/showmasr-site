@@ -4,7 +4,9 @@ const SB_URL='https://lxurfcqzxcszkodlatls.supabase.co';
 const SB_KEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
 function sess(){ try{ return JSON.parse(localStorage.getItem(SK)||'null'); }catch(e){ return null; } }
 function save(j){ localStorage.setItem(SK, JSON.stringify({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Math.floor(Date.now()/1000)+(j.expires_in||3600),user:j.user})); }
-function clear(){ localStorage.removeItem(SK); }
+function clear(){ localStorage.removeItem(SK);
+  /* 2026-12-29: بعد الخروج، سلة الزائر الجديدة مستقلة لحد أول دخول تاني */
+  try{ localStorage.removeItem('sm_cart_imported'); }catch(e){} }
 function uid(){ const s=sess(); return s&&s.user?s.user.id:null; }
 function expired(s){ return !s || !s.expires_at || (Number(s.expires_at)*1000 - Date.now() < 60000); }
 let _refreshing=null;
@@ -266,6 +268,18 @@ async function cartPull(){
     const srv=(r&&typeof r==='object')?r:null;
     const arr=(srv&&Array.isArray(srv.items))?srv.items:[];
     setCartVer(Number(srv&&srv.version)||0);
+    /* 2026-12-29 (قرار المالك): سلة الزائر بتتضاف للسيرفر مرة واحدة عند أول دخول —
+       اتحاد بالمفتاح والكمية الأكبر. بعد كده استبدال صريح، والعلامة بتتمسح عند الخروج. */
+    let local=cart();
+    if(local.length && !localStorage.getItem('sm_cart_imported')){
+      const merged=cartMerge(cartNorm(cartFromApp(arr)), cartNorm(local));
+      const payload=cartToApp(merged);
+      if(payload.length<=50){
+        const w=await rpc('sm_cart_save_v',{p_items:payload,p_version:Number(srv&&srv.version)||0});
+        if(w&&w.ok){ setCartVer(Number(w.version)||0); saveCartRaw(merged); try{ localStorage.setItem('sm_cart_imported','1'); }catch(e){} return merged; }
+      }
+    }
+    try{ localStorage.setItem('sm_cart_imported','1'); }catch(e){}
     const next=cartFromApp(arr);
     saveCartRaw(next);
     return next;
