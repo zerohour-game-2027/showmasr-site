@@ -349,7 +349,7 @@ function card(p,_i,all){
   const cnames=((p.product_materials)||[]).filter(m=>m&&m.active!==false&&m.name).map(m=>m.name);
   const badge=cn>1?colorBadge(cn,cnames):'';
   const _sz=((p.opt1)||[]).map(s=>String(s||"").trim()).filter(Boolean).join("|");
-  return `<a class="p" data-pid="${esc(p.id)}" data-sizes="${esc(_sz)}" href="/p/${encodeURIComponent(p.id)}.html"><div class="im">${u?`<img src="${OPTIMG(u,400)}"${OPTATTR(u)} alt="${esc(p.name||"")}" width="640" height="360" loading="lazy" decoding="async">`:ICON}</div>
+  return `<a class="p" data-pid="${esc(p.id)}" data-sizes="${esc(_sz)}" href="/p/${encodeURIComponent(p.id)}"><div class="im">${u?`<img src="${OPTIMG(u,400)}"${OPTATTR(u)} alt="${esc(p.name||"")}" width="640" height="360" loading="lazy" decoding="async">`:ICON}</div>
    ${badge?`<div class="clrrow">${badge}</div>`:''}
    <div class="bd"><div class="nm" data-notr="1" ${nAttrs(p)}>${bdi(pName(p))}</div>
     ${hasPrice(p)?`<div class="pr"><b>${money(priceOf(p))} ${cur()}</b><span>/ ${unitLabel(p)}</span></div>`:`<div class="pr"><b>حسب المقاس</b><span>— اطلب عرض سعر</span></div>`}
@@ -751,7 +751,7 @@ function resultHTML(res){
   }
   const rows=res.items.slice(0,6).map(function(it){
     const u=img((it.p.images||[])[0])||cover(it.p.group_id);
-    return `<a class="srow" role="option" href="/p/${encodeURIComponent(it.p.id)}.html">
+    return `<a class="srow" role="option" href="/p/${encodeURIComponent(it.p.id)}">
       <span class="sim">${u?`<img src="${OPTIMG(u,400)}"${OPTATTR(u)} alt="" loading="lazy">`:ICON}</span>
       <span class="stx"><b>${bdi(esc(pName(it.p)))}</b><i data-notr>${esc(gName(it.g)||it.p.cat||'')}</i></span>
       ${hasPrice(it.p)?`<span class="spr">${money(priceOf(it.p))} ج.م<span style="font-size:11px;color:var(--mut)"> / ${unitLabel(it.p)}</span></span>`:`<span class="spr">حسب المقاس</span>`}</a>`;
