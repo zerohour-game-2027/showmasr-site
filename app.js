@@ -1217,7 +1217,7 @@ function adLink(a){
     if(cat) return catHref(cat);
     return '';
   }
-  if(kind==='product') return '/p/'+encodeURIComponent(val)+'.html';
+  if(kind==='product') return '/p/'+encodeURIComponent(val);
   return val;
 }
 function adArt(a){

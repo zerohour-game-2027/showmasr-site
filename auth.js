@@ -5,6 +5,8 @@ const SB_KEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
 function sess(){ try{ return JSON.parse(localStorage.getItem(SK)||'null'); }catch(e){ return null; } }
 function save(j){ localStorage.setItem(SK, JSON.stringify({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Math.floor(Date.now()/1000)+(j.expires_in||3600),user:j.user})); }
 function clear(){ localStorage.removeItem(SK);
+  /* 2026-12-29: الخروج بيمسح السلة المحلية — حساب تاني على نفس الجهاز مايشوفش بنود حد تاني */
+  try{ localStorage.removeItem('sm_web_cart'); localStorage.removeItem('sm_web_cart_del'); localStorage.removeItem('sm_cart_owner'); }catch(e){}
   /* 2026-12-29: بعد الخروج، سلة الزائر الجديدة مستقلة لحد أول دخول تاني */
   try{ localStorage.removeItem('sm_cart_imported'); }catch(e){} }
 function uid(){ const s=sess(); return s&&s.user?s.user.id:null; }
@@ -260,6 +262,9 @@ function cartDropDeleted(list){
   return (list||[]).filter(function(l){ var k=String((l&&(l.lid||l.id||l.pid))||''); return k && !m[k]; });
 }
 let _cartSyncT=0, _cartSyncRun=false;
+/* 2026-12-29: بوابة السحب — ممنوع نكتب على سلة الحساب قبل ما نقراها بنجاح في الصفحة دي.
+   من غير البوابة دي كانت أي سلة محلية قديمة (سحب فشل/توكن منتهي) بتمسح سلة الحساب بالكامل. */
+let _cartPulled=false;
 /* القراءة والكتابة بمقارنة version (sm_cart_get_v / sm_cart_save_v) */
 /* 2026-12-29 (عقد المالك): سلة السيرفر هي المصدر الوحيد. عند فتح الموقع/الدخول بنقرا سلة
    السيرفر ونستبدل بها المحلية — ممنوع أي دمج. أي بند مش موجود على السيرفر يبقى محذوف،
@@ -273,25 +278,53 @@ async function cartPull(){
     setCartVer(Number(srv&&srv.version)||0);
     /* 2026-12-29 (قرار المالك): سلة الزائر بتتضاف للسيرفر مرة واحدة عند أول دخول —
        اتحاد بالمفتاح والكمية الأكبر. بعد كده استبدال صريح، والعلامة بتتمسح عند الخروج. */
-    let local=cart();
-    if(local.length && !localStorage.getItem('sm_cart_imported')){
-      const merged=cartMerge(cartNorm(cartFromApp(arr)), cartNorm(local));
-      const payload=cartToApp(merged);
-      if(payload.length<=50){
-        const w=await rpc('sm_cart_save_v',{p_items:payload,p_version:Number(srv&&srv.version)||0});
-        if(w&&w.ok){ setCartVer(Number(w.version)||0); saveCartRaw(merged); try{ localStorage.setItem('sm_cart_imported','1'); }catch(e){} return merged; }
+    /* 2026-12-29 (قرار المالك): استيراد سلة الزائر كل مرة — مش مرة واحدة في العمر.
+       لو فيه بنود محلية: اتحاد بالمفتاح (نفس المنتج = نفس البند) والكمية الأكبر، من غير تكرار.
+       شواهد الحذف (sm_web_cart_del) بتتشال الأول فالبند المحذوف مبيرجعش. */
+    const srvItems=cartNorm(cartFromApp(arr));
+    /* 2026-12-29: السلة المحلية بتتستورد بس لو بتاعة زائر أو نفس الحساب.
+       لو كانت متسجلة لحساب تاني على نفس الجهاز بتترمي — سلة الحساب هي المرجع. */
+    let owner=''; try{ owner=localStorage.getItem('sm_cart_owner')||''; }catch(e){}
+    const foreign=!!(owner && owner!==uid);
+    if(foreign){ try{ localStorage.removeItem(CART_DEL); }catch(e){} }
+    let local=foreign?[]:cartDropDeleted(cartNorm(cart()));
+    if(local.length){
+      const merged=cartMerge(srvItems, local);
+      if(merged.length!==srvItems.length){
+        const payload=cartToApp(merged);
+        if(payload.length<=50){
+          const w=await rpc('sm_cart_save_v',{p_items:payload,p_version:Number(srv&&srv.version)||0});
+          if(w&&w.ok){
+            setCartVer(Number(w.version)||0);
+            /* نعرض اللي رجع من السيرفر نفسه (بعد تصحيح الكميات) مش اللي بعتناه */
+            const fixed=Array.isArray(w.items)?cartNorm(cartFromApp(w.items)):merged;
+            saveCartRaw(fixed); _cartPulled=true; try{ localStorage.setItem('sm_cart_owner',uid); }catch(e){}
+            try{ localStorage.setItem('sm_cart_imported','1'); }catch(e){}
+            return fixed;
+          }
+        }
       }
+      saveCartRaw(merged); _cartPulled=true; try{ localStorage.setItem('sm_cart_owner',uid); }catch(e){}
+      try{ localStorage.setItem('sm_cart_imported','1'); }catch(e){}
+      return merged;
     }
+    saveCartRaw(srvItems);
+    _cartPulled=true; try{ localStorage.setItem('sm_cart_owner',uid); }catch(e){}
     try{ localStorage.setItem('sm_cart_imported','1'); }catch(e){}
-    const next=cartFromApp(arr);
-    saveCartRaw(next);
-    return next;
+    return srvItems;
   }catch(e){ return null; }
 }
 function saveCartRaw(c){ try{ localStorage.setItem(CART,JSON.stringify(c)); return true; }catch(e){ return false; } }
 async function cartPush(){
   const uid=cartUid(); if(!uid||_cartSyncRun) return null;
   _cartSyncRun=true;
+  /* 2026-12-29: لو لسه ما سحبنااش سلة الحساب بنجاح في الصفحة دي، بنحاول نسحب الأول.
+     فشل السحب = ممنوع الكتابة (بدل ما نمسح سلة الحساب بسلة محلية قديمة). */
+  if(!_cartPulled){
+    let pulled=null;
+    try{ pulled=await cartPull(); }catch(e){ pulled=null; }
+    if(pulled===null){ _cartSyncRun=false; return null; }
+  }
   try{
     for(var attempt=0;attempt<2;attempt++){
       const g=await rpc('sm_cart_get_v',{});

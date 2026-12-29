@@ -24,7 +24,7 @@
     a.className = 'p';
     /* ٢٧ ديسمبر: المنتج الجديد اللي لسه صفحته ما اتولدتش بالبناء بيفتح على الصفحة الديناميكية
        بدل رابط /p/ مش موجود — وأول ما البناء يولدها بيبقى الكارت نفسه هو اللي في الصفحة الثابتة */
-    a.href = isNew ? ('/product.html?p=' + encodeURIComponent(p.id)) : ('/p/' + encodeURIComponent(p.id) + '.html');
+    a.href = isNew ? ('/product.html?p=' + encodeURIComponent(p.id)) : ('/p/'+encodeURIComponent(p.id));
     a.setAttribute('data-pid', p.id);
     a.innerHTML = '<div class="im">' + (img ? '<img src="' + img + '" alt="' + (p.name || '') + '" width="640" height="360" loading="lazy" decoding="async">' : '') + '</div>' +
       '<div class="bd"><div class="nm" data-notr="1">' + (p.name || '') + '</div>' +
