@@ -1762,6 +1762,7 @@ function smFirstName(n){
   return parts[0]||s;
 }
 function nameFor(r,k){ var n=String(r&&r.name||''); if(n) return smFirstName(n)||n; try{ return SOCIAL_NAMES[k]||k; }catch(e){ return k; } }
+  try{ window.smFirstName=smFirstName; }catch(e){}
   function paint(rows){
     if(!rows||!rows.length) return;
     var list=rows.filter(function(r){ return r&&r.url&&r.visible!==false; });
