@@ -256,6 +256,9 @@ function cartDropDeleted(list){
 }
 let _cartSyncT=0, _cartSyncRun=false;
 /* القراءة والكتابة بمقارنة version (sm_cart_get_v / sm_cart_save_v) */
+/* 2026-12-29 (عقد المالك): سلة السيرفر هي المصدر الوحيد. عند فتح الموقع/الدخول بنقرا سلة
+   السيرفر ونستبدل بها المحلية — ممنوع أي دمج. أي بند مش موجود على السيرفر يبقى محذوف،
+   وممنوع يرجع من التخزين المحلي. */
 async function cartPull(){
   const uid=cartUid(); if(!uid) return null;
   try{
@@ -263,10 +266,9 @@ async function cartPull(){
     const srv=(r&&typeof r==='object')?r:null;
     const arr=(srv&&Array.isArray(srv.items))?srv.items:[];
     setCartVer(Number(srv&&srv.version)||0);
-    if(!arr.length) return null;
-    const merged=cartMerge(cart(),cartFromApp(cartDropDeleted(arr)));
-    saveCartRaw(merged);
-    return merged;
+    const next=cartFromApp(arr);
+    saveCartRaw(next);
+    return next;
   }catch(e){ return null; }
 }
 function saveCartRaw(c){ try{ localStorage.setItem(CART,JSON.stringify(c)); return true; }catch(e){ return false; } }
@@ -277,17 +279,15 @@ async function cartPush(){
     for(var attempt=0;attempt<2;attempt++){
       const g=await rpc('sm_cart_get_v',{});
       const ver=Number(g&&g.version)||0;
-      const srvItems=(g&&Array.isArray(g.items))?cartFromApp(cartDropDeleted(g.items)):[{}].slice(0,0);
-      const merged=cartMerge(srvItems,cart());
-      const payload=cartToApp(cartNorm(merged));
+      /* 2026-12-29 (عقد المالك): بنكتب السلة المحلية زي ما هي — مفيش اتحاد مع السيرفر.
+         المحلية أصلها آخر سحب من السيرفر + العملية اللي العميل عملها. */
+      const payload=cartToApp(cartNorm(cart()));
       if(payload.length>50) throw new Error('TOO_MANY_ITEMS');
       const r=await rpc('sm_cart_save_v',{p_items:payload,p_version:ver});
-      if(r&&r.ok){ setCartVer(Number(r.version)||ver+1); saveCartRaw(merged); return r; }
+      if(r&&r.ok){ setCartVer(Number(r.version)||ver+1); return r; }
       if(r&&r.conflict){
-        /* حد تاني كتب — ندمج سلة السيرفر مع سلتنا ونعيد المحاولة مرة واحدة */
-        const theirs=cartFromApp(cartDropDeleted(Array.isArray(r.items)?r.items:[]));
-        const m2=cartMerge(theirs,cart());
-        saveCartRaw(m2); setCartVer(Number(r.version)||0);
+        /* حد تاني كتب — بناخد نسخته كأساس ونعيد كتابة عمليتنا عليها (من غير اتحاد) */
+        setCartVer(Number(r.version)||0);
         continue;
       }
       return r;
@@ -601,9 +601,6 @@ window.AUTH={rpc,emptyCart,myInviteCode,setSource,isSyntheticMail,isRealMail,req
        العميل يشوف ١ والموقع عنده ٢. بنحدّث الشارة (والحدث) بعد أي سحب. */
     try{ if(window.SM&&SM.updateCartBadge) SM.updateCartBadge(); }catch(e){}
     try{ document.dispatchEvent(new CustomEvent('sm-cart-synced',{detail:{items:items||null}})); }catch(e){}
-    /* 2026-12-29: السحب لوحده مش كفاية — بند اتضاف والسلة على السيرفر فاضية كان بيفضل محلي
-       ومبيوصلش للتطبيق أبدًا لحد ما العميل يلمس السلة تاني. بنرفع بعد السحب لو فيه بنود محلية. */
-    try{ if(cartUid()&&cart().length) cartPush(); }catch(e){}
   }).catch(function(){});
 }catch(e){} })();
 
