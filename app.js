@@ -1752,7 +1752,16 @@ function smApplyRemote(v){
 (function(){
   var done=false;
   function svgFor(k){ try{ return (typeof SI!=='undefined'&&SI[k])?SI[k]:''; }catch(e){ return ''; } }
-  function nameFor(r,k){ var n=String(r&&r.name||''); if(n) return n; try{ return SOCIAL_NAMES[k]||k; }catch(e){ return k; } }
+  /* 2026-12-29 (قرار المالك 24 ديسمبر): اسم صاحب التقييم = الاسم الأول بس، بدون ألقاب ولا اسم العيلة */
+var SM_TITLE=/^(د\.?|أ\.?|ا\.?|م\.?|دكتور|دكتورة|مهندس|مهندسة|أستاذ|استاذ|dr\.?|mr\.?|mrs\.?|ms\.?|eng\.?|prof\.?)$/i;
+function smFirstName(n){
+  var s=String(n==null?'':n).trim().replace(/\s+/g,' ');
+  if(!s) return '';
+  var parts=s.split(' ');
+  while(parts.length>1 && SM_TITLE.test(parts[0])) parts.shift();
+  return parts[0]||s;
+}
+function nameFor(r,k){ var n=String(r&&r.name||''); if(n) return smFirstName(n)||n; try{ return SOCIAL_NAMES[k]||k; }catch(e){ return k; } }
   function paint(rows){
     if(!rows||!rows.length) return;
     var list=rows.filter(function(r){ return r&&r.url&&r.visible!==false; });
@@ -1950,7 +1959,7 @@ function smApplyRemote(v){
     var avg=n?Math.round(sum/n*10)/10:0;
     var items='';
     revs.slice(0,5).forEach(function(r){
-      items+='<div class="rit"><div class="rh"><b>'+esc(r.customer_name||'عميل شومصر')+'</b><span>'+esc(smDate(r.created_at))+'</span></div>'
+      items+='<div class="rit"><div class="rh"><b>'+esc(smFirstName(r.customer_name)||'عميل شومصر')+'</b><span>'+esc(smDate(r.created_at))+'</span></div>'
         + stars(r.rating) + (r.body?'<p>'+esc(r.body)+'</p>':'') + '</div>';
     });
     box.innerHTML='<h3>تقييمات المنتج</h3>'
