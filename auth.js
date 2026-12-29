@@ -49,8 +49,11 @@ async function call(path,opts){
   const s=sess();
   const h={'apikey':SB_KEY,'Content-Type':'application/json'};
   h['Authorization']='Bearer '+((opts.auth!==false&&s&&s.access_token)?s.access_token:SB_KEY);
-  const r=await fetch(SB_URL+path,{method:opts.method||'GET',headers:Object.assign(h,opts.headers||{}),body:opts.body});
-  const txt=await r.text(); let j=null; try{ j=txt?JSON.parse(txt):null; }catch(e){ j=txt; }
+  let r;
+  try{ r=await fetch(SB_URL+path,{method:opts.method||'GET',headers:Object.assign(h,opts.headers||{}),body:opts.body}); }
+  catch(e){ throw new Error(window.SM_NET_ERR||'يوجد خطأ في الشبكة 😔 — تحقق من اتصالك بالإنترنت وحاول تاني'); }
+  let txt; try{ txt=await r.text(); }catch(e){ throw new Error(window.SM_NET_ERR||'يوجد خطأ في الشبكة 😔'); }
+  let j=null; try{ j=txt?JSON.parse(txt):null; }catch(e){ j=txt; }
   if(!r.ok){
     const m=(j&&(j.msg||j.message||j.error_description||j.error))||('HTTP '+r.status);
     try{ if(window.SM_ERR) window.SM_ERR('api', 'HTTP '+r.status+' — '+String(path).slice(0,120)+': '+String(m).slice(0,200), JSON.stringify(j||null).slice(0,800)); }catch(e){}

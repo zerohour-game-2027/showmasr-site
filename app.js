@@ -42,7 +42,7 @@ function applyCats(rows){
     /* صفوف الفحص/التجربة مش بتظهر في الـnav: بادئة «QA » المحجوزة */
     if(/^qa /i.test(n)) return;
     var sl=catSlug(n,c.name_en||'');
-    if(!CAT_SLUG[n]){ CAT_SLUG[n]=sl; }
+    /* 2026-12-29: مبنحطش slug متولّد للفئات الجديدة — لينك الفئة بيبقى /cat/<id> وده بيترسم لحظيًا */
     if(c.image_url && CAT_IMG[n]!==String(img(c.image_url))){ CAT_IMG[n]=String(img(c.image_url)); _catImgDirty=true; }
     if(!CATS.some(function(x){return x[0]===n;})){ CATS.push([n,'ال'+n.replace(/^ال/,'')]); changed=true; }
     seen[n]=1;
@@ -88,7 +88,7 @@ try{
   if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',loadCats); } else { setTimeout(loadCats,0); }
   setTimeout(loadCats,1200); /* شبكة أمان: لو DOMContentLoaded اتأخر أو الحدث فات */
 }catch(e){ setTimeout(loadCats,0); }
-function catHref(cat){ var sl=CAT_SLUG[cat]; return sl?('/cat/'+sl):'/groups.html'; }
+function catHref(cat){ var sl=CAT_SLUG[cat]; return '/cat/'+encodeURIComponent(sl||cat); }
 const IMG_BASE='https://showmasr.com/img/';
 /* تسجيل الـservice worker: بيخلي المتصفح يتحقق من الصور والصفحات من الشبكة كل مرة (no-cache)
    فالصورة الجديدة تظهر على طول والرابط يفضل ثابت. لو المتصفح مش مدعوم بنكمل عادي. */
@@ -147,13 +147,19 @@ function socialRow(){
 /* 2026-12-29: api بقت تقبل method/body — قبل كده كانت بتتجاهل أي خيارات، فالنداءات اللي
    بتبعت POST (زي sm_track_order) كانت بتروح GET على مسار غلط وترجع 404، والنص كان بيرجع
    لأسعار السلة المحلية. */
+/* 2026-12-29 (طلب المالك ٧ ديسمبر): رسالة واحدة لأي فشل شبكة في الموقع كله */
+const NET_ERR='يوجد خطأ في الشبكة 😔 — تحقق من اتصالك بالإنترنت وحاول تاني';
+window.SM_NET_ERR=NET_ERR;
+function isNetErr(e){ return /Failed to fetch|NetworkError|Load failed|ERR_NETWORK|fetch failed/i.test(String((e&&e.message)||e||'')); }
 async function api(path,opts){
   opts=opts||{};
   const _p=String(path||'').replace(/^\/rest\/v1\//,'');
   const _h={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY};
   if(opts.body!=null) _h['Content-Type']='application/json';
   if(opts.headers) Object.assign(_h,opts.headers);
-  const r=await fetch(SB_URL+'/rest/v1/'+_p,{cache:'no-store',method:opts.method||'GET',headers:_h,body:opts.body});
+  let r;
+  try{ r=await fetch(SB_URL+'/rest/v1/'+_p,{cache:'no-store',method:opts.method||'GET',headers:_h,body:opts.body}); }
+  catch(e){ throw new Error(NET_ERR); }
   if(!r.ok) throw new Error('HTTP '+r.status); return r.json();
 }
 /* 2026-12-29: دالة واحدة لرابط أي صورة في الموقع كله.
