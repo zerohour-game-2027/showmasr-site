@@ -11,7 +11,7 @@ OUT = os.path.join(SITE, 'data', 'catalog.json')
 # صفوف الفحص (نفس قاعدة seo/build.py) مالهاش مكان في الكتالوج — التطبيقات بتقراه
 TEST_RE = re.compile(r'(^|[-_\s])(qa|test|preflight|del|delete|parity|zz)([-_\s]|$)', re.I)
 # كلمات عربي بتدل على صف فحص/تجربة — الفلتر الإنجليزي لوحده مابيمسكهاش
-TEST_AR = ('فحص', 'تجريب', 'اختبار')
+TEST_AR = ('فحص', 'تجرب', 'اختبار')
 
 
 def is_test_row(pid, name=''):
@@ -58,6 +58,9 @@ def main():
         if k in ('release_customer', 'release_admin'):
             rel[k] = row.get('value')
     out['products'] = [p for p in (out.get('products') or []) if not is_test_row(p.get('id'), p.get('name'))]
+    # نفس القاعدة على الأقسام والفئات: صف فحص/تجربة مايدخلش الكتالوج خالص
+    out['groups'] = [g for g in (out.get('groups') or []) if not is_test_row(g.get('id'), g.get('name'))]
+    out['categories'] = [c for c in (out.get('categories') or []) if not is_test_row(c.get('id'), c.get('name'))]
     # نصوص أوصاف لسه في الداتابيز بالصيغة القديمة (بتوحي إن السعر مبدئي).
     # مطابقة بالحرف الكامل بس. أول ما الصف يتعدل في الداتابيز يبقى مالهوش أثر.
     DESC_FIXES = {

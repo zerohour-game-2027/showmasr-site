@@ -654,7 +654,7 @@ def build_cat_pages(groups, products):
         if not cn:
             continue
         # صفوف الفحص/التجربة مبتتنشرش: بادئة «QA » المحجوزة أو قائمة ids صريحة
-        if cn.upper().startswith('QA ') or cn in TEST_CAT_IDS:
+        if cn.upper().startswith('QA ') or cn in TEST_CAT_IDS or is_test_row('', cn):
             print('SKIP-TEST-CAT %s' % cn)
             continue
         catlist.append((cn, cat_slug(cn, c.get('name_en') or '')))
@@ -1020,7 +1020,7 @@ def static_product_block(p, name, price, unit, mn, gname_s, gid):
 
 TEST_RE = re.compile(r'(^|[-_\s])(qa|test|preflight|del|delete|parity|zz)([-_\s]|$)', re.I)
 # كلمات عربي بتدل على صف فحص/تجربة — الفلتر الإنجليزي لوحده مابيمسكهاش
-TEST_AR = ('فحص', 'تجريب', 'اختبار')
+TEST_AR = ('فحص', 'تجرب', 'اختبار')
 
 def is_test_row(pid, name=''):
     """صفوف الفحص (qa / test / del / parity / zz) مالهاش صفحة على الموقع ولا تدخل sitemap."""
