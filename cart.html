@@ -3,6 +3,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.getItem("smTheme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
 <title>السلة — شومصر</title><meta name="description" content="سلة شومصر — راجع طلبك وكمياته قبل ما تبعته."><link rel="stylesheet" href="styles.css?v=20261228sim1"><link rel="canonical" href="https://showmasr.com/cart.html"><meta property="og:type" content="website"><meta property="og:site_name" content="شومصر"><meta property="og:locale" content="ar_EG"><meta property="og:title" content="السلة — شومصر"><meta property="og:description" content="سلة شومصر — راجع طلبك وكمياته قبل ما تبعته."><meta property="og:url" content="https://showmasr.com/cart.html"><meta property="og:image" content="https://showmasr.com/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="السلة — شومصر"><meta name="twitter:description" content="سلة شومصر — راجع طلبك وكمياته قبل ما تبعته."><meta name="twitter:image" content="https://showmasr.com/og-image.jpg"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#FF8A3D"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256"><link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"></head>
 <body><style>
+/* 2026-12-29: كيو ار لينك واتساب الطلب على شاشة التأكيد — يتقاس على الموبايل */
+#waQrBox{display:inline-block;background:#fff;padding:10px;border-radius:14px;border:1px solid var(--line);line-height:0}
+#waQrBox svg{width:200px;height:200px;max-width:100%;height:auto;display:block}
+@media(max-width:420px){#waQrBox svg{width:170px;height:170px}}
 /* 2026-12-27: على الشاشات الكبيرة العمود كان ضيق وبيسيب فراغ كبير — بقى أوسع والخانات اتنين جنب بعض */
 @media(min-width:820px){
   /* 2026-12-27: .cartsec كانت جريد بعمود ثابت 400px للفورمة — بقى نص ونص تقريبًا */
@@ -92,6 +96,10 @@
    <a id="btnTrack" class="order" href="track.html" style="display:block;text-align:center;text-decoration:none;margin-top:10px">تتبّع طلبك</a>
    <div id="waFallback" class="min" style="display:none;margin-top:10px;font-size:12.5px;line-height:1.8;color:#C0390F">لم يُفتح واتساب تلقائيًا — انسخ نص الطلب وأرسله لفريق المبيعات، وطلبك مسجّل بالفعل.</div>
    <a id="btnWaDone" class="order" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:10px;background:#25D366;color:#fff">إرسال الطلب عبر واتساب</a>
+   <div id="waQr" style="display:none;margin-top:12px;text-align:center">
+     <div class="min" style="font-size:12.5px;margin-bottom:8px">امسح الكود بكاميرا الموبايل لمتابعة الطلب على واتساب</div>
+     <div id="waQrBox"></div>
+   </div>
    <button type="button" id="btnCopyOrder" style="width:100%;margin-top:8px;border:1.5px solid var(--or);background:var(--card);color:var(--or);border-radius:14px;padding:12px;font-family:inherit;font-weight:900;font-size:13px;cursor:pointer">نسخ نص الطلب</button>
    <div id="copyMsg" class="min" style="text-align:center;margin-top:8px;color:#1B7A3D"></div>
    <div style="margin-top:14px;text-align:start"><a href="account.html" style="font-size:12.5px;font-weight:800;color:var(--or);text-decoration:none">طلباتي</a></div>
@@ -454,6 +462,14 @@ async function submitSend(){
         document.getElementById('btnTrack').href=oid?('track.html?oid='+encodeURIComponent(oid)):'track.html';
         var _wd=document.getElementById('btnWaDone');
         if(_wd){ if(_link){ _wd.href=_link; _wd.style.display='block'; } else { _wd.style.display='none'; } }
+        /* 2026-12-29: كيو ار من نفس لينك واتساب الطلب — يتولّد لحظيًا، مش لينك ثابت ولا متخزن */
+        try{
+          var _qr=document.getElementById('waQr'), _qb=document.getElementById('waQrBox');
+          if(_qr&&_qb){
+            if(_link){ _qb.innerHTML=''; if(window.SM&&SM.qrInto) SM.qrInto(_qb,_link); _qr.style.display=(_qb.querySelector('svg')?'block':'none'); }
+            else { _qr.style.display='none'; }
+          }
+        }catch(e){}
    }catch(e){}
    try{ document.getElementById('donePhone').innerHTML='سنكمل معك على <b dir="ltr">'+escH(phone)+'</b> — وإذا لم يكن هذا الرقم على واتساب فيرجى إخبارنا في المحادثة.'; }catch(e){}
    if(_txt){
