@@ -9,6 +9,37 @@ const OPTATTR=(u)=>' data-o="'+esc(u||'')+'" onerror="smImgErr(this)"';
 window.smImgErr=function(el){ try{ var o=el&&el.dataset&&el.dataset.o; if(o&&el.getAttribute('src')!==o){ el.onerror=null; el.src=o; return; } if(window.smAdErr) smAdErr(el); }catch(e){} };
 const SB_URL='https://lxurfcqzxcszkodlatls.supabase.co';
 const SB_KEY='sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6';
+/* 2026-12-29: المنتج/القسم المخفي ما يفضلش متاح على رابطه المباشر.
+   صفحات /p/ و/c/ بتتقدم من الـWorker وممكن تكون متخزنة، فبنسأل السيرفر عن الصف:
+   لو مش راجع (مخفي أو محذوف) بنستبدل المحتوى برسالة عربية + noindex.
+   ملاحظة: الحالة HTTP بتفضل 200 لأن الرد جاي من الـWorker — الـ404 الحقيقي محتاج تعديل هناك. */
+(function(){
+  try{
+    var mp=location.pathname.match(/^\/p\/([^\/]+?)(?:\.html)?$/);
+    var mg=location.pathname.match(/^\/c\/([^\/]+?)(?:\.html)?$/);
+    var id=mp?decodeURIComponent(mp[1]):(mg?decodeURIComponent(mg[1]):null);
+    if(!id) return;
+    var url=mp?('/rest/v1/products?select=id&id=eq.'+encodeURIComponent(id))
+              :('/rest/v1/product_groups?select=id&id=eq.'+encodeURIComponent(id));
+    function hide(){
+      try{
+        var m=document.createElement('meta'); m.name='robots'; m.content='noindex,follow'; document.head.appendChild(m);
+        var c=document.querySelector('link[rel=canonical]'); if(c) c.remove();
+        document.title='مش متاح حاليًا — شومصر';
+        var main=document.querySelector('main')||document.body;
+        main.innerHTML='<div style="max-width:560px;margin:48px auto;text-align:center;padding:24px">'
+          +'<div style="font-size:42px;line-height:1">🔒</div>'
+          +'<h1 style="font-size:20px;margin:12px 0 8px">'+(mp?'المنتج ده مش متاح حاليًا':'القسم ده مش متاح حاليًا')+'</h1>'
+          +'<p style="font-size:13.5px;color:#8A7E74;line-height:1.9">ممكن يكون اتشال أو بيتم تحديثه. تقدر تتصفح باقي المنتجات من الأقسام.</p>'
+          +'<a href="/groups.html" style="display:inline-block;margin-top:14px;background:#F26522;color:#fff;border-radius:12px;padding:11px 18px;text-decoration:none;font-weight:900">شوف الأقسام</a></div>';
+      }catch(e){}
+    }
+    fetch(SB_URL+url,{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}})
+      .then(function(r){ return r.ok?r.json():null; })
+      .then(function(rows){ if(Array.isArray(rows)&&rows.length===0) hide(); })
+      .catch(function(){});
+  }catch(e){}
+})();
 /* عميل Supabase واحد للصفحة كلها — أكتر من عميل بيدّي تحذير
    Multiple GoTrueClient instances وسلوك جلسة مش متسق.
    لازم يتعرّف في السكوب العام: window.SM بيتكتب تحت وبيشاور عليه. */
