@@ -4,7 +4,7 @@ async function liveSess(){
   try{ return (window.AUTH&&window.AUTH.sess)?window.AUTH.sess():null; }catch(e){ return null; }
 }
 /* 2026-12-27: صور خفيفة — كل صورة ليها نسخة WebP مولّدة (-w400/-w900) وبترجع للأصل لو النسخة مش موجودة */
-const OPTIMG=(u,w)=>{ if(!u||typeof u!=='string') return u; if(/^data:/i.test(u)||/\.svg($|\?)/i.test(u)||/\.webp($|\?)/i.test(u)) return u; return u.replace(/\.(jpe?g|png)(\?.*)?$/i,'-w'+(w||400)+'.webp$2'); };
+const OPTIMG=(u,w)=>{ if(!u||typeof u!=='string') return u; if(/^data:/i.test(u)||/\.svg($|\?)/i.test(u)||/\.webp($|\?)/i.test(u)) return u; if(/\/m\/img\//i.test(u)) return u; return u.replace(/\.(jpe?g|png)(\?.*)?$/i,'-w'+(w||400)+'.webp$2'); };
 const OPTATTR=(u)=>' data-o="'+esc(u||'')+'" onerror="smImgErr(this)"';
 window.smImgErr=function(el){ try{ var o=el&&el.dataset&&el.dataset.o; if(o&&el.getAttribute('src')!==o){ el.onerror=null; el.src=o; return; } if(window.smAdErr) smAdErr(el); }catch(e){} };
 const SB_URL='https://lxurfcqzxcszkodlatls.supabase.co';
@@ -43,7 +43,7 @@ function applyCats(rows){
     if(/^qa /i.test(n)) return;
     var sl=catSlug(n,c.name_en||'');
     if(!CAT_SLUG[n]){ CAT_SLUG[n]=sl; }
-    if(c.image_url && CAT_IMG[n]!==String(c.image_url)){ CAT_IMG[n]=String(c.image_url); _catImgDirty=true; }
+    if(c.image_url && CAT_IMG[n]!==String(img(c.image_url))){ CAT_IMG[n]=String(img(c.image_url)); _catImgDirty=true; }
     if(!CATS.some(function(x){return x[0]===n;})){ CATS.push([n,'ال'+n.replace(/^ال/,'')]); changed=true; }
     seen[n]=1;
   });
@@ -60,15 +60,14 @@ window.__catsReady=new Promise(function(r){ _catsReadyResolve=r; });
 /* لينك أي فئة في التنقل لازم يبقى له ملف /cat/<slug>.html مولّد.
    cats.json بيتكتب وقت البناء، فأي فئة لسه مالهاش صفحة مش بتدخل التنقل (مفيش لينك ميت). */
 function filterCats(rows){
-  try{
-    return fetch('/cats.json',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }).then(function(j){
-      if(!j||!j.cats||!j.cats.length) return rows;
-      var ok={}; j.cats.forEach(function(c){ if(c&&c.slug) ok[c.slug]=1; });
-      return rows.filter(function(c){ return !!ok[catSlug(String(c.name||c.id||'').trim(), c.name_en||'')]; });
-    });
-  }catch(e){ return Promise.resolve(rows); }
+  /* 2026-12-29: مفيش فلترة على cats.json — /cat/<slug> بقى بيترسم لحظيًا من الداتابيز،
+     فأي فئة جديدة من اللوحة بتظهر في التنقل من غير بناء ومن غير لينك ميت. */
+  return Promise.resolve(rows||[]);
 }
-(function loadCats(){
+/* 2026-12-29: كانت الفئات بتتحمّل ساعتها بالظبط وقت قراءة السكربت، قبل ما ثوابت الملف
+   (_CATKEY / CAT_IMG) تتعرف — فالطلب كان بيرمي استثناء بصمت والشريط يفضل ثابت على ٣ فئات.
+   الحل: نشغّلها بعد ما السكربت كله يخلص (أو بعد DOMContentLoaded). */
+function loadCats(){
   try{
     apiCat('categories?select=id,name,name_en,image_url,visible,sort&visible=eq.true&order=sort.asc')
       .then(function(rows){ return rows||[]; })
@@ -84,8 +83,12 @@ function filterCats(rows){
         try{ _catsReadyResolve(); }catch(e){}
       },function(){ try{ _catsReadyResolve(); }catch(e){} });
   }catch(e){ try{ _catsReadyResolve(); }catch(_e){} }
-})();
-function catHref(cat){ var sl=CAT_SLUG[cat]; return sl?('/cat/'+sl+'.html'):'/groups.html'; }
+}
+try{
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',loadCats); } else { setTimeout(loadCats,0); }
+  setTimeout(loadCats,1200); /* شبكة أمان: لو DOMContentLoaded اتأخر أو الحدث فات */
+}catch(e){ setTimeout(loadCats,0); }
+function catHref(cat){ var sl=CAT_SLUG[cat]; return sl?('/cat/'+sl):'/groups.html'; }
 const IMG_BASE='https://showmasr.com/img/';
 /* تسجيل الـservice worker: بيخلي المتصفح يتحقق من الصور والصفحات من الشبكة كل مرة (no-cache)
    فالصورة الجديدة تظهر على طول والرابط يفضل ثابت. لو المتصفح مش مدعوم بنكمل عادي. */
@@ -153,12 +156,33 @@ async function api(path,opts){
   const r=await fetch(SB_URL+'/rest/v1/'+_p,{cache:'no-store',method:opts.method||'GET',headers:_h,body:opts.body});
   if(!r.ok) throw new Error('HTTP '+r.status); return r.json();
 }
-const img=(p)=>{ if(!p) return null; p=String(p); return p.indexOf('http')===0? p : IMG_BASE+p; };
+/* 2026-12-29: دالة واحدة لرابط أي صورة في الموقع كله.
+   - رابط كامل http(s) → زي ما هو
+   - مسار /m/ أو m/ (الـKV الجديد) → https://showmasr.com/m/...
+   - أي مسار قديم (products/… أو /img/…) → https://showmasr.com/img/…
+   - روابط سوبابيز القديمة بتتحوّل لمسارات الموقع
+   - مفيش نسخ -w400 لمسارات /m/img/ (شوف OPTIMG) */
+const SITE_ORIGIN='https://showmasr.com';
+function imgUrl(u){
+  if(u==null) return null;
+  u=String(u).trim(); if(!u) return null;
+  if(/^data:/i.test(u)) return u;
+  /* 2026-12-29: تطبيق الإدارة بيحفظ مسار الـKV مضاف عليه img/ (img/m/img/…) —
+     بنصلّحه هنا كمان مش في الداتابيز، فالصورة ترجع ٢٠٠ */
+  u=u.replace(/\/img\/m\/img\//gi,'/m/img/').replace(/\/img\/m\//gi,'/m/');
+  var _leg=u.match(/^https?:\/\/[^\/]+\/storage\/v1\/object\/(?:public\/)?(.+)$/i);
+  if(_leg){ u=_leg[1]; var _sg=u.split('/'); if(_sg.length>1&&_sg[0]!=='m'&&_sg[0]!=='img'){ u=_sg.slice(1).join('/'); } }
+  else if(/^https?:/i.test(u)) return u;
+  u=u.replace(/^\/+/,'');
+  if(/^m\//.test(u)||/^img\//.test(u)) return SITE_ORIGIN+'/'+u;
+  return SITE_ORIGIN+'/img/'+u;
+}
+const img=imgUrl;
 /* 2026-12-27: اتشال الاحتياطي اللي كان بيجيب صورة المنتج من سوبابيز لو مسار الموقع فشل.
    الصور كلها من الموقع، وسوبابيز بقت للبيانات بس. */
 const GROUP_COVERS={};
-const setCovers=(gs)=>{ try{ (gs||[]).forEach(function(x){ if(x&&x.id&&x.image_url) GROUP_COVERS[x.id]=x.image_url; }); }catch(e){} };
-const cover=(g)=>{ var _u; if(g&&typeof g==='object'){ if(g.image_url) _u=g.image_url; else { g=g.id; _u=GROUP_COVERS[g]||(COVERS[g]? (COVER_BASE+g+'.jpg') : null); } } else { _u=GROUP_COVERS[g]||(COVERS[g]? (COVER_BASE+g+'.jpg') : null); } return OPTIMG(_u,400); };
+const setCovers=(gs)=>{ try{ (gs||[]).forEach(function(x){ if(x&&x.id&&x.image_url) GROUP_COVERS[x.id]=img(x.image_url); }); }catch(e){} };
+const cover=(g)=>{ var _u; if(g&&typeof g==='object'){ if(g.image_url) _u=img(g.image_url); else { g=g.id; _u=GROUP_COVERS[g]||(COVERS[g]? (COVER_BASE+g+'.jpg') : null); } } else { _u=GROUP_COVERS[g]||(COVERS[g]? (COVER_BASE+g+'.jpg') : null); } return OPTIMG(_u,400); };
 const money=(n)=>(Math.round(Number(n||0)*100)/100).toLocaleString('en-US');
 /* اللغة الحالية + تنسيق تواريخ/أرقام بأرقام لاتينية دايمًا (مش عربية-هندية) */
 const curLang=()=>{ try{ return localStorage.getItem('sm_lang')||'ar'; }catch(e){ return 'ar'; } };
@@ -396,7 +420,7 @@ function panelHTML(cat,groups,prods){
   if(!gs.length) return '<div class="cn-hold">لا توجد أقسام في هذا القسم بعد.</div>';
   const secs=gs.map(function(g,i){
     const n=prods.filter(function(p){ return p.group_id===g.id; }).length;
-    return `<a class="cn-sec${i===0?' sel':''}" href="/c/${encodeURIComponent(g.id)}.html" data-g="${esc(g.id)}"><b data-notr>${bdi(esc(gName(g)))}</b><i>${arCount(n,'product')}</i></a>`;
+    return `<a class="cn-sec${i===0?' sel':''}" href="/c/${encodeURIComponent(g.id)}" data-g="${esc(g.id)}"><b data-notr>${bdi(esc(gName(g)))}</b><i>${arCount(n,'product')}</i></a>`;
   }).join('');
   return `<div class="cn-cols"><div class="cn-secs">${secs}</div><div class="cn-sizes"></div></div>`;
 }
@@ -407,10 +431,10 @@ function sizesHTML(gid,groups,prods){
   ps.forEach(function(p){ (p.opt1||[]).forEach(function(s){ s=String(s||'').trim(); if(s&&!seen[s]){ seen[s]=1; raw.push(s); } }); });
   const sizes=sizeSort(raw);
   const label=sizes.some(function(s){ return s.indexOf('×')>=0||/\d/.test(s); })?'اختار المقاس':'اختار الخيار';
-  const chips=sizes.map(function(s){ return `<a class="cn-chip" href="/c/${encodeURIComponent(gid)}.html?size=${encodeURIComponent(s)}">${bdi(esc(s))}</a>`; }).join('');
+  const chips=sizes.map(function(s){ return `<a class="cn-chip" href="/c/${encodeURIComponent(gid)}?size=${encodeURIComponent(s)}">${bdi(esc(s))}</a>`; }).join('');
   return `<div class="cn-ttl">${sizes.length?label:'المقاسات'}</div>
     ${sizes.length?`<div class="cn-chips">${chips}</div>`:'<div class="cn-none">لا توجد مقاسات مسجّلة في هذا القسم بعد.</div>'}
-    <a class="cn-all" href="/c/${encodeURIComponent(gid)}.html">عرض الكل في ${esc(gName(g)||'القسم')} — بالأسعار</a>`;
+    <a class="cn-all" href="/c/${encodeURIComponent(gid)}">عرض الكل في ${esc(gName(g)||'القسم')} — بالأسعار</a>`;
 }
 function cartCount(){
   try{
@@ -1045,7 +1069,7 @@ function catalog(){
 }
 var _CATKEY={products:'products',product_groups:'groups',print_options:'print_options',ads:'ads',settings:'settings',categories:'categories',platforms:'platforms'};
 function apiCat(path){
-  var p=String(path||''), table=p.split('?')[0], key=_CATKEY[table];
+  var p=String(path||''), table=p.split('?')[0], key=(_CATKEY||{})[table];
   if(!key) return api(path);
   return catalog().then(function(c){
     var rows=(c&&c[key])||[];
@@ -1183,7 +1207,7 @@ function adLink(a){
   if(!val||kind==='none') return '';
   if(kind==='family'){
     var parts=val.split('|'), cat=(parts[0]||'').trim(), gid=(parts[1]||'').trim();
-    if(gid) return '/c/'+encodeURIComponent(gid)+'.html';
+    if(gid) return '/c/'+encodeURIComponent(gid);
     if(cat) return catHref(cat);
     return '';
   }
