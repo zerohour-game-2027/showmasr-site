@@ -272,8 +272,9 @@
  document.getElementById('hd').innerHTML=SM.header('home');
  document.getElementById('ft').innerHTML=SM.footer();
  document.getElementById('ct').innerHTML=SM.contact();
- document.getElementById('dl').innerHTML=`<div class="dl" id="app"><div><b>تطبيق شومصر للأندرويد</b><p>نفس المتجر على الموبايل: اطلب، ارفع ملف التصميم، وتابع طلباتك. التطبيق غير متاح على Google Play بعد، لذا يُحمَّل من هنا مباشرة، وسيسألك أندرويد عن السماح بالتثبيت من مصدر غير المتجر.</p></div>
-  <a href="/download.html">نزّل أحدث نسخة للأندرويد</a></div>`;
+ /* 2026-12-29 (طلب العميل): الكارت بقى تشويقي — مفيش زرار تحميل ولا شرح تثبيت ولا ذكر لأي متجر تطبيقات */
+ document.getElementById('dl').innerHTML=`<div class="dl" id="app"><div><b>تطبيق شومصر — قريبًا</b><p>بنجهّز لك المتجر كامل على الموبايل: اطلب، ارفع ملف التصميم، وتابع طلبك خطوة بخطوة. استنّى الإعلان قريب جدًا.</p></div>
+  <span style="background:#fff;color:var(--or);padding:14px 22px;border-radius:14px;font-weight:900;font-size:14px;white-space:nowrap;display:inline-block">قريبًا جدًا</span></div>`;
  try{ await (window.__catsReady||Promise.resolve()); }catch(e){}
  try{
   const [groups,products]=await Promise.all([
