@@ -598,6 +598,9 @@ window.AUTH={rpc,emptyCart,myInviteCode,setSource,isSyntheticMail,isRealMail,req
   if(!CART_SYNC_ON||!cartUid()) return;
   cartPull().then(function(items){
     try{ if(items) document.dispatchEvent(new CustomEvent('sm-cart-synced',{detail:{items:items}})); }catch(e){}
+    /* 2026-12-29: السحب لوحده مش كفاية — بند اتضاف والسلة على السيرفر فاضية كان بيفضل محلي
+       ومبيوصلش للتطبيق أبدًا لحد ما العميل يلمس السلة تاني. بنرفع بعد السحب لو فيه بنود محلية. */
+    try{ if(cartUid()&&cart().length) cartPush(); }catch(e){}
   }).catch(function(){});
 }catch(e){} })();
 
