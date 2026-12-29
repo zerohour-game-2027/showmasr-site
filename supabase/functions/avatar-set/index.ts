@@ -1,10 +1,11 @@
 // edge function: avatar-set
 // العميل (أو اللوحة للموظفين) بيبعت الصورة هنا، والدالة:
 //   1) تولّد مسار غير قابل للتخمين: /av/<2>/<2>/<40 حرف/رقم>.jpg
-//   2) تكتب الملف في ريبو الموقع (showmasr.com) عن طريق GitHub Contents API
+//   2) تكتب البايتات في KV عن طريق الـWorker (POST /__media) — مفيش كوميت على GitHub،
+//      لأن الموقع بقى Direct Upload ومفيش أي commit بيوصل للموقع الحي.
 //   3) تحفظ المسار الجديد في profiles.avatar_path
-//   4) تمسح الملف القديم من الريبو (commit بحذف الملف) — للمستخدم صاحب الصورة بس
-// Secrets: GITHUB_TOKEN (repo), GITHUB_REPO (افتراضي zerohour-game-2027/showmasr-site)
+//   4) تمسح الملف القديم من KV (لو كان من مسارات m/) — للمستخدم صاحب الصورة بس
+// Secrets: MEDIA_TOKEN (نفس سرّ الـWorker), MEDIA_URL (اختياري، افتراضي https://showmasr.com)
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 
@@ -26,6 +27,22 @@ function cors(req: Request): Record<string, string> {
   };
 }
 
+/* مسارات الصور اللي الدالة بتقبلها. img/site (اللوجو) محتاج صلاحية إعدادات،
+   مش مجرد إنه موظف — عشان محدش غير اللي بيعدّل إعدادات الموقع يقدر يغيّر اللوجو. */
+async function dirCheck(sb: any, uid: string, dir: string): Promise<string | null> {
+  if (!/^img\/(products|ads|site)\/[A-Za-z0-9._-]+$/.test(dir)) return 'bad_dir';
+  const { data: p } = await sb.from('profiles').select('role,permissions').eq('id', uid).maybeSingle();
+  const role = String((p && p.role) || 'customer');
+  const perms: string[] = ((p && p.permissions) || []) as string[];
+  const staff = ['owner', 'admin', 'staff', 'manager'].includes(role) || perms.length > 0;
+  if (!staff) return 'forbidden';
+  if (dir.startsWith('img/site/')) {
+    const okSettings = role === 'owner' || perms.includes('settings_edit') || perms.includes('site_manage');
+    if (!okSettings) return 'forbidden_settings';
+  }
+  return null;
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
   const C = cors(req);
@@ -33,8 +50,9 @@ Deno.serve(async (req) => {
     new Response(JSON.stringify(b), { status: s, headers: { 'Content-Type': 'application/json', ...C } });
   if (req.method !== 'POST') return out({ error: 'method' }, 405);
   const SB = Deno.env.get('SUPABASE_URL')!, SR = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-  const GH = Deno.env.get('GITHUB_TOKEN')!, REPO = Deno.env.get('GITHUB_REPO') || 'zerohour-game-2027/showmasr-site';
-  if (!SB || !SR || !GH) return out({ error: 'server_not_configured' }, 500);
+  const MEDIA = Deno.env.get('MEDIA_URL') || 'https://showmasr.com';
+  const MTOK = Deno.env.get('MEDIA_TOKEN') || '';
+  if (!SB || !SR || !MTOK) return out({ error: 'server_not_configured' }, 500);
 
   const jwt = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
   const sb = createClient(SB, SR, { auth: { persistSession: false } });
@@ -55,10 +73,8 @@ Deno.serve(async (req) => {
   let dir = '';
   try { const b = await req.clone().json(); if (b?.dir) dir = String(b.dir).replace(/^\/+|\/+$/g, ''); } catch (_e) { /* multipart */ }
   if (dir) {
-    const { data: prof2 } = await sb.from('profiles').select('role,permissions').eq('id', u.user.id).maybeSingle();
-    const isStaff = !!prof2 && (['owner', 'admin', 'staff', 'manager'].includes(String(prof2.role || '')) || (prof2.permissions || []).length > 0);
-    if (!isStaff) return out({ error: 'forbidden' }, 403);
-    if (!/^img\/(products|ads)\/[A-Za-z0-9._-]+$/.test(dir)) return out({ error: 'bad_dir' }, 400);
+    const bad = await dirCheck(sb, u.user.id, dir);
+    if (bad) return out({ error: bad }, bad === 'bad_dir' ? 400 : 403);
   }
 
   // الصورة نفسها: multipart (file) أو JSON {data_url}
@@ -71,10 +87,8 @@ Deno.serve(async (req) => {
     if (f && typeof f !== 'string') bytes = await (f as File).arrayBuffer();
     const d = form.get('dir'); if (d && typeof d === 'string') {
       dir = d.replace(/^\/+|\/+$/g, '');
-      const { data: pf } = await sb.from('profiles').select('role,permissions').eq('id', u.user.id).maybeSingle();
-      const st = !!pf && (['owner', 'admin', 'staff', 'manager'].includes(String(pf.role || '')) || (pf.permissions || []).length > 0);
-      if (!st) return out({ error: 'forbidden' }, 403);
-      if (!/^img\/(products|ads)\/[A-Za-z0-9._-]+$/.test(dir)) return out({ error: 'bad_dir' }, 400);
+      const bad = await dirCheck(sb, u.user.id, dir);
+      if (bad) return out({ error: bad }, bad === 'bad_dir' ? 400 : 403);
     }
     const o = form.get('old'); if (o && typeof o === 'string') oldIn = o.replace(/^\/+/, '');
   } else {
@@ -84,8 +98,7 @@ Deno.serve(async (req) => {
   if (!bytes || bytes.byteLength < 64) return out({ error: 'no_file' }, 400);
   if (bytes.byteLength > 4_000_000) return out({ error: 'too_large' }, 413);
 
-  const path = dir ? `${dir}/${seg(12)}.jpg` : `av/${seg(2)}/${seg(2)}/${seg(40)}.jpg`;
-  const H = { Authorization: `Bearer ${GH}`, Accept: 'application/vnd.github+json', 'User-Agent': 'showmasr-avatars', 'Content-Type': 'application/json' };
+  const path = dir ? `m/${dir}/${seg(12)}.jpg` : `m/av/${seg(2)}/${seg(2)}/${seg(40)}.jpg`;
 
   // عميل بجلسة صاحب الصورة: سياسات الصفوف بتسمح للعميل يعدّل صفه هو،
   // ومفتاح الخدمة في المشروع ده مش متاح للدالة (مفاتيح publishable/secret الجديدة)
@@ -101,27 +114,26 @@ Deno.serve(async (req) => {
     const { data: before } = await writer.from('profiles').select('avatar_path').eq('id', target).maybeSingle();
     oldPath = before?.avatar_path ? String(before.avatar_path).replace(/^\//, '') : null;
   }
-
-  const put = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, {
-    method: 'PUT', headers: H,
-    body: JSON.stringify({ message: `avatar: ${target}`, content: b64(bytes), branch: 'main' }),
+  // البايتات بتروح للـWorker اللي بيحطها في KV — نفس اللي كان بيحصل في الريبو، بس من غير GitHub
+  const put = await fetch(`${MEDIA}/__media?path=${encodeURIComponent(path)}`, {
+    method: 'POST',
+    headers: { 'x-media-token': MTOK, 'content-type': 'image/jpeg' },
+    body: bytes,
   });
-  if (!put.ok) return out({ error: 'upload_failed', status: put.status, body: await put.text() }, 502);
+  if (!put.ok) return out({ error: 'upload_failed', status: put.status, body: (await put.text()).slice(0, 300) }, 502);
 
   if (!dir) {
     const { error: upErr } = await writer.from('profiles').update({ avatar_path: '/' + path }).eq('id', target);
     if (upErr) return out({ error: 'db_update_failed', detail: upErr.message }, 500);
   }
 
-  if (oldPath && oldPath !== path) {
-    const g = await fetch(`https://api.github.com/repos/${REPO}/contents/${oldPath}?ref=main`, { headers: H });
-    if (g.ok) {
-      const gj: any = await g.json();
-      await fetch(`https://api.github.com/repos/${REPO}/contents/${oldPath}`, {
-        method: 'DELETE', headers: H,
-        body: JSON.stringify({ message: `avatar: remove old ${target}`, sha: gj.sha, branch: 'main' }),
-      });
-    }
+  // مسارات m/ بس هي اللي بنمسحها؛ أي مسار قديم في الريبو (av/... أو img/...) بنسيبه زي ما هو
+  let deleted: string | null = null;
+  if (oldPath && oldPath !== path && oldPath.startsWith('m/')) {
+    try {
+      await fetch(`${MEDIA}/__media?path=${encodeURIComponent(oldPath)}`, { method: 'DELETE', headers: { 'x-media-token': MTOK } });
+      deleted = oldPath;
+    } catch (_e) { /* المسح مش حرج — الصورة الجديدة اتحفظت خلاص */ }
   }
-  return out({ ok: true, path: '/' + path, deleted: oldPath || null });
+  return out({ ok: true, path: '/' + path, deleted });
 });
