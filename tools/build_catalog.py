@@ -25,6 +25,7 @@ def is_test_row(pid, name=''):
 
 PRODUCT_FIELDS = ('id,name,name_en,name_fr,name_de,cat,group_id,base,per,opt1,images,min_qty,step,qty_unit,'
                   'print_min,print_mode,print_enabled,max_qty,tiers,qty_discounts,print_color_names,description,'
+                  'sort,print_option_ids,print_faces_max,print_required,'
                   'product_materials(name,prices,active)')
 
 
