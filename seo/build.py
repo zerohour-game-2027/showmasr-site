@@ -376,7 +376,7 @@ def sections_html(groups, products):
     return ''.join(out)
 
 def top_products(products):
-    prods = [p for p in products if not p.get('parent_id')]
+    prods = [p for p in products if not p.get('parent_id') and not is_test_row(p.get('id'), p.get('name'))]
     with_img = [p for p in prods if (p.get('images') or [])]
     return (with_img or prods)[:8]
 
@@ -1236,6 +1236,9 @@ def build():
         gid = str(g.get('id') or '').strip()
         if not gid: continue
         name = str(g.get('name') or '').strip() or gid
+        if is_test_row(gid, name):
+            print('SKIP-TEST-GROUP %s' % gid)
+            continue
         url = '%s/c/%s.html' % (BASE, gid)
         cat = str(g.get('cat') or '').strip()
         desc = (name + ' — مقاسات وأسعار وحد أدنى واضح للكمية من شومصر' + ((' — ' + cat) if cat else '') + '.')
