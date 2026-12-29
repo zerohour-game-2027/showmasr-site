@@ -240,6 +240,20 @@ function cartMerge(a,b){
   });
   return out;
 }
+/* 2026-12-29: حذف البند من السلة كان بيرجع بعد الـsync — لأن cartMerge بيبدأ ببنود السيرفر
+   وبيضيف عليها المحلي، فالبند اللي اتحذف محليًا كان بيتقرأ من السيرفر ويرجع تاني.
+   الحل: شواهد حذف بالمفتاح (lid||id) بتتستثنى من أي دمج، وبتتشال لو البند رجع للسلة. */
+const CART_DEL='sm_web_cart_del';
+function cartDelMap(){ try{ var v=JSON.parse(localStorage.getItem(CART_DEL)||'{}'); return (v&&typeof v==='object'&&!Array.isArray(v))?v:{}; }catch(e){ return {}; } }
+function cartDelSave(m){ try{ localStorage.setItem(CART_DEL,JSON.stringify(m||{})); }catch(e){} }
+function cartDelMark(k){ k=String(k||''); if(!k) return; var m=cartDelMap(); m[k]=Date.now(); cartDelSave(m); }
+function cartDropDeleted(list){
+  var m=cartDelMap(), live={}; cart().forEach(function(l){ live[String(l.lid||l.id||'')]=1; });
+  var ch=false;
+  Object.keys(m).forEach(function(k){ if(live[k]){ delete m[k]; ch=true; } });
+  if(ch) cartDelSave(m);
+  return (list||[]).filter(function(l){ var k=String((l&&(l.lid||l.id||l.pid))||''); return k && !m[k]; });
+}
 let _cartSyncT=0, _cartSyncRun=false;
 /* القراءة والكتابة بمقارنة version (sm_cart_get_v / sm_cart_save_v) */
 async function cartPull(){
@@ -250,7 +264,7 @@ async function cartPull(){
     const arr=(srv&&Array.isArray(srv.items))?srv.items:[];
     setCartVer(Number(srv&&srv.version)||0);
     if(!arr.length) return null;
-    const merged=cartMerge(cart(),cartFromApp(arr));
+    const merged=cartMerge(cart(),cartFromApp(cartDropDeleted(arr)));
     saveCartRaw(merged);
     return merged;
   }catch(e){ return null; }
@@ -263,7 +277,7 @@ async function cartPush(){
     for(var attempt=0;attempt<2;attempt++){
       const g=await rpc('sm_cart_get_v',{});
       const ver=Number(g&&g.version)||0;
-      const srvItems=(g&&Array.isArray(g.items))?cartFromApp(g.items):[];
+      const srvItems=(g&&Array.isArray(g.items))?cartFromApp(cartDropDeleted(g.items)):[{}].slice(0,0);
       const merged=cartMerge(srvItems,cart());
       const payload=cartToApp(cartNorm(merged));
       if(payload.length>50) throw new Error('TOO_MANY_ITEMS');
@@ -271,7 +285,7 @@ async function cartPush(){
       if(r&&r.ok){ setCartVer(Number(r.version)||ver+1); saveCartRaw(merged); return r; }
       if(r&&r.conflict){
         /* حد تاني كتب — ندمج سلة السيرفر مع سلتنا ونعيد المحاولة مرة واحدة */
-        const theirs=cartFromApp(Array.isArray(r.items)?r.items:[]);
+        const theirs=cartFromApp(cartDropDeleted(Array.isArray(r.items)?r.items:[]));
         const m2=cartMerge(theirs,cart());
         saveCartRaw(m2); setCartVer(Number(r.version)||0);
         continue;
@@ -423,7 +437,7 @@ function setQty(id,q){ const c=cart(); const i=c.findIndex(x=>(x.lid||x.id)===id
 function bumpQty(id,dir){ const c=cart(); const i=c.findIndex(x=>(x.lid||x.id)===id); if(i<0) return;
   const st=Number(c[i].step||1)||1, mn=Number(c[i].min||1)||1;
   setQty(id, Number(c[i].qty||mn)+dir*st); }
-function removeLine(id){ saveCart(cart().filter(x=>(x.lid||x.id)!==id)); }
+function removeLine(id){ cartDelMark(id); saveCart(cart().filter(x=>(x.lid||x.id)!==id)); }
 function cartTotal(){ return cart().reduce((s,l)=>s+window.SM.lineTotalOf(l),0); }
 /* بنود السلة بالشكل اللي الـRPC بيستقبله — الأسعار بتتحسب على السيرفر */
 function cartItemsPayload(list){
