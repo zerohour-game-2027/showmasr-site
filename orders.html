@@ -93,10 +93,18 @@ function orderCard(o){
    <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap">
      <button type="button" onclick="buyAgain('${escH(o.id)}')" style="border:1.5px solid var(--or);background:var(--card);color:var(--or);border-radius:11px;padding:8px 12px;font-family:inherit;font-size:12.5px;font-weight:900;cursor:pointer">أعد الطلب</button>
    </div>
-   <a href="/track.html" style="display:inline-block;margin-top:12px;font-size:12.5px;font-weight:800;color:var(--or)">تتبع الشحنة</a>
+   <a href="/track.html?oid=${encodeURIComponent(o.id)}" data-trk="${escH(((Array.isArray(o.sm_order_contact)?o.sm_order_contact[0]:o.sm_order_contact)||{}).phone||'')}" style="display:inline-block;margin-top:12px;font-size:12.5px;font-weight:800;color:var(--or)">تتبع الشحنة</a>
   </div>
  </details>`;
 }
+/* 2026-12-29: «تتبع الشحنة» على طلب معيّن بيفتح تتبّع الطلب ده على طول (؟oid=) — من غير فورم وسيط.
+   رقم الموبايل اللي اتطلب بيه بيتسجّل في نفس التاب عشان صفحة التتبع تستخدمه بدل ما العميل يكتبه.
+   ده مش بيتخطى التحقق: صفحة التتبع بتحتاج جلسة مسجّلة عشان تمشي على المسار ده. */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('a[data-trk]'):null;
+  if(!a) return;
+  try{ sessionStorage.setItem('smTrackPh',String(a.getAttribute('data-trk')||'')); }catch(_e){}
+});
 window.buyAgain=function(oid){
   var o=(window.__ORDERS||[]).filter(function(x){ return String(x.id)===String(oid); })[0];
   if(!o){ alert('لم نجد الطلب — يرجى تحديث الصفحة.'); return; }

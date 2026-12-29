@@ -5,11 +5,11 @@
 <body><div id="hd"></div>
 <main class="wrap">
  <div class="crumb"><a href="/">الرئيسية</a> / <a href="support.html">الدعم</a> / <b style="color:var(--ink)">تتبع الطلب</b></div>
- <section class="sec" style="margin-top:10px"><div class="hd"><h1>تتبع طلبك</h1><span>بنفس رقم الطلب ورقم الموبايل</span></div>
+ <section class="sec" style="margin-top:10px"><div class="hd"><h1>تتبع طلبك</h1><span id="hdSub">بنفس رقم الطلب ورقم الموبايل</span></div>
   <div class="info" style="max-width:620px">
-   <label class="min" style="display:block;font-size:12.5px">رقم الطلب</label>
+   <label class="min" id="lblOid" style="display:block;font-size:12.5px">رقم الطلب</label>
    <input id="oid" placeholder="SM-1042" style="width:100%;margin-top:6px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-size:14px">
-   <label class="min" style="display:block;font-size:12.5px;margin-top:12px">رقم الموبايل</label>
+   <label class="min" id="lblPhn" style="display:block;font-size:12.5px;margin-top:12px">رقم الموبايل</label>
    <input id="phn" placeholder="01xxxxxxxxx" inputmode="tel" style="width:100%;margin-top:6px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-size:14px">
    <button id="go" class="order" style="border:0;width:100%;cursor:pointer;font-family:inherit;margin-top:16px">اعرض حالة الطلب</button>
    <div id="out" style="margin-top:18px"></div>
@@ -25,18 +25,42 @@ const ST={sent:['تم الإرسال','#9AA0A6'],confirmed:['تم التأكيد
 function stLabel(s){var v=ST[String(s||'').trim().toLowerCase()];return v?v[0]:'قيد المتابعة';}
 function stColor(s){var v=ST[String(s||'').trim().toLowerCase()];return v?v[1]:'#9AA0A6';}
 function esc(s){return String(s==null?'':s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));}
-/* لو جاي من صفحة الطلب: رقم الطلب بيتحط لوحده في الخانة */
-try{ var _q=new URLSearchParams(location.search); var _o=_q.get('oid')||_q.get('order')||''; if(_o){ var _f=document.getElementById('oid'); if(_f){ _f.value=_o; var _p=document.getElementById('phn'); if(_p&&!_p.value) _p.focus(); } } }catch(e){}
-async function track(){
- const oid=document.getElementById('oid').value.trim(), phn=document.getElementById('phn').value.trim();
+/* 2026-12-29: التتبع بقى مسارين:
+   (١) من «طلباتي» على طلب معيّن (؟oid=SM-xxxx): العميل مسجل دخول، فبندخل على تتبّع الطلب ده
+       على طول — رقم الموبايل بيتقرأ من جلسته (أو من طلبه هو)، مش بيتكتب، ومفيش فورم وسيط.
+   (٢) أي حد تاني — زائر أو داخل من أيقونة «تتبع الشحنة» فوق: الفورم زي ما هو (كود + موبايل).
+   الزائر ملهوش وصول لمسار الجلسة: التتبع التلقائي بيشتغل بجلسة حقيقية بس. */
+var _Q=new URLSearchParams(location.search);
+var _OID=(_Q.get('oid')||_Q.get('order')||'').trim();
+var _AUTO=false;
+function _formOff(on){
+  ['lblOid','oid','lblPhn','phn','go'].forEach(function(id){ var e=document.getElementById(id); if(e) e.style.display=on?'none':''; });
+  var sb=document.getElementById('hdSub'); if(sb) sb.style.display=on?'none':'';
+}
+(async function(){
+  if(_OID){ var _f=document.getElementById('oid'); if(_f) _f.value=_OID; }
+  var _s=null; try{ _s=(window.AUTH&&AUTH.sess)?AUTH.sess():null; }catch(e){ _s=null; }
+  var _logged=!!(_s&&_s.access_token);
+  if(!_logged){ if(_OID){ try{ document.getElementById('phn').focus(); }catch(e){} } return; }
+  /* مسجل دخول: رقمه بيتعبّى لوحده في الخانة، ويقدر يعدّله */
+  var _ph='';
+  try{ _ph=String(sessionStorage.getItem('smTrackPh')||''); }catch(e){}
+  if(!_ph){ try{ var _mp=await AUTH.rpc('my_profile'); var _m=(Array.isArray(_mp)?_mp[0]:_mp)||{}; _ph=String(_m.phone||''); }catch(e){} }
+  var _pi=document.getElementById('phn');
+  if(_ph&&_pi&&!_pi.value) _pi.value=_ph;
+  if(_OID&&_ph){ _AUTO=true; _formOff(true); track(_OID,_ph); }
+})();
+async function track(oid0, phn0){
+ const oid=String(oid0!=null&&oid0!==''?oid0:document.getElementById('oid').value).trim();
+ const phn=String(phn0!=null&&phn0!==''?phn0:document.getElementById('phn').value).trim();
  const out=document.getElementById('out');
- if(!oid||phn.replace(/\D/g,'').length<8){ out.innerHTML='<div class="empty">اكتب رقم الطلب ورقم الموبايل كامل.</div>'; return; }
+ if(!oid||phn.replace(/\D/g,'').length<8){ out.innerHTML='<div class="empty">اكتب رقم الطلب ورقم الموبايل كامل.</div>'; if(_AUTO) _formOff(false); return; }
  out.innerHTML='<div class="empty">بندور على الطلب…</div>';
  try{
   const r=await fetch(SM.SB_URL+'/rest/v1/rpc/sm_track_order',{method:'POST',headers:{apikey:'sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6',Authorization:'Bearer sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6','Content-Type':'application/json'},body:JSON.stringify({p_order:oid,p_phone:phn})});
   if(!r.ok) throw new Error('Order tracking is unavailable');
   const d=await r.json();
-  if(!d){ out.innerHTML='<div class="empty">لا يوجد طلب بهذا الرقم والموبايل. راجع الرقم أو تواصل معنا على واتساب.</div>'; return; }
+  if(!d){ out.innerHTML='<div class="empty">لا يوجد طلب بهذا الرقم والموبايل. راجع الرقم أو تواصل معنا على واتساب.</div>'; if(_AUTO) _formOff(false); return; }
   if(typeof d!=='object'||!d.id||!d.created_at||Number.isNaN(Date.parse(d.created_at))) throw new Error('Invalid tracking response');
   const items=(d.items||[]).map(i=>`<div class="min" style="font-size:13px">• ${SM.fixSizes(esc(i.name))} — ${SM.money(i.qty)} ${esc(i.unit||'')}${i.total!=null?' · '+SM.money(i.total)+' ج.م':''}</div>`).join('');
   const _wtxt=SM.orderText({id:d.id,items:(d.items||[]),total:d.subtotal,name:(d.customer_name||''),phone:(d.customer_phone||d.phone||''),address:(d.address||'')});
@@ -54,9 +78,9 @@ async function track(){
     <a id="waOrd" href="${SM.waLink(null,_wtxt)}" class="order" style="display:block;text-align:center;text-decoration:none;margin-top:12px;background:#25D366;border-color:#25D366">ابعت الطلب على واتساب</a>
     <button type="button" id="cpOrd" style="width:100%;margin-top:8px;border:1.5px solid var(--or);background:transparent;color:var(--or);border-radius:12px;padding:10px;font-family:inherit;font-weight:900;font-size:12.5px;cursor:pointer">انسخ نص الطلب</button>
     <div id="cpMsg" class="min" style="text-align:center;margin-top:6px;color:#1B7A3D"></div></div>`;
- }catch(e){ out.innerHTML='<div class="empty">تعذر الاتصال. يرجى المحاولة مرة أخرى.</div>'; }
+ }catch(e){ out.innerHTML='<div class="empty">تعذر الاتصال. يرجى المحاولة مرة أخرى.</div>'; if(_AUTO) _formOff(false); }
 }
-document.getElementById('go').addEventListener('click',track);
-document.getElementById('phn').addEventListener('keydown',e=>{ if(e.key==='Enter') track(); });
+document.getElementById('go').addEventListener('click',function(){ track(); });
+document.getElementById('phn').addEventListener('keydown',function(e){ if(e.key==='Enter') track(); });
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 </script></body></html>
