@@ -44,6 +44,7 @@ body.sm-bars-fixed .gate{min-height:calc(100vh - var(--smbars,152px))}
   </div>
  </div>
  <div class="gform" id="fUp">
+  <div id="invNote" style="display:none;margin-bottom:14px;border:1.5px solid var(--or);background:rgba(255,102,0,.09);border-radius:12px;padding:10px 12px;font-weight:900;font-size:13px;color:var(--or);line-height:1.7">انت مدعو — سجّل حسابك والكود متعبّي</div>
   <form id="upFormG" autocomplete="on" novalidate onsubmit="return false">
   <label for="upName">الاسم</label><input id="upName" name="name" autocomplete="name">
   <label for="upUser">اسم المستخدم</label><input id="upUser" name="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="حروف إنجليزية وأرقام، من غير مسافات">
@@ -74,8 +75,12 @@ function smBarsH(){var e=document.getElementById('hd');var h=e?e.offsetHeight:0;
 smBarsH();window.addEventListener('resize',smBarsH);window.addEventListener('load',smBarsH);
 if(window.ResizeObserver){new ResizeObserver(smBarsH).observe(document.getElementById('hd'));}
 function smHash(){var h=location.hash;
- if(h==='#signup'){document.getElementById('fUp').style.display='block';document.getElementById('fIn').style.display='none';}
- else if(h==='#login'){document.getElementById('fIn').style.display='block';document.getElementById('fUp').style.display='none';}}
+ /* 2026-12-29: لينك الدعوة (?inv= / ?ref=) بيفتح فورم التسجيل على طول — كان بيفتح «تسجيل الدخول»
+    فاللي بيدخل من اللينك مايشوفش الكود ولا يفهم إنه مدعو. #login لسه بيفتح الدخول زي ما هو. */
+ var _inv='';try{var _q=new URLSearchParams(location.search);_inv=_q.get('inv')||_q.get('ref')||'';}catch(e){}
+ if(h==='#login'){document.getElementById('fIn').style.display='block';document.getElementById('fUp').style.display='none';}
+ else if(h==='#signup'){document.getElementById('fUp').style.display='block';document.getElementById('fIn').style.display='none';}
+ else if(_inv){document.getElementById('fUp').style.display='block';document.getElementById('fIn').style.display='none';}}
 smHash();window.addEventListener('hashchange',smHash);
 /* داخل بالفعل؟ مفيش داعي نسأله تاني */
 (async function(){
@@ -84,7 +89,8 @@ smHash();window.addEventListener('hashchange',smHash);
     if(q){ var el=document.getElementById('inMail'); if(el&&!el.value) el.value=q; var fg=document.getElementById('fgMail'); if(fg&&!fg.value) fg.value=q; }
     /* 2026-12-27: لينك الدعوة بيجي فيه الكود (?inv=CODE) فبيتعبّى لوحده */
     const iv=new URLSearchParams(location.search).get('inv')||new URLSearchParams(location.search).get('ref');
-    if(iv){ var ui=document.getElementById('upInv'); if(ui&&!ui.value) ui.value=String(iv).trim().toUpperCase(); }
+    if(iv){ var ui=document.getElementById('upInv'); if(ui&&!ui.value) ui.value=String(iv).trim().toUpperCase();
+      var nb=document.getElementById('invNote'); if(nb) nb.style.display='block'; }
     const sc=new URLSearchParams(location.search).get('src');
     if(sc){ var us=document.getElementById('upSrc'); if(us){ var hit=[].slice.call(us.options).filter(function(o){return o.value===sc;})[0]; if(hit) us.value=sc; } }
   }catch(e){}
