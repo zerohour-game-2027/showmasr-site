@@ -110,7 +110,7 @@
  <div id="ct"></div>
 </main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="qrlib.js?v=1"></script><script src="ordertext.js?v=20261228t1"></script><script src="/src.js?v=20261228s1"></script><script src="app.js?v=20261229j8"></script><script src="auth.js?v=20261229k1"></script><script src="i18n.js?v=1798465674"></script><script>
+<script src="qrlib.js?v=1"></script><script src="ordertext.js?v=20261228t1"></script><script src="/src.js?v=20261228s1"></script><script src="app.js?v=20261229j8"></script><script src="auth.js?v=20261229m2"></script><script src="i18n.js?v=1798465674"></script><script>
 const escH=s=>String(s==null?'':s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 const msg=t=>{document.getElementById('msg').textContent=t||'';var _rv=document.getElementById('rvMsg');if(_rv)_rv.textContent=t||'';};
@@ -595,8 +595,9 @@ async function submitSend(){
    if(_E==='CUSTOMER_ADDRESS_REQUIRED'&&addr.length>=8) _txt2='السيرفر رفض العنوان — راجع المنطقة والشارع في حسابك.';
    /* 2026-12-29: أي خطأ غير معروف بيتسجل في سجل الأخطاء وبيظهر للعميل بسبب مختصر —
       الرسالة العامة دي كانت بتخفي عطل حقيقي (ReferenceError جوه الصفحة) من غير أي أثر. */
-   if(!_txt2){ try{ if(window.SM_ERR) window.SM_ERR('order','submit failed: '+_E.slice(0,200)); }catch(_e4){} }
-   msg(_txt2||('الطلب ما اتسجلش'+(/^[A-Z_]{4,}$/.test(_E)?(' — '+_E):(_E?(' — '+_E.slice(0,60)):''))+'. يرجى المحاولة مرة أخرى، أو ابعت الطلب على واتساب من الزرار.'));
+   /* 2026-12-29: النص التقني بيتسجل في سجل الأخطاء بس — العميل بيشوف عربي مفهوم دايمًا */
+   if(!_txt2){ try{ if(window.SM_ERR) window.SM_ERR('order','submit failed: '+_E.slice(0,300)); }catch(_e4){} }
+   msg(_txt2||('الطلب ما اتسجلش. جرّب تاني، أو ابعت الطلب على واتساب من الزرار تحت — فريقنا يكمّل معاك.'));
    if(sendBtn){ sendBtn.textContent=label; sendBtn.disabled=false; }
    if(waBtn) waBtn.disabled=false;
  }
