@@ -1,13 +1,13 @@
 {
- "version": "1.15.27",
- "versionName": "1.15.27",
- "versionCode": 342,
- "vc": 342,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-latest.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-latest.apk",
- "apkSha256": "0f8e64db6ee957339a50d49b519796247121f52eac10aea8a6513fa7816efb9a",
- "sha256": "0f8e64db6ee957339a50d49b519796247121f52eac10aea8a6513fa7816efb9a",
+ "version": "1.15.37",
+ "versionName": "1.15.37",
+ "versionCode": 356,
+ "vc": 356,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-9094326958.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-9094326958.apk",
+ "apkSha256": "9094326958becbb7eef29e55f9978a159960cb5fdba21473f3813a0e7c693f6c",
+ "sha256": "9094326958becbb7eef29e55f9978a159960cb5fdba21473f3813a0e7c693f6c",
  "size": null,
- "notes": "• الإضافة للسلة بقت شغالة من الأول من غير أي شرط\n• أزرار طلب السعر اتعادت تسميتها وبقت أوضح\n• اسم اللون بقى اختياري من الأول للآخر\n• كل بند في «طلباتي» بقى معاه صورته، والطلب اللي من غير بنود بيتشال بدل ما يفضل معلّق\n• إصلاح الأعطال اللي كانت بتقطع الحفظ وبتقفل التطبيق",
+ "notes": "• حساب الكميات والأسعار بقى على العرض اللي انت واقفه، والسطر والإجمالي والرسالة كلهم نفس الرقم\n• حد أقصى للطلب: لو المنتج له حد، مش هتقدر تطلب أكتر منه\n• الصور بقت أخف بكتير، والتطبيق بيفتح أسرع على النت الضعيف\n• صور الإعلانات بقت بتحمّل من الموقع على طول",
  "lastModified": null
 }
