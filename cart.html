@@ -110,7 +110,7 @@
  <div id="ct"></div>
 </main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="qrlib.js?v=1"></script><script src="ordertext.js?v=20261228t1"></script><script src="/src.js?v=20261228s1"></script><script src="app.js?v=20261229g5"></script><script src="auth.js?v=20261229g5"></script><script src="i18n.js?v=1798465674"></script><script>
+<script src="qrlib.js?v=1"></script><script src="ordertext.js?v=20261228t1"></script><script src="/src.js?v=20261228s1"></script><script src="app.js?v=20261229g5"></script><script src="auth.js?v=20261229h6"></script><script src="i18n.js?v=1798465674"></script><script>
 const escH=s=>String(s==null?'':s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 const msg=t=>{document.getElementById('msg').textContent=t||'';var _rv=document.getElementById('rvMsg');if(_rv)_rv.textContent=t||'';};
@@ -439,6 +439,8 @@ async function submitSend(){
      price:Number(l.price)||0,per:Number(l.per)>0?Number(l.per):1,tiers:(Array.isArray(l.tiers)&&l.tiers.length)?l.tiers:null,
      tier_q:(Number(l.tier_q)>0?Number(l.tier_q):null),tier_t:(Number(l.tier_t)>0?Number(l.tier_t):null),
      print_on:!!l.print_on,custom:!!l.custom,custom_size:l.custom_size||null,custom_specs:l.custom_specs||null,custom_qty:l.custom_qty||null}); });
+   /* 2026-12-29: قبل إتمام الطلب — نرفع أي تغيير محلي لسه ماوصلش، وبعدها نقرا سلة الحساب من السيرفر */
+   try{ if(_signed){ await AUTH.cartPush(); await AUTH.cartRepull(); } }catch(e){}
    const _o=_signed
      ? await AUTH.placeOrder({name,phone,address:addr,governorate:gov,area:area,street:street,building:bld||null,notes:(g('cNotes')||null),logo_changed:logoChanged})
      : await AUTH.guestOrder({name,phone,address:addr,notes:(g('cNotes')||null),logo_changed:logoChanged});
@@ -593,6 +595,7 @@ document.getElementById('btnGo').onclick=function(){ submitSend(); };
 document.getElementById('btnWa').onclick=function(){ submitSend(); };
 (function(){ var ok=document.getElementById('okChk'); if(ok) ok.addEventListener('change',function(){ var w=document.getElementById('okWrap'); if(w&&ok.checked) w.style.borderColor='var(--line)'; }); })();
 paint();
+try{ if(window.AUTH&&AUTH.cartRepull) AUTH.cartRepull().then(function(){ try{ paint(); }catch(e){} }); }catch(e){}
 /* 2026-12-27: العميل المسجل بياخد فورمة بياناته متعبّية من حسابه (ويقدر يعدّلها)،
    والزائر بس هو اللي بيشوف الفورمة الفاضية. */
 window.__SM_CART_PREFILL = async function(){

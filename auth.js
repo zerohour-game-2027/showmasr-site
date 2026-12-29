@@ -269,7 +269,8 @@ let _cartPulled=false;
 /* 2026-12-29 (عقد المالك): سلة السيرفر هي المصدر الوحيد. عند فتح الموقع/الدخول بنقرا سلة
    السيرفر ونستبدل بها المحلية — ممنوع أي دمج. أي بند مش موجود على السيرفر يبقى محذوف،
    وممنوع يرجع من التخزين المحلي. */
-async function cartPull(){
+async function cartPull(opts){
+  const readOnly=!!(opts&&opts.readOnly);
   const uid=cartUid(); if(!uid) return null;
   try{
     const r=await rpc('sm_cart_get_v',{});
@@ -287,6 +288,12 @@ async function cartPull(){
     let owner=''; try{ owner=localStorage.getItem('sm_cart_owner')||''; }catch(e){}
     const foreign=!!(owner && owner!==uid);
     if(foreign){ try{ localStorage.removeItem(CART_DEL); }catch(e){} }
+    /* سحب للقراءة بس (رجوع التاب للمقدمة/قبل الطلب): بنستبدل المحلية بالسيرفر من غير أي كتابة */
+    if(readOnly){
+      saveCartRaw(srvItems); _cartPulled=true;
+      try{ localStorage.setItem('sm_cart_owner',uid); }catch(e){}
+      return srvItems;
+    }
     let local=foreign?[]:cartDropDeleted(cartNorm(cart()));
     if(local.length){
       const merged=cartMerge(srvItems, local);
@@ -653,7 +660,7 @@ async function refreshUser(){
   return null;
 }
 
-window.AUTH={rpc,emptyCart,myInviteCode,setSource,isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,clear,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,revalidatePrint,lineFloor,removeLine,setLineAck,setLineFile,setLineDesign,setLineNotes,uploadOrderFile,cartTotal,placeOrder,guestOrder,myOrders,myProfile,myAddress,saveAddress,requestEmailChange,verifyEmailChange,refreshUser,cartPull,cartPush,cartSyncSoon,cartToApp,cartFromApp,lineToApp,lineFromApp};
+window.AUTH={rpc,emptyCart,cartRepull,myInviteCode,setSource,isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,clear,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,revalidatePrint,lineFloor,removeLine,setLineAck,setLineFile,setLineDesign,setLineNotes,uploadOrderFile,cartTotal,placeOrder,guestOrder,myOrders,myProfile,myAddress,saveAddress,requestEmailChange,verifyEmailChange,refreshUser,cartPull,cartPush,cartSyncSoon,cartToApp,cartFromApp,lineToApp,lineFromApp};
 
 /* ---- stay signed in between visits ---- */
 (function(){ try{ var s=sess(); if(s&&expired(s)) refresh(); }catch(e){} })();
@@ -668,6 +675,24 @@ window.AUTH={rpc,emptyCart,myInviteCode,setSource,isSyntheticMail,isRealMail,req
     try{ document.dispatchEvent(new CustomEvent('sm-cart-synced',{detail:{items:items||null}})); }catch(e){}
   }).catch(function(){});
 }catch(e){} })();
+
+/* ---- 2026-12-29: سحب السلة كل ما التاب يرجع للمقدمة (مش عند التحميل بس) ----
+   قراءة بس: بنستبدل المحلية بسلة الحساب، ومفيش أي كتابة على السيرفر. */
+function cartRepull(){
+  try{
+    if(!cartUid()) return Promise.resolve(null);
+    return cartPull({readOnly:true}).then(function(items){
+      try{ if(window.SM&&SM.updateCartBadge) SM.updateCartBadge(); }catch(e){}
+      try{ document.dispatchEvent(new CustomEvent('sm-cart-synced',{detail:{items:items||null,repull:true}})); }catch(e){}
+      return items;
+    }).catch(function(){ return null; });
+  }catch(e){ return Promise.resolve(null); }
+}
+try{
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible') cartRepull(); });
+  window.addEventListener('focus',function(){ cartRepull(); });
+  window.addEventListener('pageshow',function(e){ if(e&&e.persisted) cartRepull(); });
+}catch(e){}
 
 /* ---- header account button follows the session ---- */
 (function(){
