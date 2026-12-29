@@ -440,8 +440,25 @@ async function submitSend(){
      try{ var fb=document.getElementById('waFallback'); if(fb) fb.style.display=''; }catch(e){}
    }
    /* 2026-12-29: الطلب اتسجل فعلًا — هنا بس السلة بتتفضى (البند والعدّاد).
-      أي فشل بيروح للـcatch اللي تحت، والسلة بتفضل زي ما هي عشان العميل ميتوهش بنوده. */
+      لازم تتفضى على السيرفر كمان (sm_carts): مزامنة السلة بتدمج سلة السيرفر مع المحلية،
+      فلو فضلت هناك البند بيرجع تاني بعد ثانيتين. أي فشل بيروح للـcatch اللي تحت
+      والسلة بتفضل زي ما هي عشان العميل ميتوهش بنوده. */
    try{ AUTH.saveCart([]); }catch(e){}
+   try{
+     if(AUTH.sess&&AUTH.sess()){
+       (async function(){
+         try{
+           for(var _a=0;_a<2;_a++){
+             var _g=await AUTH.rpc('sm_cart_get_v',{});
+             var _v=Number((_g&&_g.version)||0);
+             var _r=await AUTH.rpc('sm_cart_save_v',{p_items:[],p_version:_v});
+             if(_r&&_r.ok){ try{ localStorage.setItem('sm_cart_ver',String(Number(_r.version)||_v+1)); }catch(e){} return; }
+             if(!(_r&&_r.conflict)) return;
+           }
+         }catch(e){}
+       })();
+     }
+   }catch(e){}
    try{ if(typeof updateCartBadge==='function') updateCartBadge(); }catch(e){}
    return;
  }catch(e){
