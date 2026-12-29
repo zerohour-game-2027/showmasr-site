@@ -439,6 +439,10 @@ async function submitSend(){
      try{ if(_waWin&&!_waWin.closed) _waWin.close(); }catch(e){}
      try{ var fb=document.getElementById('waFallback'); if(fb) fb.style.display=''; }catch(e){}
    }
+   /* 2026-12-29: الطلب اتسجل فعلًا — هنا بس السلة بتتفضى (البند والعدّاد).
+      أي فشل بيروح للـcatch اللي تحت، والسلة بتفضل زي ما هي عشان العميل ميتوهش بنوده. */
+   try{ AUTH.saveCart([]); }catch(e){}
+   try{ if(typeof updateCartBadge==='function') updateCartBadge(); }catch(e){}
    return;
  }catch(e){
    try{ if(_waWin&&!_waWin.closed) _waWin.close(); }catch(_e2){}
