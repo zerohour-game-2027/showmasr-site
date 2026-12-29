@@ -75,6 +75,23 @@ def main():
     out['settings'] = [r for r in (out.get('settings') or []) if str(r.get('key')) not in HIDDEN]
     out['release_customer'] = rel.get('release_customer')
     out['release_admin'] = rel.get('release_admin')
+    # 2026-12-29: بادئة صورة مكرّرة (showmasr.com/img/m/img/...) كانت بتطلّع 404 —
+    # بنصلّحها هنا وقت البناء بدل ما نعدّل صفوف الداتابيز.
+    def _fiximg(u):
+        if not isinstance(u, str) or not u:
+            return u
+        return u.replace('showmasr.com/img/m/', 'showmasr.com/m/').replace('//img/m/', '//m/')
+    for _c in (out.get('categories') or []):
+        _c['image_url'] = _fiximg(_c.get('image_url'))
+    for _g in (out.get('groups') or []):
+        _g['image_url'] = _fiximg(_g.get('image_url'))
+    for _p2 in out['products']:
+        if isinstance(_p2.get('images'), list):
+            _p2['images'] = [_fiximg(x) for x in _p2['images']]
+    for _a in (out.get('ads') or []):
+        for _k in ('image_url', 'image', 'img'):
+            if _k in _a:
+                _a[_k] = _fiximg(_a.get(_k))
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     io.open(OUT, 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
     print('catalog: %d bytes · products %d · groups %d · print_options %d · settings %d · ads %d · categories %d · platforms %d'
