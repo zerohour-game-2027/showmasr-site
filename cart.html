@@ -462,12 +462,20 @@ async function submitSend(){
         document.getElementById('btnTrack').href=oid?('track.html?oid='+encodeURIComponent(oid)):'track.html';
         var _wd=document.getElementById('btnWaDone');
         if(_wd){ if(_link){ _wd.href=_link; _wd.style.display='block'; } else { _wd.style.display='none'; } }
-        /* 2026-12-29: كيو ار من نفس لينك واتساب الطلب — يتولّد لحظيًا، مش لينك ثابت ولا متخزن */
+        /* 2026-12-29: كيو ار لمتابعة الطلب على واتساب — نفس رقم واتساب الطلب، ونص مختصر
+           (نص الطلب الكامل أطول من سعة الكيو ار، فالكود بياخد رقم الطلب واسم العميل والإجمالي بس). */
         try{
           var _qr=document.getElementById('waQr'), _qb=document.getElementById('waQrBox');
           if(_qr&&_qb){
-            if(_link){ _qb.innerHTML=''; if(window.SM&&SM.qrInto) SM.qrInto(_qb,_link); _qr.style.display=(_qb.querySelector('svg')?'block':'none'); }
-            else { _qr.style.display='none'; }
+            _qb.innerHTML=''; _qr.style.display='none';
+            if(_link){
+              var _base=String(_link).split('?')[0];
+              var _qt=Number(_totSrv||(_o&&(_o.subtotal||_o.est_price))||0)||0;
+              var _qn=String((typeof name!=='undefined'&&name)||'');
+              var _short=_base+'?text='+encodeURIComponent('طلب رقم '+oid+(_qn?(' — '+_qn):'')+(_qt>0?(' — الإجمالي '+_qt+' ج.م'):''));
+              try{ if(window.SM&&SM.qrInto) SM.qrInto(_qb,_short); }catch(_qe){}
+              if(_qb.querySelector('svg')) _qr.style.display='block';
+            }
           }
         }catch(e){}
    }catch(e){}
