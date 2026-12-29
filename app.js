@@ -345,7 +345,7 @@ function catbar(active){
       <div class="cn-pan" role="group" aria-label="${esc(label)}"><div class="cn-hold">بيتحمّل…</div></div></div>`;
   }).join('');
   return `<nav class="catbar" aria-label="شريط الأقسام"><div class="wrap cati">
-    <a class="cn-app" href="/download.html" aria-label="التطبيق قيد التطوير" title="تطبيق شومصر قيد التطوير">${APPI}<span>التطبيق قيد التطوير</span></a>
+    <a class="cn-app" href="/download.html" aria-label="حمّل التطبيق" title="حمّل تطبيق شومصر">${APPI}<span>حمّل التطبيق</span></a>
     <div class="cn-it" id="smLangWrap"><button type="button" class="cn-ic sm-ic" id="smLang" aria-haspopup="true" aria-expanded="false" aria-label="اللغة" title="اللغة">${GLBI}<span class="cn-t">${(function(){try{return String(localStorage.getItem('sm_lang')||'ar').slice(0,2).toUpperCase();}catch(e){return 'AR';}})()}</span></button>
       <div class="cn-pan langpan" role="menu" aria-label="اللغة">
         ${[['ar','العربية'],['en','English'],['fr','Français'],['de','Deutsch']].map(function(l){var cur='ar';try{cur=localStorage.getItem('sm_lang')||'ar';}catch(e){} return `<button type="button" role="menuitem" class="langit${cur===l[0]?' on':''}" onclick="SM.setLang('${l[0]}')">${l[1]}</button>`;}).join('')}
