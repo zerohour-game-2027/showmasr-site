@@ -62,6 +62,14 @@ async function track(oid0, phn0){
   const d=await r.json();
   if(!d){ out.innerHTML='<div class="empty">لا يوجد طلب بهذا الرقم والموبايل. راجع الرقم أو تواصل معنا على واتساب.</div>'; if(_AUTO) _formOff(false); return; }
   if(typeof d!=='object'||!d.id||!d.created_at||Number.isNaN(Date.parse(d.created_at))) throw new Error('Invalid tracking response');
+  /* 2026-12-29: فاتورة التتبع توري «المدفوع» و«المتبقي» — من السيرفر مباشرة.
+     المصدر الأول: sm_track_order لو رجّع paid، وإلا sm_my_order_money للمستخدم المسجّل. */
+  var _paid=null;
+  try{ if(d.paid!=null) _paid=Number(d.paid)||0; }catch(e){}
+  if(_paid===null){ try{ if(AUTH.sess&&AUTH.sess()){ var _pm=await AUTH.rpc('sm_my_order_money'); (_pm||[]).forEach(function(x){ if(x&&x.order_id===d.id) _paid=Number(x.paid)||0; }); } }catch(e){} }
+  var _tot=0;
+  try{ _tot=(d.total!=null?Number(d.total):((Number(d.subtotal)||0)+(Number(d.print_total)||0)+(Number(d.design_total)||0)+(Number(d.shipping_amount)||0)))||0; }catch(e){}
+  var _rest=Math.max(0,Math.round((_tot-(_paid||0))*100)/100);
   const items=(d.items||[]).map(i=>`<div class="min" style="font-size:13px">• ${SM.fixSizes(esc(i.name))} — ${SM.money(i.qty)} ${esc(i.unit||'')}${i.total!=null?' · '+SM.money(i.total)+' ج.م':''}</div>`).join('');
   const _wtxt=SM.orderText({id:d.id,items:(d.items||[]),total:d.subtotal,name:(d.customer_name||''),phone:(d.customer_phone||d.phone||''),address:(d.address||'')});
   window.__lastWaTxt=_wtxt;
@@ -73,7 +81,7 @@ async function track(oid0, phn0){
     ${d.subtotal!=null?`<div class="min" style="font-size:13px;margin-top:10px">إجمالي البنود: <b style="color:var(--ink)">${SM.money(d.subtotal)} ج.م</b></div>`:''}
     ${d.shipping_amount?`<div class="min" style="font-size:13px;margin-top:6px">الشحن: <b style="color:var(--ink)">${SM.money(d.shipping_amount)} ج.م</b></div>`:''}
     ${d.total!=null?`<div class="min" style="font-size:13px;margin-top:6px">الإجمالي: <b style="color:var(--ink)">${SM.money(d.total)} ج.م</b></div>`:''}
-    ${(Number(d.paid)||0)>0?`<div class="min" style="font-size:13px;margin-top:6px">المدفوع: <b style="color:var(--ink)">${SM.money(d.paid)} ج.م</b> · المتبقي: <b style="color:var(--ink)">${SM.money(Math.max(0,(Number(d.total)||0)-Number(d.paid)))} ج.م</b></div>`:''}
+    ${(_paid!=null&&_tot>0)?`<div class="min" style="font-size:13px;margin-top:6px">المدفوع: <b style="color:var(--ink)">${SM.money(_paid)} ج.م</b> · ${_rest>0?'المتبقي':'مسدد بالكامل'}: <b style="color:${_rest>0?'#B42318':'#067647'}">${_rest>0?SM.money(_rest)+' ج.م':'✓'}</b></div>`:''}
     <div class="min" style="font-size:11.5px;margin-top:12px">الإجمالي النهائي بيتأكد مع فريق المبيعات على واتساب.</div>
     <a id="waOrd" href="${SM.waLink(null,_wtxt)}" class="order" style="display:block;text-align:center;text-decoration:none;margin-top:12px;background:#25D366;border-color:#25D366">ابعت الطلب على واتساب</a>
     <button type="button" id="cpOrd" style="width:100%;margin-top:8px;border:1.5px solid var(--or);background:transparent;color:var(--or);border-radius:12px;padding:10px;font-family:inherit;font-weight:900;font-size:12.5px;cursor:pointer">انسخ نص الطلب</button>

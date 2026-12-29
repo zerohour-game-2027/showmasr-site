@@ -84,6 +84,11 @@
      <div id="depositAmt" dir="ltr" style="font-weight:900;font-size:24px;margin-top:4px;color:var(--ink)">—</div>
      <div style="margin-top:8px;font-size:13.5px;line-height:1.9;color:var(--ink)">بقية الإجراءات تتم على واتساب: اعتماد التفاصيل، والطباعة أو التصميم، والشحن.</div>
    </div>
+   <div id="paidBox" style="display:none;margin-top:10px;border:1.5px solid var(--line);border-radius:16px;padding:12px 16px;text-align:start">
+     <div style="display:flex;justify-content:space-between;gap:10px;font-size:13px"><span>إجمالي الطلب</span><b id="paidTot" style="color:var(--ink)">—</b></div>
+     <div style="display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-top:6px"><span>المدفوع</span><b id="paidPaid" style="color:var(--ink)">0 ج.م</b></div>
+     <div style="display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-top:6px"><span>المتبقي</span><b id="paidRest" style="color:#B42318">—</b></div>
+   </div>
    <a id="btnTrack" class="order" href="track.html" style="display:block;text-align:center;text-decoration:none;margin-top:10px">تتبّع طلبك</a>
    <div id="waFallback" class="min" style="display:none;margin-top:10px;font-size:12.5px;line-height:1.8;color:#C0390F">لم يُفتح واتساب تلقائيًا — انسخ نص الطلب وأرسله لفريق المبيعات، وطلبك مسجّل بالفعل.</div>
    <a id="btnWaDone" class="order" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:10px;background:#25D366;color:#fff">إرسال الطلب عبر واتساب</a>
@@ -459,7 +464,20 @@ async function submitSend(){
    }
    try{ const _tot=Number(_totSrv||(_o&&(_o.subtotal||_o.est_price))||0);
         const _dep=document.getElementById('depositAmt');
-        if(_dep) _dep.textContent = _tot>0 ? (Math.round(_tot*0.5).toLocaleString('en-US')+' ج.م') : '٥٠٪ من إجمالي الطلب'; }catch(e){}
+        if(_dep) _dep.textContent = _tot>0 ? (Math.round(_tot*0.5).toLocaleString('en-US')+' ج.م') : '٥٠٪ من إجمالي الطلب';
+        /* 2026-12-29: الفاتورة توري «المدفوع» و«المتبقي» — المدفوع من sm_my_order_money لو مسجّل دخول */
+        var _paid=0;
+        try{ if(oid && AUTH.sess()){ var _pm=await AUTH.rpc('sm_my_order_money'); (_pm||[]).forEach(function(r){ if(r&&r.order_id===oid) _paid=Number(r.paid)||0; }); } }catch(e){}
+        var _pb=document.getElementById('paidBox');
+        if(_pb && _tot>0){
+          var _rest=Math.max(0,Math.round((_tot-_paid)*100)/100);
+          document.getElementById('paidTot').textContent=SM.money(_tot)+' ج.م';
+          document.getElementById('paidPaid').textContent=SM.money(_paid)+' ج.م';
+          var _pr=document.getElementById('paidRest');
+          _pr.textContent=_rest>0?SM.money(_rest)+' ج.م':'✓ مسدد بالكامل';
+          _pr.style.color=_rest>0?'#B42318':'#067647';
+          _pb.style.display='block';
+        } }catch(e){}
    document.getElementById('lines').style.display='none';
    document.getElementById('checkout').style.display='none';
    var _acc=document.getElementById('cartAcc'); if(_acc) _acc.style.display='none';
