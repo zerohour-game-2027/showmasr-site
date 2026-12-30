@@ -802,3 +802,20 @@ html[data-theme="dark"] footer,html[data-theme="dark"] .ftags{color:var(--mut)}
 html[data-theme="dark"] header.top,html[data-theme="dark"] .logo{color:var(--on-accent)}
 /* الشيب المختار: سطح برتقالي كامل ونص أسود زي باقي الاختيارات */
 .pchip.on{background:var(--or);border-color:var(--or);color:var(--on-accent)}
+
+/* 2026-12-30: شريط التنقل مايتفكّش أبدًا على أي عرض — «سلة التسوق» و«المساعدة» كانوا بينزلوا سطر
+   لوحدهم على عرض ١٢٥٩px (نص «نهاري» أطول من «ليلي» بـ٥px). تحت 1400px النصوص تختفي والأيقونة بس. */
+@media (min-width:861px){
+  .catbar .cati{flex-wrap:nowrap;gap:3px;row-gap:0}
+  .catbar .cati #smTheme .cn-t,
+  .catbar .cati .cend .cn-t,
+  .catbar .cati .cn-app span{display:none}
+  .catbar .cnav{flex-wrap:nowrap;min-width:0}
+  .catbar .cend{flex-wrap:nowrap}
+}
+@media (min-width:1400px){
+  .catbar .cati{gap:5px}
+  .catbar .cati #smTheme .cn-t,
+  .catbar .cati .cend .cn-t,
+  .catbar .cati .cn-app span{display:inline}
+}
