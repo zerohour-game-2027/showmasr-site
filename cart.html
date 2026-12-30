@@ -227,7 +227,8 @@ window.qtyDown=function(lid){
   if(!l) return;
   var st=Number(l.step||1)||1, fl=AUTH.lineFloor(l), pm=Number(l.print_min||0)||0;
   if(l.print_on && pm>0 && (Number(l.qty||0)-st) < fl){
-    msg('الطباعة بتبدأ من '+pm+' '+String(l.unit||'').trim()+' — البند المطبوع مينفعش ينزل تحت كده. لو عايز كمية أقل اختار «سادة» الأول.');
+    /* 2026-12-31: منع واضح مش دعوة — الكمية المطبوعة مينفعش تقل عن حد الطباعة */
+    msgShow('الحد الأدنى للطباعة '+pm+' '+String(l.unit||'').trim()+' — الكمية مش هتنزل عن كده. لو محتاج كمية أقل، اطلب نسخة «سادة» من صفحة المنتج.');
     paint(); return;
   }
   if((Number(l.qty||0)-st) < fl){
@@ -274,6 +275,12 @@ function hydrateQty(){
     var mn=Number(r.min_qty), st=Number(r.step), mx=Number(r.max_qty);
     if(mn>0 && Number(l.min)!==mn){ l.min=mn; changed=true; }
     if(st>0 && Number(l.step)!==st){ l.step=st; changed=true; }
+    /* 2026-12-31: حد الطباعة الأدنى لازم يتحدّث من المنتج الحي — بند قديم أو جاي من التطبيق
+       كان بيفضل print_min=0، فالكمية تنزل تحت الحد والطلب يخرج مطبوع بكمية أقل. */
+    var pmin=Number(r.print_min)>0?Number(r.print_min):0;
+    if(Number(l.print_min||0)!==pmin){ l.print_min=pmin; changed=true; }
+    if(r.print_mode && l.print_mode!==r.print_mode){ l.print_mode=r.print_mode; changed=true; }
+    if(!!r.print_required!==!!l.print_required){ l.print_required=!!r.print_required; changed=true; }
     var m2=mx>0?mx:null;
     if((Number(l.max_qty)>0?Number(l.max_qty):null)!==m2){ l.max_qty=m2; changed=true; }
     /* 2026-12-30: شرائح المنتج الحالية + الشريحة المناسبة للكمية — بتتصحّح على السطر المخزّن */
@@ -294,7 +301,7 @@ function loadNames(c){
   if(!miss.length||PL_BUSY) return;
   PL_BUSY=true;
   try{
-    SM.api('products?select=id,name,name_en,name_fr,name_de,min_qty,step,max_qty,base,per,tiers&id=in.('+miss.join(',')+')')
+    SM.api('products?select=id,name,name_en,name_fr,name_de,min_qty,step,max_qty,print_min,print_mode,print_required,base,per,tiers&id=in.('+miss.join(',')+')')
       .then(function(rs){ (rs||[]).forEach(function(r){ if(r&&r.id) PL[r.id]=r; }); PL_BUSY=false; try{ hydrateQty(); paint(); }catch(e){} })
       .catch(function(){ PL_BUSY=false; });
   }catch(e){ PL_BUSY=false; }
@@ -408,6 +415,8 @@ function checkoutVals(){
    if(_mx.length){ msgShow('أقصى كمية للطلب من «'+(_mx[0].name||'')+'» هي '+_mx[0].max_qty+' '+String(_mx[0].unit||'').trim()+' — قلّل الكمية قبل الإرسال.'); return null; } }
  const addr=[gov,area,street,bld].filter(Boolean).join(' — ');
  if(!feValidate(name,_ph,gov,area,street)){ msg('أكمل الحقول المعلّمة بالأحمر أدناه.'); return null; }
+ { const _pb=AUTH.cart().filter(function(l){ var pm=Number(l.print_min||0); return l.print_on && pm>0 && Number(l.qty||0)<pm; });
+   if(_pb.length){ msgShow('الحد الأدنى للطباعة في «'+(_pb[0].name||'')+'» هو '+_pb[0].print_min+' '+String(_pb[0].unit||'').trim()+' — عدّل الكمية قبل إرسال الطلب.'); return null; } }
  { const _rq=AUTH.cart().filter(function(l){ return l.print_required && !l.print_on; }); if(_rq.length){ msg('البند «'+(_rq[0].name||'')+'» لازم يكون مطبوع — أزله من السلة أو اختر الطباعة من صفحته.'); try{ document.getElementById('lines').scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} return null; } }
  {  { const _ak=AUTH.cart().filter(function(l){ return l.print_on && !l.design && !l.wa_ack; }); if(_ak.length){ msgShow('لازم توافق على شرط إرسال التصميم لكل بند مطبوع: «'+(_ak[0].name||'')+'».'); return null; } }
 const md=missingDesign(); if(md.length){ msg('يرجى تحديد التصميم لكل بند مطبوع قبل الطلب: «لديّ التصميم» أو «تصميم» أو «تصميم لوجو» — البند: '+md[0].name); try{ document.getElementById('lines').scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} return null; } }
