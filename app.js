@@ -102,10 +102,16 @@ function applyCachedCats(){
     return applyCats(cc.v);
   }catch(e){ return false; }
 }
+var _navSig='';
+function navSig(){ return CATS.map(function(c){return c[0];}).join('|'); }
 function redrawNav(){
-  try{ var hd=document.getElementById('hd'); if(hd) hd.innerHTML=header(window.__HDPAGE||''); }catch(e){}
+  try{ var hd=document.getElementById('hd'); if(hd){ hd.innerHTML=header(window.__HDPAGE||''); _navSig=navSig(); } }catch(e){}
   try{ var ft=document.getElementById('ft'); if(ft) ft.innerHTML=footer(); }catch(e){}
 }
+/* 2026-12-30: الشريط بيتعاد رسمه لو حد رسمه بقايمة قديمة بعد ما الداتا وصلت (الصفحة بترسم
+   الهيدر مرة في السكربت بتاعها، وأي حاجة بتحصل بعدها كانت بتسيب الشريط على الفئات القديمة،
+   فالفئة الجديدة مكانت بتظهر غير بعد refresh). */
+function ensureNav(){ try{ if(navSig()!==_navSig) redrawNav(); }catch(e){} }
 /* وعد بيتحل لما الفئات (وصورها) توصل — الصفحة الرئيسية بتستناه قبل ما ترسم كروت الأقسام
    عشان صورة الفئة تظهر من أول رسم مش بعد إعادة رسم */
 var _catsReadyResolve=function(){};
@@ -131,6 +137,8 @@ function loadCats(){
         try{ localStorage.setItem('sm_cats',JSON.stringify({t:Date.now(),v:rows})); }catch(e){}
         var changed=applyCats(rows);
         if(changed||_catImgDirty){ _catImgDirty=false; redrawNav(); }
+        /* 2026-12-30: شبكة أمان — لو حد رسم الهيدر تاني بعدنا بقايمة قديمة، نصلّحه في نفس التحميل */
+        setTimeout(ensureNav,400); setTimeout(ensureNav,1200); setTimeout(ensureNav,2500);
         try{ _catsReadyResolve(); }catch(e){}
       },function(){ try{ _catsReadyResolve(); }catch(e){} });
   }catch(e){ try{ _catsReadyResolve(); }catch(_e){} }
@@ -138,6 +146,7 @@ function loadCats(){
 try{
   if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',loadCats); } else { setTimeout(loadCats,0); }
   setTimeout(loadCats,1200); /* شبكة أمان: لو DOMContentLoaded اتأخر أو الحدث فات */
+  window.addEventListener('load', function(){ setTimeout(ensureNav,0); });
 }catch(e){ setTimeout(loadCats,0); }
 function catHref(cat){ var sl=CAT_SLUG[cat]; return '/cat/'+encodeURIComponent(sl||cat); }
 const IMG_BASE='https://showmasr.com/img/';
