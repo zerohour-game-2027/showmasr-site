@@ -8,21 +8,7 @@ SB = 'https://lxurfcqzxcszkodlatls.supabase.co'
 KEY = 'sb_publishable_pRIdHqwCRDPJC40oVQmKSA_w5eqfly6'
 OUT = os.path.join(SITE, 'data', 'catalog.json')
 
-# صفوف الفحص (نفس قاعدة seo/build.py) مالهاش مكان في الكتالوج — التطبيقات بتقراه
-TEST_RE = re.compile(r'(^|[-_\s])(qa|test|preflight|del|delete|parity|zz)([-_\s]|$)', re.I)
-# كلمات عربي بتدل على صف فحص/تجربة — الفلتر الإنجليزي لوحده مابيمسكهاش
-TEST_AR = ('فحص', 'اختبار')
-
-
-def is_test_row(pid, name=''):
-    if TEST_RE.search(str(pid or '')) or TEST_RE.search(str(name or '')):
-        return True
-    blob = '%s %s' % (pid or '', name or '')
-    if any(w in blob for w in TEST_AR):
-        return True
-    n = str(name or '').strip().lower()
-    return n.startswith('qa ') or n.startswith('test ')
-
+# الظهور في الكتالوج بعَلَم الصف بس (active / visible) — مفيش أي استثناء بالاسم
 PRODUCT_FIELDS = ('id,name,name_en,name_fr,name_de,cat,group_id,base,per,opt1,images,min_qty,step,qty_unit,'
                   'print_min,print_mode,print_enabled,max_qty,tiers,qty_discounts,print_color_names,description,'
                   'sort,print_option_ids,print_faces_max,print_required,'
@@ -58,7 +44,6 @@ def main():
         k = row.get('key')
         if k in ('release_customer', 'release_admin'):
             rel[k] = row.get('value')
-    out['products'] = [p for p in (out.get('products') or []) if not is_test_row(p.get('id'), p.get('name'))]
     # 2026-12-29: مفيش فلترة للأقسام والفئات — الموقع يعكس الداتابيز بالحرف
     # نصوص أوصاف لسه في الداتابيز بالصيغة القديمة (بتوحي إن السعر مبدئي).
     # مطابقة بالحرف الكامل بس. أول ما الصف يتعدل في الداتابيز يبقى مالهوش أثر.
