@@ -414,7 +414,7 @@ function catbar(active){
       <div class="cn-pan" role="group" aria-label="${esc(label)}"><div class="cn-hold">بيتحمّل…</div></div></div>`;
   }).join('');
   return `<nav class="catbar" aria-label="شريط الأقسام"><div class="wrap cati">
-    <a class="cn-app" href="/download" aria-label="حمّل التطبيق" title="حمّل تطبيق شومصر">${APPI}<span>حمّل التطبيق</span></a>
+    <a class="cn-app" href="/download.html" aria-label="حمّل التطبيق" title="حمّل تطبيق شومصر">${APPI}<span>حمّل التطبيق</span></a>
     <div class="cn-it" id="smLangWrap"><button type="button" class="cn-ic sm-ic" id="smLang" aria-haspopup="true" aria-expanded="false" aria-label="اللغة" title="اللغة">${GLBI}<span class="cn-t">${(function(){try{return String(localStorage.getItem('sm_lang')||'ar').slice(0,2).toUpperCase();}catch(e){return 'AR';}})()}</span></button>
       <div class="cn-pan langpan" role="menu" aria-label="اللغة">
         ${[['ar','العربية'],['en','English'],['fr','Français'],['de','Deutsch']].map(function(l){var cur='ar';try{cur=localStorage.getItem('sm_lang')||'ar';}catch(e){} return `<button type="button" role="menuitem" class="langit${cur===l[0]?' on':''}" onclick="SM.setLang('${l[0]}')"><span data-notr>${l[1]}</span></button>`;}).join('')}
@@ -584,14 +584,14 @@ function footer(){
      <div style="margin-top:8px">تغليف وطباعة ودعاية</div>${socialRow()}</div>
    <div><b>الأقسام</b><div style="margin-top:6px">${CATS.map(([c,l])=>`<a data-cat="${esc(c)}" href="${catHref(c)}" style="display:block;margin-top:4px">${l}</a>`).join('')}</div></div>
    <div><b>تواصل</b><div style="margin-top:6px">
-     <a href="/contact" style="display:block;margin-top:4px">تواصل معنا</a>
+     <a href="/contact.html" style="display:block;margin-top:4px">تواصل معنا</a>
      <a href="${WA_LINK}" style="display:block;margin-top:4px">واتساب ${WA_DISP}</a>
      <a href="${HOT_TEL_HREF}" style="display:block;margin-top:4px">خط ساخن ${HOT_TEL}</a>
      <a href="mailto:${MAIL}" style="display:block;margin-top:4px">${MAIL}</a>
      <a href="https://share.google/EcyxUO2w2sXqye2iA" target="_blank" rel="noopener" style="display:block;margin-top:4px">مكاننا على الخريطة</a>
      <a href="${G_REVIEWS}" target="_blank" rel="noopener" data-notr data-nar="${G_REVIEWS_AR}" data-nen="${G_REVIEWS_EN}" data-nfr="${G_REVIEWS_FR}" data-nde="${G_REVIEWS_DE}" style="display:block;margin-top:4px;color:#8A5F00;font-weight:800">${G_REVIEWS_AR}</a>
-     <a href="/privacy" style="display:block;margin-top:4px">سياسة الخصوصية</a>
-     <a href="/terms" style="display:block;margin-top:4px">الشروط والأحكام</a></div></div>
+     <a href="/privacy.html" style="display:block;margin-top:4px">سياسة الخصوصية</a>
+     <a href="/terms.html" style="display:block;margin-top:4px">الشروط والأحكام</a></div></div>
    <div class="fbar"><div class="fcopy" id="smCopy">${esc(smCopyDefault())}</div>
      <div class="fseo" id="smSeo">${esc(smSeoDefault())}</div>
    </div></div></footer>`;
