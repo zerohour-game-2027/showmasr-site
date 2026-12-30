@@ -372,6 +372,10 @@ def mins_line(p):
         return s
     return ('مطبوع من %s %s' % (money_loc(pr), unit)) if pr else base
 
+def pr_block(price, unit):
+    """سعر/وحدة بكارت: النص العربي مرسوم زي ما هو، وdata-pr/data-un بتخلي الترجمة تعيد نسخه باللغة."""
+    return ('<b data-pr="%s">%s ج.م</b><span data-un="1|%s">/ %s</span>'
+            % (money(price), money(price), esc(unit), unit))
 def home_card(p):
     u = img_of((p.get('images') or [None])[0]) or cover_of(p.get('group_id'))
     unit = esc(p.get('qty_unit') or 'قطعة')
@@ -379,9 +383,10 @@ def home_card(p):
     im = ('<img src="%s"%s alt="%s" width="640" height="360" loading="lazy" decoding="async">' % (esc(opt_img(u)), img_attrs(u), esc(p.get('name') or ''))) if u else ICON
     return ('<a class="p" href="/p/%s"><div class="im">%s</div>\n'
             '   <div class="bd"><div class="nm" data-notr="1" %s>%s</div>\n'
-            '    <div class="pr"><b>%s ج.م</b><span>/ %s</span></div>\n'
+            '    <div class="pr">%s</div>\n'
             '    <div class="mins" data-notr="1" %s>%s</div></div></a>'
-            % (esc(str(p.get('id') or '')), im, n_attrs(p), bdi(p.get('name') or ''), money_loc(price_of(p)), unit_label(p),
+            % (esc(str(p.get('id') or '')), im, n_attrs(p), bdi(p.get('name') or ''),
+               (pr_block(price_of(p), unit_label(p)) if price_of(p) > 0 else ('<b>السعر عند الطلب</b>')),
                mins_attrs(p), mins_line(p)) )
 
 def sections_html(groups, products):
@@ -470,7 +475,7 @@ def card_html(p, gid):
             '%s'
             '<div class="mins" data-notr="1" %s>%s</div></div></a>'
             % (esc(pid), esc(sizes), esc(pid), im, n_attrs(p), esc(name),
-               ('<div class="pr"><b>%s ج.م</b><span>/ %s</span></div>' % (money(price), unit_label(p))) if price > 0
+               ('<div class="pr">'+pr_block(price, unit_label(p))+'</div>') if price > 0
                else '<div class="pr"><b>حسب المقاس</b><span>— اطلب عرض سعر</span></div>',
                mins_attrs(p), mins_line(p)))
 
@@ -985,7 +990,7 @@ def static_product_block(p, name, price, unit, mn, gname_s, gid):
     # مش unit_lab اللي بيحمل عدد الوحدة (100 استيكر) — كان بيطلع «أقل كمية 100 100 استيكر»
     unit_base = esc(p.get('qty_unit') or 'قطعة')
     per = per_of(p)
-    price_html = ('<b>%s ج.م</b><span>/ %s</span>' % (money(price), unit_lab)) if price > 0 \
+    price_html = pr_block(price, unit_lab) if price > 0 \
                  else '<b>سعر خاص بالمقاس</b><span>— اطلب عرض سعر</span>'
     rows = []
     rows.append(('القسم', gname_s))
@@ -1249,7 +1254,7 @@ def build():
         static_ld = ld(prod_ld, 'static') + ld(bc, 'static')
         if '</head>' in t:
             t = t.replace('</head>', static_ld + '</head>', 1)
-        price_html = ('<b>%s ج.م</b><span>/ %s</span>' % (money(price), unit_label(p))) if price > 0 \
+        price_html = pr_block(price, unit_label(p)) if price > 0 \
                      else '<b>سعر خاص بالمقاس</b><span>— اطلب عرض سعر</span>'
         block = static_product_block(p, name, price, unit, mn, gname_s, gid)
         crumb = ('<a href="/">الرئيسية</a> / <a href="/c/%s.html">%s</a> / <b data-notr="1" style="color:var(--ink)">%s</b>'

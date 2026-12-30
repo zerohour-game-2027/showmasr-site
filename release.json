@@ -1,13 +1,13 @@
 {
- "version": "1.15.37",
- "versionName": "1.15.37",
- "versionCode": 356,
- "vc": 356,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-9094326958.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-9094326958.apk",
- "apkSha256": "9094326958becbb7eef29e55f9978a159960cb5fdba21473f3813a0e7c693f6c",
- "sha256": "9094326958becbb7eef29e55f9978a159960cb5fdba21473f3813a0e7c693f6c",
+ "version": "1.15.66",
+ "versionName": "1.15.66",
+ "versionCode": 385,
+ "vc": 385,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-eb5b5a2cf5.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-eb5b5a2cf5.apk",
+ "apkSha256": "eb5b5a2cf588c0b2df7c3e44cc5e253a22dbf662138b3bd1e690772d8cfe55a7",
+ "sha256": "eb5b5a2cf588c0b2df7c3e44cc5e253a22dbf662138b3bd1e690772d8cfe55a7",
  "size": null,
- "notes": "• حساب الكميات والأسعار بقى على العرض اللي انت واقفه، والسطر والإجمالي والرسالة كلهم نفس الرقم\n• حد أقصى للطلب: لو المنتج له حد، مش هتقدر تطلب أكتر منه\n• الصور بقت أخف بكتير، والتطبيق بيفتح أسرع على النت الضعيف\n• صور الإعلانات بقت بتحمّل من الموقع على طول",
+ "notes": "• التحقق من رقم الموبايل زي الموقع (01[0125] و11 رقم) في التسجيل وتغيير الرقم وطلب الضيف\n• التحقق من الإيميل زي الموقع",
  "lastModified": null
 }
