@@ -73,6 +73,9 @@ def opt_img(u, w=400):
     u = str(u)
     if u.startswith('data:') or u.lower().endswith('.webp') or '.svg' in u.lower():
         return u
+    # 2026-12-30: مفيش نسخ -w400/-w900 تحت /m/img/ — الملف الأصلي هو اللي بيتقدم
+    if str(u).startswith('/m/') or '/m/img/' in str(u):
+        return u
     return _re.sub(r'\.(jpe?g|png)(\?.*)?$', lambda m: '-w%d.webp' % w + (m.group(2) or ''), u, flags=_re.I)
 
 def img_attrs(u):
@@ -89,6 +92,10 @@ def storage_url(v):
         return v
     if os.path.exists(os.path.join(SITE, 'img', v)):
         return IMG + v
+    # 2026-12-30: صور المنتجات بمسار m/img/... بتتقدم من الموقع نفسه (ميرور الـWorker) بكاش طويل —
+    # بنستخدمها محليًا بدل ما نحمّلها من سوبابيز (كانت بترجع 400 وبتكسر الصورة على الرئيسية).
+    if v.startswith('m/img/'):
+        return '/' + v
     return STORAGE + v
 
 def api(path):
