@@ -847,10 +847,10 @@ def sync_sitemap(products, groups, cats):
     keep, old_mod = [], {}
     # الصفحات الثابتة + المدونة: قائمة صريحة، وكل رابط لازم ملفه يكون موجود
     # 2026-12-27: groups.html وsearch.html عليهم/هياخدوا noindex → مينفعش يكونوا في الـsitemap
-    static = ['', 'contact.html', 'support.html', 'download.html', 'privacy.html',
-              'terms.html']
+    # 2026-12-30: روابط نضيفة بدون .html (الـ.html بيعمل 308)
+    static = ['', 'contact', 'support', 'download', 'privacy', 'terms']
     for rel in static:
-        if os.path.exists(os.path.join(SITE, rel)) if rel else True:
+        if os.path.exists(os.path.join(SITE, rel + '.html')) if rel else True:
             u = BASE + ('/' + rel if rel else '/')
             keep.append(u); old_mod[u] = today
     if os.path.isdir(os.path.join(SITE, 'blog')):
@@ -893,7 +893,9 @@ def sync_sitemap(products, groups, cats):
             continue
         entries.append(('%s/c/%s.html' % (BASE, gid), max(d(g.get('updated_at')), d(g.get('created_at'))), 'weekly', '0.7'))
     for u in cats:
-        if os.path.exists(SITE + u[len(BASE):]):
+        _rel = u[len(BASE):] if u.startswith(BASE) else u
+        # 2026-12-30: نaccept الشكلين (بالـ.html أو بالنضيف) — الرابط في الـsitemap دايمًا نضيف
+        if os.path.exists(SITE + _rel) or os.path.exists(SITE + _rel + '.html'):
             entries.append((u, today, 'weekly', '0.8'))
     for p in products:
         pid = str(p.get('id') or '').strip()
@@ -1194,6 +1196,10 @@ def build():
     # الصفحة العامة نفسها بتتكتب من القالب في آخر البناء (شوف build())
     cat_tpl = io.open(SITE + '/category.html', encoding='utf-8').read()
     products = api('products?select=*,product_materials(name,prices,active)&active=eq.true&order=sort.asc,created_at.desc')
+    # 2026-12-30: بناء من غير داتا بيكتب موقع فاضي (صفحات أقسام فاضية + sitemap ناقص).
+    # لو مفيش منتجات، البناء يقف بدل ما ينشر نسخة ناقصة.
+    if not products:
+        raise SystemExit('BUILD ABORTED: مفيش منتجات من الداتابيز — مبنكتبش موقع فاضي')
     # نفس تصحيح الأوصاف اللي في tools/build_catalog.py — مطابقة بالحرف الكامل بس،
     # لحد ما صف المنتج نفسه يتعدّل في الداتابيز.
     _DFIX = {
@@ -1343,6 +1349,16 @@ def build():
             t = t.replace('<script src="app.js?v=20261226d', ld(il, 'static') + '<script src="app.js?v=20261226d', 1)
         if 'live-cat.js' not in t:
             t = t.replace('</body>', '<script src="/live-cat.js?v=4"></script></body>', 1)
+        if not gp:
+            _prev = ''
+            try:
+                _prev = io.open(SITE + '/c/%s.html' % gid, encoding='utf-8').read()
+            except Exception:
+                _prev = ''
+            if 'class="p"' in _prev:
+                # 2026-12-30: قسم ملهوش منتجات في البناء مايمسحش نسخة فيها منتجات
+                n_c += 1
+                continue
         write(SITE + '/c/%s.html' % gid, absolutize(t))
         n_c += 1
     print('prerendered %d products (frozen — الـWorker بيرندرها), %d categories' % (n_p, n_c))

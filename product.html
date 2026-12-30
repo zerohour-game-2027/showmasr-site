@@ -29,7 +29,13 @@ window.__SM_PAINT = async function(){
   let G={};
   try{ const _gid=(rows[0]&&rows[0].group_id)||''; if(_gid){ const gr=await SM.api('product_groups?select=*&id=eq.'+encodeURIComponent(_gid)); G=(gr&&gr[0])||{}; } }catch(e){ G={}; }
   const PV=function(k,fb){ const v=p[k]; if(v!==null&&v!==undefined) return v; const gv=G[k]; if(gv!==null&&gv!==undefined) return gv; return fb; };
-  const p=rows[0]; if(!p) throw 0;
+  const p=rows[0];
+  /* 2026-12-30: منتج مش موجود → صفحة «مش موجود» فورًا بدل «جارٍ التحميل» للأبد */
+  if(!p){ try{SM.setMeta('المنتج غير موجود | شومصر','الرابط ده مش لمنتج موجود — تصفّح منتجات شومصر من الأقسام.')}catch(e){}
+    try{ document.title='المنتج غير موجود | شومصر'; }catch(e){}
+    var _nf=document.getElementById('pd');
+    if(_nf) _nf.innerHTML='<div class="empty">المنتج غير موجود — قد يكون الرابط قديمًا أو أُزيل المنتج. <a href="/groups" style="color:var(--or);font-weight:800">تصفّح كل الأقسام</a> أو <a href="/" style="color:var(--or);font-weight:800">الرئيسية</a>.</div>';
+    return; }
   /* المنتج المقفول/المخفي في اللوحة مايظهرش للعميل: صفحة "المنتج مش متاح" من غير أضف للسلة */
   if(p.active===false){ try{SM.setMeta('المنتج مش متاح | شومصر','هذا المنتج غير متاح حاليًا — تصفّح بقية منتجات شومصر.')}catch(e){}
     document.getElementById('pd').innerHTML='<div class="empty">المنتج غير متاح حاليًا — تصفّح بقية المنتجات من <a href="/">الرئيسية</a> أو <a href="/groups.html">كل الأقسام</a>.</div>'; return; }
