@@ -110,7 +110,7 @@
  <div id="ct"></div>
 </main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="qrlib.js?v=1"></script><script src="ordertext.js?v=20261228t1"></script><script src="/src.js?v=20261228s1"></script><script src="app.js?v=20261230n7"></script><script src="auth.js?v=20261229m2"></script><script src="i18n.js?v=20261230i6"></script><script>
+<script src="qrlib.js?v=1"></script><script src="ordertext.js?v=20261228t1"></script><script src="/src.js?v=20261228s1"></script><script src="app.js?v=20261230q1"></script><script src="auth.js?v=20261230q1"></script><script src="i18n.js?v=20261230i6"></script><script>
 const escH=s=>String(s==null?'':s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 const msg=t=>{document.getElementById('msg').textContent=t||'';var _rv=document.getElementById('rvMsg');if(_rv)_rv.textContent=t||'';};
@@ -225,7 +225,7 @@ FE_FIELDS.forEach(function(k){
 window.qtyDown=function(lid){
   var l=AUTH.cart().filter(function(x){ return (x.lid||x.id)===lid; })[0];
   if(!l) return;
-  var st=Number(l.step||1)||1, fl=AUTH.lineFloor(l), pm=Number(l.print_min||0)||0;
+  var st=AUTH.tierStepOf(l, Number(l.qty||0)), fl=AUTH.lineFloor(l), pm=Number(l.print_min||0)||0;
   if(l.print_on && pm>0 && (Number(l.qty||0)-st) < fl){
     msg('الطباعة بتبدأ من '+pm+' '+String(l.unit||'').trim()+' — البند المطبوع مينفعش ينزل تحت كده. لو عايز كمية أقل اختار «سادة» الأول.');
     paint(); return;
@@ -242,7 +242,7 @@ window.qtyDown=function(lid){
 window.qtyUp=function(lid){
   var l=AUTH.cart().filter(function(x){ return (x.lid||x.id)===lid; })[0];
   if(!l) return;
-  var st=Number(l.step||1)||1, mx=Number(l.max_qty)>0?Number(l.max_qty):0, u=String(l.unit||'').trim();
+  var st=AUTH.tierStepOf(l, Number(l.qty||0)), mx=Number(l.max_qty)>0?Number(l.max_qty):0, u=String(l.unit||'').trim();
   if(mx>0 && (Number(l.qty||0)+st)>mx){
     msgShow('أقصى كمية للطلب من البند ده '+mx+(u?' '+u:'')+' — للكميات الأكبر كلّمنا على واتساب.');
     paint(); return;
