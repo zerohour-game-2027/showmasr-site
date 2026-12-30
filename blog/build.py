@@ -214,7 +214,7 @@ def build_post(p):
 def build_rss(posts):
     items=''
     for p in posts:
-        u=BASE+'/blog/'+p['slug']+'.html'
+        u=BASE+'/blog/'+p['slug']  # 2026-12-30: لينك نضيف (الـ.html بيعمل 308)
         _card=SITE+'/blog/og/'+p['slug']+'.jpg'
         im=BASE+'/blog/og/'+p['slug']+'.jpg' if os.path.exists(_card) else (p.get('image') or BASE+'/og-image.jpg')
         items+=('<item><title>'+esc(p['title'])+'</title><link>'+u+'</link>'

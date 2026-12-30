@@ -855,13 +855,31 @@ def sync_sitemap(products, groups, cats):
             keep.append(u); old_mod[u] = today
     if os.path.isdir(os.path.join(SITE, 'blog')):
         keep.append(BASE + '/blog/'); old_mod[BASE + '/blog/'] = today
-        for f in sorted(glob.glob(os.path.join(SITE, 'blog', '*.html'))):
-            # 2026-12-27: template.html (noindex) وindex.html (نسخة مكررة من /blog/) مش صفحات مفهرسة
-            if os.path.basename(f) in ('template.html', 'index.html'):
-                continue
-            u = BASE + '/blog/' + os.path.basename(f)
-            keep.append(u)
-            old_mod[u] = datetime.date.fromtimestamp(os.path.getmtime(f)).isoformat()
+        # 2026-12-30: روابط المدونة بقت من posts.json (الداتا) بدل glob على blog/*.html.
+        # السبب: البناء كان بيتشغّل في شجرة من غير ملفات المقالات فالـsitemap طلع صفر مقال،
+        # وكمان اللينك الصح بقى /blog/<slug> النضيف (الـ.html بيعمل 308 ليه).
+        _posts = []
+        try:
+            _posts = json.load(io.open(os.path.join(SITE, 'blog', 'posts.json'), encoding='utf-8'))
+        except Exception:
+            _posts = []
+        if isinstance(_posts, list) and _posts:
+            for q in _posts:
+                slug = str((q or {}).get('slug') or '').strip()
+                if not slug:
+                    continue
+                u = BASE + '/blog/' + slug
+                _d = str(q.get('date') or '')[:10]
+                keep.append(u)
+                old_mod[u] = _d if re.match(r'^\d{4}-\d{2}-\d{2}$', _d) else today
+        else:
+            for f in sorted(glob.glob(os.path.join(SITE, 'blog', '*.html'))):
+                # 2026-12-27: template.html (noindex) وindex.html (نسخة مكررة من /blog/) مش صفحات مفهرسة
+                if os.path.basename(f) in ('template.html', 'index.html'):
+                    continue
+                u = BASE + '/blog/' + os.path.basename(f)
+                keep.append(u)
+                old_mod[u] = datetime.date.fromtimestamp(os.path.getmtime(f)).isoformat()
     def d(v):
         v = str(v or '')
         return v[:10] if re.match(r'^\d{4}-\d{2}-\d{2}', v) else today
@@ -885,6 +903,10 @@ def sync_sitemap(products, groups, cats):
         if not feed_ok(p):
             continue
         entries.append(('%s/p/%s.html' % (BASE, pid), max(d(p.get('updated_at')), d(p.get('created_at'))), 'weekly', '0.8'))
+    # 2026-12-30: روابط المنتجات/الأقسام/الفئات في الـsitemap نضيفة بدون .html
+    # (زي اللي الموقع بيبعته فعلًا — الـ.html بيعمل 308)
+    _clean = re.compile(r'^(' + re.escape(BASE) + r'/(?:p|c|cat)/[^/]+)\.html$')
+    entries = [(_clean.sub(r'\1', u), m, cf, pr) for u, m, cf, pr in entries]
     seen, uniq = set(), []
     for e in entries:
         if e[0] in seen:
