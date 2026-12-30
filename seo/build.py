@@ -374,7 +374,7 @@ def mins_line(p):
 
 def pr_block(price, unit):
     """سعر/وحدة بكارت: النص العربي مرسوم زي ما هو، وdata-pr/data-un بتخلي الترجمة تعيد نسخه باللغة."""
-    return ('<b data-pr="%s">%s ج.م</b><span data-un="1|%s">/ %s</span>'
+    return ('<b data-price="%s">%s ج.م</b><span data-punit="1|%s">/ %s</span>'
             % (money(price), money(price), esc(unit), unit))
 def home_card(p):
     u = img_of((p.get('images') or [None])[0]) or cover_of(p.get('group_id'))
