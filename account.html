@@ -276,14 +276,17 @@ html[data-theme="dark"] .acct-card{background:var(--card)}
         <button id="btnSendCode" class="order" type="button">إرسال رسالة التأكيد</button>
         <div id="codeBox" style="display:none">
           <div class="mailnote" style="margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);line-height:1.9;font-size:13px">
-            <b style="display:block;margin-bottom:4px">تم إرسال رسالة التأكيد إلى بريدك.</b>
+            <b style="display:block;margin-bottom:4px">تم إرسال رسالتَي تأكيد: واحدة إلى بريدك الحالي وأخرى إلى البريد الجديد.</b>
             <div>تصل الرسالة من info@showmasr.com عادةً خلال دقيقتين. افتحها واضغط رابط التأكيد، ثم عُد إلى هذه الصفحة واضغط «تحققت — حدّث الحالة».</div>
             <div style="margin-top:6px">إذا لم تجد الرسالة: راجع مجلد «البريد غير المرغوب فيه» أو «العروض»، وتأكد من صحة البريد المكتوب، ثم أعد الإرسال.</div>
           </div>
           <button id="btnCheck" class="order" type="button">تحققت — حدّث الحالة</button>
           <button id="btnResend" class="mailbtn" type="button">إعادة إرسال الرسالة</button>
           <div class="min" id="resendNote" style="margin-top:8px"></div>
-          <div class="min" style="margin-top:12px">أو أدخل الكود الوارد في الرسالة:</div>
+          <div class="min" style="margin-top:12px">سوبابيز بيبعت <b>كودين</b>: واحد على بريدك الحالي وواحد على البريد الجديد. اكتب الاتنين بالترتيب:</div>
+          <div class="min" style="margin-top:8px">كود البريد الحالي</div>
+          <input id="mailCodeOld" dir="ltr" inputmode="numeric" autocomplete="one-time-code" placeholder="123456">
+          <div class="min" style="margin-top:8px">كود البريد الجديد</div>
           <input id="mailCode" dir="ltr" inputmode="numeric" autocomplete="one-time-code" placeholder="123456">
           <button id="btnVerifyCode" class="order" type="button">تأكيد البريد</button>
           <div class="min" style="margin-top:12px;line-height:1.9">إذا لم تصل الرسالة بعد كل المحاولات، تواصل مع الدعم على واتساب <a href="https://wa.me/201270203871" target="_blank" rel="noopener" style="color:var(--or);font-weight:800;text-decoration:none">01270203871</a> وسنساعدك في تأكيد البريد.</div>
@@ -454,7 +457,7 @@ window.mustPw=mustPw;
 
 </script>
 <div id="ft"></div><div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="/src.js?v=20261228s1"></script><script src="/ordertext.js?v=20261228t1"></script><script src="app.js?v=20261230q2"></script><script src="auth.js?v=20261230q2"></script><script src="i18n.js?v=20261230i6"></script><script>(async function(){ try{ await AUTH.ensure(); }catch(e){} window.__ready=1; })();</script><script>
+<script src="/src.js?v=20261228s1"></script><script src="/ordertext.js?v=20261228t1"></script><script src="app.js?v=20261230q3"></script><script src="auth.js?v=20261230q3"></script><script src="i18n.js?v=20261230i6"></script><script>(async function(){ try{ await AUTH.ensure(); }catch(e){} window.__ready=1; })();</script><script>
 /* صورة الحساب — 2026-12-29: المصدر بقى profiles.avatar_path زي التطبيق بالظبط.
    القيمة ممكن تكون مسار جاهز (/av/... أو /m/av/...) أو رابط كامل، وبنستعملها زي ما هي.
    ولو مفيش مسار، بنسأل RPC sm_my_avatar من غير أي باراميتر (زي التطبيق) ونبني عليه.
@@ -1007,12 +1010,14 @@ document.getElementById('btnCheck').onclick=async function(){
 document.getElementById('btnVerifyCode').onclick=async function(){
   var mail=(document.getElementById('newMail').value||'').trim().toLowerCase();
   var code=(document.getElementById('mailCode').value||'').trim();
+  var codeOld=(document.getElementById('mailCodeOld').value||'').trim();
   mMsg('');
-  if(!code){ mMsg('اكتب الكود الذي وصلك على البريد'); return; }
+  if(!codeOld){ mMsg('اكتب كود البريد الحالي — وصلك على بريدك القديم'); return; }
+  if(!code){ mMsg('اكتب كود البريد الجديد — وصلك على البريد الجديد'); return; }
   var b=this, old=b.textContent; b.disabled=true; b.textContent='جارٍ التأكيد…';
-  try{ await AUTH.verifyEmailChange(mail,code); mMsg('تم ✓ البريد اتربط بحسابك.',true);
+  try{ await AUTH.verifyEmailChange(mail,code,codeOld); mMsg('تم ✓ البريد اتربط بحسابك.',true);
        document.getElementById('codeBox').style.display='none'; document.getElementById('mailFlow').style.display='none';
-       document.getElementById('newMail').value=''; document.getElementById('mailCode').value='';
+       document.getElementById('newMail').value=''; document.getElementById('mailCode').value=''; try{document.getElementById('mailCodeOld').value='';}catch(e){}
        await paint(); }
   catch(e){ var t=String((e&&e.message)||''); mMsg(/expire|invalid|otp/i.test(t)?'الكود غلط أو انتهت صلاحيته — أرسل كودًا جديدًا':'تعذّر تأكيد الكود الآن — يرجى المحاولة مرة أخرى'); }
   finally{ b.disabled=false; b.textContent=old; }

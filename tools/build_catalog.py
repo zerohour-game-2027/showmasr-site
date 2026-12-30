@@ -12,6 +12,9 @@ OUT = os.path.join(SITE, 'data', 'catalog.json')
 PRODUCT_FIELDS = ('id,name,name_en,name_fr,name_de,cat,group_id,base,per,opt1,images,min_qty,step,qty_unit,'
                   'print_min,print_mode,print_enabled,max_qty,tiers,qty_discounts,print_color_names,description,'
                   'sort,print_option_ids,print_faces_max,print_required,'
+                  # 2026-12-30: unit · price_unit · material_label أعمدة في products وكانت مش في الـselect
+                  # فكانت بتطلع null في data/catalog.json (والتطبيق بيقراها).
+                  'unit,price_unit,material_label,unit_kind,'
                   'product_materials(name,prices,active)')
 
 

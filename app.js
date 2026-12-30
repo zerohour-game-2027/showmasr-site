@@ -313,6 +313,10 @@ function tierFor(qty,tiers){
 function lineTotalOf(l){
   if(!l) return 0;
   var q=Number(l.qty)||0, p=Number(l.price)||0, per=Number(l.per)>0?Number(l.per):1;
+  /* 2026-12-30: الشريحة بتتحسب من شرائح المنتج الحالية ومن الكمية — مش من القيمة المخزّنة
+     على السطر. سطر قديم أو بشريحة قديمة كان بيتسعّر بالطريقة القديمة (٥٠٠ كانت تطلع ١٤٥٠). */
+  var _t=(Array.isArray(l.tiers)&&l.tiers.length)?tierFor(q,l.tiers):null;
+  if(_t) return Math.round((q/_t.q*_t.t)*100)/100;
   var tq=Number(l.tier_q)||0, tt=Number(l.tier_t)||0;
   if(tq>0&&tt>0&&q>0) return Math.round((q/tq*tt)*100)/100;
   return lotTotal(p,per,q);

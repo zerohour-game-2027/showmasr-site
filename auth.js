@@ -653,8 +653,14 @@ async function requestEmailChange(newMail){
     throw new Error('مش قادر أبعت كود التأكيد دلوقتي — جرّب تاني بعد لحظة'); }
   return j||{};
 }
-async function verifyEmailChange(newMail,code){
-  var j=await call('/auth/v1/verify',{auth:false,method:'POST',body:JSON.stringify({type:'email_change',email:String(newMail||'').trim().toLowerCase(),token:String(code||'').trim()})});
+/* 2026-12-30: سوبابيز بيبعت كودين لتغيير البريد (القديم والجديد)، ولازم الاتنين يتحققوا.
+   بنتحقق بالأيميل القديم الأول وبعدين الجديد — لو الأول غلط بنوقف ونقول للعميل. */
+async function verifyEmailChange(newMail,code,oldCode){
+  var newM=String(newMail||'').trim().toLowerCase();
+  var u=await refreshUser(); var oldM=String((u&&u.email)||'').trim().toLowerCase();
+  if(oldCode){ if(!oldM) throw new Error('مش قادر أقرا بريدك الحالي — حدّث الصفحة وجرّب تاني');
+    await call('/auth/v1/verify',{auth:false,method:'POST',body:JSON.stringify({type:'email_change',email:oldM,token:String(oldCode).trim()})}); }
+  var j=await call('/auth/v1/verify',{auth:false,method:'POST',body:JSON.stringify({type:'email_change',email:newM,token:String(code||'').trim()})});
   if(j&&j.access_token){ save(j); return true; }
   try{ var s=sess(); if(s&&s.access_token){ var r=await fetch(SB_URL+'/auth/v1/user',{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+s.access_token}}); var u=await r.json(); if(u&&u.id){ s.user=u; localStorage.setItem(SK,JSON.stringify(s)); } } }catch(e){}
   return true;

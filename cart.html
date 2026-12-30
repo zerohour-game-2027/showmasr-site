@@ -110,7 +110,7 @@
  <div id="ct"></div>
 </main><div id="ft"></div>
 <div class="ftags"><div class="wrap"><div class="fmarq" aria-label="شومصر"><div class="fmarq-track"><span id="smTag1">مطابع - بوكسات كرتون - علب تغليف - شنط كرافت - شنط كوشيه - شنط زيبر - أكياس تغليف - استيكرات لوجو - كروت شخصية - فلايرات - بروشورات - رول أب - أكواب مطبوعة - علب هدايا - طباعة أوفست - دعاية وإعلان - شومصر</span></div></div></div></div>
-<script src="qrlib.js?v=1"></script><script src="ordertext.js?v=20261228t1"></script><script src="/src.js?v=20261228s1"></script><script src="app.js?v=20261230q2"></script><script src="auth.js?v=20261230q2"></script><script src="i18n.js?v=20261230i6"></script><script>
+<script src="qrlib.js?v=1"></script><script src="ordertext.js?v=20261228t1"></script><script src="/src.js?v=20261228s1"></script><script src="app.js?v=20261230q3"></script><script src="auth.js?v=20261230q3"></script><script src="i18n.js?v=20261230i6"></script><script>
 const escH=s=>String(s==null?'':s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
 document.getElementById('hd').innerHTML=SM.header('');document.getElementById('ft').innerHTML=SM.footer();document.getElementById('ct').innerHTML=SM.contact();
 const msg=t=>{document.getElementById('msg').textContent=t||'';var _rv=document.getElementById('rvMsg');if(_rv)_rv.textContent=t||'';};
@@ -276,6 +276,12 @@ function hydrateQty(){
     if(st>0 && Number(l.step)!==st){ l.step=st; changed=true; }
     var m2=mx>0?mx:null;
     if((Number(l.max_qty)>0?Number(l.max_qty):null)!==m2){ l.max_qty=m2; changed=true; }
+    /* 2026-12-30: شرائح المنتج الحالية + الشريحة المناسبة للكمية — بتتصحّح على السطر المخزّن */
+    if(Array.isArray(r.tiers)&&r.tiers.length){
+      if(JSON.stringify(l.tiers||null)!==JSON.stringify(r.tiers)){ l.tiers=r.tiers; changed=true; }
+      try{ var _tf=(window.SM&&SM.tierFor)?SM.tierFor(Number(l.qty)||0,r.tiers):null;
+           if(_tf){ if(Number(l.tier_q)!==_tf.q||Number(l.tier_t)!==_tf.t){ l.tier_q=_tf.q; l.tier_t=_tf.t; changed=true; } } }catch(e){}
+    }
   });
   /* كتابة خام — ممنوع نطلق مزامنة من هنا (كانت بترفع سلة قديمة قبل ما السحب يخلص) */
   if(changed){ try{ localStorage.setItem('sm_web_cart', JSON.stringify(arr)); }catch(e){} }
@@ -288,7 +294,7 @@ function loadNames(c){
   if(!miss.length||PL_BUSY) return;
   PL_BUSY=true;
   try{
-    SM.api('products?select=id,name,name_en,name_fr,name_de,min_qty,step,max_qty&id=in.('+miss.join(',')+')')
+    SM.api('products?select=id,name,name_en,name_fr,name_de,min_qty,step,max_qty,base,per,tiers&id=in.('+miss.join(',')+')')
       .then(function(rs){ (rs||[]).forEach(function(r){ if(r&&r.id) PL[r.id]=r; }); PL_BUSY=false; try{ hydrateQty(); paint(); }catch(e){} })
       .catch(function(){ PL_BUSY=false; });
   }catch(e){ PL_BUSY=false; }

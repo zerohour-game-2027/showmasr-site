@@ -1348,7 +1348,7 @@ def build():
                                        "url": '%s/p/%s.html' % (BASE, x.get('id'))} for k, x in enumerate(gp)]}
             t = t.replace('<script src="app.js?v=20261226d', ld(il, 'static') + '<script src="app.js?v=20261226d', 1)
         if 'live-cat.js' not in t:
-            t = t.replace('</body>', '<script src="/live-cat.js?v=4"></script></body>', 1)
+            t = t.replace('</body>', '<script src="/live-cat.js?v=5"></script></body>', 1)
         if not gp:
             _prev = ''
             try:
@@ -1414,7 +1414,7 @@ def build_feed(products):
             '    <g:id>%s</g:id>\n'
             '    <title>%s</title>\n'
             '    <description>%s</description>\n'
-            '    <link>%s/p/%s.html</link>\n'
+            '    <link>%s/p/%s</link>\n'  # 2026-12-30: بدون .html (الـ.html بيعمل 308 — جوجل يرفضه)
             '    <g:image_link>%s</g:image_link>\n'
             '    <g:price>%.2f EGP</g:price>\n'
             '    <g:availability>in_stock</g:availability>\n'

@@ -1,4 +1,4 @@
-/* ShowMasr — منتجات القسم لايف من الداتابيز (v3)
+/* ShowMasr — منتجات القسم لايف من data/catalog.json (v5)
    - الصفحة بقت بتجي بكروت جاهزة في الـHTML، فمفيش طلب شبكة أول ما تفتح: بنستخدم اللي متـرسم.
    - مفيش تكرار: بنطابق الكروت بالـid اللي في اللينك، وأي نسخة زيادة بتتشال.
    - realtime: channel على products و product_groups → تحديث فوري.
@@ -78,10 +78,23 @@
   }
   function run() {
     if (running) return; running = true;
-    fetch(SB + '/rest/v1/products?select=id,name,images,base,per,qty_unit,unit,min_qty,group_id,active&group_id=eq.' + encodeURIComponent(gid) + '&active=eq.true&order=sort',
-      { cache: 'no-store', headers: { apikey: KEY } })
-      .then(function (r) { return r.json(); })
-      .then(function (rows) { if (Array.isArray(rows)) apply(rows); })
+    /* 2026-12-30: المنتجات بقت من /data/catalog.json — نفس الملف اللي الموقع والتطبيق بيقراوه،
+       فمفيش اختلاف بين الكروت والكتالوج. ولو الملف مش متاح لأي سبب، بنرجع للـREST زي الأول. */
+    fetch('/data/catalog.json?v=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) {
+        var rows = (d && Array.isArray(d.products)) ? d.products.filter(function (x) {
+          return x && x.group_id === gid && x.active !== false && !x.parent_id;
+        }) : [];
+        if (!rows.length) throw 0;
+        apply(rows);
+      })
+      .catch(function () {
+        return fetch(SB + '/rest/v1/products?select=id,name,images,base,per,qty_unit,unit,min_qty,group_id,active&group_id=eq.' + encodeURIComponent(gid) + '&active=eq.true&order=sort',
+          { cache: 'no-store', headers: { apikey: KEY } })
+          .then(function (r) { return r.json(); })
+          .then(function (rows) { if (Array.isArray(rows)) apply(rows); });
+      })
       .catch(function () { })
       .then(function () { running = false; });
   }
