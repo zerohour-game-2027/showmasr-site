@@ -1,5 +1,5 @@
 {
- "built": "2026-12-30T12:16:46Z",
+ "built": "2026-12-30T13:34:53Z",
  "cats": [
   {
    "name": "تغليف",
@@ -15,16 +15,6 @@
    "name": "دعاية",
    "slug": "ads",
    "url": "/cat/ads.html"
-  },
-  {
-   "name": "تجربه قسم 2",
-   "slug": "cat-6c6c2f9b",
-   "url": "/cat/cat-6c6c2f9b.html"
-  },
-  {
-   "name": "تجربه فئه 3",
-   "slug": "cat-6c7376ae",
-   "url": "/cat/cat-6c7376ae.html"
   }
  ]
 }

@@ -409,7 +409,7 @@ def sections_html(groups, products):
             gp = by_group.get(gid) or []
             c = cover_of(gid) or img_of((gp[0].get('images') or [None])[0]) if gp else cover_of(gid)
             pic = ('<img src="%s"%s alt="" width="400" height="225" loading="lazy" decoding="async">' % (esc(opt_img(c)), img_attrs(c))) if c else ('<div class="ph">%s</div>' % ICON)
-            cards.append('<a class="cat" href="/c/%s.html">%s\n     <div class="ov"><b data-notr="1" %s>%s</b><span data-cnt="%d">%s</span></div></a>'
+            cards.append('<a class="cat" href="/c/%s">%s\n     <div class="ov"><b data-notr="1" %s>%s</b><span data-cnt="%d">%s</span></div></a>'
                          % (esc(str(gid)), pic, n_attrs(g), esc(g.get('name') or ''),
                             len(gp), ar_count(len(gp), 'product')))
         _ci = _catimg.get(cat) or (gs[0].get('image_url') if gs else None) or cover_of(gs[0].get('id') if gs else None)
@@ -501,7 +501,7 @@ def size_chips(gid, gp):
     lbl = 'المقاسات' if any(('×' in s) or re.search(r'\d', s) for s in sizes) else 'الخيارات'
     out = '<span class="szl">%s:</span>' % esc(lbl)
     for s in sizes:
-        out += '<a class="sz" data-sz="%s" href="/c/%s.html?size=%s">%s</a>' % (esc(s), esc(gid), esc(quote(s, safe='')), bdi(s))
+        out += '<a class="sz" data-sz="%s" href="/c/%s?size=%s">%s</a>' % (esc(s), esc(gid), esc(quote(s, safe='')), bdi(s))
     return out
 
 AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
@@ -827,6 +827,16 @@ def _maxd(*vals):
     return max(xs) if xs else datetime.date.today().isoformat()
 
 
+def feed_ok(p):
+    """نفس شرط دخول المنتج في فيد Merchant: سعر موجب + صورة. الـsitemap بيستخدم نفس الشرط."""
+    try:
+        price = price_of(p)
+    except Exception:
+        price = 0
+    if not price or price <= 0:
+        return False
+    return bool((p.get('images_clean') or p.get('images') or [None])[0])
+
 def sync_sitemap(products, groups, cats):
     """Rebuild sitemap.xml from live data only: no dead links, absolute URLs, real lastmod."""
     path = SITE + '/sitemap.xml'
@@ -838,7 +848,7 @@ def sync_sitemap(products, groups, cats):
               'terms.html']
     for rel in static:
         if os.path.exists(os.path.join(SITE, rel)) if rel else True:
-            u = BASE + ('/' + rel if rel else '/')
+            u = BASE + ('/' + (rel[:-5] if rel.endswith('.html') else rel) if rel else '/')
             keep.append(u); old_mod[u] = today
     if os.path.isdir(os.path.join(SITE, 'blog')):
         keep.append(BASE + '/blog/'); old_mod[BASE + '/blog/'] = today
@@ -846,7 +856,7 @@ def sync_sitemap(products, groups, cats):
             # 2026-12-27: template.html (noindex) وindex.html (نسخة مكررة من /blog/) مش صفحات مفهرسة
             if os.path.basename(f) in ('template.html', 'index.html'):
                 continue
-            u = BASE + '/blog/' + os.path.basename(f)
+            u = BASE + '/blog/' + os.path.basename(f)[:-5]
             keep.append(u)
             old_mod[u] = datetime.date.fromtimestamp(os.path.getmtime(f)).isoformat()
     def d(v):
@@ -860,7 +870,7 @@ def sync_sitemap(products, groups, cats):
             continue
         if not os.path.exists(SITE + '/c/' + gid + '.html'):
             continue
-        entries.append(('%s/c/%s.html' % (BASE, gid), max(d(g.get('updated_at')), d(g.get('created_at'))), 'weekly', '0.7'))
+        entries.append(('%s/c/%s' % (BASE, gid), max(d(g.get('updated_at')), d(g.get('created_at'))), 'weekly', '0.7'))
     for u in cats:
         if os.path.exists(SITE + u[len(BASE):]):
             entries.append((u, today, 'weekly', '0.8'))
@@ -868,7 +878,10 @@ def sync_sitemap(products, groups, cats):
         pid = str(p.get('id') or '').strip()
         if not pid or not os.path.exists(SITE + '/p/' + pid + '.html'):
             continue
-        entries.append(('%s/p/%s.html' % (BASE, pid), max(d(p.get('updated_at')), d(p.get('created_at'))), 'weekly', '0.8'))
+        # 2026-12-30: الـsitemap ياخد نفس منتجات الفيد بالظبط (سعر + صورة) — كان فيه منتج ميت
+        if not feed_ok(p):
+            continue
+        entries.append(('%s/p/%s' % (BASE, pid), max(d(p.get('updated_at')), d(p.get('created_at'))), 'weekly', '0.8'))
     seen, uniq = set(), []
     for e in entries:
         if e[0] in seen:
@@ -1257,7 +1270,7 @@ def build():
         price_html = pr_block(price, unit_label(p)) if price > 0 \
                      else '<b>سعر خاص بالمقاس</b><span>— اطلب عرض سعر</span>'
         block = static_product_block(p, name, price, unit, mn, gname_s, gid)
-        crumb = ('<a href="/">الرئيسية</a> / <a href="/c/%s.html">%s</a> / <b data-notr="1" style="color:var(--ink)">%s</b>'
+        crumb = ('<a href="/">الرئيسية</a> / <a href="/c/%s">%s</a> / <b data-notr="1" style="color:var(--ink)">%s</b>'
                  % (esc(str(gid or '')), esc(gname_s), esc(name)))
         t = t.replace('<div class="crumb" id="crumb"></div>', '<div class="crumb" id="crumb">%s</div>' % crumb, 1)
         t = t.replace('<div class="pd" id="pd"><div class="empty">جارٍ التحميل…</div></div>', '<div class="pd" id="pd">%s</div>' % block, 1)
