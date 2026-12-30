@@ -589,6 +589,14 @@ async function myProfile(){
     return (Array.isArray(r)&&r.length)?r[0]:null;
   }catch(e){ return null; }
 }
+/* 2026-12-31: مصدر العميل (جاي منين) — من حسابه، بيتسجل بـsm_set_source */
+async function mySource(){
+  const s=sess(); if(!s||!s.user) return null;
+  try{
+    const r=await call('/rest/v1/sm_profiles?select=source&user_id=eq.'+s.user.id);
+    return (Array.isArray(r)&&r.length)?(r[0].source||null):null;
+  }catch(e){ return null; }
+}
 async function myAddress(){
   const s=sess(); if(!s) return null;
   const r=await call('/rest/v1/sm_customer_private?select=*&user_id=eq.'+s.user.id);
@@ -675,7 +683,7 @@ async function refreshUser(){
   return null;
 }
 
-window.AUTH={rpc,emptyCart,cartRepull,tierForQ,myInviteCode,setSource,isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,clear,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,revalidatePrint,lineFloor,removeLine,setLineAck,setLineFile,setLineDesign,setLineNotes,uploadOrderFile,cartTotal,placeOrder,guestOrder,myOrders,myProfile,myAddress,saveAddress,requestEmailChange,verifyEmailChange,refreshUser,cartPull,cartPush,cartSyncSoon,cartToApp,cartFromApp,lineToApp,lineFromApp};
+window.AUTH={rpc,emptyCart,cartRepull,tierForQ,mySource,myInviteCode,setSource,isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,clear,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,revalidatePrint,lineFloor,removeLine,setLineAck,setLineFile,setLineDesign,setLineNotes,uploadOrderFile,cartTotal,placeOrder,guestOrder,myOrders,myProfile,myAddress,saveAddress,requestEmailChange,verifyEmailChange,refreshUser,cartPull,cartPush,cartSyncSoon,cartToApp,cartFromApp,lineToApp,lineFromApp};
 
 /* ---- stay signed in between visits ---- */
 (function(){ try{ var s=sess(); if(s&&expired(s)) refresh(); }catch(e){} })();
