@@ -285,10 +285,9 @@ function tierTotal(price,per,qty,tiers){
   var q=Math.round(Number(qty)||0), pz=Number(per)>0?Number(per):1, base=Number(price)||0;
   var list=tiersNorm(tiers);
   if(!list.length||q<=0) return lotTotal(base,pz,q);
-  var rem=q, total=0;
-  for(var i=list.length-1;i>=0;i--){ var n=Math.floor(rem/list[i].q); if(n>0){ total+=n*list[i].t; rem-=n*list[i].q; } }
-  if(rem>0) total+=base*rem/pz;
-  return Math.round(total*100)/100;
+  var t=tierFor(q,list);
+  if(t) return Math.round((q/t.q*t.t)*100)/100;
+  return Math.round(lotTotal(base,pz,q)*100)/100;
 }
 /* الشريحة اللي الكمية وصلتلها (أو null) */
 function tierHit(qty,tiers){
@@ -296,34 +295,16 @@ function tierHit(qty,tiers){
   for(var i=0;i<list.length;i++){ if(q>=list[i].q) t=list[i]; }
   return t;
 }
-/* 2026-12-30 (قاعدة محمود ١٠:١٥م — الكروت 9×5 كمثال): خطوة الكمية تتبع الشريحة،
-   وكل شريحة ليها قيمة زيادتها: 100→زيادة 100 · 500→زيادة 500 · 1000→زيادة 1000.
-   الكميات المسموحة: 100·200·300·400·500·1000·2000… (600 و900 و1500 مش موجودين).
-   حقل السعر نفسه ما اتلمسش — لما الكميات تبقى مضبوطة الحساب يبقى واحد في كل مكان. */
-function stepAt(q,baseStep,tiers){
-  var st=Number(baseStep)>0?Number(baseStep):1, qq=Number(q)||0, list=tiersNorm(tiers);
-  for(var i=0;i<list.length;i++){ if(qq>=list[i].q && list[i].q>st) st=list[i].q; }
-  return st;
-}
-/* أقرب كمية مسموحة ≤ المطلوب (ولو المطلوب أقل من الحد الأدنى → الحد الأدنى) */
-function qtyAllowed(v,min,baseStep,tiers,maxQ){
-  var mn=Number(min)>0?Number(min):1, mx=Number(maxQ)>0?Number(maxQ):0;
-  var tgt=Math.round(Number(v)||mn);
-  if(tgt<mn) tgt=mn;
-  if(mx>0&&tgt>mx) tgt=mx;
-  var cur=mn, prev=mn, guard=0;
-  while(cur<tgt && guard++<50000){ prev=cur; cur+=stepAt(cur,baseStep,tiers); }
-  return (cur<=tgt)?cur:prev;
-}
-/* الكمية اللي بعدها/قبلها على نفس السلم (أزرار − و+) */
-function qtyNext(q,dir,min,baseStep,tiers,maxQ){
-  var mn=Number(min)>0?Number(min):1, mx=Number(maxQ)>0?Number(maxQ):0;
-  var cur=qtyAllowed(q,mn,baseStep,tiers,0);
-  if(dir>0){ var nx=cur+stepAt(cur,baseStep,tiers); if(mx>0&&nx>mx) return cur; return nx; }
-  if(cur<=mn) return mn;
-  var prev=mn,c=mn,guard=0;
-  while(c<cur && guard++<50000){ prev=c; c+=stepAt(c,baseStep,tiers); }
-  return prev;
+/* 2026-12-30 (قاعدة محمود ١٠:١٧م): الشرائح اختيارات مش عتبات — كل شريحة خطوتها = كميتها،
+   وسعرها إجمالي لخطوتها. السعر = (الكمية ÷ خطوة الشريحة) × سعر الشريحة،
+   ومفيش أي تفكيك على أكتر من شريحة.
+   الشريحة المناسبة للكمية = أكبر شريحة بتقسم الكمية بالظبط (900 → شريحة 100 = ٩×290 = 2610 ·
+   1500 → شريحة 500 = ٣×850 = 2550 · 3000 → شريحة 1000 = ٣×1350 = 4050). */
+function tierFor(qty,tiers){
+  var q=Math.round(Number(qty)||0), list=tiersNorm(tiers), best=null;
+  if(q<=0) return null;
+  for(var i=0;i<list.length;i++){ if(q>=list[i].q && q%list[i].q===0) best=list[i]; }
+  return best;
 }
 /* إجمالي سطر في السلة.
    2026-12-28 (قاعدة محمود): العرض اللي العميل داخل منه هو اللي يحكم —
@@ -1202,7 +1183,7 @@ function srvOrderItems(o){
   });
 }
 window.SM_SRV_ITEMS=srvOrderItems;
-window.SM={sb:sbClient,apiCat,tiersNorm,tierTotal,tierHit,stepAt,qtyAllowed,qtyNext,lineTotalOf,lotTotal,gName,apiCached,cartWaText,sizeSafe,priceLine,printLine,ltrRun,colorCount,colorBadge,swatchOf,fixSizes,orderText,waLink,qrInto,copyText,WA_ORDER_NUM,api,img,cover,setCovers,money,cur,optLab,priceOf,hasPrice,perOf,arCount,minsLine,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,CAT_IMG,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,G_REVIEWS,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
+window.SM={sb:sbClient,apiCat,tiersNorm,tierTotal,tierHit,tierFor,lineTotalOf,lotTotal,gName,apiCached,cartWaText,sizeSafe,priceLine,printLine,ltrRun,colorCount,colorBadge,swatchOf,fixSizes,orderText,waLink,qrInto,copyText,WA_ORDER_NUM,api,img,cover,setCovers,money,cur,optLab,priceOf,hasPrice,perOf,arCount,minsLine,catHref,CAT_SLUG,unitLabel,lotTotal,fbLead,card,header,contact,footer,setMeta,CATS,CAT_IMG,WA,WA_DISP,HOT_TEL,HOT_TEL_HREF,MAIL,SOCIAL,socialRow,ICON,G_REVIEWS,WAI,SB_URL,search,norm,loadIndex,esc,bdi,sizeSort,catbar,updateCartBadge,mountAds,loadAds,waHref,waText,setLang:function(l){ if(window.SM_I18N&&SM_I18N.remember){ SM_I18N.remember(l); location.reload(); return; } try{ localStorage.setItem('sm_lang',l); }catch(e){} location.reload(); }};
 
 (function(){
   /* --- login dropdown --- */

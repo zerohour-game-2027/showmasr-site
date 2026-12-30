@@ -497,34 +497,27 @@ function revalidatePrint(){
   if(fixed.length) saveCart(c);
   return fixed;
 }
-/* 2026-12-30 (قاعدة محمود ١٠:١٥م): خطوة الكمية تتبع الشريحة — كل شريحة ليها قيمة زيادتها
-   100→100 · 500→500 · 1000→1000. الكميات المسموحة: 100·200·300·400·500·1000·2000…
-   (600 و900 و1500 مش موجودين). حقل السعر نفسه ما اتلمسش. */
-function tierStepOf(l,q){
-  var st=Number((l&&l.step)||1)||1, qq=Number(q)||0, list=(l&&Array.isArray(l.tiers))?l.tiers:[];
-  for(var i=0;i<list.length;i++){ var tq=Number(list[i]&&list[i].q); if(tq>0&&qq>=tq&&tq>st) st=tq; }
-  return st;
-}
-/* أقرب كمية مسموحة ≤ المطلوب، بداية من start وحد أقصى mx (0 = مفيش) */
-function qtyNormFor(l,v,start,mx){
-  var st0=Number(start)>0?Number(start):1, tgt=Math.round(Number(v)||st0), guard=0;
-  if(tgt<st0) tgt=st0;
-  if(mx>0&&tgt>mx) tgt=mx;
-  var cur=st0, prev=st0;
-  while(cur<tgt && guard++<50000){ prev=cur; cur+=tierStepOf(l,cur); }
-  return (cur<=tgt)?cur:prev;
+/* 2026-12-30 (قاعدة محمود): الشريحة المناسبة = أكبر شريحة بتقسم الكمية بالظبط */
+function tierForQ(q,list){
+  var qq=Math.round(Number(q)||0), best=null;
+  if(!Array.isArray(list)) return null;
+  for(var i=0;i<list.length;i++){ var tq=Number(list[i]&&list[i].q), tt=Number(list[i]&&list[i].t); if(tq>0&&tt>0&&qq>=tq&&qq%tq===0) best={q:tq,t:tt}; }
+  return best;
 }
 function setQty(id,q){ const c=cart(); const i=c.findIndex(x=>(x.lid||x.id)===id); if(i<0) return;
-  const mn=Number(c[i].min||1)||1;
-  const floor=Math.max(mn, lineFloor(c[i]));
+  const st=Number(c[i].step||1)||1, mn=Number(c[i].min||1)||1;
+  const floor=lineFloor(c[i]);
+  let n=Math.round(Number(q)||floor); if(n<floor) n=floor;
+  if(st>1){ const base=mn; n=base+Math.round((n-base)/st)*st; if(n<floor) n=floor; }
   /* 2026-12-28: أقصى حد للطلب من اللوحة — لو متحدد، الكمية ميتعدّاه لا بالكتابة ولا بالزيادة */
   const mx=Number(c[i].max_qty)>0?Number(c[i].max_qty):0;
-  /* 2026-12-30: الخطوة بقت من الشريحة، فالكمية بتتقصّ على سلم الكميات المسموحة */
-  const n=qtyNormFor(c[i], Number(q)||floor, floor, mx);
+  if(mx>0&&n>mx){ n=mx; if(st>1){ n=base+Math.floor((mx-base)/st)*st; if(n<floor) n=floor; } if(n>mx) n=mx; }
+  /* 2026-12-30: الشريحة بتتحدد من الكمية نفسها، وإلا السلة تفضل بسعر شريحة قديمة */
+  try{ var _tf=tierForQ(n,c[i].tiers); if(_tf){ c[i].tier_q=_tf.q; c[i].tier_t=_tf.t; } }catch(e){}
   c[i].qty=n; saveCart(c); }
 function bumpQty(id,dir){ const c=cart(); const i=c.findIndex(x=>(x.lid||x.id)===id); if(i<0) return;
-  const st=tierStepOf(c[i], Number(c[i].qty||c[i].min||1));
-  setQty(id, Number(c[i].qty||c[i].min||1)+dir*st); }
+  const st=Number(c[i].step||1)||1, mn=Number(c[i].min||1)||1;
+  setQty(id, Number(c[i].qty||mn)+dir*st); }
 function removeLine(id){ cartDelMark(id); saveCart(cart().filter(x=>(x.lid||x.id)!==id)); }
 /* 2026-12-29: تفريغ السلة كلها لازم يسجّل شاهد لكل بند، وإلا الدمج بيرجّعهم من السيرفر.
    أي مكان بيفضّي السلة يستخدم الدالة دي مش saveCart([]) على طول. */
@@ -676,7 +669,7 @@ async function refreshUser(){
   return null;
 }
 
-window.AUTH={rpc,emptyCart,cartRepull,tierStepOf,qtyNormFor,myInviteCode,setSource,isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,clear,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,revalidatePrint,lineFloor,removeLine,setLineAck,setLineFile,setLineDesign,setLineNotes,uploadOrderFile,cartTotal,placeOrder,guestOrder,myOrders,myProfile,myAddress,saveAddress,requestEmailChange,verifyEmailChange,refreshUser,cartPull,cartPush,cartSyncSoon,cartToApp,cartFromApp,lineToApp,lineFromApp};
+window.AUTH={rpc,emptyCart,cartRepull,tierForQ,myInviteCode,setSource,isSyntheticMail,isRealMail,require:require_,sess,ensure,refresh,clear,signUp,signIn,signInIdent,authMsg,resolveEmail,requestResetEmail,verifyRecoveryCode,setPasswordForSession,redeemResetCode,changePassword,verifySession,me,signOut,uid,email,cart,saveCart,addToCart,setQty,bumpQty,revalidatePrint,lineFloor,removeLine,setLineAck,setLineFile,setLineDesign,setLineNotes,uploadOrderFile,cartTotal,placeOrder,guestOrder,myOrders,myProfile,myAddress,saveAddress,requestEmailChange,verifyEmailChange,refreshUser,cartPull,cartPush,cartSyncSoon,cartToApp,cartFromApp,lineToApp,lineFromApp};
 
 /* ---- stay signed in between visits ---- */
 (function(){ try{ var s=sess(); if(s&&expired(s)) refresh(); }catch(e){} })();
