@@ -1475,8 +1475,10 @@ function mountAds(el,list){
       /* أي قسم رئيسي ملهوش ولا منتج واحد ميظهرش في التنقل ولا في الفوتر */
       var catOf={}; groups.forEach(function(g){ catOf[g.id]=g.cat; });
       var liveCats={}; prods.forEach(function(p){ var c=catOf[p.group_id]; if(c) liveCats[c]=1; });
-      bar.querySelectorAll('.cn-it[data-cat]').forEach(function(it){ if(!liveCats[it.dataset.cat] && !CAT_FALLBACK_GROUPS[it.dataset.cat]) it.remove(); });
-      document.querySelectorAll('footer a[data-cat]').forEach(function(a){ if(!liveCats[a.dataset.cat] && !CAT_FALLBACK_GROUPS[a.dataset.cat]) a.remove(); });
+      /* 2026-12-30: مفيش شيل لأقسام من الشريط هنا. الكود ده كان بيشيل أي قسم رئيسي
+         ملوش ولا منتج واحد — فالفئة الجديدة اللي لسه من غير منتجات كانت بتختفي
+         من التنقل في نفس التحميل. اللي بيتحكم في الظهور بقى هو categories.visible
+         في الداتابيز (app.js CATS)، وصفحة القسم الفاضي بتقول «لسه بيتم تجهيزه». */
       bar.querySelectorAll('.cn-it[data-cat]').forEach(function(it){
         var pan=it.querySelector('.cn-pan');
         pan.innerHTML=panelHTML(it.dataset.cat,groups,prods);
