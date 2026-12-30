@@ -300,6 +300,14 @@ def main():
     io.open(BLOG+'/rss.xml','w',encoding='utf-8').write(build_rss(posts))
     if setver:
         setver.apply_versions()   # ما نسيبش صفحات المدونة برقم نسخة قديم
+    # 2026-12-30: بلوك LocalBusiness (بيانات منظمة) بيتحط بعد البناء — أي بناء مدونة
+    # كان بيشيله من المقالات لأنه بيبدأ من الهيدر الجديد. المصدر الوحيد: tools/localseo.py
+    try:
+        sys.path.insert(0,os.path.join(SITE,'tools'))
+        import localseo
+        print('localseo:',localseo.main(),'pages updated')
+    except Exception as e:
+        print('localseo failed: '+str(e),file=sys.stderr)
     print('built index +',len(posts),'posts; sitemap urls:',io.open(SITE+'/sitemap.xml',encoding='utf-8').read().count('<loc>'))
 
 if __name__=='__main__': main()
