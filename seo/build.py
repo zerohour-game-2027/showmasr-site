@@ -65,6 +65,33 @@ def reviews_html(revs):
             '<div class="rsum"><b class="ravg">%s</b>%s<span class="rcnt">%d تقييم</span></div>'
             '<div class="rlist">%s</div></div>' % (money_loc(avg), _stars(avg), n, items))
 
+_VARCACHE = {}
+
+def _variant_ok(u):
+    """هل رابط النسخة موجود فعلًا؟ True/False، أو None لو الفحص نفسه فشل (منحكمش بالفشل)."""
+    if u in _VARCACHE:
+        return _VARCACHE[u]
+    res = None
+    try:
+        if u.startswith('/'):
+            if os.path.exists(os.path.join(SITE, u.lstrip('/'))):
+                res = True
+        if res is None:
+            full = u if u.startswith('http') else ('https://showmasr.com' + u)
+            req = urllib.request.Request(full, method='HEAD', headers={'User-Agent': 'showmasr-build'})
+            r = urllib.request.urlopen(req, timeout=15)
+            res = (getattr(r, 'status', 200) == 200)
+    except urllib.error.HTTPError as e:
+        res = False if int(getattr(e, 'code', 0) or 0) in (403, 404, 410) else None
+    except Exception:
+        res = None
+    _VARCACHE[u] = res
+    return res
+
+def webp_missing(u):
+    """True بس لو اتأكدنا إن النسخة مش موجودة. لو الفحص فشل بنسيب السلوك القديم."""
+    return _variant_ok(u) is False
+
 def opt_img(u, w=400):
     """رابط نسخة الـWebP المولّدة (-w400/-w900) لنفس الصورة، مع سيب الأصل لو مش قابل للتحويل."""
     import re as _re
@@ -76,7 +103,12 @@ def opt_img(u, w=400):
     # 2026-12-30: مفيش نسخ -w400/-w900 تحت /m/img/ — الملف الأصلي هو اللي بيتقدم
     if str(u).startswith('/m/') or '/m/img/' in str(u):
         return u
-    return _re.sub(r'\.(jpe?g|png)(\?.*)?$', lambda m: '-w%d.webp' % w + (m.group(2) or ''), u, flags=_re.I)
+    cand = _re.sub(r'\.(jpe?g|png)(\?.*)?$', lambda m: '-w%d.webp' % w + (m.group(2) or ''), u, flags=_re.I)
+    # 2026-12-30: لو نسخة الـWebP مش موجودة على السيرفر، منطلبهاش خالص — نروح للأصل مباشرة
+    # (كانت بتعمل 404 في كل زيارة وبعدين onerror يرجع للأصل، فالصورة كانت بتنزل بحجمها الكامل)
+    if webp_missing(cand):
+        return u
+    return cand
 
 def img_attrs(u):
     """onerror يرجع للأصل لو نسخة الـWebP مش موجودة."""
