@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /apk/
+Disallow: /functions/v1/
+Disallow: /storage/v1/object/
+Disallow: /rest/v1/rpc/
 
 Sitemap: https://showmasr.com/sitemap.xml
