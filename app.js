@@ -52,9 +52,11 @@ function sbClient(){
 }
 var WA='201270203871';
 /* 2026-12-27: الفئات بقت من الداتا (categories.visible=true) — أي فئة جديدة تظهر في
-   الـnav ولها صفحة /cat/<slug>.html من غير أي بناء يدوي. الافتراضي هنا احتياطي
-   لو الداتا مش متاحة أو الكاش لسه فاضي. */
-const CATS_DEF=[['تغليف','التغليف'],['طباعة','الطباعة'],['دعاية','الدعاية']];
+   الـnav ولها صفحة /cat/<slug>.html من غير أي بناء يدوي.
+   2026-12-30: الافتراضي ده بقى مجرد رسم أولي لحد ما الداتا توصل (مللي ثانية)،
+   والقايمة بتتبدل بالكامل باللي في الداتابيز. ممنوع يفضل فيه اسم فئة اتمسحت —
+   «الدعاية» فضلت في الشريط بعد ما اتمسحت من اللوحة لأن الدالة كانت بتضيف بس. */
+const CATS_DEF=[['تغليف','التغليف'],['طباعة','الطباعة']];
 const CATS=CATS_DEF.map(function(x){return x.slice();});
 /* كل قسم ليه صفحة ثابتة /cat/<slug>.html — مفيش روابط بباراميتر عشان الـcanonical */
 const CAT_SLUG={'تغليف':'packaging','طباعة':'printing','دعاية':'ads'};
@@ -65,25 +67,45 @@ function catSlug(name,nameEn){
   if(!base){ var h=5381; for(var i=0;i<name.length;i++){ h=((h*33)^name.charCodeAt(i))>>>0; } base='cat-'+h.toString(16).slice(0,8); }
   return base.slice(0,48);
 }
+function catLabel(name){
+  var k=String(name||'').trim();
+  var hit=CATS_DEF.filter(function(x){return x[0]===k;})[0];
+  return hit?hit[1]:('ال'+k.replace(/^ال/,''));
+}
+/* 2026-12-30: القايمة بتتبدل بالكامل من الداتا (مش بتتضاف عليها). أي فئة تتمسح من اللوحة
+   تختفي من التنقل ومن كروت الرئيسية في نفس اللحظة، وأي فئة تتحوّل لـ hidden تختفي كمان. */
 function applyCats(rows){
   if(!rows||!rows.length) return false;
-  var seen={}, changed=false;
+  var seen={}, next=[], changed=false;
   rows.forEach(function(c){
     var n=String(c.name||c.id||'').trim(); if(!n) return;
     /* صفوف الفحص/التجربة مش بتظهر في الـnav: بادئة «QA » المحجوزة */
     if(/^qa /i.test(n)) return;
-    var sl=catSlug(n,c.name_en||'');
-    /* 2026-12-29: مبنحطش slug متولّد للفئات الجديدة — لينك الفئة بيبقى /cat/<id> وده بيترسم لحظيًا */
+    if(seen[n]) return; seen[n]=1;
     if(c.image_url && CAT_IMG[n]!==String(img(c.image_url))){ CAT_IMG[n]=String(img(c.image_url)); _catImgDirty=true; }
-    if(!CATS.some(function(x){return x[0]===n;})){ CATS.push([n,'ال'+n.replace(/^ال/,'')]); changed=true; }
-    seen[n]=1;
+    next.push([n,catLabel(n)]);
   });
+  if(!next.length) return false;
+  Object.keys(CAT_IMG).forEach(function(n){ if(!seen[n]) delete CAT_IMG[n]; });
+  if(next.length!==CATS.length){ changed=true; }
+  else{ for(var i=0;i<next.length;i++){ if(CATS[i][0]!==next[i][0]){ changed=true; break; } } }
+  CATS.length=0; next.forEach(function(x){ CATS.push(x); });
   return changed;
 }
-try{
-  var _cc=JSON.parse(localStorage.getItem('sm_cats')||'null');
-  if(_cc&&_cc.v&&_cc.v.length) applyCats(_cc.v);
-}catch(e){}
+/* كاش آخر قايمة شافها الجهاز (١٠ دقايق بس) — للرسم الأول قبل ما الداتا توصل.
+   الكاش الأقدم بيتجاهل عشان فئة اتمسحت ما ترجعش من كاش قديم. */
+function applyCachedCats(){
+  try{
+    var cc=JSON.parse(localStorage.getItem('sm_cats')||'null');
+    if(!cc||!cc.v||!cc.v.length) return false;
+    if(!cc.t||(Date.now()-Number(cc.t))>600000) return false;
+    return applyCats(cc.v);
+  }catch(e){ return false; }
+}
+function redrawNav(){
+  try{ var hd=document.getElementById('hd'); if(hd) hd.innerHTML=header(window.__HDPAGE||''); }catch(e){}
+  try{ var ft=document.getElementById('ft'); if(ft) ft.innerHTML=footer(); }catch(e){}
+}
 /* وعد بيتحل لما الفئات (وصورها) توصل — الصفحة الرئيسية بتستناه قبل ما ترسم كروت الأقسام
    عشان صورة الفئة تظهر من أول رسم مش بعد إعادة رسم */
 var _catsReadyResolve=function(){};
@@ -100,6 +122,7 @@ function filterCats(rows){
    الحل: نشغّلها بعد ما السكربت كله يخلص (أو بعد DOMContentLoaded). */
 function loadCats(){
   try{
+    if(applyCachedCats()) redrawNav();
     apiCat('categories?select=id,name,name_en,image_url,visible,sort&visible=eq.true&order=sort.asc')
       .then(function(rows){ return rows||[]; })
       .then(function(rows){ return filterCats(rows||[]); })
@@ -107,10 +130,7 @@ function loadCats(){
         if(!rows||!rows.length) return;
         try{ localStorage.setItem('sm_cats',JSON.stringify({t:Date.now(),v:rows})); }catch(e){}
         var changed=applyCats(rows);
-        if(changed||_catImgDirty){ _catImgDirty=false;
-          try{ var hd=document.getElementById('hd'); if(hd) hd.innerHTML=header(window.__HDPAGE||''); }catch(e){}
-          try{ var ft=document.getElementById('ft'); if(ft) ft.innerHTML=footer(); }catch(e){}
-        }
+        if(changed||_catImgDirty){ _catImgDirty=false; redrawNav(); }
         try{ _catsReadyResolve(); }catch(e){}
       },function(){ try{ _catsReadyResolve(); }catch(e){} });
   }catch(e){ try{ _catsReadyResolve(); }catch(_e){} }

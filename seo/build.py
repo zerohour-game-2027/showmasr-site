@@ -391,16 +391,23 @@ def home_card(p):
 
 def sections_html(groups, products):
     # صورة الفئة من categories.image_url (اللي تطبيق الإدارة بيرفعها) — الرجوع لصورة القسم بعدها
+    # 2026-12-30: أقسام الرئيسية بقت من الفئات اللي في الداتابيز (مش قايمة ثابتة)،
+    # فأي قسم جديد من اللوحة بياخد قسمه في الرئيسية، وأي قسم متمسوح مابيفضلش.
     try:
-        _catimg = {str(c.get('name') or ''): c.get('image_url') for c in (api('categories?select=name,image_url&visible=eq.true') or []) if c.get('image_url')}
+        _dbc = api('categories?select=name,name_en,image_url,visible,sort&visible=eq.true&order=sort.asc') or []
     except Exception:
-        _catimg = {}
+        _dbc = []
+    _catimg = {str(c.get('name') or ''): c.get('image_url') for c in _dbc if c.get('image_url')}
+    _cats = [(str(c.get('name') or '').strip(), 'ال' + str(c.get('name') or '').strip().replace('ال', '', 1))
+             for c in _dbc if str(c.get('name') or '').strip()]
+    if not _cats:
+        _cats = CATS
     by_group = {}
     for p in products:
         if p.get('parent_id'): continue
         by_group.setdefault(p.get('group_id') or '-', []).append(p)
     out = []
-    for cat, label in CATS:
+    for cat, label in _cats:
         gs = [g for g in groups if (g.get('cat') == cat) and (by_group.get(g.get('id')) or [])]
         if not gs: continue
         cards = []
@@ -697,9 +704,10 @@ def build_cat_pages(groups, products):
         if not cn:
             continue
         catlist.append((cn, cat_slug(cn, c.get('name_en') or '')))
-    for cn, sl in CAT_SLUG.items():
-        if cn not in [x[0] for x in catlist]:
-            catlist.append((cn, sl))
+    # 2026-12-30: مفيش أي فئة ثابتة بتتضاف للقايمة. قبل كده كان فيه سطر بيضيف
+    # تغليف/طباعة/دعاية لو مش موجودين، فصفحة /cat/ads.html وcats.json والـsitemap
+    # كانوا بيفضلوا يعيدوا توليد «دعاية» بعد ما اتمسحت من اللوحة.
+    # القاعدة بقت: صفحات الأقسام = الفئات اللي في الداتابيز بـ visible=true وبس.
     _all_cats[:] = list(catlist)
     for cat, slug in catlist:
         url = '%s/cat/%s.html' % (BASE, slug)

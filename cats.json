@@ -1,5 +1,5 @@
 {
- "built": "2026-12-30T14:33:45Z",
+ "built": "2026-12-30T18:46:41Z",
  "cats": [
   {
    "name": "تغليف",
@@ -10,11 +10,6 @@
    "name": "طباعة",
    "slug": "printing",
    "url": "/cat/printing.html"
-  },
-  {
-   "name": "دعاية",
-   "slug": "ads",
-   "url": "/cat/ads.html"
   }
  ]
 }
