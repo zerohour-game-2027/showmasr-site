@@ -12,14 +12,7 @@ const PRODUCTS =
 
 
 
-// صفوف الفحص مالهاش مكان في الملف العام (نفس قاعدة tools/build_catalog.py)
-const TEST_RE = /(^|[-_\s])(qa|test|del|delete|parity|zz)([-_\s]|$)/i;
-const isTestRow = (pid: unknown, name: unknown) => {
-  const p = String(pid ?? ''), n = String(name ?? '');
-  if (TEST_RE.test(p) || TEST_RE.test(n)) return true;
-  const ln = n.trim().toLowerCase();
-  return ln.startsWith('qa ') || ln.startsWith('test ');
-};
+// الظهور في الملف العام بعَلَم الصف بس (active / visible) — مفيش أي استثناء بالاسم
 // مفاتيح إعدادات داخلية مش للعرض — الملف عام
 const HIDDEN_SETTINGS = new Set(['site_build_request']);
 
@@ -92,12 +85,11 @@ Deno.serve(async (req) => {
     const k = String((row as any)?.key ?? '');
     if (k === 'release_customer' || k === 'release_admin') rel[k] = (row as any)?.value;
   }
-  const cleanProducts = (products || []).filter((p: any) => !isTestRow(p?.id, p?.name));
   const cleanSettings = (settings || []).filter((r: any) => !HIDDEN_SETTINGS.has(String(r?.key ?? '')));
   // نفس ترتيب وبنية tools/build_catalog.py بالحرف — الملف بيتكتب من مصدرين، فلازم يبقوا نسخة واحدة
   const body = JSON.stringify({
     generated_at: new Date().toISOString().replace(/\.\d+Z$/, 'Z'),
-    products: cleanProducts,
+    products: products || [],
     groups,
     print_options,
     settings: cleanSettings,
