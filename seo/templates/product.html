@@ -266,6 +266,9 @@ window.__SM_PAINT = async function(){
       say('الطباعة بتبدأ من '+PMIN+' '+unit+' — لو عايز كمية أقل اختار «سادة».');
     }
     if(HASP){
+      /* 2026-12-30: الشريحة بتتحسب من الكمية نفسها في كل رسم — كانت بتفضل على الشريحة
+         اللي اتاختارت قبل كده، فالكمية تتغير والسعر يفضل على شريحة قديمة (٥٠٠ كانت تطلع ١٤٥٠). */
+      var _t=SM.tierFor?SM.tierFor(q,TIERS):null; if(_t) TIER=_t;
       var _tq=Number(TIER&&TIER.q)||0, _tt=Number(TIER&&TIER.t)||0;
       var _tot=_tt?Math.round((q/_tq*_tt)*100)/100:totalFor(q);
       pv.textContent=money(_tt?_tt:tierPrice(q))+' ج.م';
