@@ -1,13 +1,13 @@
 {
- "version": "1.15.68",
- "versionName": "1.15.68",
- "versionCode": 387,
- "vc": 387,
- "apkUrl": "https://showmasr.com/apk/showmasr-customer-be080053de.apk",
- "apk": "https://showmasr.com/apk/showmasr-customer-be080053de.apk",
- "apkSha256": "be080053deb748833c1a1648954f48b4dc8d75b3247e3407a6823e942d96c62a",
- "sha256": "be080053deb748833c1a1648954f48b4dc8d75b3247e3407a6823e942d96c62a",
+ "version": "1.15.70",
+ "versionName": "1.15.70",
+ "versionCode": 389,
+ "vc": 389,
+ "apkUrl": "https://showmasr.com/apk/showmasr-customer-eab7f903.apk",
+ "apk": "https://showmasr.com/apk/showmasr-customer-eab7f903.apk",
+ "apkSha256": "eab7f903bb166c047e5e0c9925897fc8c4768eb6db9c37139918d6e2a804f9bd",
+ "sha256": "eab7f903bb166c047e5e0c9925897fc8c4768eb6db9c37139918d6e2a804f9bd",
  "size": null,
- "notes": "• السلة ما تقعش: تحميل الصور بطابور ٣ صور، وتفريغ صور الشاشات المخفية\n• صور أخف (‎-w900‎ للمعرض والإعلانات، ‎-w400‎ للمصغّرات)\n• سحب السلة مخنوق ١٠ ثواني بدل ٢.٥\n• الإشعار بيفتح الشاشة اللي بيقول عليها (طلب/دعم/عميل) بدل الرئيسية",
+ "notes": "• العنوان بقى بيتبعت مع الطلب (كان ناقص)\n• إصلاح الإشعارات\n• قطع لوب السلة",
  "lastModified": null
 }
