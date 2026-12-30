@@ -710,7 +710,7 @@ def build_cat_pages(groups, products):
     # القاعدة بقت: صفحات الأقسام = الفئات اللي في الداتابيز بـ visible=true وبس.
     _all_cats[:] = list(catlist)
     for cat, slug in catlist:
-        url = '%s/cat/%s.html' % (BASE, slug)
+        url = '%s/cat/%s' % (BASE, slug)  # 2026-12-30: رابط نضيف
         # 2026-12-27: فئة جديدة عندها أقسام لكن لسه من غير منتجات لازم يبقى لها صفحة
         # حقيقية (بأقسامها) مش صفحة «القسم فاضي»
         has_own = any(str(g.get('id') or '') in live_ids for g in groups if g.get('cat') == cat) \
@@ -901,8 +901,9 @@ def sync_sitemap(products, groups, cats):
         pid = str(p.get('id') or '').strip()
         if not pid or not os.path.exists(SITE + '/p/' + pid + '.html'):
             continue
-        # 2026-12-30: الـsitemap ياخد نفس منتجات الفيد بالظبط (سعر + صورة) — كان فيه منتج ميت
-        if not feed_ok(p):
+        # 2026-12-31: شرط الفيد (سعر + صورة) ملك Google Merchant بس — الـsitemap بيفهرس كل صفحة موجودة،
+        # وإلا منتجات «مقاس مخصوص» (من غير سعر) كانت بتتشال من الـsitemap وهي صفحاتها شغالة.
+        if not (p.get('images') or []):
             continue
         entries.append(('%s/p/%s.html' % (BASE, pid), max(d(p.get('updated_at')), d(p.get('created_at'))), 'weekly', '0.8'))
     # 2026-12-30: روابط المنتجات/الأقسام/الفئات في الـsitemap نضيفة بدون .html
