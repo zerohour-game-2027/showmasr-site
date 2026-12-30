@@ -651,7 +651,6 @@ def sync_release():
     print('release: %s · %s' % (out.get('version'), size_txt or 'size?'))
 
 CAT_SLUG = {'تغليف': 'packaging', 'طباعة': 'printing', 'دعاية': 'ads'}
-TEST_CAT_IDS = {'QA قسم صور', 'QA قسم'}
 
 
 def cat_slug(name, name_en=''):
@@ -696,10 +695,6 @@ def build_cat_pages(groups, products):
     for c in dbcats:
         cn = str(c.get('name') or c.get('id') or '').strip()
         if not cn:
-            continue
-        # صفوف الفحص/التجربة مبتتنشرش: بادئة «QA » المحجوزة أو قائمة ids صريحة
-        if cn.upper().startswith('QA ') or cn in TEST_CAT_IDS:
-            print('SKIP-TEST-CAT %s' % cn)
             continue
         catlist.append((cn, cat_slug(cn, c.get('name_en') or '')))
     for cn, sl in CAT_SLUG.items():
@@ -1075,21 +1070,6 @@ def static_product_block(p, name, price, unit, mn, gname_s, gid):
 
 
 
-TEST_RE = re.compile(r'(^|[-_\s])(qa|test|preflight|del|delete|parity|zz)([-_\s]|$)', re.I)
-# كلمات عربي بتدل على صف فحص/تجربة — الفلتر الإنجليزي لوحده مابيمسكهاش
-TEST_AR = ('فحص', 'اختبار')
-
-def is_test_row(pid, name=''):
-    """صفوف الفحص (qa / test / del / parity / zz) مالهاش صفحة على الموقع ولا تدخل sitemap."""
-    if TEST_RE.search(str(pid or '')) or TEST_RE.search(str(name or '')):
-        return True
-    blob = '%s %s' % (pid or '', name or '')
-    if any(w in blob for w in TEST_AR):
-        return True
-    n = str(name or '').strip().lower()
-    return n.startswith('qa ') or n.startswith('test ')
-
-
 def write_cats_json():
     """cats.json = الفئات اللي ليها صفحة فعلًا. الـnav في app.js بيقراه فمايحطش لينك ميت."""
     rows = [{'name': n, 'slug': s, 'url': '/cat/%s.html' % s} for n, s in _all_cats]
@@ -1108,7 +1088,7 @@ def link_check(groups, products):
             missing.append('/cat/%s.html' % s)
     for g in groups:
         gid = str(g.get('id') or '').strip()
-        if not gid or is_test_row(gid, g.get('name')): continue
+        if not gid: continue
         if not os.path.exists(SITE + '/c/%s.html' % gid):
             missing.append('/c/%s.html' % gid)
     # 2026-12-28: صفحات /p/ بقت بتترندر من الـWorker وقت الطلب، والبناء مبقاش يكتبها.
@@ -1119,7 +1099,7 @@ def link_check(groups, products):
     live_checked = 0
     for p in products:
         pid = str(p.get('id') or '').strip()
-        if not pid or is_test_row(pid, p.get('name')): continue
+        if not pid: continue
         if os.path.exists(SITE + '/p/%s.html' % pid):
             continue
         # 2026-12-28: الـWorker بقى عنده endpoint فحص مخصوص بدل تحميل الصفحة كلها:
@@ -1205,7 +1185,6 @@ def build():
     for p in products:
         pid = str(p.get('id') or '').strip()
         if not pid: continue
-        if is_test_row(pid, p.get('name')): continue   # منتجات فحص: متنشرش ولا تدخل sitemap
         name = str(p.get('name') or '').strip() or pid
         url = '%s/p/%s.html' % (BASE, pid)
         desc = str(p.get('description') or '').strip().split('\n')[0] or \
@@ -1293,9 +1272,6 @@ def build():
         gid = str(g.get('id') or '').strip()
         if not gid: continue
         name = str(g.get('name') or '').strip() or gid
-        if is_test_row(gid, name):
-            print('SKIP-TEST-GROUP %s' % gid)
-            continue
         url = '%s/c/%s.html' % (BASE, gid)
         cat = str(g.get('cat') or '').strip()
         desc = (name + ' — مقاسات وأسعار وحد أدنى واضح للكمية من شومصر' + ((' — ' + cat) if cat else '') + '.')
