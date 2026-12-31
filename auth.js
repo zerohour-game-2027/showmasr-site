@@ -20,7 +20,7 @@ function sessionBar(){
     var t=document.createElement('span');
     t.textContent='انتهت جلستك — سجّل دخول تاني عشان سلة حسابك تتزامن وتكمّل طلبك.';
     var b=document.createElement('a'); b.href='/gate.html#login'; b.textContent='تسجيل الدخول';
-    b.style.cssText='border:0;border-radius:12px;padding:9px 18px;background:#F26522;color:#fff;font-family:inherit;font-weight:900;font-size:14px;text-decoration:none';
+    b.style.cssText='border:0;border-radius:12px;padding:9px 18px;background:#F26522;color:#1B1714;font-family:inherit;font-weight:900;font-size:14px;text-decoration:none'; /* 2026-12-31 تباين: نص غامق على البرتقالي 4.7:1 بدل أبيض 3.15 */
     d.appendChild(t); d.appendChild(b); (document.body||document.documentElement).appendChild(d);
   }catch(e){}
 }
