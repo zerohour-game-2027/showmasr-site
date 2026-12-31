@@ -538,8 +538,13 @@ function accBlock(){
   if(!inNow){
     return '<a class="acc-btn acc-go" href="/gate.html#login" style="text-decoration:none"><span>دخول / حساب جديد</span></a>';
   }
-  return '<button type="button" class="acc-btn" aria-haspopup="true" aria-expanded="false" aria-controls="smAccMenu"><span>'+esc(String(nm||'حسابي').split(' ')[0])+'</span><svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'
-       + '<div class="acc-menu" id="smAccMenu" role="menu"><a role="menuitem" href="/account.html">حسابي وطلباتي</a><a role="menuitem" href="/support.html#chat">الدعم</a><a role="menuitem" href="#" onclick="try{AUTH.signOut()}catch(e){};location.href=\'/\';return false">خروج</a></div>';
+  var label=String(nm||'').replace(/\s+/g,' ').trim()||'حسابي';
+  return '<button type="button" class="acc-btn" aria-haspopup="true" aria-expanded="false" aria-controls="smAccMenu"><span data-notr title="'+esc(label)+'">'+esc(label)+'</span><svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'
+       + '<div class="acc-menu" id="smAccMenu" role="menu">'
+       + '<a role="menuitem" href="/account.html" data-notr data-nar="حسابي" data-nen="My account" data-nfr="Mon compte" data-nde="Mein Konto">حسابي</a>'
+       + '<a role="menuitem" href="/orders.html" data-notr data-nar="طلباتي" data-nen="My orders" data-nfr="Mes commandes" data-nde="Meine Bestellungen">طلباتي</a>'
+       + '<a role="menuitem" href="#" data-notr data-nar="تسجيل خروج" data-nen="Sign out" data-nfr="Se déconnecter" data-nde="Abmelden" onclick="try{AUTH.signOut()}catch(e){};try{localStorage.removeItem(\'sm_name\')}catch(e){};location.href=\'/\';return false">تسجيل خروج</a>'
+       + '</div>';
 }
 function header(active){
  window.__HDPAGE=active||'';
@@ -561,7 +566,7 @@ function contact(){
       <div><b>تواصل مع شومصر</b><div class="row">خط ساخن: <a href="${HOT_TEL_HREF}">${HOT_TEL}</a></div>
       <div class="row">واتساب: <a href="${WA_LINK}">${WA_DISP}</a></div>
       <div class="row">إيميل: <a href="mailto:${MAIL}">${MAIL}</a></div>
-      <div class="row">جوجل: <a href="${G_REVIEWS}" target="_blank" rel="noopener" data-notr data-nar="${G_REVIEWS_AR}" data-nen="${G_REVIEWS_EN}" data-nfr="${G_REVIEWS_FR}" data-nde="${G_REVIEWS_DE}" style="color:#8A5F00;font-weight:800">${G_REVIEWS_AR}</a></div></div></div>
+      <div class="row">جوجل: <a href="${G_REVIEWS}" target="_blank" rel="noopener" data-notr data-nar="${G_REVIEWS_AR}" data-nen="${G_REVIEWS_EN}" data-nfr="${G_REVIEWS_FR}" data-nde="${G_REVIEWS_DE}" style="color:var(--gold-ink);font-weight:800">${G_REVIEWS_AR}</a></div></div></div>
     <div class="cfollow"><b>تابعنا</b>${socialRow()}</div></div>`;
 }
 /* ---- الفوتر: سطر الحقوق + شريط الهاشتاجات + جملة البحث (كلها من إعدادات المتجر) ---- */
@@ -636,7 +641,7 @@ function footer(){
      <a href="${HOT_TEL_HREF}" style="display:block;margin-top:4px">خط ساخن ${HOT_TEL}</a>
      <a href="mailto:${MAIL}" style="display:block;margin-top:4px">${MAIL}</a>
      <a href="https://share.google/EcyxUO2w2sXqye2iA" target="_blank" rel="noopener" style="display:block;margin-top:4px">مكاننا على الخريطة</a>
-     <a href="${G_REVIEWS}" target="_blank" rel="noopener" data-notr data-nar="${G_REVIEWS_AR}" data-nen="${G_REVIEWS_EN}" data-nfr="${G_REVIEWS_FR}" data-nde="${G_REVIEWS_DE}" style="display:block;margin-top:4px;color:#8A5F00;font-weight:800">${G_REVIEWS_AR}</a>
+     <a href="${G_REVIEWS}" target="_blank" rel="noopener" data-notr data-nar="${G_REVIEWS_AR}" data-nen="${G_REVIEWS_EN}" data-nfr="${G_REVIEWS_FR}" data-nde="${G_REVIEWS_DE}" style="display:block;margin-top:4px;color:var(--gold-ink);font-weight:800">${G_REVIEWS_AR}</a>
      <a href="/privacy.html" style="display:block;margin-top:4px">سياسة الخصوصية</a>
      <a href="/terms.html" style="display:block;margin-top:4px">الشروط والأحكام</a></div></div>
    <div class="fbar"><div class="fcopy" id="smCopy">${esc(smCopyDefault())}</div>
@@ -895,8 +900,8 @@ function leadOpen(ownText){
    +'#smLead .sml-s{font-size:12.5px;line-height:1.85;color:var(--mut,#6b6b6b);margin-bottom:12px}'
    +'#smLead .sml-l{display:block;font-size:12.5px;font-weight:800;margin:9px 0 5px}'
    +'#smLead .sml-i{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line,#e7ddd3);font-family:inherit;font-size:14px;background:var(--card,#fff);color:inherit;box-sizing:border-box}'
-   +'#smLead .sml-i.bad{border-color:#C0390F;background:#FFF7F4}'
-   +'#smLead .sml-e{display:none;color:#C0390F;font-size:12px;font-weight:800;margin-top:4px}'
+   +'#smLead .sml-i.bad{border-color:var(--err);background:#FFF7F4}'
+   +'#smLead .sml-e{display:none;color:var(--err);font-size:12px;font-weight:800;margin-top:4px}'
    +'#smLead .sml-b{display:flex;gap:8px;margin-top:14px}'
    +'#smLead button{font-family:inherit;font-weight:900;font-size:14px;border-radius:12px;padding:13px 16px;cursor:pointer;border:0}'
    +'#smLead .sml-y{flex:1;background:linear-gradient(180deg,var(--or2,#ffa04d),var(--or,#F26522));color:#fff}'
@@ -2008,7 +2013,7 @@ function nameFor(r,k){ var n=String(r&&r.name||''); if(n) return smFirstName(n)|
   }
   function msg(t,ok){
     var m=document.getElementById('revMsg'); if(!m) return;
-    m.style.display=''; m.style.color=ok?'#1B7A3D':'#C0390F'; m.textContent=t;
+    m.style.display=''; m.style.color=ok?'var(--ok)':'var(--err)'; m.textContent=t;
   }
   async function submit(){
     if(SENDING) return;
