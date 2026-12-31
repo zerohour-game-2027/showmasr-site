@@ -586,7 +586,10 @@ async function myProfile(){
   const s=sess(); if(!s||!s.user) return null;
   try{
     const r=await call('/rest/v1/sm_profiles?select=name,phone,email,username&user_id=eq.'+s.user.id);
-    return (Array.isArray(r)&&r.length)?r[0]:null;
+    var _p=(Array.isArray(r)&&r.length)?r[0]:null;
+    /* 2026-12-31: الاسم بيتكاش عشان الهيدر يكتبه بدل «حسابي» */
+    try{ if(_p&&_p.name) localStorage.setItem('sm_name',String(_p.name).trim()); }catch(e){}
+    return _p;
   }catch(e){ return null; }
 }
 /* 2026-12-31: مصدر العميل (جاي منين) — من حسابه، بيتسجل بـsm_set_source */

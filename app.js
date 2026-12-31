@@ -530,7 +530,11 @@ function updateCartBadge(){
    (شكوى محمود ٢٧ ديسمبر: «مش عارف أوصل لتسجيل الدخول» من الموبايل) */
 function accBlock(){
   var inNow=false, nm='';
-  try{ var ss=(window.AUTH&&AUTH.sess)?AUTH.sess():null; inNow=!!ss; nm=(ss&&ss.user&&(ss.user.user_metadata&&(ss.user.user_metadata.name||ss.user.user_metadata.full_name)||ss.user.email))||''; }catch(e){}
+  try{ var ss=(window.AUTH&&AUTH.sess)?AUTH.sess():null; inNow=!!ss;
+    /* 2026-12-31 (محمود): اسم العميل مكان «حسابي» — الاسم الحقيقي في sm_profiles مش في auth metadata */
+    var _cached=''; try{ _cached=localStorage.getItem('sm_name')||''; }catch(e){}
+    nm=(ss&&ss.user&&(ss.user.user_metadata&&(ss.user.user_metadata.name||ss.user.user_metadata.full_name)))||_cached||((ss&&ss.user&&ss.user.email)||'');
+  }catch(e){}
   if(!inNow){
     return '<a class="acc-btn acc-go" href="/gate.html#login" style="text-decoration:none"><span>دخول / حساب جديد</span></a>';
   }
@@ -1678,11 +1682,11 @@ function mountAds(el,list){
     var rep=[],ord=[];
     try{ var r1=await fetch(SB_URL+'/rest/v1/support_messages?select=body,created_at&sender=neq.customer&user_id=eq.'+s.user.id+'&order=created_at.desc&limit=5',{headers:h}); if(r1.ok) rep=await r1.json(); }catch(e){}
     try{ var r2=await fetch(SB_URL+'/rest/v1/orders?select=id,status,created_at,updated_at&user_id=eq.'+s.user.id+'&order=created_at.desc&limit=5',{headers:h}); if(r2.ok) ord=await r2.json(); }catch(e){}
-    var bar='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px"><b style="font-size:13px">الإشعارات</b><span style="display:flex;gap:10px;align-items:center"><a href="/notifications.html" style="font-size:12px;font-weight:800;color:var(--mut);text-decoration:none">كل الإشعارات</a><a href="/account.html#notifPrefs" style="font-size:12px;font-weight:800;color:var(--mut);text-decoration:none">تفضيلات</a><button type="button" id="smNotifAll" style="border:0;background:transparent;color:var(--or);font-weight:900;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 0">تحديد الكل كمقروء</button></div>';
+    var bar='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px"><b style="font-size:13px">الإشعارات</b><span style="display:flex;gap:10px;align-items:center"><a href="/notifications.html" style="font-size:12px;font-weight:800;color:var(--mut);text-decoration:none">كل الإشعارات</a><a href="/account.html#notifPrefs" style="font-size:12px;font-weight:800;color:var(--mut);text-decoration:none">تفضيلات</a><button type="button" id="smNotifAll" style="border:0;background:transparent;color:var(--ink-or);font-weight:900;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 0">تحديد الكل كمقروء</button></div>';
     var h1='<div style="font-size:12px;font-weight:900;color:var(--mut);margin:2px 0 8px">ردود الدعم</div>';
     var b1=rep.length?rep.map(function(m){ return '<a href="/support.html#chat" style="display:block;padding:9px 10px;border-radius:11px;border:1px solid var(--line);margin-bottom:7px;text-decoration:none;color:inherit"><div style="font-size:13px;line-height:1.8">'+esc(String(m.body||'').slice(0,120))+'</div><div style="font-size:11px;color:var(--mut);margin-top:3px">'+ago(m.created_at)+'</div></a>'; }).join(''):'<div style="font-size:12.5px;color:var(--mut);margin-bottom:10px">لا توجد ردود جديدة.</div>';
     var h2='<div style="font-size:12px;font-weight:900;color:var(--mut);margin:12px 0 8px">طلباتك</div>';
-    var b2=ord.length?ord.map(function(d){ return '<a href="/orders.html#'+encodeURIComponent(d.id)+'" style="display:block;padding:9px 10px;border-radius:11px;border:1px solid var(--line);margin-bottom:7px;text-decoration:none;color:inherit"><div style="display:flex;justify-content:space-between;gap:10px"><b style="font-size:13px">'+esc(d.id)+'</b><span style="font-size:12px;color:var(--or);font-weight:800">'+esc(d.status_label||LAB[String(d.status||'').trim().toLowerCase()]||'قيد المتابعة')+'</span></div><div style="font-size:12.5px;line-height:1.8;margin-top:3px">'+esc(orderBody(d.status,d.updated_at))+'</div></a>'; }).join(''):'<div style="font-size:12.5px;color:var(--mut)">لا توجد طلبات بعد.</div>';
+    var b2=ord.length?ord.map(function(d){ return '<a href="/orders.html#'+encodeURIComponent(d.id)+'" style="display:block;padding:9px 10px;border-radius:11px;border:1px solid var(--line);margin-bottom:7px;text-decoration:none;color:inherit"><div style="display:flex;justify-content:space-between;gap:10px"><b style="font-size:13px">'+esc(d.id)+'</b><span style="font-size:12px;color:var(--ink-or);font-weight:800">'+esc(d.status_label||LAB[String(d.status||'').trim().toLowerCase()]||'قيد المتابعة')+'</span></div><div style="font-size:12.5px;line-height:1.8;margin-top:3px">'+esc(orderBody(d.status,d.updated_at))+'</div></a>'; }).join(''):'<div style="font-size:12.5px;color:var(--mut)">لا توجد طلبات بعد.</div>';
     p.innerHTML=((opts&&opts.bar===false)?'':bar)+h1+b1+h2+b2;
     var all=document.getElementById('smNotifAll');
     if(all) all.onclick=function(){ try{ if(window.SM&&window.SM.markNotifRead) window.SM.markNotifRead(); }catch(e){} fill(); };
@@ -1985,7 +1989,7 @@ function nameFor(r,k){ var n=String(r&&r.name||''); if(n) return smFirstName(n)|
   function guestHtml(){
     return '<div class="revguest" style="margin-top:12px;font-size:13px;color:var(--mut)">'
       +'سجّل دخولك أولاً لتكتب تقييماً — '
-      +'<a href="/gate.html#login" style="color:var(--or);font-weight:800">تسجيل الدخول</a></div>';
+      +'<a href="/gate.html#login" style="color:var(--ink-or);font-weight:800">تسجيل الدخول</a></div>';
   }
   function bindForm(){
     var box=document.getElementById('revStars'), btn=document.getElementById('revSend');
