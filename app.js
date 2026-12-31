@@ -1082,7 +1082,8 @@ function cartWaText(o){
 }
 function orderText(o){
   o=o||{};
-  return cartWaText({id:o.id,name:o.name,phone:o.phone,address:o.address,total:(o.total!=null?o.total:null),items:(o.items||[]).map(function(it){
+  /* 2026-12-31: source وguest لازم يعدّوا للباني — كانوا بيتشالوا هنا فالسطر كان بيطلع «عميل مسجل» للزائر */
+  return cartWaText({id:o.id,name:o.name,phone:o.phone,address:o.address,source:o.source,guest:o.guest,total:(o.total!=null?o.total:null),items:(o.items||[]).map(function(it){
     var _q=Number(it.qty)||0;
     var _p=null;
     if(it.price!=null&&Number(it.price)>0) _p=Number(it.price);
