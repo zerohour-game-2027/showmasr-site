@@ -482,7 +482,7 @@ async function submitSend(){
         مش موجودة في orders — النداء كان بيرجع 404/400 ويفشل في صمت. بنقرا الأعمدة الموجودة بس. */
      /* 2026-12-29: القراءة المباشرة من orders للمسجّلين بس — الزائر مش مسموح له بالجدول،
         والنداء كان بيرجع 400 ويسجّل خطأ في سجل أخطاء العملاء من غير أي فايدة. */
-     else if(oid && AUTH.sess()){ try{ var _rows=await SM.api('orders?select=id,subtotal,est_price,total&id=eq.'+encodeURIComponent(oid)); _srv=Array.isArray(_rows)?_rows[0]:null; }catch(_e2){} }
+     else if(oid && AUTH.sess()){ try{ var _rows=await SM.api('orders?select=id,subtotal,est_price&id=eq.'+encodeURIComponent(oid)); _srv=Array.isArray(_rows)?_rows[0]:null; }catch(_e2){} }
      var _srvItems=window.SM_SRV_ITEMS?window.SM_SRV_ITEMS(_srv):null;
      /* الزائر مش مسموح له يقرا orders — بنقرا الطلب من دالة التتبع اللي شغالة بالرقم+الموبايل */
      if(!_srvItems && oid){
