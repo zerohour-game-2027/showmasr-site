@@ -1,5 +1,5 @@
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--or:#F26522;--or2:#FF8A3D;--ink-or:#BA4E1A;--pink:#E5187A;--ink:#1B1714;--ink2:#3A322C;--mut:#786E65;--ok:#1B7A3D;--err:#C0390F;--gold-ink:#8A5F00;--acc-pkg-ink:#BA4E1A;--contact-ink:#B04716;--cream:#FBF7F1;--card:#fff;--line:#EFE4D6;--gold:#C79A3C;--acc-pkg:#F26522;--acc-print:#E5187A;--acc-adv:#1E8FBF}
+:root{--or:#F26522;--or2:#FF8A3D;--ink-or:#B54A17;--pink:#E5187A;--ink:#1B1714;--ink2:#3A322C;--mut:#6B6157;--ok:#1B7A3D;--err:#C0390F;--gold-ink:#8A5F00;--acc-pkg-ink:#BA4E1A;--contact-ink:#96400F;--cream:#FBF7F1;--card:#fff;--line:#EFE4D6;--gold:#C79A3C;--acc-pkg:#F26522;--acc-print:#E5187A;--acc-adv:#1E8FBF}
 body{font-family:"Noto Sans Arabic","Segoe UI",system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1200px;margin:0 auto;padding:0 22px}
@@ -19,7 +19,7 @@ header.top{position:relative;z-index:3;background:linear-gradient(100deg,var(--o
 .wa .wa-i{width:17px;height:17px;flex:0 0 auto}
 .hero{margin:24px 0 6px;border-radius:26px;position:relative;overflow:hidden;padding:74px 48px 70px;color:#fff;
 background:linear-gradient(96deg,#BC3B11 0%,#B32C3A 42%,#A60E4B 78%,#A00052 100%)}
-.hero:before{content:"";position:absolute;left:-80px;bottom:-170px;width:380px;height:380px;border-radius:50%;background:#DE8A0E;z-index:0}
+.hero:before{content:"";position:absolute;left:-80px;bottom:-170px;width:380px;height:380px;border-radius:50%;background:#A85E06;z-index:0}
 .hero:after{content:"";position:absolute;left:120px;bottom:-200px;width:380px;height:380px;border-radius:50%;background:rgba(214,116,120,.55);z-index:0}
 .hero>*{position:relative;z-index:1}
 .hero .k{font-size:16px;letter-spacing:0;color:#fff;font-weight:800;opacity:.94}
@@ -53,7 +53,7 @@ background:linear-gradient(96deg,#BC3B11 0%,#B32C3A 42%,#A60E4B 78%,#A00052 100%
 .cat .ov{position:absolute;inset:auto 0 0 0;padding:30px 16px 14px;background:linear-gradient(to top,rgba(20,12,10,.95),rgba(20,12,10,.62));color:#fff}
 .cat .ov b{display:block;font-size:19px;font-weight:800}
 .cat .ov span{font-size:12px;color:#fff}
-.cat .ph{height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#FF8A3D,#E5187A);color:#fff;font-size:34px}
+.cat .ph{height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#C24A12,#A80F5C);color:#fff;font-size:34px}
 .prods{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .p{border-radius:18px;background:var(--card);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 22px rgba(31,25,18,.06);transition:transform .25s,box-shadow .25s}
 .p:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(31,25,18,.12)}
@@ -609,7 +609,7 @@ html{scroll-padding-top:calc(var(--hdr,132px) + 24px)}
 /* كارت «اطلب إعلان» في الرئيسية */
 .adpromo{padding-top:6px}
 .adpromo-in{display:flex;width:100%;box-sizing:border-box;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;text-decoration:none;
-  background:linear-gradient(120deg,#ff6a1a,#e8325b 60%,#b5179e);color:#fff;
+  background:linear-gradient(120deg,#C2410C,#C42449 60%,#8E1279);color:#fff;
   box-shadow:0 12px 30px rgba(232,50,91,.22)}
 .adpromo-ic{flex:0 0 auto;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center}
 .adpromo-ic svg{width:24px;height:24px;color:#fff}
@@ -824,3 +824,11 @@ html[data-theme="dark"] header.top,html[data-theme="dark"] .logo{color:var(--on-
   .catbar .cati .cend .cn-t,
   .catbar .cati .cn-app span{display:inline}
 }
+
+/* ===== تباين النص — قياس بالبكسل 2026-12-31 =====
+   كل رقم هنا مقاس من الصفحة المرسومة نفسها (لون الحرف مقابل لون الخلفية من الصورة)،
+   مش من الكود. الحد: 4.5:1 للنص العادي و3:1 للكبير. ألوان الهوية زي ما هي، بس بدرجات أغمق. */
+/* شارة عدد السلة: الوردي الفاتح #E5187A مع نص غامق كان 4.02 — وردي أغمق شوية بنفس الدرجة */
+.cn-badge{background:#C8146B;color:#fff}
+/* أسعار وأزرار صفحة المنتج: البرتقالي الفاتح على أبيض 3.15 — برتقالي النص (أغمق) 5.0 */
+[style*="color:var(--or);"],#priceVal,#qtyHint b{color:var(--ink-or)!important}
