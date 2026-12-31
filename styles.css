@@ -831,4 +831,4 @@ html[data-theme="dark"] header.top,html[data-theme="dark"] .logo{color:var(--on-
 /* شارة عدد السلة: الوردي الفاتح #E5187A مع نص غامق كان 4.02 — وردي أغمق شوية بنفس الدرجة */
 .cn-badge{background:#C8146B;color:#fff}
 /* أسعار وأزرار صفحة المنتج: البرتقالي الفاتح على أبيض 3.15 — برتقالي النص (أغمق) 5.0 */
-[style*="color:var(--or);"],#priceVal,#qtyHint b{color:var(--ink-or)!important}
+#waBtn,[style*="color:var(--or);"],[style*="color: var(--or)"],#priceVal,#qtyHint b{color:var(--ink-or)!important}
