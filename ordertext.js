@@ -237,7 +237,10 @@
     o=o||{}; items=items||[]; contact=contact||null;
     var phone=o.customer_phone||(contact&&contact.phone)||o.phone||'';
     var address=o.address||(contact&&contact.address)||'';
+    /* 2026-12-31 (محمود): اللوحة كانت بتطلع «عميل مسجل دخول» لكل طلب و«غير محدد» للمصدر،
+       لأن guest/source مكانوش بيتبعتوا أصلًا. الزائر = الطلب اللي مالوش user_id. */
     return cartWaText({id:o.id,name:o.customer_name||o.name||'',phone:phone,address:address,
+      guest:!o.user_id,source:(o.src_campaign||o.source||''),
       total:(o.subtotal!=null?o.subtotal:(o.est_total!=null?o.est_total:null)),
       items:items.map(function(it){
         var q=Number(it.qty)||0, p=null;
