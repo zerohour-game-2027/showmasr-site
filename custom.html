@@ -230,7 +230,15 @@
   if(busy) return;
   say('');
   const ok=[checkName(),checkPhone(),checkMail(),checkProduct(),checkQty(),checkSize(),checkFiles()].every(Boolean);
-  if(!ok){ say('راجع الخانات اللي فوق الأول'); const first=document.querySelector('.cerr:not(:empty)'); if(first&&first.scrollIntoView) first.scrollIntoView({block:'center',behavior:'smooth'}); return; }
+  if(!ok){
+   /* 2026-12-31: الرسالة لازم تقول أنهي خانة — كانت «راجع الخانات اللي فوق الأول» وبس */
+   const first=document.querySelector('.cerr:not(:empty)');
+   const why=first?String(first.textContent||'').trim():'';
+   say(why?('الطلب ما اتبعتش — '+why):'الطلب ما اتبعتش: راجع الخانات المعلّمة فوق.');
+   if(first&&first.scrollIntoView) first.scrollIntoView({block:'center'});
+   try{ const fld=first&&first.closest?first.closest('.cfield'):null; const inp=fld?fld.querySelector('input,textarea,select'):null; if(inp&&inp.focus) inp.focus({preventScroll:true}); }catch(e){}
+   return;
+  }
   const btn=$('csSend'); busy=true; btn.disabled=true; btn.textContent='بيبعت…';
   try{
    const [dpath,mpath]=await Promise.all([upload(designFile,'design'),upload(mockFile,'mockup')]);
@@ -253,8 +261,13 @@
   }catch(e){
    busy=false; btn.disabled=false; btn.textContent='إرسال الطلب';
    const m=String(e&&e.message||'');
-   if(/اسم|تليفون|الإيميل|الكمية|المقاس|المنتج|الملف/.test(m)) say(m);
-   else say('حصلت مشكلة وإحنا بنبعت الطلب. يرجى المحاولة مرة أخرى، ولو كررت نفس المشكلة كلّمنا على واتساب.');
+   /* 2026-12-31: رسالة واضحة إن الطلب ما اتبعتش + سبب مختصر + كود قصير للمتابعة */
+   const http=(/HTTP\s*(\d{3})/.exec(m)||[])[1];
+   const up=/^رفع/.test(m);
+   const code=up?('E-UP'+(http?http:'')):(http?('E-'+http):'E-1');
+   const hint=up?'الملف مشترفعش — جرّب ملف أصغر (لحد 20 ميجا) أو صيغة تانية (PDF / JPG / PNG / ZIP).'
+                :'جرّب تاني بعد شوية. لو كررت نفس المشكلة كلّمنا على واتساب.';
+   say((/اسم|تليفون|الإيميل|الكمية|المقاس|المنتج|الملف/.test(m)?(m+' — '):'الطلب ما اتبعتش. ')+hint+' (كود '+code+')');
   }
  });
 
